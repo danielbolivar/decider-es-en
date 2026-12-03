@@ -1,0 +1,276 @@
+@en Morning! Quick reminder that the vendor review call is at 11 and we still need the security questionnaire filled out.
+n The vendor review call is at 11. = 1
+n The security questionnaire is done. = 0
+x Extract the time. = 11
+x Extract the vendor's contract number. = -
+c What is the reminder about? [a vendor call|a holiday|a parking ticket|a dinner] = a vendor call
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the vendor's name. = -
+
+@mix hey, el cliente de Lima ya aprobó el piloto, pero they asked for a SOC 2 report. Lo mandamos hoy? so ask legal
+n The Lima client approved the pilot. = 1
+n The client asked for a refund. = 0
+x Extract the client's phone number. = -
+x Extract the document. = SOC 2 report
+x Extract the team to ask. = legal
+c What should be sent? [a SOC 2 report|a birthday card|a parking pass|a menu] = a SOC 2 report
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Buenas, les escribo para pedir una prórroga de dos semanas para la entrega del diseño. El equipo tuvo que atender otro proyecto.
+n The sender requests a two-week extension. = 1
+n The team already delivered the design. = 0
+x Extrae el monto de la multa. = -
+x Extrae qué entrega. = diseño
+c What is the request? [an extension|a refund|a new hire|a flight] = an extension
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+x Extrae el nombre del cliente. = -
+
+@en The partner portal is down for maintenance until 6pm. Please hold any partner emails until the portal is back.
+n The partner portal is down for maintenance. = 1
+n The partner portal is working. = 0
+x Extract the name of the IT admin. = -
+x Extract the system. = partner portal
+c What should people do? [hold partner emails|sell the car|book a flight|buy a plant] = hold partner emails
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the email name. = -
+
+@mix no puedo creer que el pitch salió tan bien!! the judges asked three follow-up questions, so we're in the final round. Gracias team
+n The pitch went well. = 1
+n The judges did not ask questions. = 0
+x Extract the judges' names. = -
+x Extract the round. = final round
+x Extract who is thanked. = team
+c What is the message about? [a competition result|a lost dog|a tax bill|a restaurant] = a competition result
+s How excited is the sender? [calm|happy|ecstatic] = ecstatic
+
+@en New logo files are in the drive folder called brand_v3. Please use those and not the ones from last year's deck.
+n The brand_v3 files are the new logo. = 1
+n The new logo is in last year's deck. = 0
+x Extract the file format. = -
+x Extract the old source. = last year's deck
+x Extract the storage tool. = drive
+c What is the message about? [brand assets|a sales call|a parking pass|a dinner] = brand assets
+s How firm is the instruction? [friendly|neutral|firm] = neutral
+
+@es Ojo, el servidor de correos se cayó anoche. Los mails de clientes se quedaron en cola. Ya lo reinició el equipo de infra.
+n The mail server went down last night. = 1
+n The mail server is still down. = 0
+x Extrae el número de correos perdidos. = -
+x Extrae qué quedó en cola. = mails de clientes
+x Extrae el nombre del equipo. = infra
+c What is the message about? [a server outage|a tax form|a lunch|a holiday] = a server outage
+s ¿Qué tan grave es? [leve|moderada|grave] = moderada
+
+@mix Our Ecuador partner needs a demo para el viernes, pero the product team is out. Can ops cover? Gracias de antemano
+n The Ecuador partner needs a demo. = 1
+n The product team is available Friday. = 0
+x Extract the demo length. = -
+x Extract the day. = viernes
+x Extract the team that is out. = product team
+c What is the request? [ops covers the demo|buy a plane|cancel a lease|book a cake] = ops covers the demo
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Shipping delay: the batch of 800 hoodies is stuck in customs. Expected release is Tuesday. Marketing is aware.
+n The hoodie batch is stuck in customs. = 1
+n The hoodie batch cleared customs. = 0
+x Extract the shipping carrier. = -
+x Extract the expected release day. = Tuesday
+x Extract the team aware. = Marketing
+c What kind of update is this? [a shipping delay|a sales win|a tax refund|a new hire] = a shipping delay
+s How serious is the delay? [minor|moderate|serious] = moderate
+
+@mix Mañana hacemos la revisión del roadmap, so please leave the comments en el doc antes de las 10. Pueden marcarlo como pendiente si no tienen tiempo
+n The roadmap review is tomorrow. = 1
+n The roadmap review already happened. = 0
+x Extract the room for the review. = -
+x Extract the document. = doc
+x Extract the status option. = pendiente
+c What should people do? [leave comments|buy a ticket|cancel a lunch|call a bank] = leave comments
+s How firm is the ask? [optional|expected|required] = expected
+
+@en Heads up, the new fraud rule blocked 22 transactions from Peru overnight. Risk team is reviewing them now.
+n The fraud rule blocked 22 transactions. = 1
+n The fraud rule approved all transactions. = 0
+x Extract the dollar value of the fraud. = -
+x Extract the country. = Peru
+x Extract the team reviewing. = Risk team
+c What is the update about? [a fraud alert|a lunch menu|a sale|a flight] = a fraud alert
+s How serious is it? [minor|moderate|serious] = moderate
+
+@es Me acaban de confirmar que el evento de Monterrey se mueve al 20 de febrero. Avisen a los speakers, por favor.
+n The Monterrey event moves to February. = 1
+n The event date is in December. = 0
+x Extrae el nombre del venue. = -
+x Extrae la nueva fecha. = 20 de febrero
+x Extrae a quién avisar. = speakers
+c What should be done? [tell the speakers|buy a flight|cancel lunch|renew a lease] = tell the speakers
+s ¿Qué tan importante es? [poco|algo|muy] = algo
+
+@mix sorry I didn't answer, estuve en un meeting con los de legal. The NDA is signed ya, pero necesitamos el visto bueno de finanzas
+n The NDA is signed. = 1
+n Finance has already approved. = 0
+x Extract the document. = NDA
+x Extract the team that must approve. = finanzas
+x Extract the reason for not replying. = meeting
+c What is still needed? [finance approval|a new car|a plane|a cake] = finance approval
+s How apologetic is the tone? [not at all|a bit|very] = a bit
+
+@en We finally migrated the old billing system. Zero downtime, and invoices look right on the first test batch. Huge win.
+n The billing system was migrated. = 1
+n The billing migration caused downtime. = 0
+x Extract the vendor that built the new system. = -
+x Extract the downtime result. = Zero downtime
+x Extract the test type. = first test batch
+c What is the update? [a system migration|a sale|a holiday|a tax bill] = a system migration
+s How positive is the news? [negative|neutral|positive] = positive
+
+@mix el cliente de Medellín está furioso por el cargo doble, pero the refund is in process. Ya mandé la disculpa, so monitor el ticket
+n The Medellín client is angry about a double charge. = 1
+n The refund was never started. = 0
+x Extract the city. = Medellín
+x Extract the problem. = cargo doble
+c What is the sender doing? [monitoring the ticket|buying a plane|selling a car|signing a lease] = monitoring the ticket
+s How angry is the client? [calm|upset|furious] = furious
+
+@es Hola Andrés, te mando el resumen de la junta de ayer. Quedaron tres acuerdos: contratar un SDR, lanzar el piloto y revisar precios.
+n The board meeting summary was sent. = 1
+n The board meeting was yesterday and no decisions were made. = 0
+x Extrae el correo de contacto. = -
+x Extrae cuántos acuerdos quedaron. = tres
+x Extrae el cargo que se contrata. = SDR
+c What is the message about? [meeting notes|a birthday|a car sale|a flight] = meeting notes
+s ¿Qué tan formal es? [informal|neutral|formal] = neutral
+
+@en Our first customer in Chile just went live on the new reporting module. They're already asking for export templates.
+n The first Chile customer went live on reporting. = 1
+n The Chile customer has not started yet. = 0
+x Extract the number of customer seats. = -
+x Extract the module. = reporting module
+x Extract what they ask for. = export templates
+c What is the update? [a customer go-live|a bank loan|a parking fine|a holiday] = a customer go-live
+s How positive is it? [negative|neutral|positive] = positive
+
+@mix necesito el número de cuenta del vendor para el pago de hoy, so can you send me el PDF de la factura? Gracias
+n The sender needs the vendor account number. = 1
+n The sender already paid the vendor today. = 0
+x Extract the bank name for the transfer. = -
+x Extract the document. = PDF de la factura
+x Extract the timing. = hoy
+c What is requested? [the account number|a dinner|a flight|a sofa] = the account number
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en New hire starter pack is ready. Laptop, badge, and the handbook are in the mailroom. Pickup is any time after 9.
+n The starter pack is ready. = 1
+n The starter pack is still being ordered. = 0
+x Extract the items. = Laptop
+x Extract the pickup time. = after 9
+c What is the message about? [a new hire kit|a bank loan|a meal plan|a parking pass] = a new hire kit
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+x Extract the building. = -
+
+@mix tenemos la nueva landing de Brasil, pero the Portuguese copy isn't final. Lo revisamos con Lucas, so let's not launch yet
+n The Brazil landing is ready. = 1
+n The Portuguese copy is final. = 0
+x Extract the currency for the page. = -
+x Extract the reviewer. = Lucas
+c What should not happen yet? [the launch|the lunch|the vacation|the audit] = the launch
+s How ready is the copy? [not ready|almost ready|ready] = almost ready
+
+@es Si llegas antes de las 9, pasa a recoger tu gafete en recepción. El evento empieza a las 9:30, en el piso 4.
+n The event starts at 9:30. = 1
+n The event starts at 8:00. = 0
+x Extrae el nombre del speaker principal. = -
+x Extrae el piso. = 4
+x Extrae qué hay que recoger. = gafete
+c What is the message about? [event instructions|a bank statement|a sale|a flight] = event instructions
+s ¿Qué tan formal es? [informal|neutral|formal] = neutral
+
+@en Rent for the Austin office is going up 8% next year. Facilities wants a decision on whether to renew by March.
+n Austin office rent rises 8% next year. = 1
+n Austin office rent is falling. = 0
+x Extract the square footage. = -
+x Extract the decision month. = March
+x Extract the team asking. = Facilities
+c What kind of message is this? [a lease update|a sports score|a party invite|a recipe] = a lease update
+s How big is the change? [small|moderate|large] = moderate
+
+@mix ayer el partner de Colombia me dijo que quiere 30 días de prueba gratis, but the product no tiene la función de exports. So ¿qué le digo?
+n The Colombia partner wants a 30-day trial. = 1
+n The product has an exports feature. = 0
+x Extract the partner's company name. = -
+x Extract the trial length. = 30 días
+x Extract the missing feature. = exports
+c What is the sender asking? [what to tell the partner|a flight|a sofa|a bank loan] = what to tell the partner
+s How sure is the sender? [not sure|somewhat sure|very sure] = not sure
+
+@en Thanks all for the great offsite. The retro notes are in Notion. Let's pick our top three priorities by Wednesday.
+n The offsite notes are in Notion. = 1
+n The priorities are already picked. = 0
+x Extract the tool. = Notion
+x Extract the number of priorities. = top three
+x Extract the deadline. = Wednesday
+c What is the message about? [an offsite recap|a parking ticket|a bank loan|a flight] = an offsite recap
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix el equipo de data quiere migrar a Snowflake, pero the migration costs 40k. So we discutimos el martes con finanzas, ok?
+n The data team wants to move to Snowflake. = 1
+n The data team rejected Snowflake. = 0
+x Extract the tool. = Snowflake
+x Extract the cost. = 40k
+x Extract the day. = martes
+c What is the topic? [a data migration|a restaurant|a party|a sports event] = a data migration
+s How big is the cost? [small|medium|large] = large
+
+@es Tenemos hasta el viernes para entregar el reporte a la junta directiva de Guadalajara. Yo hago la parte de finanzas.
+n The report is due on Friday. = 1
+n The report is due next month. = 0
+x Extrae el día de entrega. = viernes
+x Extrae la ciudad de la junta. = Guadalajara
+x Extrae quién hace finanzas. = Yo
+c What is the message about? [a report deadline|a grocery list|a flight|a holiday] = a report deadline
+s ¿Qué tan urgente es? [nada|algo|muy] = algo
+
+@mix la gente de marketing wants a new email subject, pero el open rate ya está en 41%. Vamos a probar la versión B, so let me know
+n Marketing wants a new email subject. = 1
+n The open rate is 20%. = 0
+x Extract the open rate. = 41%
+x Extract the version to test. = versión B
+x Extract the team. = marketing
+c What will the team do? [test version B|sell the car|cancel the email|book a trip] = test version B
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en We need two more reviewers on the hiring panel. Two candidates left for the final round, and both interviews are Tuesday.
+n The hiring panel needs two more reviewers. = 1
+n The hiring panel is complete. = 0
+x Extract the number of reviewers needed. = two
+x Extract the interview day. = Tuesday
+x Extract the number of candidates left. = Two
+c What is the update about? [hiring panel|a lease|a party|a tax form] = hiring panel
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix bro the logo update is done, pero the app store icon still has the old one, so can you subir el nuevo build hoy?
+n The logo update is done. = 1
+n The app store icon has the new logo. = 0
+x Extract the place. = app store
+x Extract what to upload. = nuevo build
+x Extract the deadline. = hoy
+c What should be done? [upload a new build|cancel a flight|buy a sofa|book a bus] = upload a new build
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix We did the sprint review, so the team should know: el release de jueves se movió al lunes. Lo confirmamos en Slack
+n The Thursday release moved to Monday. = 1
+n The release is still on Thursday. = 0
+x Extract the old day. = jueves
+x Extract the new day. = lunes
+x Extract the confirmation channel. = Slack
+c What was decided? [move the release|buy coffee|book a trip|sign a lease] = move the release
+s How big is the change? [minor|moderate|major] = moderate
+
+@mix ok, the Series A diligence list is in la drive. Hay 12 items pendientes, pero the lawyer says most are simple. So empezamos mañana?
+n The Series A diligence list is in the drive. = 1
+n The lawyer says most items are complex. = 0
+x Extract the document. = Series A diligence list
+x Extract the number of items. = 12
+x Extract the timing. = mañana
+c What is the message about? [a diligence checklist|a dinner|a holiday|a bank fee] = a diligence checklist
+s How heavy is the list? [light|medium|heavy] = medium

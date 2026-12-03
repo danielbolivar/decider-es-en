@@ -1,0 +1,247 @@
+@mix parce, el pico y placa hoy es para los carros con placa par, así que mañana sí puedo llevar el carro a la oficina? I'm running out of uber money
+n The sender asks about driving tomorrow. = 1
+n The sender is taking the bus to work today. = 0
+n The sender is out of money for rides. = 1
+x Extract the plate type. = par
+x Extract the transport they used. = uber
+c What is the sender asking? [whether the car can be driven tomorrow|how to bake a cake|where to get a passport|when the concert is] = whether the car can be driven tomorrow
+
+@es Mijo, cuando pases por el Éxito compra tres kilos de arroz, dos litros de aceite y las pilas de la linterna. Ya no hay en la casa.
+n The sender wants items bought at the store. = 1
+n El remitente pide que compren carne. = 0
+n Las pilas ya están en la casa. = 0
+x Extrae la tienda. = Éxito
+x Extrae la cantidad de arroz. = tres kilos
+c ¿Qué tipo de mensaje es? [lista de compras|alerta bancaria|oferta de viaje|mensaje de trabajo] = lista de compras
+
+@en Your DIAN RUT update is pending. Please upload the bank certificate before Dec 20 to keep your tax status active.
+n The RUT update is pending. = 1
+n The tax status is already closed. = 0
+n The sender must send a bank certificate by January. = 0
+x Extract the deadline. = Dec 20
+x Extract the penalty amount. = -
+c What kind of notice is this? [tax reminder|dating invite|travel alert|game results] = tax reminder
+
+@mix Nos vemos en el Parque de la 93 a las 5, traigo las cervezas y the cooler, ojo que el lugar se llena rápido, can you bring the chairs?
+n The sender will bring beers. = 1
+n The sender is bringing the chairs. = 0
+n The meeting is at the park at 5. = 1
+x Extract the parking fee. = -
+x Extract the time. = 5
+c What does the sender ask the reader to bring? [chairs|beer|a tent|a cake] = chairs
+
+@mix Estoy en el consultorio de la DIAN para el RUT, la fila está eterna, I've been waiting 2 horas, ¿me avisas si el turno llega antes de las 12?
+n The sender is at the DIAN office. = 1
+n The sender has already finished the RUT. = 0
+n The sender has been waiting for 3 hours. = 0
+x Extract the RUT number. = -
+x Extract the office. = DIAN
+c What is the sender asking? [to be told when the turn comes|how to fix a sink|which film to watch|where to park] = to be told when the turn comes
+
+@es Mamá, ¿me puedes recordar cuál es la dosis del jarabe para Sami? El niño tiene tos hace tres días y el pediatra dijo que cada seis horas.
+n The sender asks about a child's medicine dose. = 1
+n El pediatra dijo que la dosis es cada doce horas. = 0
+n El niño tiene tos desde hace una semana. = 0
+x Extrae el peso del niño. = -
+x Extrae la frecuencia recomendada. = cada seis horas
+c ¿Qué quiere el remitente? [recordar una dosis|pagar un arriendo|reservar un hotel|vender un carro] = recordar una dosis
+
+@mix Sofi I got the promo de Claro, 200 GB por 60 mil, but it's only for new clients, ¿tú cómo quedaste? you think it's legit?
+n The sender got a mobile plan offer. = 1
+n The offer is for existing clients only. = 0
+n The sender wants to cancel the phone plan. = 0
+x Extract the contract length. = -
+x Extract the data amount. = 200 GB
+c Who is the offer for? [new clients|the bank|teachers|the city hall] = new clients
+
+@en Hi! Congratulations, you were selected for a $5,000 gift card. Click the link and enter your bank details to claim it today.
+n This message is asking for bank details. = 1
+n The gift card is a legitimate reward. = 0
+n The message claims the reader was selected. = 1
+x Extract the prize amount. = $5,000
+x Extract the phone number. = -
+c What is this message? [a scam|a family invite|a bank statement|a school notice] = a scam
+
+@mix Llegué tarde a la reunión de las 9 porque el Transmilenio se dañó en la calle 72, sorry team, I'm here now, can you send me the notes?
+n The sender was late to the 9 am meeting. = 1
+n The sender arrived early to the meeting. = 0
+n The bus broke down on Carrera 7. = 0
+x Extract the street. = calle 72
+x Extract the meeting time. = 9
+c What does the sender ask? [to send the notes|to buy coffee|to cancel the meeting|to book a flight] = to send the notes
+
+@es Hola, le escribo para confirmar que el taller de Ricardo quedó listo, el carro está en el parqueadero del centro comercial, cobramos $310.000.
+n The car is ready at the workshop. = 1
+n El carro todavía está en el taller. = 0
+n El cobro es de $130.000. = 0
+x Extrae el número de la factura. = -
+x Extrae el lugar donde está el carro. = parqueadero del centro comercial
+c ¿Qué tipo de mensaje es? [confirmación de servicio|oferta de empleo|alerta de spam|invitación de boda] = confirmación de servicio
+
+@mix Wey, el plan para el Festival de Jazz en Bogotá sigue, pero the tickets for Saturday are sold out, toca comprar para el domingo, you in?
+n The sender wants to go to the jazz festival. = 1
+n The Saturday tickets are still available. = 0
+n The festival is in Medellín. = 0
+x Extract the ticket price. = -
+x Extract the day. = domingo
+c What is the sender asking? [whether the reader is in|how to fix a bike|which bank to use|what time it is] = whether the reader is in
+
+@en Reminder: Your Sanitas appointment is tomorrow at 10:30 with Dr. Peña. Bring your ID and the referral letter. Reply C to cancel.
+n The appointment is tomorrow. = 1
+n The reader must bring the referral letter. = 1
+n The appointment is with Dr. Gómez. = 0
+x Extract the doctor's first name. = -
+x Extract the insurer. = Sanitas
+c Who is the appointment with? [Dr. Peña|a bank teller|a driver|a teacher] = Dr. Peña
+
+@mix ¡Feliz cumple, hermano! Te mandé un regalo a la oficina, pero la portería says there's nothing para ti, tal vez llegó mañana? Let's almorzar!
+n The sender sent a birthday gift. = 1
+n The gift arrived at the office today. = 0
+x Extract the place. = oficina
+x Extract the day the gift may come. = mañana
+x Extract the restaurant name. = -
+c What is the message? [a birthday greeting|a bank statement|a flight deal|a parking fine] = a birthday greeting
+
+@es Yo le conté a la jefa lo del aumento, pero dice que eso es después de la evaluación de marzo. Le pregunté si hay algo antes, no me dijo nada.
+n The sender asked the boss about a raise. = 1
+n La jefa ya aprobó el aumento. = 0
+n La evaluación es en diciembre. = 0
+x Extrae quién es el jefe. = jefa
+x Extrae el mes de la evaluación. = marzo
+c ¿Qué tipo de mensaje es? [queja laboral|oferta de viaje|alerta de tránsito|receta] = queja laboral
+
+@mix ya salí del gym, la pesa del 40 casi me mata, pero voy pa' el Éxito de la 80 a comprar proteína y mañana no sé si puedo ir porque tengo parcial
+n The sender left the gym. = 1
+n The sender is going to the gym tomorrow for sure. = 0
+n The sender is going to the Éxito. = 1
+x Extract the item to buy. = proteína
+x Extract the store. = Éxito
+c What does the sender plan to buy? [protein|a bike|a laptop|a plane ticket] = protein
+
+@mix Bro, I'm so excited! Ya me aprobaron el crédito de vivienda, the bank says the keys come en marzo, ¿vamos a celebrar el sábado?
+n The sender's housing loan was approved. = 1
+n The keys come in June. = 0
+n The sender wants to celebrate on Sunday. = 0
+x Extract the month. = marzo
+x Extract the day to celebrate. = sábado
+x Extract the bank's name. = -
+c What is the message about? [a housing loan|a pet adoption|a car repair|a school trip] = a housing loan
+
+@es Oiga, ¿su hija todavía vende los tamales de los domingos? Quiero encargar 12 para la reunión de la cuadra, ¿me confirma el precio?
+n The sender wants to order tamales. = 1
+n El remitente quiere vender tamales. = 0
+n La cuadra no hará reunión. = 0
+x Extrae el nombre de la señora. = -
+x Extrae el día de venta. = domingos
+c ¿Qué pide el remitente? [encargar comida|pagar un seguro|cancelar un viaje|reportar un robo] = encargar comida
+
+@mix Mira esto: the coffee machine del piso 5 is making weird noises, qué pesar, and la cafetera nueva llegó ayer, ¿la reviso o llamas al proveedor?
+n The coffee machine makes noises. = 1
+n The new coffee machine arrived today. = 0
+x Extract the floor. = piso 5
+x Extract the warranty length. = -
+c What is the sender asking? [whether to check it or call the supplier|how to cook rice|where to park|when to renew a passport] = whether to check it or call the supplier
+
+@mix Nena, ya llegué a Villavicencio, the hotel is nice pero el wifi es horrible, mañana vamos al Llano, you bring the sunscreen, ¿sí?
+n The sender arrived in Villavicencio. = 1
+n The sender is in Bogotá now. = 0
+n The group visits the plains tomorrow. = 1
+x Extract the destination. = Villavicencio
+x Extract the item to bring. = sunscreen
+c What is the sender asking? [to bring sunscreen|to cancel the trip|to send money|to buy a bike] = to bring sunscreen
+
+@es Juanita, ¿ya subiste el informe de gastos al portal? Dice la contabilidad que vence el viernes a las 4, y sin eso no pagan los viáticos.
+n The sender asks if the report was uploaded. = 1
+n El informe ya fue subido al portal. = 0
+n Los viáticos se pagan sin informe. = 0
+x Extrae el día de vencimiento. = viernes
+x Extrae la hora de vencimiento. = 4
+c ¿Qué tipo de mensaje es? [recordatorio de trabajo|alerta bancaria|oferta de viaje|mensaje familiar] = recordatorio de trabajo
+
+@mix Morning fam, the Nequi transfer for la cuota del apartaestudio went through, but I'm waiting for the receipt, ¿alguien lo tiene?
+n The rent transfer went through. = 1
+n The sender already has the receipt. = 0
+x Extract the payment app. = Nequi
+x Extract the item paid. = cuota del apartaestudio
+x Extract the bank name. = -
+c What does the sender want? [a payment receipt|a travel map|a concert ticket|a new laptop] = a payment receipt
+
+@es Aviso: la nevera de la cocina se limpia el viernes. Saquen su comida antes del jueves en la noche o se bota, por favor.
+n La nevera se limpia el viernes. = 1
+n La comida debe quedarse en la nevera el fin de semana. = 0
+x Extrae el día de limpieza. = viernes
+x Extrae el plazo. = jueves en la noche
+c ¿Qué deben hacer las personas? [sacar su comida|comprar más comida|llamar a un plomero|reservar una sala] = sacar su comida
+s ¿Qué tan importante es el aviso? [poco|algo|muy] = algo
+
+@mix Sí, I can come to the party el sábado, pero llego tarde porque tengo turno en el hospital, leave the door unlocked pls, gracias
+n The sender can come to the party. = 1
+n The sender will arrive on time. = 0
+x Extract the day. = sábado
+x Extract the reason for being late. = turno en el hospital
+c What is the message? [accepting an invitation|a bank loan|a car sale|a flight refund] = accepting an invitation
+
+@es Lo siento mucho por la pérdida de su mamá, mi más sincero pésame. Si necesitan algo para la misa, cuenten con nosotros desde ya.
+n The sender offers condolences. = 1
+n El remitente invita a una fiesta. = 0
+n La mamá del destinatario está viva. = 0
+x Extrae la persona fallecida. = mamá
+x Extrae el evento religioso mencionado. = misa
+c ¿Qué tipo de mensaje es? [pésame|oferta de viaje|alerta bancaria|spam] = pésame
+s ¿Qué tan cálido es el tono? [frío|neutral|cálido] = cálido
+
+@mix Team, the vendor sent the revised contract, pero el legal team needs one more signature, Camila can sign it today if she's in la oficina, thanks!
+n The vendor sent a revised contract. = 1
+n The contract is already signed. = 0
+x Extract the person who can sign. = Camila
+x Extract the place. = oficina
+c What is the request? [get a signature|book a hotel|buy a gift|cancel a meeting] = get a signature
+
+@mix Tranquilo, lo de la moto ya quedó. The taller says que el cambio de aceite y la llanta trasera suman 180 mil, I'll pick it up el martes.
+n The motorcycle repair is done. = 1
+n La moto ya fue recogida. = 0
+x Extrae el costo total. = 180 mil
+x Extrae el día de recogida. = martes
+x Extrae el número de la placa. = -
+c ¿Qué tipo de mensaje es? [reporte de taller|alerta bancaria|oferta de viaje|invitación] = reporte de taller
+
+@mix ok so, el plan de la semana santa es ir a Mompox, we stay 3 noches, la casa es de la tía, bring tus chanclas porque hace calor y no hay aire
+n The sender plans a trip to Mompox. = 1
+n The trip is for three nights. = 1
+n The house belongs to the sender. = 0
+x Extract the destination. = Mompox
+x Extract the number of nights. = 3
+x Extract the item to bring. = chanclas
+c What is the message about? [a holiday trip|a bank fee|a job offer|a car sale] = a holiday trip
+
+@mix Ya le escribí al proveedor de Medellín, but they still haven't sent the invoice, I need it para cerrar el mes, can you chase them?
+n The sender wrote to the supplier in Medellín. = 1
+n The invoice has been received. = 0
+n The sender needs the invoice to close the month. = 1
+x Extract the city. = Medellín
+x Extract the reason it is needed. = cerrar el mes
+c What is the sender asking? [to chase the invoice|to book a plane|to buy lunch|to cancel gym] = to chase the invoice
+
+@es ¿Me puedes decir si la farmacia de la esquina tiene el Losartán? El de 50 mg, ya me quedé sin pastillas y mañana tengo cita temprano.
+n The sender needs Losartán. = 1
+n La farmacia ya no vende medicamentos. = 0
+n El remitente tiene la cita en la tarde. = 0
+x Extrae el medicamento. = Losartán
+x Extrae la dosis. = 50 mg
+c ¿Qué quiere el remitente? [confirmar disponibilidad de un medicamento|pedir un préstamo|vender un celular|reservar un vuelo] = confirmar disponibilidad de un medicamento
+
+@mix Así fue la cosa: the cab driver didn't stop at the light, casi me chocan, pero estoy bien, I just need a minute, ¿me llamas cuando puedas?
+n The sender almost had a crash. = 1
+n The sender is in the hospital. = 0
+x Extract the vehicle type. = cab
+x Extract the hospital name. = -
+c What does the sender ask? [to call when able|to pay a fine|to book a hotel|to cancel a trip] = to call when able
+s How shaken is the sender? [fine|a bit shaken|very shaken] = a bit shaken
+
+@mix Hola! El apartamento de la 45 ya se alquiló, pero tengo otro en el mismo edificio con vista, and the rent is $1.500.000, ¿quieres verlo mañana?
+n The apartment on Calle 45 is rented. = 1
+n The sender has another apartment in the same building. = 1
+n The rent is $2.500.000. = 0
+x Extract the price. = $1.500.000
+x Extract the view feature. = vista
+c What is the sender offering? [a viewing of another apartment|a car|a bike|a trip] = a viewing of another apartment

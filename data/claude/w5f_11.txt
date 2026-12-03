@@ -1,0 +1,255 @@
+@es Oye, mándale el recibo al correo de mi papá, que la compra fue para él. Gracias
+n El cliente quiere enviar un recibo. = 1
+n La compra fue para el cliente mismo. = 0
+x Extrae a quién va el recibo. = mi papá
+x Extrae el documento que pide. = recibo
+c ¿Qué pide el usuario? [enviar el recibo|cancelar|cambiar talla|devolver] = enviar el recibo
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@en so um I ordered the blue jacket, wait, the gray one, can you switch the color? the zipper is fine
+n The sender wants to change the color. = 1
+n The sender is happy with the zipper. = 1
+x Extract the first color. = blue
+x Extract the second color. = gray
+c What does the sender want? [change the color|refund|cancel the order|track a parcel] = change the color
+s How sure is the sender about the change? [not sure|somewhat sure|very sure] = not sure
+
+@mix ok this is la 3rd time I get the "your order is delayed" email, ya no more, I want my plata de vuelta
+n The sender has received three delay emails. = 1
+n The sender wants a new delay email. = 0
+x Extract the number of times. = 3rd
+x Extract what the sender wants back. = plata de vuelta
+c What does the sender want? [a refund|a new size|a bigger box|a discount] = a refund
+s How frustrated? [not frustrated|a little frustrated|very frustrated] = very frustrated
+
+@es Llegó el pedido de hoy y trae un rasguño grande en la tapa. Ya tomé fotos, ¿qué sigue?
+n El cliente tiene fotos del daño. = 1
+n El pedido llegó sin daños. = 0
+x Extrae la parte dañada. = tapa
+x Extrae la acción que tomó. = tomé fotos
+c ¿Qué pregunta el cliente? [qué sigue|cuánto cuesta|dónde está|cuál es el cupón] = qué sigue
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Hi team, I'm writing on behalf of my elderly mother who can't use the site. The order is for her blood pressure monitor
+n The sender is ordering for someone else. = 1
+n The sender's mother uses the site herself. = 0
+x Extract the product. = blood pressure monitor
+x Extract who the order is for. = mother
+c What is the sender asking? [help with someone else's order|a refund|a size change|a warranty] = help with someone else's order
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ey, compré la bici en la tienda online pero the bike came with flat tires. I want cambiarla, o al menos que me manden pumps
+n The sender bought a bike online. = 1
+n The bike came with inflated tires. = 0
+x Extract the item. = bici
+x Extract the problem. = flat tires
+c What does the sender want? [exchange or pump parts|a refund|a coupon|a gift card] = exchange or pump parts
+s How upset? [calm|a bit upset|very upset] = a bit upset
+
+@es Mi cuenta dice que el cupón ya se usó, pero yo nunca lo usé. ¿Alguien revisa el historial?
+n El cupón aparece como usado en la cuenta. = 1
+n El cliente usó el cupón varias veces. = 0
+x Extrae el estado del cupón. = ya se usó
+x Extrae qué quiere que revisen. = el historial
+c ¿Qué quiere el cliente? [revisar el historial|cambiar la talla|devolver|cancelar] = revisar el historial
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Your Black Friday deal ends in 2 hours. Shop now and save 40% on everything. Reply STOP to unsubscribe
+n This is a marketing message. = 1
+n This message asks the reader to pay a fee. = 0
+x Extract the discount. = 40%
+x Extract the time left. = 2 hours
+c What kind of message is this? [marketing|personal chat|bank alert|job offer] = marketing
+s How urgent is the offer? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ¿Me puedes confirmar la dirección? La que tengo es vieja, I moved last week to Cartagena, the Bocagrande one. Gracias!
+n The sender moved to Cartagena. = 1
+n The sender's address is up to date. = 0
+x Extract the new city. = Cartagena
+x Extract the neighborhood. = Bocagrande
+c What is the sender asking? [confirm the address|a refund|a size change|a coupon] = confirm the address
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hice el pedido para la fiesta del sábado pero no me llegó el mensaje de confirmación. ¿Está bien?
+n El cliente hizo un pedido para una fiesta. = 1
+n El cliente recibió la confirmación. = 0
+x Extrae el evento. = fiesta del sábado
+x Extrae el mensaje que falta. = confirmación
+c ¿Qué pregunta el cliente? [si el pedido está bien|cómo devolver|cuál es la talla|dónde pagar] = si el pedido está bien
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@en Honest review: the mattress is great but the delivery guys left it in the rain for an hour. Packaging needs work
+n The sender is leaving a review. = 1
+n The sender said the packaging was great. = 0
+x Extract the product. = mattress
+x Extract the problem with delivery. = in the rain
+c What kind of message is this? [a review|a refund request|a bank alert|a job offer] = a review
+s How negative is the tone? [mild|mixed|harsh] = mixed
+
+@mix Pedí un regalo para mi amiga, pero the vendor says it's out of stock y I don't know si me cambian por otro. Ayuda!
+n The sender wants a replacement gift. = 1
+n The gift is in stock. = 0
+x Extract the recipient. = mi amiga
+x Extract the stock status. = out of stock
+c What is the sender asking for? [a replacement gift|a refund|a warranty|a new address] = a replacement gift
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Te escribo para decirte que el envío a Quibdó va a tardar un día más por lluvias. Disculpa la demora
+n El mensaje avisa de una demora. = 1
+n El envío llegará hoy sin demora. = 0
+x Extrae la ciudad. = Quibdó
+x Extrae la causa de la demora. = lluvias
+c ¿Qué tipo de mensaje es? [aviso de demora|oferta|queja|reclamo legal] = aviso de demora
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Can you check si my tracking number is right? I typed it del email pero it says not found en the site
+n The sender is worried the tracking number may be wrong. = 1
+n The tracking number was found on the site. = 0
+x Extract the problem shown. = not found
+x Extract the place they checked. = the site
+c What is the sender asking? [check the tracking number|a refund|a new size|a coupon] = check the tracking number
+s How sure is the sender? [not sure|fairly sure|very sure] = fairly sure
+
+@mix Te paso el código por whatsapp: 4491 and I think you said it's el de descuento? Dime si es el correcto porfa
+n The sender was told the code is for a discount. = 1
+n The code is 4491 for discount. = 0
+x Extract the code. = 4491
+x Extract the channel. = whatsapp
+c What does the sender want? [confirm the code|cancel the order|pay by card|change the size] = confirm the code
+s How sure? [not sure|a little sure|very sure] = not sure
+
+@en My order says processing for 9 days. The estimate was 3 days. Please escalate if you can
+n The order is delayed. = 1
+n The estimate of 3 days was met. = 0
+x Extract the status. = processing
+x Extract the estimate. = 3 days
+c What is the sender asking? [escalate the order|change the color|add a coupon|cancel the account] = escalate the order
+s How upset? [calm|a bit upset|very upset] = a bit upset
+
+@es Acabo de recibir un mensaje que dice que tengo que pagar aranceles de $45.000 para liberar mi paquete. ¿Es real?
+n El mensaje pide pagar para liberar un paquete. = 1
+n El mensaje confirma una entrega normal. = 0
+x Extrae el monto de aranceles. = $45.000
+x Extrae el número de guía. = -
+c ¿Qué debe hacer el usuario? [verificar con la tienda|pagar ya|dar la tarjeta|reenviar el mensaje] = verificar con la tienda
+s ¿Qué tan riesgoso es? [inofensivo|algo riesgoso|muy riesgoso] = algo riesgoso
+
+@mix hey bro the seller says I need to upload la foto de la caja, pero the upload button doesn't work on mi phone. Can u help?
+n The sender can't upload the photo. = 1
+n The upload button works on the sender's phone. = 0
+x Extract the required upload. = foto de la caja
+x Extract the device. = phone
+c What is the sender's problem? [upload button broken|late shipping|wrong color|billing error] = upload button broken
+s How frustrated? [not frustrated|a little frustrated|very frustrated] = a little frustrated
+
+@en Got the sweater and the buttons are loose on the front. Is that a manufacturing defect? Should I send photos?
+n The sender found loose buttons. = 1
+n The sender is returning the sweater. = 0
+x Extract the defect. = loose
+x Extract the location. = front
+c What is the sender asking? [whether it's a defect|a discount|a size change|a delivery date] = whether it's a defect
+s How serious? [minor|moderate|serious] = minor
+
+@es Mi hijo abrió el paquete sin mi permiso y no sabemos si algo falta. ¿Pueden revisar el pedido 60122?
+n El cliente quiere revisar el pedido 60122. = 1
+n El cliente abrió el paquete sin permiso. = 0
+x Extrae el número de pedido. = 60122
+x Extrae quién abrió el paquete. = hijo
+c ¿Qué pide el cliente? [revisar el pedido|reembolso|cambiar el color|cancelar] = revisar el pedido
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@mix Good morning, ¿cuánto tarda el envío a Pasto? My mom needs the thermos before el viernes, and I'm worried, y no sé
+n The sender needs the thermos by Friday. = 1
+n The thermos is for the sender. = 0
+x Extract the city. = Pasto
+x Extract the day needed. = viernes
+c What does the sender ask? [shipping time|a refund|a size|a coupon] = shipping time
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en The package has the right items but the bag inside is torn. Nothing is missing, just wanted to let you know
+n Nothing is missing from the package. = 1
+n The package is missing an item. = 0
+x Extract the damaged item. = bag
+x Extract the reason they wrote. = just wanted to let you know
+c What is the sender doing? [reporting damage|asking for a refund|ordering again|changing address] = reporting damage
+s How upset is the sender? [calm|a bit upset|very upset] = calm
+
+@es ¿Me pueden decir si el reloj tiene garantía internacional? Vivo en Ecuador y lo compré en Colombia
+n El cliente vive en Ecuador. = 1
+n El cliente compró el reloj en Ecuador. = 0
+x Extrae el país de compra. = Colombia
+x Extrae el país de residencia. = Ecuador
+c ¿Qué quiere saber? [si la garantía es internacional|cuánto tarda el envío|cómo cambiar la talla|cuál es el cupón] = si la garantía es internacional
+s ¿Qué tan importante es la respuesta? [poco importante|importante|muy importante] = muy importante
+
+@en Thanks for the ten minute call yesterday, the new delivery window works for me. I'll be home after 4
+n The sender agreed to a new delivery window. = 1
+n The sender will be away after 4. = 0
+x Extract the time they'll be home. = after 4
+x Extract the call length. = ten minute
+c What kind of message is this? [a confirmation|a complaint|a refund request|a bank alert] = a confirmation
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix Mi tía quiere devolver el mismo bolso que yo, pero she has the receipt and I don't. ¿Se puede con mi número?
+n The sender's aunt wants to return a bag. = 1
+n The sender has the receipt. = 0
+x Extract the item. = bolso
+x Extract the person returning it. = tía
+c What is the question about? [a return using another account|a discount|a size|a color] = a return using another account
+s How confused is the sender? [not confused|a little confused|very confused] = a little confused
+
+@es Por favor cancelen la suscripción de mi cuenta. Ya no quiero recibir los envíos mensuales
+n El cliente quiere cancelar la suscripción. = 1
+n El cliente quiere recibir más envíos. = 0
+x Extrae qué quiere cancelar. = suscripción
+x Extrae la frecuencia de los envíos. = mensuales
+c ¿Qué pide el cliente? [cancelar la suscripción|cambiar la talla|reembolso|rastrear] = cancelar la suscripción
+s ¿Qué tan decidido está? [poco decidido|algo decidido|muy decidido] = muy decidido
+
+@mix pedí a sweater for my dad y llegó a size M. Él usa L, can you change it? Gracias por la ayuda
+n The sender needs a larger size. = 1
+n The sweater arrived in size L. = 0
+x Extract the size received. = M
+x Extract the size needed. = L
+c What is the request? [change the size|cancel|refund|coupon] = change the size
+s How urgent? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Could you let me know si the battery en the flashlight is included? I saw que it is not on the listing
+n The sender is asking about a battery. = 1
+n The listing shows the battery is included. = 0
+x Extract the item. = flashlight
+x Extract the part in doubt. = battery
+c What is the sender asking? [whether the battery is included|a return policy|a shipping date|a coupon] = whether the battery is included
+s How important? [not important|somewhat important|very important] = somewhat important
+
+@es Ya recibí el paquete y el producto es hermoso, pero tiene un olor fuerte al sacarlo de la caja. ¿Es normal?
+n El cliente recibió el paquete. = 1
+n El producto no tiene ningún olor. = 0
+x Extrae el problema del producto. = olor fuerte
+x Extrae el producto. = -
+c ¿Qué pregunta el cliente? [si el olor es normal|cómo devolver|cuál es el cupón|cuánto cuesta] = si el olor es normal
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = neutral
+
+@en Confirming the order: two pillows, one duvet, and the blue throw. Please reply yes if all correct
+n The sender is confirming an order. = 1
+n The sender ordered three pillows. = 0
+x Extract the number of pillows. = two
+x Extract the color of the throw. = blue
+c What is the sender doing? [confirming an order|cancelling an order|asking for a refund|tracking a box] = confirming an order
+s How sure? [not sure|fairly sure|very sure] = very sure
+
+@mix bro the cashback didn't show up, pero the app said it would be in 3 days. Cuándo lo veo en mi cuenta?
+n The sender expected cashback in three days. = 1
+n The cashback is already in the account. = 0
+x Extract the time promised. = 3 days
+x Extract the reward type. = cashback
+c What is the sender asking? [when the cashback arrives|a size change|a warranty|a color] = when the cashback arrives
+s How annoyed? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Gracias por la rápida respuesta del chat. Ya quedó resuelto el tema de la talla, muy amables
+n El cliente agradece el chat. = 1
+n El tema de la talla sigue pendiente. = 0
+x Extrae el tema resuelto. = talla
+x Extrae cómo lo describe. = muy amables
+c ¿Qué tipo de mensaje es? [agradecimiento|queja|reclamo|alerta de fraude] = agradecimiento
+s ¿Qué tan contento está? [molesto|neutral|contento] = contento

@@ -1,0 +1,249 @@
+@mix Ya se fue la luz en toda la cuadra y the generator is still off, can you check if the fuel is enough?
+n The sender reports a power outage. = 1
+n The generator is running now. = 0
+x Extract what went out. = la luz
+x Extract the device that is off. = generator
+c Which app should handle this? [utilities|music|maps|recipes] = utilities
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Forecast says 80% chance of hail tomorrow afternoon near the lake, might want to move the car to the garage
+n The forecast predicts clear skies. = 0
+n The sender is talking about the weather. = 1
+x Extract the chance of hail. = 80%
+x Extract the name of the lake. = -
+c What is the message mainly about? [weather|sports|finance|shopping] = weather
+x Extract when the hail is expected. = tomorrow afternoon
+
+@es Cierran la vía a Mocoa por el derrumbe desde ayer, toca devolverse o esperar a que despejen
+n The message says the road is closed. = 1
+n The message is an invitation to a party. = 0
+x Extract the place affected. = Mocoa
+x Extract the name of the mayor. = -
+c What kind of message is this? [road alert|personal chat|job offer|promotion] = road alert
+s How serious is the situation? [minor|moderate|serious] = serious
+
+@mix Llevo tres días en el campamento and the trail to the waterfall was closed por la lluvia, so we're going back to the hostel
+n The sender has been camping for three days. = 1
+n The waterfall trail is open. = 0
+x Extract how long they have been out. = tres días
+x Extract the name of the hostel. = -
+c What is the sender's plan? [go back to the hostel|keep hiking|buy a tent|call a taxi] = go back to the hostel
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@en URGENT tornado warning for Tulsa until 6:30, get in the basement NOW. Stay away from windows.
+n The message is a weather alert. = 1
+n The warning is over. = 0
+x Extract the city. = Tulsa
+x Extract the name of the shelter. = -
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c Which app should handle this? [weather|calendar|music|banking] = weather
+x Extract the time the warning ends. = 6:30
+
+@es Oye vecino, la luz llegó a las 2 am y el agua se fue. Mejor llenar los baldes hoy
+n The electricity came back. = 1
+n The water is still running. = 0
+x Extract the time the light came back. = 2 am
+x Extrae el nombre del vecino. = -
+c What should the neighbor do? [llenar los baldes|pagar la factura|llamar al banco|reservar un vuelo] = llenar los baldes
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en my first hike of the season and the view from the ridge was unreal, took like 200 photos lol. Also got sunburned btw
+n The sender enjoyed the hike. = 1
+n The sender stayed indoors all day. = 0
+x Extract what they got. = sunburned
+x Extract the name of the mountain. = -
+c What is the topic? [outdoors|finance|health insurance|cooking] = outdoors
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es Playa Blanca domingo? Dicen que habrá mar picado y no nos vamos a poder meter, mejor el lunes?
+n The sea is calm this weekend. = 0
+n The message proposes going to the beach. = 1
+x Extract the beach. = Playa Blanca
+x Extract the price of the hotel. = -
+c ¿Qué sugiere la persona? [cambiar el día|comprar tiquetes|llamar al hotel|pedir comida] = cambiar el día
+s ¿Qué tan peligroso está el mar? [tranquilo|algo peligroso|muy peligroso] = algo peligroso
+
+@mix Hurricane Eta is coming, the eyewall pasa por Providencia, so no vayan a salir de casa
+n The sender warns about a hurricane. = 1
+n The sender says it is safe to go out. = 0
+x Extract the hurricane's name. = Eta
+x Extract the island mentioned. = Providencia
+c What should people do? [stay home|go to the beach|take a cruise|buy a boat] = stay home
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Earthquake drill at school tomorrow 10am, teachers said bring water and a flashlight just in case
+n The message is about school. = 1
+n The drill is cancelled. = 0
+x Extract the time of the drill. = 10am
+x Extract the name of the school. = -
+c Which app should handle this? [calendar|music|maps|banking] = calendar
+x Extract the first item to bring. = water
+
+@es ¡Se cayó el árbol de mango encima del carro! Nadie se lastimó pero toca llamar al seguro, mandame fotos.
+n The sender reports damage. = 1
+n Someone was hurt. = 0
+x Extract what fell. = el árbol de mango
+x Extract the vehicle's plate number. = -
+c ¿Qué tipo de mensaje es? [reporte de daños|invitación|publicidad|tarea] = reporte de daños
+s ¿Qué tan grave es? [leve|moderado|grave] = moderado
+
+@mix Ojo, the temperature is bajando a 2 grados tonight, so no dejen las plantas afuera
+n The sender warns about cold weather. = 1
+n The temperature will rise tonight. = 0
+x Extract the temperature. = 2 grados
+x Extract what should stay inside. = las plantas
+c What is the main topic? [weather|sports|music|banking] = weather
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en lol the wind blew my umbrella into the lake, spent 10 min trying to get it back and failed
+n The sender had a funny mishap. = 1
+n The sender got the umbrella back. = 0
+x Extract the object lost. = umbrella
+x Extract the name of the park. = -
+c What kind of message is this? [casual chat|work request|invoice|alert] = casual chat
+x Extract the time spent. = 10 min
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Mamá dice que mañana vamos a la finca de la abuela pero si llueve nos quedamos. Avísame ya
+n The message is about a family trip. = 1
+n The trip happens even if it rains. = 0
+n The sender wants a quick answer. = 1
+x Extract the place. = la finca de la abuela
+x Extract the condition for staying home. = si llueve
+c ¿Qué tipo de mensaje es? [plan familiar|factura|oferta|alerta] = plan familiar
+
+@en Tip from a hiker: always pack a headlamp, the trail gets dark by 6 in winter and you'll regret it
+n The message gives advice. = 1
+n The trail stays bright until 8pm in winter. = 0
+x Extract the time it gets dark. = 6
+x Extract the brand of the headlamp. = -
+c What category fits best? [outdoor tips|finance|shopping|sports results] = outdoor tips
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Party en la playa el sábado!! bring your speaker, pero si hay tormenta eléctrica cancelamos, we'll check the forecast
+n The party is at the beach. = 1
+n The party is at the mall. = 0
+x Extract the day. = sábado
+x Extract the condition to cancel. = tormenta eléctrica
+c ¿Qué tipo de mensaje es? [invitación|factura|alerta médica|pedido] = invitación
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@en Watch out, the river is flooding near the bridge on Calle 9, road is closed, use the detour through Avenida Norte
+n The road near the river is open. = 0
+n The message warns about flooding. = 1
+x Extract the street. = Calle 9
+x Extract the alternative route. = Avenida Norte
+c What should drivers do? [take the detour|wait at the bridge|swim across|call a boat] = take the detour
+s How dangerous is the situation? [harmless|somewhat risky|very risky] = very risky
+
+@es Alerta sísmica: sismo de magnitud 5.2 en el sur de Chile. Aléjese de las ventanas y busque un lugar seguro.
+n The alert is about an earthquake. = 1
+n The earthquake happened in Peru. = 0
+x Extract the magnitude. = 5.2
+x Extrae el país afectado. = Chile
+c ¿Qué tipo de aviso es? [alerta de emergencia|oferta comercial|cita médica|recordatorio de pago] = alerta de emergencia
+s ¿Qué tan urgente es? [baja|media|alta] = alta
+
+@mix Sent you the photos of the hiking route, the last 2 km are muy empinados, so bring water y un bastón
+n The sender shares photos of a route. = 1
+n The route is flat all the way. = 0
+x Extract the distance of the steep part. = 2 km
+x Extrae lo que deben llevar. = un bastón
+c What is the sender most likely doing? [sharing trip plans|paying a bill|cancelling a flight|buying a phone] = sharing trip plans
+s How steep is the trail? [gentle|moderate|very steep] = very steep
+
+@en Hey can u check if the storm tomorrow will flood the basement?? Mine flooded last time
+n The sender is worried about flooding. = 1
+n The basement has never flooded. = 0
+x Extract when the storm comes. = tomorrow
+x Extract the name of the insurance company. = -
+c What does the sender want? [advice about storm damage|a recipe|a movie recommendation|a sports score] = advice about storm damage
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@es Asunto: Interrupción del servicio eléctrico programada. Sector Norte, de 8:00 a 12:00 el jueves 14 de mayo.
+n The cut happens on a Monday. = 0
+n The power will be cut in the north sector. = 1
+x Extract the start time. = 8:00
+x Extrae la fecha. = jueves 14 de mayo
+c ¿De qué trata el mensaje? [corte de luz|reserva de hotel|cita dental|pago de impuestos] = corte de luz
+s ¿Qué tan importante es? [informativo|importante|urgente] = informativo
+
+@mix Sobreviví la tormenta de anoche, the roof leaked in the bedroom y la luz sigue cortada. I'm calling the insurance guy in the morning
+n The sender survived the storm. = 1
+n The power is back on. = 0
+x Extract the room that leaked. = bedroom
+x Extract who they will call. = the insurance guy
+c What is the sender's next step? [call insurance|go to school|buy groceries|book a hotel] = call insurance
+s How bad is the damage? [minor|moderate|serious] = moderate
+
+@mix Mi hijo quiere ir a acampar this weekend pero the forecast dice tormenta el domingo. What do you think?
+n The sender's son wants to go camping. = 1
+n The forecast is good for Sunday. = 0
+x Extract the day of the storm. = domingo
+x Extrae lo que quiere hacer el hijo. = acampar
+c What is the sender asking for? [advice|money|a ride|a recipe] = advice
+s How worried is the sender? [not worried|somewhat worried|very worried] = somewhat worried
+
+@es Consejo para ir a la playa: ponte bloqueador antes de las 10am, reaplícalo cada 2 horas y revisa el índice UV primero
+n The message gives sun safety advice. = 1
+n The message recommends swimming at night. = 0
+x Extrae el intervalo para reaplicar. = 2 horas
+x Extrae el nombre de la playa. = -
+c ¿De qué tema es? [seguridad en la playa|cocina|banca|reparaciones] = seguridad en la playa
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@es Hice una caminata de 12 km por el páramo y me dio frío hasta en los huesos, nunca más sin chaqueta jaja
+n The sender went on a hike. = 1
+n The sender went to the beach. = 0
+x Extract the distance. = 12 km
+x Extrae el lugar. = el páramo
+c What is the tone? [serious|joking|angry] = joking
+s How cold was it? [mild|cold|freezing] = cold
+
+@mix Ayer el granizo destruyó las matas del jardín and the neighbors also lost their car windows, la aseguradora ya viene
+n The insurance company refuses to come. = 0
+n The hail destroyed garden plants. = 1
+x Extract what was damaged in the garden. = las matas
+x Extract what else got damaged. = car windows
+c What is the sender waiting for? [la aseguradora|un domicilio|un taxi|un plomero] = la aseguradora
+s How serious is the damage? [minor|moderate|severe] = severe
+
+@en Your ride is 4 min away. Storm alert: roads slick, drive carefully. Rating appreciated!
+n The message is from a ride service. = 1
+n The message warns about slippery roads. = 1
+n The ride has been cancelled. = 0
+x Extract how far away the ride is. = 4 min
+x Extract the hazard mentioned. = roads slick
+c What kind of message is this? [ride update|bank alert|work request|recipe] = ride update
+
+@es Pa' la finca el sábado: llevar botas, repelente, y avisen si el río sube. Nos vemos a las 6 am!
+n The message is about a farm trip. = 1
+n The trip is on Sunday. = 0
+x Extract the time. = 6 am
+x Extract the first item to bring. = botas
+c ¿Qué tipo de mensaje es? [plan de grupo|factura|noticia|oferta] = plan de grupo
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix tuve que cancelar el tour de cuevas porque the guide said the water is too high, so nos dan refund
+n The sender canceled a cave tour. = 1
+n The guide said the water level is low. = 0
+x Extract the tour. = tour de cuevas
+x Extract the reason. = the water is too high
+c What is the sender's situation? [got a refund|bought a car|lost a passport|signed a lease] = got a refund
+s How upset is the sender? [not upset|a little upset|very upset] = a little upset
+
+@en Dear Sam, following up on the flood insurance claim. Please send the photos of the damage by Friday.
+n The sender is following up. = 1
+n The claim is already approved. = 0
+x Extract the deadline. = Friday
+x Extract the claim number. = -
+c What is the message type? [follow-up email|sale promotion|game invite|flight alert] = follow-up email
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es La tormenta tropical se intensifica, evacuar zonas bajas YA. Lleve documentos y agua
+n The storm is weakening. = 0
+n The message is an evacuation order. = 1
+x Extract the action required. = evacuar zonas bajas
+x Extrae lo que deben llevar. = documentos y agua
+c ¿Qué tipo de aviso es? [alerta de emergencia|invitación|publicidad|recordatorio] = alerta de emergencia
+s ¿Qué tan grave es? [leve|moderado|grave] = grave

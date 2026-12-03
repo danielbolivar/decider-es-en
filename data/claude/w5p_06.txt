@@ -1,0 +1,259 @@
+@mix nena, tengo la entrevista el lunes at 10, pero I don't have the right shoes. ¿Tú crees que me vea mal con tenis?
+n The sender has a job interview on Monday. = 1
+n The sender's interview is on Sunday. = 0
+x Extract the time. = 10
+x Extrae el tipo de calzado. = tenis
+x Extract the interview company. = -
+c ¿Qué pregunta la persona? [si unos tenis están bien|si hay vuelos|si puede cambiar de banco|si compra pan] = si unos tenis están bien
+
+@en Dear Mr. Pham, your application for the Parks & Rec volunteer position has been received. A coordinator will reach out within 10 business days.
+n The application was received. = 1
+n The sender has been hired. = 0
+x Extract the position. = volunteer position
+x Extract the response time. = 10 business days
+x Extract the coordinator's phone number. = -
+c ¿Qué tipo de mensaje es? [confirmación de solicitud|factura|invitación a fiesta|alerta de virus] = confirmación de solicitud
+s How formal is the message? [informal|neutral|formal] = formal
+
+@es Buenas noches mi amor, ya te dejé la cena en el horno tapadita. No te acuestes tarde que mañana madrugas al hospital.
+n La persona dejó la cena en el horno. = 1
+n La persona va a cocinar mañana. = 0
+x Extrae el lugar donde está la cena. = el horno
+x Extrae la hora de salida de mañana. = -
+c ¿Qué tipo de mensaje es? [mensaje de cariño|factura|alerta bancaria|oferta de trabajo] = mensaje de cariño
+s ¿Qué tono tiene? [frío|neutral|cariñoso] = cariñoso
+
+@mix yo i'm at the gym and la caminadora is broken again!! ¿Puedes decirle al front desk que la arreglen antes de las 6? I'm waiting for my turn
+n The treadmill is broken. = 1
+n The sender is at home. = 0
+x Extract the equipment. = caminadora
+x Extract the deadline. = antes de las 6
+x Extract the gym's street address. = -
+c ¿Qué quiere la persona? [que arreglen la caminadora|un taxi|un préstamo|una receta] = que arreglen la caminadora
+
+@es Doña Marta, el paquete llegó a la portería ayer. Lo recoge cuando quiera, pero la portería cierra a las 8 pm.
+n El paquete está en la portería. = 1
+n El paquete llegó hoy. = 0
+x Extrae la hora de cierre. = 8 pm
+x Extrae el nombre de la empresa de envíos. = -
+c ¿Qué tipo de mensaje es? [aviso de paquete|oferta|invitación|queja] = aviso de paquete
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@mix I'm done con esto. The contractor said el baño estará listo el viernes but now dice el lunes. Bro, I'm so over it
+n The bathroom will be ready on Monday. = 1
+n The bathroom is already finished. = 0
+x Extract the first date. = viernes
+x Extract the new date. = lunes
+x Extract the contractor's name. = -
+c What is the sender's mood? [satisfied|frustrated|excited|bored] = frustrated
+
+@en Fam, the group trip to Lake Tahoe is on! Booked the cabin for 4 nights, Aug 12 to 16. Send Venmo $180 by Sunday pls
+n The group trip is happening. = 1
+n The cabin was booked for 5 nights. = 0
+x Extract the destination. = Lake Tahoe
+x Extract the amount to send. = $180
+x Extract the cabin's name. = -
+c What is the message asking for? [a payment|a haircut|a new car|a recipe] = a payment
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Oye tú, ¿vas a ir al bautizo de la sobrina el sábado? Necesito que alguien lleve el regalo porque yo no llego.
+n La persona pregunta por un bautizo. = 1
+n El remitente va a asistir al bautizo. = 0
+x Extrae el evento. = bautizo
+x Extrae el día del evento. = sábado
+x Extrae el nombre de la sobrina. = -
+c ¿Qué necesita el remitente? [que alguien lleve un regalo|un taxi|un préstamo|un café] = que alguien lleve un regalo
+
+@mix cariño, the price of gas subió otra vez, pero I already filled up el tanque ayer. Mañana vamos al centro en bus
+n The price of gas went up again. = 1
+n The sender filled up the tank today. = 0
+x Extract the price change. = the price of gas
+x Extrae cuándo llenó el tanque. = ayer
+x Extract the bank name. = -
+c What is the sender planning for tomorrow? [taking the bus|buying a car|selling a house|going to bed] = taking the bus
+
+@en Hi neighbors! Trash pickup moved to Friday this week because of the holiday. Please have bins out by 6am, thanks!
+n Trash pickup is on Friday. = 1
+n Trash pickup is on Monday. = 0
+x Extract the day. = Friday
+x Extract the bin time. = 6am
+x Extract the holiday name. = -
+c What kind of message is this? [community notice|bank alert|job offer|sports news] = community notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es No me quiero ir a la fiesta de la oficina, pero sí quiero ver a Paula. ¿Me avisas si ella va a estar?
+n El remitente quiere ver a Paula. = 1
+n El remitente quiere ir a la fiesta de la oficina. = 0
+x Extrae el nombre de la persona. = Paula
+x Extrae el lugar del evento. = -
+c ¿Qué pide el remitente? [saber si Paula va a estar|un préstamo|un viaje|una receta] = saber si Paula va a estar
+s ¿Qué tan entusiasmado está en la fiesta? [nada|algo|mucho] = nada
+
+@mix Hey, la clase de yoga was canceled hoy, so no vengas a las 7. Te aviso cuando se reprograme, I promise
+n The yoga class was canceled today. = 1
+n The yoga class will happen at 7 today. = 0
+x Extract the class. = yoga
+x Extract the time they were going. = las 7
+x Extract the new date. = -
+c What does the message tell the reader? [no need to come|bring a towel|pay the fee|sign a form] = no need to come
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Congrats on the new baby!!! Name's going to be Sofia? Send pics asap, and tell your sister I said hi
+n The sender congratulates someone on a new baby. = 1
+n The baby's name is Maria. = 0
+x Extract the baby's name. = Sofia
+x Extract the person to greet. = your sister
+x Extract the hospital name. = -
+c What kind of message is this? [congratulations|a bank alert|a delivery notice|a job offer] = congratulations
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@es Sé que te dije que el lunes, pero ahora me toca el martes en la mañana. ¿Podemos cambiar la cita a esa hora? Gracias
+n El remitente quiere cambiar la cita. = 1
+n La cita se cambió al lunes. = 0
+x Extrae el día nuevo. = martes
+x Extrae la hora nueva. = la mañana
+x Extrae el nombre del lugar de la cita. = -
+c ¿Qué pide el remitente? [cambiar la cita|pagar una deuda|vender un auto|cancelar la suscripción] = cambiar la cita
+
+@mix Ok so I saw the new job posting, it's at a startup en Medellín, salary is decent pero the commute is brutal. ¿Qué piensas?
+n The sender is considering a job in Medellín. = 1
+n The job has an easy commute. = 0
+x Extract the city. = Medellín
+x Extract the job's problem. = the commute is brutal
+x Extract the salary number. = -
+c What is the sender unsure about? [whether to apply|the price of coffee|a rental car|a wedding] = whether to apply
+s How positive is the tone? [negative|neutral|positive] = neutral
+
+@en Yo, the wifi at the airport is free but it asks for your email. Do u want me to send the password or u gonna get it yourself?
+n The wifi asks for an email. = 1
+n The wifi is paid only. = 0
+x Extract the place. = airport
+x Extract the email requirement. = your email
+x Extract the airport's name. = -
+c ¿Qué pregunta el remitente? [si quiere enviar la contraseña|si quiere un taxi|si tiene un perro|si quiere un café] = si quiere enviar la contraseña
+
+@mix Te mandé el archivo con los números, but the PDF is corrupted. Si lo ves abierto, dime. Thanks!
+n The sender sent the file with numbers. = 1
+n The PDF opens perfectly. = 0
+x Extract the file type. = PDF
+x Extrae el problema con el archivo. = corrupted
+x Extract the recipient's name. = -
+c What is the sender asking? [to check the file|to buy a PDF|to cancel the file|to book a flight] = to check the file
+
+@mix Bro your cat just knocked my plant off the balcony. Not mad, just letting u know. Are we still good para la pizza del viernes?
+n The recipient's cat knocked a plant down. = 1
+n The sender is angry about the plant. = 0
+x Extract the item knocked over. = plant
+x Extract the day for pizza. = viernes
+x Extract the cat's name. = -
+c ¿Qué quiere saber el remitente? [si siguen con la pizza|si puede tomar un taxi|si quiere un perro|si cambia de casa] = si siguen con la pizza
+s How relaxed is the tone? [tense|neutral|relaxed] = relaxed
+
+@es Mamá, ¿me puedes mandar la lista de los medicamentos de abuelo? El doctor la pidió para la cita del jueves.
+n La persona pide la lista de medicamentos. = 1
+n La cita es el martes. = 0
+x Extrae el día de la cita. = jueves
+x Extrae el nombre del doctor. = -
+c ¿Qué quiere el remitente? [una lista de medicamentos|un taxi|un vuelo|un préstamo] = una lista de medicamentos
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Got the job!!! Starts Monday at 9am. Pay is 85k, benefits are good. Heading to the mall to buy a new blazer 🥳👔
+n The sender got a job. = 1
+n The sender starts work on Friday. = 0
+x Extract the salary. = 85k
+x Extract the start time. = 9am
+x Extract the store name. = -
+c What is the message about? [a new job|a bank loan|a sports game|a flight] = a new job
+
+@mix ¿Ya viste el mensaje del grupo? Dicen que la reunión pasó para el jueves at 4, pero I can't make it, tengo cita con el dentist.
+n The meeting moved to Thursday. = 1
+n The sender can attend the meeting. = 0
+x Extract the new time. = 4
+x Extract the reason. = cita con el dentist
+x Extract the group's name. = -
+c ¿Qué le pasa al remitente? [no puede asistir|ganó un premio|se mudó|compró un auto] = no puede asistir
+s How disappointed is the sender? [neutral|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Cuidado, el carro hace un ruido raro cuando frena. Lo llevé al mecánico y dijo que son las pastillas de freno. Costo: $450.000.
+n El mecánico dijo que son las pastillas de freno. = 1
+n El carro hace ruido cuando acelera. = 0
+x Extrae el costo. = $450.000
+x Extrae la pieza que falla. = pastillas de freno
+x Extrae el lugar donde se hizo la reparación. = -
+c ¿Qué tipo de mensaje es? [aviso de mantenimiento|invitación|oferta|chiste] = aviso de mantenimiento
+
+@en Okay so the mentor wants us to present on Wednesday, please send your slides by Tuesday night. Don't be late this time pls
+n The team presents on Wednesday. = 1
+n The slides are due on Thursday. = 0
+x Extract the presentation day. = Wednesday
+x Extract the slide deadline. = Tuesday night
+x Extract the mentor's name. = -
+c ¿Qué pide el mensaje? [enviar diapositivas|pagar una cuota|cancelar una cita|hacer una llamada] = enviar diapositivas
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Doña Lupe, ¿ya le dieron de alta al abuelo? Dicen en el noticiero que hay mucho contagio en el hospital del norte. Cuídese mucho.
+n The message asks whether the grandfather was discharged. = 1
+n The message talks about a hospital in the south. = 0
+x Extrae el hospital mencionado. = hospital del norte
+x Extrae el nombre del abuelo. = -
+c ¿Qué tipo de mensaje es? [preocupación familiar|oferta de trabajo|factura|broma] = preocupación familiar
+s ¿Qué tan preocupado está el remitente? [tranquilo|algo preocupado|muy preocupado] = algo preocupado
+
+@mix Dale, paso por la panadería, what do u want? Pan de bono or croissant? No te preocupes, I'll pay.
+n The sender is going to the bakery. = 1
+n The sender asks someone to pay. = 0
+x Extract the first bakery item. = Pan de bono
+x Extract the second bakery item. = croissant
+x Extract the bakery's name. = -
+c What is the sender offering to do? [go buy bread|sell a car|book a trip|cancel a meeting] = go buy bread
+
+@en my pizza has been in the oven for 20 min and it still looks raw. Is that normal for the frozen ones? Asking bc I'm hungry lol
+n The pizza is still raw. = 1
+n The pizza has been baking for an hour. = 0
+x Extract the time in the oven. = 20 min
+x Extract the pizza type. = frozen
+x Extract the cooking temperature. = -
+c What is the sender asking? [if the pizza is normal|how to fly|where to shop|how to sing] = if the pizza is normal
+s How hungry is the sender? [not hungry|a little hungry|very hungry] = very hungry
+
+@es ¿Cuántas horas de sueño necesita un bebé de 6 meses? Mi cuñada dice que 14, pero el pediatra dijo 12. ¿Quién tiene razón?
+n La persona compara dos fuentes sobre el sueño. = 1
+n El pediatra dijo 14 horas. = 0
+x Extrae la edad del bebé. = 6 meses
+x Extrae el número de horas del pediatra. = 12
+x Extrae el nombre del pediatra. = -
+c ¿Qué quiere saber la persona? [quién tiene razón|cuánto cuesta una cuna|dónde comprar pañales|qué ropa usar] = quién tiene razón
+
+@en Hey, quick Q: is the Sunday brunch at Bella's still happening if it rains? I'm bringing my kids, so need a plan B
+n The brunch is at Bella's. = 1
+n The brunch was cancelled. = 0
+x Extract the weather condition. = rains
+x Extract the number of kids. = -
+c ¿Qué necesita el remitente? [un plan B|un auto|una receta|un préstamo] = un plan B
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Mi tía said the meds are in the fridge pero no los encuentro. ¿Dónde los puse? I looked in the drawer already
+n The sender can't find the medicine. = 1
+n The medicine is in the drawer. = 0
+x Extract the storage place. = fridge
+x Extract the place already searched. = the drawer
+x Extract the medicine's name. = -
+c What is the sender asking? [where the medicine is|a loan|a flight|a recipe] = where the medicine is
+
+@en Yo I think the kid's birthday cake from Donuts & More was amazing. Thanks for the tip! Next year we'll go there again
+n The sender liked the cake. = 1
+n The cake was from a different bakery. = 0
+x Extract the bakery name. = Donuts & More
+x Extract the next year's plan. = go there again
+x Extract the candle count. = -
+c What kind of message is this? [thank-you note|bank alert|job offer|traffic ticket] = thank-you note
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix Compa, the bus no paró en la esquina otra vez. Ya me llegó el aviso, a partir de hoy will stop at Carrera 15 con 72.
+n The bus stop has changed. = 1
+n The bus still stops at the corner. = 0
+x Extract the new stop. = Carrera 15 con 72
+x Extract the time of change. = a partir de hoy
+x Extract the bus company. = -
+c ¿Qué tipo de mensaje es? [aviso de transporte|oferta|invitación|broma] = aviso de transporte
+s ¿Qué tan molesto está el remitente? [nada|algo|mucho] = algo

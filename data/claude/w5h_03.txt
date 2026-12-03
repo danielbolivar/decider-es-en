@@ -1,0 +1,248 @@
+@mix wey mi jefe me dio el día libre pero mi mamá tiene cita con el oftalmólogo a las 11, can u go with her? I'll pay the taxi
+n The sender's boss gave them the day off. = 1
+n The mother's eye appointment is at 1pm. = 0
+x Extract the name of the eye clinic. = -
+x Extract the specialist. = oftalmólogo
+c What is the sender asking for? [a ride and company|a loan|a flight|a recipe] = a ride and company
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola Carmen, la residencia nos pide el certificado médico del abuelo antes del 15. El doctor de cabecera lo puede firmar el lunes, pero hay que pagar la consulta.
+n La residencia pide un certificado médico. = 1
+n El certificado ya fue firmado. = 0
+x Extrae el nombre de la residencia. = -
+x Extrae la fecha límite. = 15
+c ¿Qué trámite se menciona? [certificado médico|pasaporte|hipoteca|licencia de conducir] = certificado médico
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Dr. Haddad's office called: the MRI for your mother is moved to 3 Feb at 8:20 AM, arrive 30 min early. Fasting is still required.
+n The MRI is on 3 February. = 1
+n The MRI requires no fasting. = 0
+x Extract the new time. = 8:20 AM
+x Extract the doctor's name. = Dr. Haddad
+x Extract the arrival buffer. = 30 min
+c What should the reader prepare? [fasting|a passport|a bicycle|a birthday gift] = fasting
+s How formal is the message? [informal|neutral|formal] = formal
+
+@mix hermano I had to llevar a la abuela al ER de madrugada, she's ok, dicen que fue una infección. Estamos en el hospital del sur, call me when u wake up
+n The grandmother went to the ER early in the morning. = 1
+n The sender is still at home. = 0
+x Extract the cause. = infección
+x Extract the hospital's location. = hospital del sur
+c Which app should handle this? [phone calls|music|maps|photos] = phone calls
+s How calm is the tone? [worried|neutral|calm] = neutral
+
+@es Ana, ya hablé con la EPS, la silla de baño sí la cubren pero tienes que llevar la orden firmada, la de la doctora Peña, la de marzo, no la de enero
+n The EPS covers the bath chair. = 1
+n The order from January is the valid one. = 0
+x Extrae el nombre de la doctora. = Peña
+x Extrae el mes de la orden válida. = marzo
+c ¿Qué tipo de mensaje es? [aviso de trámite|oferta de viaje|mensaje de amor|publicidad] = aviso de trámite
+s ¿Qué tan urgente es el trámite? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Grandpa's pills were moved to the lower shelf after the stroke scare. Please don't put them back up high, he can't reach it anymore.
+n The pills were moved to the lower shelf. = 1
+n Grandpa can reach the top shelf now. = 0
+x Extract the reason for the move. = the stroke scare
+x Extract the place where the pills should stay. = the lower shelf
+c What kind of message is this? [care instruction|party invite|tax notice|music review] = care instruction
+s How firm is the instruction? [suggestion|a bit firm|very firm] = very firm
+
+@mix Mija, the nurse says papá took his pressure med at 7 but forgot the one at 9, no le digas que yo te avisé. Puedes revisar la caja cuando llegues?
+n The father forgot the 9 o'clock med. = 1
+n The father took the 9 o'clock med. = 0
+x Extract the name of the pharmacy. = -
+x Extract what to check when arriving. = la caja
+c Who is the message addressed to? [a daughter|a bank|a cashier|a DJ] = a daughter
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Te escribo desde el consultorio. Me dijeron que mamá tiene que ayunar desde medianoche para la endoscopia del jueves 6. Llevá una bolsa con sus pañales por si acaso.
+n La endoscopia es el jueves 6. = 1
+n Mamá puede desayunar antes de la endoscopia. = 0
+x Extrae desde qué hora tiene que ayunar. = medianoche
+x Extrae qué tiene que llevar. = una bolsa con sus pañales
+x Extrae el nombre de la prueba. = endoscopia
+c ¿Qué tipo de mensaje es? [instrucción médica|oferta de tarjeta|alerta de correo|receta de pastel] = instrucción médica
+
+@mix Thanks for the card and the flowers, the whole ward loved them. Mamá está mejor cada día. They'll send her home el lunes si el azúcar se mantiene estable.
+n The sender is thanking someone for flowers. = 1
+n The mother is worse today. = 0
+x Extract the day of discharge. = el lunes
+x Extract what the sender thanks for. = the card and the flowers
+c What kind of message is this? [thank you note|bank statement|job offer|parking ticket] = thank you note
+s How positive is the news? [negative|neutral|positive] = positive
+
+@mix Fam, no puedo ir a Viña este fin, tengo que cuidar a la tía con neumonía. But I'll send the money for the taxi, dile a Pablo que lo pague él
+n The sender will not travel this weekend. = 1
+n Pablo has to ask the sender for money. = 0
+x Extract the reason for not going. = cuidar a la tía
+x Extract the illness. = neumonía
+c What kind of message is this? [family plans|bank alert|store ad|school notice] = family plans
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@es Cuidadora: hoy doña Inés comió bien, tomó el agua y se durmió a las 8. Le puse la crema en las piernas. Mañana no vengo, me toca el turno de la noche.
+n Doña Inés comió bien hoy. = 1
+n La cuidadora trabaja mañana. = 0
+x Extrae el nombre de la cuidadora. = -
+x Extrae la parte del cuerpo donde puso la crema. = las piernas
+c ¿Qué tipo de mensaje es? [reporte de cuidado|anuncio de moda|oferta de crédito|pedido de comida] = reporte de cuidado
+s ¿Qué tan tranquilo parece el día? [agitado|normal|tranquilo] = tranquilo
+
+@mix I can't keep doing nights con papá. Two hours sleep y él vuelve a despertarse. Need someone to take over el viernes y el sábado, pls, I'm running on empty.
+n The sender is getting too little sleep. = 1
+n The sender is willing to keep doing nights. = 0
+x Extract the days needing cover. = el viernes y el sábado
+x Extract how much sleep the sender gets. = Two hours
+c What is the sender asking for? [someone to cover shifts|a new car|a birthday cake|a flight] = someone to cover shifts
+s How exhausted is the sender? [not tired|a bit tired|very tired] = very tired
+
+@es Mi suegro tiene que tomar la insulina a las 7 y a las 7 de la noche. ¿Usted puede dejar listas las jeringas antes de irse? Gracias de antemano.
+n El suegro tiene que tomar insulina dos veces al día. = 1
+n El suegro tomará insulina una vez al día. = 0
+x Extrae qué debe dejar listo la persona. = las jeringas
+x Extrae el nombre del suegro. = -
+c ¿Qué pide el remitente? [dejar listas las jeringas|pagar el alquiler|cambiar de banco|comprar un carro] = dejar listas las jeringas
+s ¿Qué tan formal es el tono? [informal|neutral|formal] = formal
+
+@en Sent you the pharmacy receipt for dad's inhaler. Insurance covered $18 of $64. Keep the paper copy please, we need it for the tax form.
+n The insurance covered $18 of $64. = 1
+n The inhaler cost $18. = 0
+x Extract the amount the insurance covered. = $18
+x Extract the medicine. = inhaler
+x Extract the pharmacy's name. = -
+c What does the sender want done? [keep the paper copy|send money|cancel the policy|call a plumber] = keep the paper copy
+
+@mix Ya le puse la vacuna a mamá, the nurse did it at 10:15. Dice que le duele un poco el brazo, pero that's normal. Tomale agua y descansa
+n The mother got the vaccine. = 1
+n The nurse gave the vaccine at 11. = 0
+x Extract the time of the vaccine. = 10:15
+x Extract the complaint. = le duele un poco el brazo
+c What is the sender reporting? [a vaccine visit|a flight delay|a salary raise|a party] = a vaccine visit
+s How worried is the sender? [not worried|a bit worried|very worried] = not worried
+
+@es Estimados familiares: la residencia San Jorge informa que la visita dominical queda suspendida por dos semanas. Gracias por su comprensión.
+n La residencia suspende visitas. = 1
+n La visita dominical sigue igual. = 0
+x Extrae cuánto dura la suspensión. = dos semanas
+x Extrae el nombre de la residencia. = San Jorge
+c ¿Qué tipo de aviso es? [aviso institucional|oferta de crédito|invitación a fiesta|recordatorio de cumpleaños] = aviso institucional
+s ¿Qué tan formal es el aviso? [informal|neutral|formal] = formal
+
+@en Hi all, mom's birthday lunch moved to Sunday because grandma can't travel on weekdays anymore. Bring a dish if you can, no pressure.
+n The birthday lunch moved to Sunday. = 1
+n Grandma can travel on weekdays. = 0
+x Extract the reason for the change. = grandma can't travel on weekdays anymore
+x Extract what people can bring. = a dish
+c What is the sender asking the family to do? [bring a dish|pay a bill|book a flight|sign a form] = bring a dish
+s How pushy does the message sound? [not pushy|a bit pushy|very pushy] = not pushy
+
+@es ¿Sabés si la farmacia del barrio hace entrega a domicilio? Papá no puede salir por la rodilla y necesita el jarabe para la tos y las gotas.
+n El padre no puede salir por la rodilla. = 1
+n El remitente sabe que la farmacia hace entregas. = 0
+x Extrae el medicamento para la tos. = jarabe para la tos
+x Extrae la parte del cuerpo afectada. = rodilla
+c ¿Qué pregunta el remitente? [si hay entrega a domicilio|cuánto cuesta un carro|cómo cocinar arroz|dónde está el banco] = si hay entrega a domicilio
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Got the lab results. Liver numbers are slightly up but not alarming. Doc says cut back on alcohol and recheck in April. Ugh.
+n The lab results show a slight liver issue. = 1
+n The doctor wants a recheck in March. = 0
+x Extract the month of the recheck. = April
+x Extract the organ with the numbers. = Liver
+c What is the sender's main topic? [lab results|a concert|a car repair|a holiday] = lab results
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@mix Mi tía dice que la van a dar de alta hoy pero the doctor wants one more day, so la cita de control será el jueves con la doctora Ibarra. Llevar la carpeta azul.
+n The aunt will be discharged today. = 0
+n The aunt has a check-up on Thursday. = 1
+x Extract the color of the folder. = azul
+x Extract the doctor's surname. = Ibarra
+c What should be brought? [a blue folder|a yellow umbrella|a laptop|a guitar] = a blue folder
+s How sure is the sender about the plan? [not sure|somewhat sure|very sure] = somewhat sure
+
+@es Quiero que sepa que la enfermera de turno se portó muy bien con papá. Lo bañó con paciencia y le cambió las sábanas. Pido que lo tomen en cuenta.
+n La enfermera bañó al padre con paciencia. = 1
+n El remitente se queja de la enfermera. = 0
+x Extrae lo que se pide. = tomen en cuenta
+x Extrae el nombre de la enfermera. = -
+c ¿Qué tipo de mensaje es? [queja formal|elogio|factura|oferta] = elogio
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@en Heads up: the new hospice nurse starts Monday. Her name is Joyce, she's 15 min late sometimes, so don't panic. Call the office if she's more than 30.
+n The new hospice nurse starts Monday. = 1
+n Joyce is never late. = 0
+x Extract the nurse's name. = Joyce
+x Extract how late she sometimes is. = 15 min
+c What kind of message is it? [staff update|lottery win|new recipe|sports result] = staff update
+s How worried should the reader be? [not worried|a bit worried|very worried] = not worried
+
+@mix ya casi no come, he's losing weight y el doctor wants to weigh him cada semana. Cuándo podemos ir a la balanza de la clínica? tomorrow?
+n The father is losing weight. = 1
+n The father eats normally now. = 0
+x Extract how often to weigh him. = cada semana
+x Extract the place to weigh him. = la clínica
+c What is the main question? [when to go|what to cook|how to pay|where to park] = when to go
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es ¿Me podés llevar a papá al cardiólogo el 12? Es a las 8:30 am, en el Centro Médico del Valle. Tenés que estar en casa a las 7:45.
+n Hay que llevar a papá al cardiólogo el 12. = 1
+n El cardiólogo atiende a las 9. = 0
+x Extrae la hora de la cita. = 8:30 am
+x Extrae el lugar de la cita. = Centro Médico del Valle
+c ¿Qué tipo de tarea es? [transporte|cocina|limpieza|pagos] = transporte
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix lol grandma's new phone app keeps sending her cat videos a las 3am. Can you turn off notifications después de las 9pm? She can't sleep.
+n The grandmother's phone sends videos at night. = 1
+n The grandmother sleeps well at night. = 0
+x Extract the time the notifications come. = 3am
+x Extract the time to turn them off. = 9pm
+c Which category fits best? [phone settings|kitchen|finances|sports] = phone settings
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix no te preocupes, la tía Marta ya llegó, she's making sopa de fideo for the whole family. Cuando salgas del trabajo, pásate por la farmacia pa' la receta!!
+n The aunt Marta arrived. = 1
+n The aunt Marta is sick. = 0
+x Extract the dish being made. = sopa de fideo
+x Extract the place to stop by. = la farmacia
+c What is the message mainly about? [a family meal|a loan|a car crash|a hotel] = a family meal
+s How cheerful is the tone? [neutral|cheerful|very cheerful] = cheerful
+
+@es Los papeles del seguro de la abuela ya están en el sobre amarillo, en el primer cajón. Si la aseguradora llama, digan que llegamos a un acuerdo.
+n The papers are in the yellow envelope. = 1
+n The papers are in the bedroom. = 0
+x Extrae el color del sobre. = amarillo
+x Extrae qué deben decir si llaman. = que llegamos a un acuerdo
+c ¿De qué trata el mensaje? [documentos de seguro|recetas|música|vacaciones] = documentos de seguro
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Please stop giving grandpa the blue pills, the doctor switched him to the white ones on Tuesday. Blue ones are for his old prescription.
+n The doctor switched the pills to white ones. = 1
+n The blue pills are the current prescription. = 0
+x Extract the day of the switch. = Tuesday
+x Extract who switched the pills. = the doctor
+c What is the message about? [medication change|a yard sale|a bike repair|a wedding] = medication change
+s How urgent is the instruction? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Oye, ¿tu mamá ya se sintió mejor? Mi viejo told me the gripe le pegó fuerte pero she has no fever ya. Dale un beso de mi parte, bro
+n The sender asks about the mother's health. = 1
+n The mother still has a fever. = 0
+x Extract the illness. = gripe
+x Extract who gave the update. = Mi viejo
+c What kind of message is this? [friendly check-in|tax form|flight delay|store coupon] = friendly check-in
+s How friendly is the tone? [cold|neutral|warm] = warm
+
+@es Llegué a la nueva casa de reposo, ya tiene cuarto con vista al jardín. Me dijeron que puedo visitar a mamá todos los días de 10 a 6.
+n The sender has arrived at the new care home. = 1
+n The sender can visit only on weekends. = 0
+x Extrae el horario de visita. = de 10 a 6
+x Extrae qué tiene la habitación. = vista al jardín
+c ¿Qué tipo de mensaje es? [noticia familiar|oferta de tarjeta|alerta de tráfico|concurso] = noticia familiar
+s ¿Qué tan contento está el remitente? [nada|algo|mucho] = algo
+
+@en Need the tax letter from Dad's bank by Friday, the accountant needs it for the medical expense deduction. Thanks, you're the best!
+n The accountant needs the bank letter by Friday. = 1
+n The sender is asking for a bank transfer. = 0
+x Extract the document needed. = tax letter
+x Extract the reason it's needed. = medical expense deduction
+c What is the sender asking for? [a document|a ride|a meal|a loan] = a document
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent

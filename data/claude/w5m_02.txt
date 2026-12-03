@@ -1,0 +1,246 @@
+@mix bro el pago del gym salió rechazado otra vez, can you check if the card expired? creo que es la de 09/26
+n The sender's gym payment was declined. = 1
+n The sender's card expires in 2029. = 0
+x Extract the card holder's name. = -
+x Extract the gym's name. = -
+c What is the sender asking someone to check? [the card|the gym schedule|the meal plan|the shoe size] = the card
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Mamá, no te preocupes por la cena de mañana, ya compré pollo y brócoli. Llego a las 7 y comemos juntos.
+n The sender is bringing chicken and broccoli. = 1
+n The sender is cancelling dinner. = 0
+x Extract the dinner menu. = -
+x Extrae el nombre del restaurante. = -
+c What is the sender doing for dinner? [cooking at home|ordering pizza|eating out|skipping it] = cooking at home
+s How relaxed is the message? [tense|neutral|relaxed] = relaxed
+
+@en Wearable says my resting heart rate jumped to 74 this week. Is that bad or just stress from finals?
+n The sender asks about their heart rate. = 1
+n The sender's resting heart rate is 54. = 0
+x Extract the watch brand. = -
+x Extract the cause the sender suspects. = stress
+c What is the sender worried about? [a heart rate change|a bill|a flight delay|a broken phone] = a heart rate change
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@mix la clase de pilates fue brutal, I can barely walk hoy, but valió la pena jaja
+n The sender had a hard pilates class. = 1
+n The sender skipped the pilates class. = 0
+x Extract the price of the class. = -
+x Extrae cómo se siente hoy. = -
+c What is the sender's overall feeling? [regret|satisfaction|anger|boredom] = satisfaction
+s How sore is the sender? [not sore|a bit sore|very sore] = very sore
+
+@es Oye, ¿el entrenamiento de fuerza de los martes sigue siendo a las 6:30 o lo movieron a las 7?
+n The sender is asking about a training schedule. = 1
+n The training is on Thursdays. = 0
+x Extrae el día del entrenamiento. = martes
+x Extrae el lugar del entrenamiento. = -
+c What is the sender's question about? [schedule|diet|billing|travel] = schedule
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@en Reminder: body composition scan is Monday at 8am at the clinic on 5th street, fasting required
+n The message asks for fasting. = 1
+n The scan happens on Sunday. = 0
+x Extract the clinic's phone number. = -
+x Extract the street. = 5th street
+c What does the reader need to do? [fast before the test|bring a towel|pay in advance|call a doctor] = fast before the test
+s How important is this reminder? [not important|somewhat important|very important] = very important
+
+@es Tengo 3 días sin dormir bien por el turno nocturno. ¿Qué hago para no quedarme dormido en la moto?
+n The sender has trouble sleeping. = 1
+n The sender is working a day shift. = 0
+x Extract the destination. = -
+x Extrae cuántos días lleva así. = 3 días
+c What is the sender most worried about? [falling asleep while riding|losing a job|paying rent|missing a flight] = falling asleep while riding
+s How risky is the situation? [low|medium|high] = high
+
+@mix Ya mandé la solicitud para el maratón de Medellín, but the registration closes el viernes at midnight
+n The sender applied for the Medellín marathon. = 1
+n The registration closed last week. = 0
+x Extract the race name. = maratón de Medellín
+x Extract the closing day. = viernes
+x Extract the entry fee. = -
+c What is the message about? [race registration|a dinner invite|a car sale|a concert ticket] = race registration
+s How urgent is the deadline? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Hey can you cover my Saturday yoga class? I got a ride but I'll owe you one, promise
+n The sender asks for a favor. = 1
+n The sender is offering to pay for a yoga class. = 0
+x Extract the class. = Saturday yoga
+x Extract the day. = Saturday
+c What does the sender want the reader to do? [cover a class|cook dinner|drive them home|book a flight] = cover a class
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@es Jaja mira lo que me compró mi hermana para el cumpleaños: una bicicleta estática de 20 mil pesos 🤣
+n The sender received an exercise bike. = 1
+n The gift cost 2 million pesos. = 0
+x Extract the price. = 20 mil pesos
+x Extrae quién le regaló la bicicleta. = mi hermana
+c What kind of gift is it? [exercise equipment|jewelry|a phone|a cake] = exercise equipment
+s How amused is the sender? [not amused|a bit amused|very amused] = very amused
+
+@mix Mi coach dice que hagamos 3 series de remo, pero I think my back is still sore from el domingo
+n The sender's coach gave a rowing workout. = 1
+n The sender's back is fully healed. = 0
+x Extract the weight used. = -
+x Extract the exercise. = remo
+c What is the sender unsure about? [whether to row today|which shoes to buy|what to eat|how to pay] = whether to row today
+s How sore is the sender's back? [not sore|a bit sore|very sore] = a bit sore
+
+@en Congrats on the 5-year streak in the app!! You've logged a workout every week since 2021. Keep going 💪
+n The message congratulates a streak. = 1
+n The user missed a week in 2022. = 0
+x Extract the streak length. = 5-year
+x Extract the year the streak started. = 2021
+c What is the message's purpose? [celebrate a milestone|collect a payment|warn about a bill|confirm a flight] = celebrate a milestone
+s How enthusiastic is the message? [neutral|enthusiastic|very enthusiastic] = very enthusiastic
+
+@es Me duele mucho el hombro desde el press militar de ayer. ¿Es normal o voy al fisioterapeuta?
+n The sender has shoulder pain. = 1
+n The sender hurt the knee yesterday. = 0
+x Extract the body part. = hombro
+x Extrae qué ejercicio causó el dolor. = press militar
+x Extrae el nombre del fisioterapeuta. = -
+c What is the sender asking? [whether the pain is normal|where to buy a shoulder pad|how to cook quinoa|when to renew a passport] = whether the pain is normal
+s ¿Qué tan intenso es el dolor? [leve|moderado|fuerte] = fuerte
+
+@mix Tip del día: come 30 g de proteína después del entreno, the muscles need it to recover
+n The message gives a nutrition tip. = 1
+n The message recommends skipping protein. = 0
+x Extract the amount of protein. = 30 g
+x Extrae el momento para comer. = después del entreno
+c What is the message's purpose? [a fitness tip|a bank promo|a travel alert|a concert date] = a fitness tip
+s How strong is the advice? [mild|moderate|strong] = moderate
+
+@en Hi, I need the nutrition plan for my dad. He's diabetic, so no sugar, but he likes smoothies. Thanks!
+n The sender wants a nutrition plan. = 1
+n The dad is allowed sugar freely. = 0
+x Extract the health condition. = diabetic
+x Extract the drink he likes. = smoothies
+c Who is the nutrition plan for? [the sender's dad|the sender|a neighbor|a coach] = the sender's dad
+s How polite is the message? [blunt|neutral|polite] = polite
+
+@es Ya tengo lista la rutina para el domingo. Pero el gym cierra temprano así que hay que hacerla en casa, ¿tienes mancuernas?
+n The sender has a routine ready for Sunday. = 1
+n The gym is open all day Sunday. = 0
+x Extract the day. = domingo
+x Extrae qué objeto necesita la rutina. = mancuernas
+c What does the sender ask for? [dumbbells|a bike|a yoga mat|a towel] = dumbbells
+
+@mix Daily check-in: 7h de sueño, 2 litros de agua, y no tomé cafés after 3pm, I think I'm doing okay.
+n The sender slept seven hours. = 1
+n The sender drank three coffees after 3pm. = 0
+x Extract the water bottle brand. = -
+x Extract the coffee time limit. = 3pm
+c What is the message? [a habit log|a loan offer|a sale|a job rejection] = a habit log
+s How well did the sender do? [poorly|okay|well] = well
+
+@en Yo-yo dieting is so stressful. Honestly I just want steady meals and a good night's sleep
+n The sender wants a steady routine. = 1
+n The sender prefers crash diets. = 0
+x Extract the problem with dieting. = Yo-yo dieting
+x Extract the goal. = a good night's sleep
+c What is the sender's main feeling? [stressed|excited|bored|proud] = stressed
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = very stressed
+
+@es Hola Pedro, ¿me pasas el link del curso de nutrición deportiva? Lo quiero ver antes de la final del torneo de pádel.
+n The sender is asking for a link. = 1
+n Pedro is running a padel tournament. = 0
+x Extract the course topic. = nutrición deportiva
+x Extrae el evento que se acerca. = final del torneo de pádel
+c What is being requested? [a course link|a bank transfer|a hotel booking|a phone number] = a course link
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en How many grams of protein in a scoop of this? Need to log it in the tracker before lunch
+n The sender wants a protein count. = 1
+n The sender is logging dinner. = 0
+x Extract the nutrient. = protein
+x Extract the meal the sender logs. = lunch
+c What is the sender asking about? [protein content|parking rules|flight times|insurance] = protein content
+
+@mix Me tomé 4 vasos de agua hoy, I'm so proud! Tomorrow voy por 5, I promise 💧
+n The sender drank four glasses of water today. = 1
+n The sender drank five glasses today. = 0
+x Extract the number of glasses today. = 4
+x Extract the day of the next goal. = Tomorrow
+c What is the sender tracking? [water intake|screen time|bank balance|gas mileage] = water intake
+s How proud is the sender? [not proud|a bit proud|very proud] = very proud
+
+@es Tengo que bajar 5 kilos antes de la boda en diciembre. Ayúdame con un plan sencillo, sin dietas raras.
+n The sender wants to lose weight. = 1
+n The sender's wedding is in March. = 0
+x Extract the goal weight loss. = 5 kilos
+x Extrae el mes de la boda. = diciembre
+c What is the sender asking for? [a simple plan|a bank loan|a car|a visa] = a simple plan
+s How strict is the diet they want? [flexible|moderate|strict] = flexible
+
+@en Bought the cycling jersey you wanted, delivered to the office. Don't forget the cleats for Sunday's ride
+n The sender bought a jersey. = 1
+n The ride is on Saturday. = 0
+x Extract the item bought. = cycling jersey
+x Extract the day of the ride. = Sunday
+c Which app should handle this? [reminders|music|weather|maps] = reminders
+s How urgent is the reminder? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Mañana no hay clase, pero I can still do my 5K run en el parque de la 93, no excuses
+n The sender plans a run tomorrow. = 1
+n The sender is skipping all exercise. = 0
+x Extract the distance. = 5K
+x Extrae el lugar de la carrera. = el parque de la 93
+c What is the sender's plan? [go for a run|take a nap|go shopping|cook dinner] = go for a run
+s How determined is the sender? [not determined|somewhat determined|very determined] = very determined
+
+@en Wanted to say thanks for the sleep tips. Went to bed at 10 and woke up without the snooze button for the first time!
+n The sender thanks someone for sleep tips. = 1
+n The sender had to use the snooze button. = 0
+x Extract the bedtime. = 10
+x Extract the thing they didn't use. = snooze button
+c What is the sender's tone? [grateful|angry|bored|sarcastic] = grateful
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@es Perdón, no pude llegar al entreno de hoy. Se me fue el bus y el tráfico estaba terrible. Mañana no falto
+n The sender missed today's training. = 1
+n The sender missed the bus on purpose. = 0
+x Extrae la razón principal. = el bus
+x Extract the day of the next session. = Mañana
+c What is the sender apologizing for? [missing training|a late payment|a broken window|a lost dog] = missing training
+s How sorry is the sender? [not sorry|a bit sorry|very sorry] = very sorry
+
+@mix Coach, la lesión de la rodilla ya está mejor, I did the leg press pero con menos peso. Cuando puedo volver al pesado?
+n The sender's knee injury is better. = 1
+n The sender is lifting the same weight as before. = 0
+x Extract the exercise. = leg press
+x Extrae la parte del cuerpo lesionada. = rodilla
+c What is the sender asking? [when to lift heavy again|where to park|how to cook eggs|when to pay tax] = when to lift heavy again
+s How recovered is the sender? [not recovered|partly recovered|fully recovered] = partly recovered
+
+@es Hoy me quedé en casa con gripe, no hay entreno ni correr. Vuelvo cuando me sienta bien.
+n The sender is sick at home. = 1
+n The sender ran today. = 0
+x Extract the illness. = gripe
+x Extrae cuándo vuelve al entreno. = cuando me sienta bien
+c What is the sender's situation? [sick and resting|on vacation|at work|moving house] = sick and resting
+
+@en Subscription reminder: your sleep-coach plan renews on Jan 3 for $19.99/mo. Cancel before then to avoid it
+n The message is a subscription reminder. = 1
+n The plan renews on Feb 3. = 0
+x Extract the renewal date. = Jan 3
+x Extract the monthly price. = $19.99
+c Which app should handle this? [payments|music|weather|maps] = payments
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Mi hijo tiene 12 años y quiere jugar fútbol, pero the coach says he needs a medical check first. ¿Dónde lo hago?
+n The sender's son is twelve years old. = 1
+n The son already trains with a team. = 0
+x Extract the age. = 12 años
+x Extract the sport. = fútbol
+c What does the sender ask? [where to get a check-up|how to buy cleats|when the season ends|how to cook pasta] = where to get a check-up
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Got my fitness test results: VO2 max 48, and my coach says I'm ready for the 15k race in April
+n The sender received fitness test results. = 1
+n The sender's VO2 max is 58. = 0
+x Extract the VO2 max. = 48
+x Extract the race distance. = 15k
+c What does the sender report? [test results|a bank balance|a traffic fine|a new recipe] = test results
+s How confident is the sender about racing? [not confident|somewhat confident|very confident] = somewhat confident

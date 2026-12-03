@@ -1,0 +1,250 @@
+@mix ok so the seed round closed at 4.2M, pero el lead investor todavía no firma the term sheet
+n The term sheet has been signed by the lead investor. = 0
+x Extract the round amount. = 4.2M
+c What is the sender's update about? [fundraising|hiring|a product bug|office lease] = fundraising
+s How positive is the news? [discouraging|mixed|encouraging] = mixed
+n The round has closed. = 1
+x Extract the name of the lead investor. = -
+
+@es Hola Carla, te mando el deck actualizado para la ronda. Ya cambié las métricas de retención al 38%. ¿Me confirmas si el jueves podemos hablar?
+n The sender asks for a meeting confirmation. = 1
+n The sender is sending an updated deck. = 1
+x Extract the retention rate. = 38%
+x Extrae el nombre de la empresa. = -
+c What does the sender want? [a meeting confirmation|a bank transfer|a product refund|a job offer] = a meeting confirmation
+s How formal is the tone? [informal|neutral|formal] = neutral
+
+@en Launch day is Tuesday. Product Hunt post goes live at 12:01am PT, please hype it on LinkedIn and tag @mara if you can
+n The message asks the reader to promote the launch. = 1
+n The launch is scheduled for Friday. = 0
+x Extract the launch day. = Tuesday
+x Extract the promo code for the launch. = -
+c Which channel should be used to hype the launch? [LinkedIn|Instagram|a press call|a payroll system] = LinkedIn
+s How urgent is this request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Hiring update: we got 84 applicants for the backend role, pero ninguno de los 3 seniors que entrevistamos aceptó la oferta. Can you check the comp band?
+n The sender asks for the comp band to be checked. = 1
+n Three senior candidates accepted the offer. = 0
+x Extract the number of applicants. = 84
+x Extract the salary range offered. = -
+c What is the main topic? [hiring|marketing|legal|customer support] = hiring
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Acabo de cerrar el primer cliente enterprise! Firmaron por 18 meses, $42.000 USD mensuales. Hay que avisar al equipo de onboarding hoy.
+n The sender closed a deal. = 1
+n The contract is for 12 months. = 0
+x Extract the contract length. = 18 meses
+x Extract the monthly amount. = $42.000 USD
+c Which team should be told? [onboarding|payroll|facilities|legal] = onboarding
+s How excited is the sender? [not excited|a little excited|very excited] = very excited
+
+@en Hey, saw the Series A announcement from Lumen. Congrats to the team. Do you know if they're hiring PMs right now?
+n The sender is asking about open roles at Lumen. = 1
+n The sender congratulates their own team. = 0
+x Extract the company name. = Lumen
+x Extract the job title they ask about. = PMs
+c What kind of message is this? [networking|invoice|password reset|bank alert] = networking
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@mix ya me llegó el email del VC, they want a call next week pero necesitan el cap table actualizado antes
+n The VC needs an updated cap table. = 1
+n The VC already received the cap table. = 0
+x Extract the document needed. = cap table
+x Extrae cuándo quieren la llamada. = next week
+c What should the reader do? [update and send the cap table|book a flight|cancel the meeting|pay a fee] = update and send the cap table
+x Extract the name of the VC firm. = -
+
+@en Quick q: do we still have the Stripe webhook retry logic in prod or did it get removed in the refactor? Need an answer before standup tomorrow
+n The sender asks a question. = 1
+n The sender reports a payment outage. = 0
+x Extract the deadline. = before standup tomorrow
+x Extract the integration name. = Stripe
+c What does the sender need? [an answer about code|a payment|a meeting room|a travel booking] = an answer about code
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es jaja no manches, el bug de login volvió en la versión 2.3.1. Ya lo reportaron 40 usuarios en Twitter. Parce, hay que hacer hotfix ya
+n The sender reports that a bug is back. = 1
+n The sender says the login bug was fixed in 2.3.1. = 0
+x Extrae la versión. = 2.3.1
+x Extrae la hora del reporte. = -
+s How urgent is the hotfix? [low|medium|high] = high
+c What is the topic? [product bug|sales forecast|office party|tax] = product bug
+
+@en Our onboarding flow loses 31% of signups at step 3 (the company details form). I think we should cut it to two fields. Thoughts?
+n The sender asks for feedback. = 1
+n The drop-off happens at step 2. = 0
+x Extract the drop-off rate. = 31%
+x Extract the conversion goal of the new flow. = -
+c Which area of the product is involved? [onboarding|billing|hiring|legal] = onboarding
+s How confident is the sender in the proposal? [not confident|somewhat confident|very confident] = somewhat confident
+
+@mix Friendly reminder: el board deck es el viernes a las 9, no lo olvides. Send me the revenue slide by thursday night pls
+n The board deck is due on Friday. = 1
+n The sender needs the revenue slide by Thursday night. = 1
+x Extract the name of the board member who asked. = -
+x Extrae qué slide necesita. = revenue slide
+c Who is the deck for? [the board|the landlord|a bank|the gym] = the board
+s How polite is the request? [rude|neutral|polite] = polite
+
+@mix Ojo: el payments server quedó caído 20 min en la madrugada. Clientes afectados: unos 300 en Colombia, so we need the postmortem para mañana.
+n The sender reports a server outage. = 1
+n The outage lasted two hours. = 0
+x Extract the duration. = 20 min
+x Extrae el país afectado. = Colombia
+s How serious is it? [minor|moderate|serious] = serious
+c What document is requested? [postmortem|invoice|contract|menu] = postmortem
+
+@en just closed our 4th design partner!! 🎉 they're a logistics company in Monterrey, starting pilot Jan 8
+n The sender reports a new customer. = 1
+n The pilot starts in February. = 0
+x Extract the partner's annual contract value. = -
+x Extract the pilot start date. = Jan 8
+c What is this about? [customer win|salary dispute|server outage|press release draft] = customer win
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@mix Yo sé que el product market fit todavía no está, pero the metrics are going up, so I think we keep going
+n The sender believes the product has reached product-market fit. = 0
+n The sender thinks they should continue. = 1
+x Extract the metric trend. = going up
+c What is the sender's stance? [keep going|shut down|pivot now|sell the company] = keep going
+s How confident are they? [not confident|somewhat confident|very confident] = somewhat confident
+x Extrae qué aún no está listo. = product market fit
+
+@en Can you send me the invoice for the AWS credits? Finance needs it for the audit. Amount is $12,400
+n The sender requests an invoice. = 1
+n The sender is requesting a refund. = 0
+x Extract the amount. = $12,400
+x Extract the invoice number. = -
+c What is the purpose? [an audit|a holiday party|a new laptop|a parking pass] = an audit
+s How important is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Sorry tardé en responder, estuve in back-to-back calls todo el día. Your pitch was great, y the investors liked it
+n The sender apologizes for a late reply. = 1
+n The sender was on vacation. = 0
+x Extract the reason for the delay. = back-to-back calls
+x Extrae qué dijeron los inversores. = liked it
+c What did the investors like? [the pitch|the logo|the price|the office] = the pitch
+s How positive is the message? [negative|neutral|positive] = positive
+
+@en Monthly update: MRR is at $86k (+9%), churn 2.1%, we shipped the new dashboard. Next month focus: enterprise SSO
+n MRR grew by more than 10%. = 0
+n The update mentions churn. = 1
+x Extract the MRR. = $86k
+x Extract the churn rate. = 2.1%
+c What kind of message is this? [company update|customer complaint|job posting|coupon] = company update
+s How strong is the growth? [weak|moderate|strong] = moderate
+x Extract the next focus. = enterprise SSO
+
+@es Me llegó la oferta de Fintoro para Head of Product, 180 millones al año. Tengo que responder esta semana, ¿tú qué piensas?
+n The sender received a job offer. = 1
+n The sender has already accepted the offer. = 0
+x Extract the candidate's start date. = -
+x Extract the salary. = 180 millones al año
+c What does the sender need? [advice on an offer|a grocery list|a flight|a password] = advice on an offer
+s How urgent is the reply? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en ok just got an email from our biggest reseller saying they're pausing orders until Q2. Can we talk tomorrow morning?
+n The reseller paused orders. = 1
+n The sender wants to talk tonight. = 0
+x Extract the time frame of the pause. = until Q2
+x Extract the time of the requested talk. = tomorrow morning
+c What kind of message is this? [customer risk|a birthday card|a parking ticket|a recipe] = customer risk
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@mix ok team, the on-call rotation for next sprint is up in the wiki. Si tienen conflictos avísenme antes del viernes
+n The rotation is posted in the wiki. = 1
+n The team should not report conflicts. = 0
+x Extract where the rotation is posted. = wiki
+x Extract the deadline to report conflicts. = antes del viernes
+c What is the message about? [on-call schedule|lunch menu|a vacation request|a bonus] = on-call schedule
+s How formal is it? [informal|neutral|formal] = informal
+
+@mix Recordatorio: la demo con Ruta Logística es mañana a las 10, so you should bring the laptop, el staging ya está listo
+n The demo is scheduled for tomorrow. = 1
+n The demo has already happened. = 0
+x Extract the time. = 10
+x Extract what to bring. = the laptop
+c What is the message? [reminder|sales pitch|job rejection|bank statement] = reminder
+s How important is it? [not important|important|critical] = important
+
+@en just a heads up: the Stripe payout got delayed, should land Monday not Friday. Mention it to the finance team so no one panics
+n The payout is delayed. = 1
+n The payout arrives on Friday. = 0
+x Extract the new arrival day. = Monday
+x Extract the bank name. = -
+c Which tool is involved? [Stripe|Trello|Figma|Zoom] = Stripe
+s How urgent? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Hola! Acabamos de lanzar la beta cerrada. 300 people signed up in the first 48 hours, so la waitlist ya está enorme
+n The beta has launched. = 1
+n The waitlist is small. = 0
+x Extract the number of signups. = 300
+x Extract the time window. = first 48 hours
+c What is this message announcing? [a beta launch|a lunch menu|a lease renewal|a sports result] = a beta launch
+x Extrae el precio del plan pro. = -
+
+@mix ¿Alguien sabe si el contrato con el cloud provider se renovó? Lo necesitamos para el due diligence del jueves, so can you check?
+n The sender asks whether the contract was renewed. = 1
+n The due diligence is on Friday. = 0
+x Extract the purpose. = due diligence
+x Extrae el día de la reunión. = jueves
+c Which category fits best? [legal|marketing|catering|travel] = legal
+x Extract the contract end date. = -
+
+@en I'm not gonna lie, the pitch deck still has the old TAM slide. Can you swap it before the 2pm call? Thanks!!
+n The slide needs to be swapped. = 1
+n The sender is happy with the deck. = 0
+x Extract the time of the call. = 2pm
+x Extract the outdated slide. = TAM slide
+c What is the sender asking for? [a slide change|a refund|a new laptop|a visa] = a slide change
+s How polite is the sender? [rude|neutral|polite] = polite
+x Extract the name of the investor. = -
+
+@mix nah lo de la app no va, so the crash rate is 4% en android, pero en iOS está bien. Let's fix android first
+n The app has a crash problem on Android. = 1
+n The iOS app has the same crash rate. = 0
+x Extract the crash rate. = 4%
+x Extrae en qué plataforma está bien. = iOS
+c Which platform should be fixed first? [android|iOS|web|desktop] = android
+s How serious is the crash issue? [minor|moderate|serious] = moderate
+
+@es Buenas! Te escribo porque vi tu post sobre la ronda. Tenemos un fondo de 5M listos para co-invertir, ¿podemos hablar la próxima semana?
+n The sender offers investment. = 1
+n The sender is asking for a refund. = 0
+x Extract the investment amount. = 5M
+c What type of message is this? [investor outreach|a tax notice|a password reset|a delivery update] = investor outreach
+s How warm is the tone? [cold|neutral|warm] = warm
+x Extrae cuándo quieren hablar. = la próxima semana
+
+@mix Heads up, nuestra SOC 2 audit window abre el lunes, so please make sure the laptops tengan disk encryption on antes de eso
+n The sender asks for an action on devices. = 1
+n The audit window opens on Friday. = 0
+x Extract the compliance standard. = SOC 2
+x Extract the device requirement. = disk encryption
+c What is the topic? [security compliance|catering|sales targets|parking] = security compliance
+x Extract the day the window opens. = lunes
+
+@mix Buenas noticias: nos dieron el crédito de 100k de AWS para startups. Hay que activarlo antes de fin de mes, so you tell the devs
+n The sender is sharing good news. = 1
+n The credit expires next year. = 0
+x Extract the credit amount. = 100k
+x Extrae a quién avisar. = devs
+c What needs to be done? [activate the credit|cancel the account|renew the lease|pay taxes] = activate the credit
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@es Ya firmamos el NDA con la empresa de logística. Ahora falta que legal revise el borrador del contrato de servicios.
+n The NDA is signed. = 1
+n The contract draft has already been reviewed by legal. = 0
+x Extract the document that is signed. = NDA
+x Extrae el área que debe revisar. = legal
+c Which category fits best? [legal|marketing|travel|cooking] = legal
+s How complete is the process? [just started|halfway|almost done] = halfway
+x Extract the document to review. = contrato de servicios
+
+@en Anyone know a good accountant for a Delaware C corp? Need someone who handles 83(b) elections, and ideally has startup clients
+n The sender is asking for a recommendation. = 1
+n The sender offers an accounting service. = 0
+x Extract the entity type. = C corp
+x Extract the state. = Delaware
+c What does the sender need? [an accountant|a designer|a lawyer for a lease|a recruiter] = an accountant
+s How specialized is the need? [general|somewhat specialized|very specialized] = very specialized

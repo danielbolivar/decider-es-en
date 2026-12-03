@@ -1,0 +1,293 @@
+@mix Oye mamá, the flight to Cali is at 6:40am, so I need to leave the house by 4 y media. Can you wake me up a las 4:15?
+n The flight to Cali is at 6:40am. = 1
+n The sender wants to leave at 5am. = 0
+x Extract the flight time. = 6:40am
+x Extract the destination city. = Cali
+x Extract the airline name. = -
+c Which app should handle this? [calendar|alarm|music|notes] = alarm
+
+@en Hey can u send me the address of the dentist? I forgot it lol. Also do u know if they take Sanitas
+n The sender is asking for an address. = 1
+n The sender is asking about insurance coverage. = 1
+n The sender is confirming an appointment. = 0
+x Extract the insurance company. = Sanitas
+x Extract the time of the appointment. = -
+c What does the sender want? [an address|a refund|a ride|a password] = an address
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Acabo de ver el mensaje del banco: tu tarjeta terminada en 4471 fue bloqueada por seguridad. Llama al 800 555 0199 hoy mismo. No compartas el código con nadie.
+n El mensaje dice que la tarjeta fue bloqueada. = 1
+n El mensaje pide compartir el código con el banco. = 0
+n Es un mensaje de marketing. = 0
+x Extrae los últimos cuatro dígitos de la tarjeta. = 4471
+x Extrae el número de teléfono. = 800 555 0199
+x Extrae el nombre del banco. = -
+c ¿Qué tipo de mensaje es? [spam|alerta de seguridad|invitación|recibo] = alerta de seguridad
+
+@en New Google review: Honest, fast service. Would go back!! 5 stars. Posted by Marta R.
+n The review gives five stars. = 1
+n The reviewer complains about the wait. = 0
+x Extract the reviewer's name. = Marta R.
+x Extract the number of stars. = 5
+x Extract the price paid. = -
+s How positive is the review? [negative|neutral|positive] = positive
+c Which category fits best? [review|receipt|invoice|newsletter] = review
+
+@mix Oye ¿me puedes prestar 200 mil pesos hasta el viernes? I'll send it back por Nequi apenas me paguen. Gracias mil.
+n The sender asks to borrow money. = 1
+n The sender already returned the money. = 0
+n The sender asks for 2000 pesos. = 0
+x Extrae la cantidad pedida. = 200 mil pesos
+x Extrae el día de devolución. = viernes
+x Extrae el número de cuenta. = -
+c ¿Qué quiere el remitente? [un préstamo|una cita|un libro|un pasaje] = un préstamo
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix I'm running late, llego en 15 min. Can you order los tacos? sin cebolla pls
+n The sender will arrive in 15 minutes. = 1
+n The sender is already at the restaurant. = 0
+x Extract the food to order. = tacos
+x Extract the special instruction. = sin cebolla
+x Extract the delivery address. = -
+c What does the sender want done? [order food|cancel a ride|book a flight|send money] = order food
+
+@en Reminder: take the blue folder to Mr. Ortiz before 10am tomorrow. Don't forget the signed forms.
+n The reminder is for today. = 0
+n The folder must go to Mr. Ortiz. = 1
+n The forms are unsigned. = 0
+x Extract the deadline. = 10am
+x Extract the color of the folder. = blue
+x Extract the phone number. = -
+c What type of message is this? [reminder|invitation|advertisement|receipt] = reminder
+s How important is it? [low|medium|high] = high
+
+@es Ojo: el paquete de Amazon llegó a la caseta pero dice dirección incompleta. Tienes que confirmar el apto 302 hoy o lo devuelven.
+n El paquete ya llegó a la caseta. = 1
+n La dirección está completa. = 0
+n El paquete fue entregado al apartamento 302. = 0
+x Extrae el número de apartamento. = 302
+x Extrae el nombre de la tienda. = Amazon
+x Extrae el número de guía. = -
+c ¿Qué debe hacer el usuario? [confirmar el apto|pagar el envío|cancelar la compra] = confirmar el apto
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@mix Ya llegué al hotel, the room is on the 8th floor and the wifi is fake lol. Avísame cuando llegues a Medellín.
+n The sender is already at the hotel. = 1
+n The room is on the first floor. = 0
+n The wifi works well. = 0
+x Extract the floor number. = 8th
+x Extract the destination city. = Medellín
+x Extract the hotel's name. = -
+c What does the sender ask? [to tell them when you arrive|to book a hotel|to send a photo] = to tell them when you arrive
+
+@en Hi, this is Dr. Ruiz's office. Your appointment on Thursday 14 May was moved to 2:30pm. Reply YES to confirm or call 555-0148.
+n The appointment was moved to 2:30pm. = 1
+n The message asks the patient to pay a fee. = 0
+n The appointment is on Friday. = 0
+x Extract the new time. = 2:30pm
+x Extract the office phone number. = 555-0148
+x Extract the doctor's first name. = -
+c What does the office want? [confirmation|a payment|a refund|a survey] = confirmation
+s How formal is the message? [informal|neutral|formal] = formal
+
+@es Hola! Te llamo mañana después del trabajo para ver lo del apartamento en Chapinero. Si no contesto, mándame un audio.
+n El remitente llamará mañana. = 1
+n El apartamento está en Chapinero. = 1
+n La llamada será hoy. = 0
+x Extrae el barrio mencionado. = Chapinero
+x Extrae cuándo llamará. = mañana
+x Extrae el número de teléfono. = -
+c ¿Qué debe hacer el receptor si no contesta? [mandar un audio|colgar|pagar la cuenta] = mandar un audio
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@mix Hey, quick one: the invoice #4482 is still pending, pero ya lo pagué ayer. Can you check el sistema? Thanks!
+n The invoice is still pending. = 1
+n The sender already paid. = 1
+n The invoice number is 4428. = 0
+x Extract the invoice number. = 4482
+x Extract when it was paid. = ayer
+x Extract the bank name. = -
+c What is the sender asking? [to check the system|to send a refund|to cancel the order] = to check the system
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Congrats on the new job!! So proud of you. Let's celebrate this weekend, my treat at the sushi place on Lincoln Ave.
+n The sender congratulates someone. = 1
+n The sender offers to pay for dinner. = 1
+n The celebration is on Monday. = 0
+x Extract the restaurant type. = sushi
+x Extract the street name. = Lincoln Ave
+x Extract the price. = -
+c What category fits best? [personal|finance|travel|shopping] = personal
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es Se vende bicicleta de montaña, rodada 29, muy poco uso. 450 mil. Escribe por aquí o llama al 310 555 2288.
+n La bicicleta es de montaña. = 1
+n La bicicleta cuesta 540 mil. = 0
+n La bicicleta se vende nueva. = 0
+x Extrae el precio. = 450 mil
+x Extrae el número de teléfono. = 310 555 2288
+x Extrae la marca de la bicicleta. = -
+c ¿Qué tipo de mensaje es? [anuncio de venta|recibo|recordatorio|invitación] = anuncio de venta
+s ¿Qué tan formal es el mensaje? [informal|neutral|formal] = neutral
+
+@mix ok so the meeting is moved to 3, pero the link stays the same. Dile a Ana que no se conecte antes.
+n The meeting moved to 3. = 1
+n The link changed. = 0
+x Extract the new meeting time. = 3
+x Extract the name of the person to tell. = Ana
+x Extract the meeting platform. = -
+c What should the sender tell Ana? [not to join early|to bring food|to cancel the meeting] = not to join early
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Your Netflix password was changed. If this wasn't you, reset it at netflix-help-center.biz right away.
+n The link points to an official Netflix domain. = 0
+n The sender says the password was changed. = 1
+n The message asks the user to call a phone number. = 0
+x Extract the website link. = netflix-help-center.biz
+x Extract the service name. = Netflix
+x Extract the new password. = -
+c Which category fits best? [legitimate|spam|scam|newsletter] = scam
+s How urgent does it sound? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Hola Don Pedro, le escribo para recordarle que la cuota del crédito vence el 15 de octubre por $380.000. Puede pagar en la oficina del barrio.
+n El mensaje recuerda una cuota pendiente. = 1
+n La cuota vence el 15 de noviembre. = 0
+n El pago se debe hacer por correo. = 0
+x Extrae la fecha de vencimiento. = 15 de octubre
+x Extrae el monto de la cuota. = $380.000
+x Extrae el nombre de la persona. = Don Pedro
+s ¿Qué tono tiene el mensaje? [informal|neutral|formal] = formal
+
+@mix Can you send me the photos del viaje a Cartagena? Los quiero para el álbum de mamá, thanks!
+n The sender wants photos of a trip. = 1
+n The photos are for a school project. = 0
+x Extract the destination. = Cartagena
+x Extract who the album is for. = mamá
+x Extract the sender's phone number. = -
+c What does the sender ask for? [photos|money|a ride|a recipe] = photos
+s How polite is the request? [blunt|neutral|polite] = polite
+
+@mix Hey, I'm gonna be 10 min late para el standup. Start without me pero I'll read the notes después.
+n The sender will be late. = 1
+n The sender will read the notes before the standup. = 0
+x Extract how late. = 10 min
+x Extract the meeting name. = standup
+x Extract the room number. = -
+c What does the sender ask the team to do? [start without them|wait for them|cancel the meeting] = start without them
+s How relaxed is the tone? [tense|neutral|relaxed] = relaxed
+
+@es Estoy en el consultorio de la doctora Vélez. Me dieron cita para el 22 de julio a las 9:15 am. Llevar carnet y examen de sangre.
+n La cita es el 22 de julio. = 1
+n La cita es el 22 de junio. = 0
+n El remitente debe llevar un examen de orina. = 0
+x Extrae la hora de la cita. = 9:15 am
+x Extrae el nombre de la doctora. = Vélez
+x Extrae el número de la clínica. = -
+c ¿Qué app debería manejarlo? [calendario|música|fotos|tienda] = calendario
+
+@mix Tengo que renovar el pasaporte before June, the appointment is at the consulate in Bogotá. Remind me el lunes.
+n The passport must be renewed. = 1
+n The appointment is in Medellín. = 0
+n The sender wants a reminder on Monday. = 1
+x Extract the deadline month. = June
+x Extract the city of the consulate. = Bogotá
+x Extract the passport number. = -
+c Which app should handle this? [calendar|reminders|music|photos] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Rent is due on the 1st. Venmo me 850 or Zelle the same amount to 555-0199. Thanks roommate!
+n The rent is due on the 1st. = 1
+n The rent is 950. = 0
+x Extract the amount. = 850
+x Extract the payment app. = Venmo
+x Extract the due date. = 1st
+x Extract the apartment number. = -
+c What is the sender asking? [to pay rent|to pay a bill|to send photos] = to pay rent
+
+@mix Qué pena pero I can't go to la fiesta del sábado, I'm sick, estoy con gripa. Mándame fotos después, bro.
+n The sender will not go to the party. = 1
+n The sender has the flu. = 1
+n The party is on Sunday. = 0
+x Extrae el día de la fiesta. = sábado
+x Extrae la razón de no ir. = gripa
+x Extrae el nombre de la fiesta. = -
+c ¿Qué pide el remitente? [fotos|dinero|un taxi|una cita] = fotos
+s ¿Qué tan formal es? [informal|neutral|formal] = informal
+
+@mix Pago recibido: $45 USD de Juan Pérez por PayPal. Thanks! It is in your account ya.
+n The payment is in USD. = 1
+n The payment came from PayPal. = 1
+n The payment was for $54. = 0
+x Extract the amount. = $45
+x Extract the sender's name. = Juan Pérez
+x Extract the card number. = -
+c What type of message is this? [payment notice|invitation|advertisement|news] = payment notice
+s How formal is it? [informal|neutral|formal] = neutral
+
+@en Parents' night is next Tuesday at 6pm in the gym. Bring your ID to get in, and sign the sheet at the front desk.
+n The event is in the gym. = 1
+n The event is on Wednesday. = 0
+n Attendees must bring a passport. = 0
+x Extract the time. = 6pm
+x Extract the event name. = Parents' night
+x Extract where to sign. = front desk
+c Which app should handle this? [calendar|maps|music|photos] = calendar
+s How important is it? [low|medium|high] = medium
+
+@en Hey, do u know if the 7 o'clock Uber already left? I've been waiting at the lobby for 20 min and nothing shows up. Help pls.
+n The sender has been waiting for 20 minutes. = 1
+n The sender is already in the car. = 0
+x Extract the time of the ride. = 7 o'clock
+x Extract where the sender waits. = lobby
+x Extract the app name. = Uber
+x Extract the driver's phone number. = -
+c What does the sender ask for? [help with a ride|a recipe|a loan] = help with a ride
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Mi jefe says the report is due mañana a las 9, so I need to finish the slides hoy. Can you help me?
+n The report is due tomorrow. = 1
+n The sender has to finish the slides today. = 1
+n The report is due at 10. = 0
+x Extract the deadline time. = 9
+x Extract the document to finish. = slides
+x Extract the boss's name. = -
+c What is the sender asking? [help finishing slides|a day off|a raise|a travel visa] = help finishing slides
+s How stressed is the sender? [calm|a bit stressed|very stressed] = very stressed
+
+@en Reminder: pick up the dry cleaning on Saturday, ticket #77213. They close at 4.
+n The dry cleaning pickup is on Saturday. = 1
+n The store closes at 6. = 0
+x Extract the ticket number. = 77213
+x Extract the closing hour. = 4
+x Extract the store name. = -
+c What category fits best? [reminder|receipt|invitation|advertisement] = reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Mamá, ya compré los boletos para el concierto de Los Pelícanos en Barranquilla, el 9 de agosto. Son 2, el asiento queda en la fila 12.
+n El remitente compró dos boletos. = 1
+n El concierto es en Cartagena. = 0
+n El asiento está en la fila 2. = 0
+x Extrae la fecha del concierto. = 9 de agosto
+x Extrae la fila del asiento. = 12
+x Extrae el precio por boleto. = -
+c ¿Qué tipo de mensaje es? [aviso de compra|oferta de trabajo|spam|recordatorio de pago] = aviso de compra
+s ¿Qué tan emocionado está el remitente? [neutral|algo emocionado|muy emocionado] = muy emocionado
+
+@mix Porfa send me the Zoom link de la clase de tomorrow, I can't find it en el group chat. Gracias!
+n The sender needs a Zoom link. = 1
+n The class is today. = 0
+x Extract the platform name. = Zoom
+x Extract where the link was searched. = group chat
+x Extract the sender's email. = -
+c What does the sender want? [a link|a refund|a ticket|a loan] = a link
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Win a free cruise! Click here to claim your prize now: bit.ly/win-cruise-now. Offer expires tonight.
+n The message is an advertisement. = 1
+n The message is from the user's bank. = 0
+n The message offers a free prize. = 1
+x Extract the link. = bit.ly/win-cruise-now
+x Extract the deadline. = tonight
+x Extract the prize's cost. = -
+c Which category fits best? [spam|receipt|reminder|invitation] = spam
+s How urgent does it sound? [not urgent|somewhat urgent|very urgent] = very urgent

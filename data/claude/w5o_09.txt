@@ -1,0 +1,279 @@
+@en The lounge at Terminal B had decent snacks and clean showers, but the wifi kept dropping. Good place to wait out a delay, I guess.
+n The lounge had dirty showers. = 0
+n The wifi kept dropping. = 1
+x Extract the place. = lounge
+x Extract the terminal. = Terminal B
+x Extract the problem. = wifi
+s How positive is the review? [negative|mixed|positive] = mixed
+c What is the review about? [airport lounge|car repair|bakery|bank] = airport lounge
+
+@es Nos atendieron en urgencias a las 2 de la mañana y la enfermera fue súper paciente con mi mamá. Nos dieron el alta en dos horas.
+n La enfermera fue impaciente. = 0
+n Mamá salió del hospital en dos horas. = 1
+x Extrae la hora de llegada. = 2 de la mañana
+x Extrae quién fue paciente. = la enfermera
+x Extrae el tiempo de espera para el alta. = dos horas
+s ¿Qué tan contento queda el remitente? [nada|algo|muy contento] = muy contento
+c ¿De qué trata la reseña? [hospital|hotel|banco|restaurante] = hospital
+
+@mix Compré el libro en la tienda online, the cover was bent, pero las páginas están bien. Me lo cambiaron sin problema, and I'm grateful.
+n The book was returned without a fuss. = 1
+n The pages of the book are damaged. = 0
+x Extract the product. = libro
+x Extract the damage. = bent
+x Extract the store type. = online
+s How satisfied is the buyer? [unhappy|mixed|satisfied] = satisfied
+c What did the store do? [replaced the book|refunded the shipping|sent a gift|closed the account] = replaced the book
+
+@en Ordered a gaming laptop and the fan is loud, but the screen is sharp. Shipping was smooth and the box was intact. Two thumbs up.
+n The fan is quiet. = 0
+n The shipping was smooth. = 1
+x Extract the product. = gaming laptop
+x Extract the complaint. = fan is loud
+x Extract the sound praise. = -
+s How positive is the review? [negative|mixed|positive] = positive
+c What is the review mainly about? [electronics|food|travel|insurance] = electronics
+
+@es Hace dos semanas que el perro-walker no aparece. Pago por el servicio y ni un mensaje para decir que no va a llegar.
+n El perro-walker avisa cuando no va. = 0
+n El cliente lleva dos semanas esperando al paseador. = 1
+x Extrae cuánto tiempo lleva sin aparecer. = dos semanas
+x Extrae qué no hace el paseador. = no aparece
+x Extrae la hora del paseo. = -
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+c ¿Qué quiere el cliente? [un aviso de cancelación|un descuento|un nuevo perro|una foto del parque] = un aviso de cancelación
+
+@mix Nuestra boda fue hermosa, the venue staff were so helpful, pero el DJ se fue antes de la medianoche y nadie lo esperó. Gracias.
+n The DJ stayed until midnight. = 0
+n The venue staff were helpful. = 1
+x Extract the event. = boda
+x Extract the person who left early. = DJ
+x Extract the time. = medianoche
+s How satisfied is the couple? [unhappy|mixed|satisfied] = mixed
+c What is the review about? [wedding venue|bakery|hospital|parking] = wedding venue
+
+@en Got a flat tire on the way to work and the roadside crew replaced it in 20 minutes. Friendly guy, fair price, and he cleaned up after himself.
+n The roadside crew took an hour. = 0
+n The crew charged a fair price. = 1
+x Extract the vehicle problem. = flat tire
+x Extract the time it took. = 20 minutes
+x Extract the service. = roadside
+s How positive is the review? [negative|neutral|positive] = positive
+c What is the review about? [roadside service|restaurant|hotel|bank] = roadside service
+
+@es El pastel de chocolate estaba delicioso, pero la decoración llegó torcida y el nombre de mi hija salió mal escrito. Ya no sé si pedir de nuevo.
+n La decoración del pastel llegó perfecta. = 0
+n El nombre de la hija estaba bien escrito. = 0
+n El remitente tiene una hija. = 1
+x Extrae el sabor del pastel. = chocolate
+x Extrae qué llegó torcido. = la decoración
+x Extrae el número de porciones. = -
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = neutral
+c ¿Qué tipo de pedido es? [pastel|cena|boletos|ropa] = pastel
+
+@mix Pagué la cuenta con la tarjeta, but the terminal charged me dos veces y the bank says it's pending. Qué lío, I need it fixed hoy.
+n The terminal charged the sender twice. = 1
+n The bank says the charge is completed. = 0
+x Extract the payment method. = tarjeta
+x Extract the number of charges. = dos veces
+x Extract the status shown by the bank. = pending
+s How urgent is the issue? [not urgent|somewhat urgent|very urgent] = very urgent
+c What does the sender want? [fix the double charge|buy a new terminal|pay in cash|cancel the bank] = fix the double charge
+
+@en The tea shop has a lovely selection and the staff know their leaves. Honest feedback: prices are high and the seating is tight.
+n The tea selection is limited. = 0
+n The staff know their tea well. = 1
+n The prices are reasonable. = 0
+x Extract the place. = tea shop
+x Extract the complaint about seating. = tight
+x Extract the price feedback. = high
+s How positive is the review? [negative|mixed|positive] = mixed
+
+@es Me llamaron de la aseguradora para decir que mi póliza venció ayer. Quiero renovarla hoy mismo, pero ya no contestan el teléfono.
+n La póliza venció hace un mes. = 0
+n El cliente quiere renovar la póliza hoy. = 1
+x Extrae qué venció. = mi póliza
+x Extrae cuándo venció. = ayer
+x Extrae el número de la póliza. = -
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+c ¿Qué quiere hacer el cliente? [renovar la póliza|cancelar el seguro|cambiar de banco|pedir un préstamo] = renovar la póliza
+
+@en Bought the scented candles as a gift. They smell great, and the packaging is adorable. Only issue: one arrived with a cracked jar.
+n The candles smell bad. = 0
+n One candle arrived cracked. = 1
+x Extract the product. = scented candles
+x Extract the damaged item. = cracked jar
+x Extract the reason for buying. = a gift
+s How positive is the review? [negative|mixed|positive] = positive
+c What is the main complaint? [cracked jar|slow shipping|wrong scent|rude staff] = cracked jar
+
+@mix Ayer fui al parque de diversiones con mi familia y the rides were fun, pero the line for the roller coaster was 2 horas. Nos reímos mucho igual.
+n The roller coaster line was short. = 0
+n The sender laughed a lot at the park. = 1
+x Extract the place. = parque de diversiones
+x Extract the wait time. = 2 horas
+x Extract the ride. = roller coaster
+s How positive is the sender? [negative|mixed|positive] = mixed
+c What is the review mainly about? [amusement park|hospital|bank|airport] = amusement park
+
+@es Los del colegio mandaron un correo tarde otra vez. Ya no sabemos qué hacer para la excursión. Ojalá lo tengan listo el lunes.
+n El colegio mandó el correo a tiempo. = 0
+n Los padres ya saben qué hacer para la excursión. = 0
+x Extrae qué mandaron tarde. = un correo
+x Extrae el día que esperan. = el lunes
+x Extrae a qué evento se refiere. = la excursión
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+c ¿Qué pide la familia? [información clara|un viaje gratis|un cambio de colegio|un uniforme nuevo] = información clara
+
+@en Took the sleeper train from Lima to Cusco. Cabin was clean and the staff served dinner on time. Bathroom situation, not great, though.
+n The dinner was served late. = 0
+n The bathroom was excellent. = 0
+n The sender took a train from Lima. = 1
+x Extract the route. = Lima to Cusco
+x Extract the meal served. = dinner
+x Extract the complaint. = Bathroom situation
+s How positive is the review? [negative|mixed|positive] = mixed
+
+@mix Compré el sofá en la tienda del centro, pero the delivery guy llegó tarde y he took the packaging. Yo no pedí eso, que pena.
+n The delivery guy arrived on time. = 0
+n The delivery guy took the packaging. = 1
+x Extract the store location. = centro
+x Extract the item. = sofá
+x Extract the action. = took the packaging
+s How upset is the buyer? [a bit upset|upset|very upset] = upset
+c What is the complaint? [late delivery|cold food|rude staff|dirty room] = late delivery
+
+@es Llegué a la reunión y el proyector no servía. Tuvimos que hacer todo en la pizarra. Igual el equipo se portó increíble.
+n El proyector funcionó bien. = 0
+n El equipo se portó increíble. = 1
+x Extrae qué no servía. = el proyector
+x Extrae dónde se hizo el trabajo. = la pizarra
+x Extrae el costo del proyector. = -
+s ¿Qué tan positiva es la reseña? [negativa|neutral|positiva] = neutral
+c ¿De qué trata la reseña? [reunión|cine|cocina|viaje] = reunión
+
+@mix My hotel room had a view of the pool, pero el aire acondicionado era muy ruidoso, so I asked for a change. La recepción fue muy rápida.
+n The air conditioning was quiet. = 0
+n The front desk was slow. = 0
+n The sender asked for a room change. = 1
+x Extract the complaint. = el aire acondicionado era muy ruidoso
+x Extract the view. = the pool
+x Extract the request. = a change
+s How pleased is the guest? [unhappy|mixed|pleased] = pleased
+c What did the guest request? [a room change|a refund|a late checkout|a spa visit] = a room change
+
+@en The dog daycare sends daily photos and the staff are great with my anxious pup. Pickup got rushed twice though, and we waited outside a lot.
+n The dog daycare sends no photos. = 0
+n The staff are kind with dogs. = 1
+x Extract the animal. = pup
+x Extract the complaint. = Pickup got rushed
+x Extract the frequency. = twice
+s How positive is the review? [negative|mixed|positive] = positive
+
+@es Llegó el paquete con la caja aplastada, pero el celular está bien. Ya lo probé, la pantalla no tiene nada. Gracias a la empresa.
+n El celular llegó dañado. = 0
+n El remitente probó el celular. = 1
+x Extrae qué llegó aplastado. = la caja
+x Extrae qué está bien. = el celular
+x Extrae el número de serie. = -
+s ¿Qué tan contento está? [nada|algo|muy contento] = muy contento
+c ¿Qué tipo de mensaje es? [agradecimiento|queja|pregunta|factura] = agradecimiento
+
+@mix Ordené una bebida de avena en el café, the barista said it's no problem, pero me llegó con leche normal. Could you check?
+n The barista said there was a problem. = 0
+n The sender got normal milk. = 1
+x Extract the ordered drink. = bebida de avena
+x Extract the request to check. = check
+x Extract the place. = café
+s How upset is the customer? [not upset|a little upset|very upset] = a little upset
+c What is the complaint? [wrong milk|cold coffee|slow service|dirty cup] = wrong milk
+
+@en Our flight to Medellín was delayed three hours, and the airline gave everyone a voucher. Not perfect, but they handled it well.
+n The flight arrived on time. = 0
+n The airline gave vouchers. = 1
+x Extract the destination. = Medellín
+x Extract the delay. = three hours
+x Extract the compensation. = a voucher
+s How pleased is the traveler? [unhappy|mixed|pleased] = mixed
+c What did the airline give? [a voucher|a hotel|a refund|a seat upgrade] = a voucher
+
+@mix Mi perro se comió el collar nuevo y the vet said it's fine, but nos cobraron la radiografía de todos modos. Ni modo, ya.
+n The vet said the dog is fine. = 1
+n The vet did not charge for the X-ray. = 0
+x Extract the animal. = perro
+x Extract the item eaten. = collar nuevo
+x Extract the charge. = radiografía
+s How annoyed is the owner? [not annoyed|a little annoyed|very annoyed] = a little annoyed
+c What is the review about? [veterinary care|restaurant|airline|bank] = veterinary care
+
+@es El taller de llantas cobró 20 mil más de lo que dijeron. Cuando reclamé, dijeron que era por el balanceo. Nadie me avisó.
+n El taller avisó del costo extra. = 0
+n El cliente reclamó el cobro. = 1
+x Extrae cuánto cobraron de más. = 20 mil
+x Extrae por qué cobraron. = el balanceo
+x Extrae el nombre del taller. = -
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+c ¿Qué quiere el cliente? [devolución del cobro|nuevas llantas|un café|una foto] = devolución del cobro
+
+@en Honest review of the concert tickets service: the seats were fine, the fees were a rip-off, and the app kept asking me to log in again.
+n The app asked the sender to log in. = 1
+n The seats were bad. = 0
+x Extract the complaint about fees. = a rip-off
+x Extract the service type. = concert tickets
+x Extract the app complaint. = log in again
+s How positive is the review? [negative|mixed|positive] = mixed
+c What is the review about? [ticket sales|car wash|dentist|bakery] = ticket sales
+
+@es El gimnasio cambió el horario de la piscina sin avisar. Llegué el martes y estaba cerrada. Ya es la segunda vez este mes.
+n La piscina estuvo cerrada el martes. = 1
+n El gimnasio avisó del cambio de horario. = 0
+x Extrae qué cambiaron. = el horario de la piscina
+x Extrae cuándo llegó el cliente. = el martes
+x Extrae cuántas veces ha pasado. = segunda vez
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+c ¿Sobre qué es la reseña? [gimnasio|banco|hotel|farmacia] = gimnasio
+
+@es Me encantó la clase de cerámica en el taller del barrio, la maestra es muy paciente y la arcilla es de buena calidad. Vuelvo el jueves.
+n La maestra de cerámica es impaciente. = 0
+n La persona regresa a la clase el jueves. = 1
+x Extrae la actividad. = cerámica
+x Extrae qué es de buena calidad. = la arcilla
+x Extrae el día de la próxima clase. = el jueves
+s ¿Qué tan positiva es la reseña? [negativa|neutral|positiva] = positiva
+c ¿De qué trata la reseña? [clases|comida|hotel|banco] = clases
+
+@es Mi cuñado compró el carro usado en la concesionaria del norte. Dice que el motor suena raro, y ya le ofrecieron cambiarlo por otro.
+n El carro usado tiene el motor en buen estado. = 0
+n El cuñado compró un carro usado. = 1
+x Extrae qué suena raro. = el motor
+x Extrae qué le ofrecieron. = cambiarlo por otro
+x Extrae dónde lo compró. = la concesionaria del norte
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+c ¿Qué quiere el cuñado? [cambiar el carro|un descuento|una garantía nueva|vender el motor] = cambiar el carro
+
+@mix La cafetería del campus tiene buen café, pero the sandwiches are always cold y el personal se tarda un montón, so I usually go to the other one.
+n The sandwiches are always warm. = 0
+n The sender usually goes to another café. = 1
+x Extract the place. = cafetería del campus
+x Extract the complaint. = the sandwiches are always cold
+x Extract the praise. = buen café
+s How positive is the review? [negative|mixed|positive] = mixed
+c What is the review about? [campus cafe|taxi|pharmacy|bank] = campus cafe
+
+@mix Llamé a la oficina de pasaportes, the operator was rude and me colgó, pero luego me llamaron de nuevo. Nada claro, honestly, I'm confused.
+n The operator was polite. = 0
+n The sender was hung up on. = 1
+x Extract the office. = oficina de pasaportes
+x Extract the operator's behavior. = was rude
+x Extract the feeling. = confused
+s How frustrated is the caller? [not frustrated|a bit frustrated|very frustrated] = a bit frustrated
+c What did the caller want? [a passport appointment|a new passport|a refund|a visa] = a passport appointment
+
+@mix Mi abuela no encontró sus lentes en el hospital. Pidieron que volviéramos mañana, but the nurse said they'd call, so we'll wait.
+n The grandmother found her glasses. = 0
+n The nurse promised to call. = 1
+x Extract the item lost. = lentes
+x Extract the place. = hospital
+x Extract the return day. = mañana
+s How worried is the family? [not worried|a little worried|very worried] = a little worried
+c What did the staff ask for? [come back tomorrow|pay a fee|bring a witness|leave a deposit] = come back tomorrow

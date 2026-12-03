@@ -1,0 +1,231 @@
+@en Heads up, the Q3 close is delayed two days because the vendor invoices came in late. Let's update the board timeline
+n The Q3 close is delayed. = 1
+n The board timeline stays the same. = 0
+c What kind of message is this? [schedule update|bank alert|job offer|pet care] = schedule update
+c Which department should handle this? [finance|sales|catering|legal] = finance
+x Extract the number of days. = two
+x Extract the name of the event. = Q3 close
+
+@es Vi el aviso de la guardería, dice que el lunes cierran por la reunión de personal. ¿Mando a los niños el martes entonces?
+n El mensaje dice que la guardería cierra el lunes. = 1
+n La guardería abre todo el lunes. = 0
+c ¿De qué tema es? [educación|salud|finanzas|viajes] = educación
+c ¿Qué tipo de consulta es? [horario de servicio|cobro atrasado|oferta de viaje|receta de cocina] = horario de servicio
+x Extrae el día de cierre. = lunes
+x Extrae el nombre de la guardería. = -
+
+@mix tía, the wifi in the hotel en Cartagena is not working, ¿me puedes pasar tu hotspot?
+n The sender needs internet access. = 1
+n The sender is staying at a hotel in Bogotá. = 0
+c ¿Qué tipo de problema es? [conexión de internet|cobro duplicado|cita médica|reserva perdida] = conexión de internet
+c Which app should handle this? [messages|maps|banking|photos] = messages
+x Extract the city. = Cartagena
+x Extract the device type. = -
+
+@en Your package has been returned to the sender because the address was incomplete. Update it within 48 hours
+n The package was returned. = 1
+n The package was delivered to the right address. = 0
+c What kind of message is this? [delivery problem|job offer|car sale|dentist note] = delivery problem
+c Which app should handle this? [shopping|music|weather|banking] = shopping
+x Extract the time limit. = 48 hours
+x Extract the courier name. = -
+
+@es Marcela, recuerda pasar por el ponqué para la oficina el jueves. Yo ya pagué, solo tienes que recogerlo.
+n El ponqué ya está pagado. = 1
+n Marcela debe pagar el ponqué. = 0
+c ¿De qué tema es? [eventos|salud|finanzas|educación] = eventos
+c ¿Qué tipo de tarea es? [recoger un pedido|cancelar una cita|renovar un seguro|pagar una deuda] = recoger un pedido
+x Extrae el día de la entrega. = jueves
+x Extrae el nombre de la panadería. = -
+
+@mix ya le escribí al dentista, they said I can move the cleaning al martes, pero sólo si cancelo antes del lunes
+n The dentist allows moving the cleaning to Tuesday. = 1
+n The cleaning must stay on Monday. = 0
+c ¿Qué tipo de consulta es? [cambio de cita|reclamo de cobro|pedido de comida|alerta bancaria] = cambio de cita
+c Which app should handle this? [calendar|maps|photos|banking] = calendar
+x Extract the day. = martes
+x Extract the deadline to cancel. = antes del lunes
+
+@en I'm stuck in traffic on the highway, the meeting starts in 10 min. Can you start with the first agenda item?
+n The sender is stuck in traffic. = 1
+n The sender is already in the meeting. = 0
+c What kind of message is this? [late arrival|bank alert|job offer|travel ticket] = late arrival
+c Which app should handle this? [messages|maps|calendar|news] = messages
+x Extract the time until the meeting. = 10 min
+x Extract the restaurant. = -
+
+@es Hola, quiero saber si la factura de la clínica incluye el examen de ojos del mes pasado. ¿Pueden revisarlo, por favor?
+n El remitente pregunta por una factura médica. = 1
+n El remitente quiere pagar una multa de tránsito. = 0
+c ¿De qué tema es? [salud|finanzas|deportes|música] = salud
+c ¿Qué tipo de consulta es? [revisión de factura|reserva de hotel|pedido de comida|cambio de plan] = revisión de factura
+x Extrae el tipo de examen. = examen de ojos
+x Extrae el nombre del paciente. = -
+
+@mix el taller dice que el carro tiene fuga de aceite, but the price is high, ¿qué opciones tengo?
+n The mechanic found an oil leak. = 1
+n The car has no leaks. = 0
+c ¿De qué tema es? [transporte|salud|viajes|cocina] = transporte
+c Which category fits best? [car repair|bank fee|travel plan|meal prep] = car repair
+x Extract the problem. = fuga de aceite
+x Extract the place. = taller
+
+@en Good luck on your interview tomorrow! Remember to bring two copies of your resume and smile a lot
+n The sender is wishing luck for an interview. = 1
+n The interview was yesterday. = 0
+s How encouraging is the tone? [neutral|somewhat encouraging|very encouraging] = very encouraging
+c What is the message about? [job interview|car rental|flight delay|pet grooming] = job interview
+x Extract the number of copies. = two
+x Extract the day of the interview. = tomorrow
+
+@es Hijo, ya tengo la plata para el viaje. ¿Me confirmas la fecha en que sale el bus del colegio para comprar el tiquete?
+n El remitente tiene el dinero para el viaje. = 1
+n El remitente cancela el viaje del colegio. = 0
+c ¿De qué tema es? [educación|finanzas|salud|cocina] = educación
+c ¿Qué tipo de consulta es? [fecha de salida|reclamo de cobro|cita médica|pedido de comida] = fecha de salida
+x Extrae el medio de transporte. = bus
+x Extrae el nombre del hijo. = -
+
+@mix bro, I need the Netflix password, mi hermano lo cambió y ya no puedo entrar
+n The sender cannot log in to Netflix. = 1
+n The sender changed the Netflix password. = 0
+c ¿Qué tipo de pedido es? [recuperar acceso|cancelar un viaje|pagar una factura|reservar un hotel] = recuperar acceso
+c Which app should handle this? [messages|banking|maps|music] = messages
+x Extract the service. = Netflix
+x Extract the name of the brother. = -
+
+@en The store is holding your size 9 sneakers until Saturday. Please come in and pay within 24 hours of pickup
+n The store is holding the sneakers. = 1
+n The sneakers are sold out. = 0
+c What kind of message is this? [pickup notice|bank statement|job offer|tax form] = pickup notice
+c Which app should handle this? [shopping|maps|weather|photos] = shopping
+x Extract the shoe size. = 9
+x Extract the store phone number. = -
+
+@es Cuidado con ese vendedor de carros usados, pidió un anticipo por transferencia antes de ver el vehículo. Eso parece estafa.
+n El mensaje advierte sobre un vendedor. = 1
+n El vendedor pidió el anticipo después de mostrar el carro. = 0
+c ¿De qué tema es? [transporte|salud|educación|cocina] = transporte
+c ¿Qué tipo de mensaje es? [advertencia de estafa|oferta de empleo|aviso de cita|invitación a boda] = advertencia de estafa
+x Extrae el tipo de pago que pidió. = transferencia
+x Extrae el nombre del vendedor. = -
+
+@mix tengo que hacer el informe de gastos, the form is in the shared drive, ¿sabes dónde está el recibo del taxi?
+n The sender needs to file an expense report. = 1
+n The taxi receipt was already filed. = 0
+c ¿Qué tipo de tarea es? [hacer un informe|pagar un servicio|reservar un hotel|cambiar de banco] = hacer un informe
+c Which app should handle this? [documents|music|maps|weather] = documents
+x Extract the document. = informe de gastos
+x Extract the item. = recibo del taxi
+
+@en Please submit your annual conflict-of-interest form by Friday at noon. It's required for all managers
+n The sender must submit a form. = 1
+n The form is optional for all staff. = 0
+c What kind of request is this? [compliance form|parking pass|bank fee|sports pool] = compliance form
+c Which department should handle this? [legal|catering|sales|music] = legal
+x Extract the deadline. = by Friday at noon
+x Extract the cost of the form. = -
+
+@es Hola profe, le escribo porque no pude entregar el ensayo a tiempo. Mi computador se dañó anoche. ¿Me puede dar otra semana?
+n El remitente pide más tiempo para entregar. = 1
+n El remitente entregó el ensayo a tiempo. = 0
+c ¿De qué tema es? [educación|salud|finanzas|viajes] = educación
+c ¿Qué tipo de solicitud es? [extensión de plazo|reclamo de nota|cambio de materia|pago de matrícula] = extensión de plazo
+x Extrae el tipo de entrega. = ensayo
+x Extrae el número de la materia. = -
+
+@mix dame un minuto, I'm dropping the kids en el colegio y luego te llamo, ¿sí?
+n The sender will call back soon. = 1
+n The sender is calling right now. = 0
+c ¿Qué tipo de mensaje es? [aviso de demora|oferta de empleo|cobro de cuota|alerta de estafa] = aviso de demora
+c Which app should handle this? [phone|maps|music|banking] = phone
+x Extract the place. = colegio
+x Extract the time. = luego
+
+@en Happy anniversary to my favorite couple! Hope you have an amazing dinner tonight. Love you both
+n The sender is congratulating a couple. = 1
+n The sender is wishing a happy birthday. = 0
+s How warm is the message? [cold|neutral|warm] = warm
+c What is the message about? [personal milestone|tax refund|car sale|work plan] = personal milestone
+x Extract the event. = anniversary
+x Extract the meal. = dinner
+
+@es La junta de propietarios se hará el sábado a las 10 en el salón comunal. Traigan la cuota de administración al día.
+n La junta de propietarios será el sábado. = 1
+n La junta fue cancelada para este mes. = 0
+c ¿De qué tema es? [vivienda|salud|viajes|música] = vivienda
+c ¿Qué tipo de aviso es? [convocatoria|oferta de viaje|alerta de salud|cobro de luz] = convocatoria
+x Extrae la hora de la reunión. = 10
+x Extrae el número de la torre. = -
+
+@mix Hola, the dress I bought arrived too big, ¿cómo hago el cambio? I still have the receipt
+n The sender wants to exchange a dress. = 1
+n The sender is keeping the dress. = 0
+c ¿Qué tipo de solicitud es? [cambio de producto|cobro duplicado|reserva de vuelo|consulta médica] = cambio de producto
+c Which category fits best? [shopping|health|finance|travel] = shopping
+x Extract the item. = dress
+x Extract the size problem. = too big
+
+@en Your monthly newsletter is ready! This edition covers the spring menu and a new cooking class schedule
+n The newsletter covers a cooking class. = 1
+n The newsletter covers only sports news. = 0
+c What kind of message is this? [newsletter|bank alert|job offer|tax notice] = newsletter
+c Which app should handle this? [email|weather|banking|photos] = email
+x Extract the seasonal item. = spring menu
+x Extract the price of the class. = -
+
+@es Ojo que el banco confirmó el depósito de $1.200.000 en su cuenta de nómina, ya puede usarlo.
+n El banco confirmó un depósito. = 1
+n El banco rechazó el depósito. = 0
+c ¿De qué tema es? [finanzas|salud|deportes|viajes] = finanzas
+c ¿Qué tipo de mensaje es? [confirmación de depósito|cobro de multa|invitación a boda|aviso escolar] = confirmación de depósito
+x Extrae el monto del depósito. = $1.200.000
+x Extrae el nombre del titular. = -
+
+@mix pa' el viernes necesito que me cubras el turno en la farmacia, my shift starts at 8 and I can't make it
+n The sender needs someone to cover a shift. = 1
+n The sender already has a replacement. = 0
+c ¿Qué tipo de petición es? [cubrir un turno|pagar una cuenta|cancelar un vuelo|reservar un hotel] = cubrir un turno
+c Which app should handle this? [messages|maps|photos|weather] = messages
+x Extract the day. = viernes
+x Extract the name of the replacement. = -
+
+@en I'm so sorry about the loss of your dog. He was such a good boy. Let me know if you need anything this week
+n The sender is offering condolences. = 1
+n The sender is celebrating a dog's birthday. = 0
+s How sad is the tone? [not sad|a bit sad|very sad] = very sad
+c What kind of message is this? [condolence|sales pitch|bank fee|travel plan] = condolence
+x Extract the animal. = dog
+x Extract the number of days. = -
+
+@es Llegó la notificación del juzgado: la audiencia se aplazó para el 12 de febrero. Revise el correo que le llegó a su abogado.
+n La audiencia fue aplazada. = 1
+n La audiencia se realizó en enero. = 0
+c ¿De qué tema es? [legal|salud|cocina|deportes] = legal
+c ¿Qué tipo de aviso es? [cambio de fecha|oferta de crédito|cita dental|recibo de agua] = cambio de fecha
+x Extrae la nueva fecha. = 12 de febrero
+x Extrae el nombre del abogado. = -
+
+@mix can you pick up el paquete at the post office? I'm at work and it closes at 6, gracias
+n The sender needs a package picked up. = 1
+n The sender is picking up the package personally. = 0
+c ¿Qué tipo de petición es? [pedido de favor|reclamo de cobro|aviso de pago|cita médica] = pedido de favor
+c Which app should handle this? [messages|banking|music|weather] = messages
+x Extract the place. = post office
+x Extract the closing time. = 6
+
+@en Your Hulu annual plan will switch to monthly next month. The price will go up by $3 unless you change it
+n The Hulu plan will change to monthly. = 1
+n The Hulu plan price is going down. = 0
+c What kind of message is this? [subscription notice|job offer|tax reminder|dog grooming] = subscription notice
+c Which app should handle this? [subscriptions|maps|photos|news] = subscriptions
+x Extract the price increase. = $3
+x Extract the name of the bank. = -
+
+@es Te escribo para decirte que ya quedó el arreglo de la lavadora, el técnico la dejó lista esta mañana. Pasa a recogerla.
+n La lavadora ya fue reparada. = 1
+n La lavadora sigue dañada. = 0
+c ¿De qué tema es? [hogar|salud|viajes|educación] = hogar
+c ¿Qué tipo de aviso es? [reparación lista|cobro atrasado|oferta de viaje|alerta de virus] = reparación lista
+x Extrae el electrodoméstico. = lavadora
+x Extrae el nombre del técnico. = -

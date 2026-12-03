@@ -1,0 +1,254 @@
+@mix oye, se me venció el SOAT del carro hace dos días, ¿alcanzo a sacarlo hoy en el Runt? I think that la tecnomecánica también toca renovar
+n The SOAT expired two days ago. = 1
+n The sender renewed the SOAT today. = 0
+x Extract the document. = SOAT
+x Extract the platform. = Runt
+c What is the sender asking? [whether they can renew today|how to cook rice|where to buy a phone|when to pay rent] = whether they can renew today
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Osea que la reunión de hoy se pasó para mañana a las 3? Me avisas porque tengo un almuerzo con el cliente de Pereira y no sé si llego.
+n La reunión se pasó para mañana. = 1
+n El remitente almorzará en Bogotá. = 0
+x Extrae la hora de la reunión. = 3
+x Extrae la ciudad del cliente. = Pereira
+c ¿Qué quiere el remitente? [confirmar un cambio de hora|pagar un tiquete|comprar un celular|reportar un robo] = confirmar un cambio de hora
+s ¿Qué tan preocupado está? [tranquilo|algo preocupado|muy preocupado] = algo preocupado
+
+@en Heads up: the Cali office will test the new badge system on Thursday. Everyone needs to register their photo before the 14th.
+n The badge system test is on Thursday. = 1
+n Registration is due on the 4th. = 0
+x Extract the office city. = Cali
+x Extract the deadline. = the 14th
+x Extract the vendor's name. = -
+c What kind of notice is this? [office update|bank alert|dating invite|recipe] = office update
+
+@mix Llegó la cuenta de cobro del diseñador, son $2.400.000 por el logo y el branding, due in 15 days, pero I need the approval first
+n The designer's invoice is for 2.400.000. = 1
+n The invoice is already paid. = 0
+x Extract the amount. = 2.400.000
+x Extract the deadline. = 15 days
+c What is the message about? [an invoice|a dentist bill|a rental listing|a travel promo] = an invoice
+
+@mix Tía, I got your message, pero no puedo ir al bautizo de Mateo el sábado porque I have a flight to Miami, mil disculpas, mando el regalo
+n The sender cannot go to the baptism. = 1
+n The sender will attend the baptism on Saturday. = 0
+x Extract the event. = bautizo
+x Extract the destination. = Miami
+c What is the message about? [missing an event|buying a car|a bank fee|a work exam] = missing an event
+s How apologetic is the sender? [not sorry|a bit sorry|very sorry] = very sorry
+
+@es Buenos días, le recuerdo que la matrícula de su hijo en el colegio tiene plazo hasta el 28 de enero. Se requiere el paz y salvo del año anterior.
+n The school enrollment has a deadline. = 1
+n La matrícula ya fue pagada en su totalidad. = 0
+x Extrae la fecha límite. = 28 de enero
+x Extrae el documento requerido. = paz y salvo
+c ¿Qué tipo de mensaje es? [recordatorio escolar|oferta de carro|alerta de spam|invitación de boda] = recordatorio escolar
+s ¿Qué tan formal es el tono? [informal|neutral|formal] = formal
+
+@mix Man, the Frontera ticket cost 280 mil y el vuelo se canceló, the airline says I can rebook for free, pero solo hasta el domingo
+n The flight was cancelled. = 1
+n The rebooking costs money. = 0
+x Extract the price of the ticket. = 280 mil
+x Extract the airline. = Frontera
+c What is the sender most worried about? [the rebooking deadline|the color of the plane|the food|the weather] = the rebooking deadline
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@mix Tranquilo, the team rescheduled the retro, pero me tocó hacer el acta sola, so next time avisen a tiempo. Ya la mandé al drive.
+n The team rescheduled the retro. = 1
+n The sender did not write the minutes. = 0
+x Extract the meeting type. = retro
+x Extract the file location. = drive
+c What is the sender's complaint? [doing the minutes alone|a bad coffee|a broken chair|a late bus] = doing the minutes alone
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Ojo con la pasantía de la empresa de logística: piden un año de experiencia y el pago es mínimo. Revisa bien antes de aceptar, eso suena raro.
+n The internship asks for a year of experience. = 1
+n La pasantía paga un sueldo alto. = 0
+x Extrae el tipo de oferta. = pasantía
+x Extrae el requisito de experiencia. = un año
+x Extrae el nombre de la empresa. = -
+c ¿Qué tipo de mensaje es? [advertencia sobre una oferta|invitación de boda|factura de luz|alerta de Nequi] = advertencia sobre una oferta
+s ¿Qué tan sospechosa es la oferta? [nada|algo|muy] = algo
+
+@mix Vecina, el perro de la señora del 402 anda suelto otra vez en el parqueadero, can you tell the owner? Ya llamé a control animal
+n The dog is loose in the parking lot. = 1
+n The sender called the owner. = 0
+x Extract the apartment number. = 402
+x Extract the agency called. = control animal
+c Who should be told? [the dog's owner|the bank|the mayor|a teacher] = the dog's owner
+s How urgent is the situation? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Your electricity bill for November is $142.300 and is due Dec 12. Pay online through the Celsia app to avoid a reconnection fee.
+n The bill is due in December. = 1
+n The bill was paid in November. = 0
+x Extract the amount. = $142.300
+x Extract the due date. = Dec 12
+x Extract the bank account number. = -
+c What is this message? [utility bill|birthday card|job offer|travel alert] = utility bill
+s How urgent is the bill? [low|medium|high] = medium
+
+@mix ya estoy en la cola de Migración, the line is huge, si no sale a las 4 me pierdo el vuelo a Madrid, pray for me jaja
+n The sender is at the immigration line. = 1
+n The sender already boarded the plane. = 0
+x Extract the destination. = Madrid
+x Extract the airline. = -
+c What is the sender's mood? [anxious|bored|happy|sleepy] = anxious
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@es Acabo de firmar el contrato del apartamento en Chía, $1.800.000 mensuales, y me dieron las llaves el 1 de febrero. ¡Qué alivio!
+n The sender signed a lease in Chía. = 1
+n El apartamento cuesta $1.800.000 al año. = 0
+x Extrae el precio mensual. = $1.800.000
+x Extrae el mes de entrega de las llaves. = febrero
+c ¿Qué tipo de mensaje es? [noticia personal|spam|factura|oferta de trabajo] = noticia personal
+s ¿Qué tan aliviado está el remitente? [nada|algo|mucho] = mucho
+
+@mix hola profe, me equivoqué en el correo del examen y the link is broken, ¿me puede reenviar el archivo? the upload closes a las 11 pm
+n The exam link is broken. = 1
+n The upload closes at 9 pm. = 0
+x Extract the closing time. = 11 pm
+x Extract the teacher's title. = profe
+c What does the sender ask? [resend the file|book a bus|pay the tuition|cancel the class] = resend the file
+s How stressed is the student? [calm|a bit stressed|very stressed] = a bit stressed
+
+@mix Es un recordatorio, the scheduled maintenance of the server will happen tonight from 10 pm to 2 am, no hagan deploys antes
+n The server maintenance is tonight. = 1
+n The maintenance starts at midnight. = 0
+x Extract the start time. = 10 pm
+x Extract the end time. = 2 am
+c What should readers avoid? [deploys before maintenance|eating lunch|meetings at noon|buying plane tickets] = deploys before maintenance
+s How important is the reminder? [low|medium|high] = medium
+
+@es Mi amor, ya quedó el carro en el taller de la 30, el técnico dice que el problema era la correa, nos cobra $350.000 y mañana lo recojo.
+n The car is at the workshop. = 1
+n El carro se vendió. = 0
+x Extrae el monto. = $350.000
+x Extrae el problema del carro. = correa
+c ¿Qué tipo de mensaje es? [reporte de taller|oferta de viaje|alerta bancaria|invitación] = reporte de taller
+s ¿Qué tan contento está? [molesto|neutral|contento] = neutral
+
+@mix Hey, I found a cute apartment en Usaquén, con 2 rooms y balcón, the rent is 2.100.000, can we visit it el sábado? I'll send the listing
+n The sender found an apartment in Usaquén. = 1
+n The apartment has three rooms. = 0
+x Extract the neighborhood. = Usaquén
+x Extract the rent. = 2.100.000
+x Extract the agent's phone number. = -
+c What is the sender proposing? [visiting the apartment|buying a car|cooking dinner|booking a flight] = visiting the apartment
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@mix Hermano, ¿sí es cierto que van a cerrar la sede de Chapinero? Mi mamá says she heard it en el banco, but no está confirmado todavía, so I'm not sure
+n The sender heard the Chapinero branch might close. = 1
+n The Chapinero branch already closed. = 0
+x Extract the branch. = Chapinero
+x Extract who heard it. = mamá
+c What does the sender want? [confirm a rumor|pay a bill|buy a flight|ask for a recipe] = confirm a rumor
+s How sure is the sender? [very unsure|a bit unsure|sure] = a bit unsure
+
+@mix Pues yo la verdad no sé si el Teatro Colón tiene funciones en enero, pero mi hermana sí quiere ir, so can you check the schedule?
+n The sender's sister wants to go to the theater. = 1
+n The sender is buying tickets now. = 0
+x Extract the venue. = Teatro Colón
+x Extract the month. = enero
+c What does the sender ask? [check the theater schedule|book a flight|cancel a gym|pay a fine] = check the theater schedule
+s How certain is the sender about the date? [not certain|a bit certain|certain] = not certain
+
+@es Oye, el cumple de Valentina es el 3 de marzo, ¿le compramos entre todos el regalo? Yo pongo 50 mil y tú lo que quieras, la idea es un bolso.
+n The sender proposes buying a gift for Valentina. = 1
+n El cumpleaños de Valentina es en abril. = 0
+x Extrae el día del cumpleaños. = 3 de marzo
+x Extrae el regalo propuesto. = bolso
+x Extrae la cantidad que pone el remitente. = 50 mil
+c ¿Qué tipo de mensaje es? [propuesta de regalo|alerta bancaria|oferta de empleo|spam] = propuesta de regalo
+s ¿Qué tan entusiasmado está? [poco|algo|muy] = algo
+
+@mix Morning, el gym de la 93 cambió los horarios, now opens at 6 am, pero cierra a las 9 pm, can you update the group calendar? gracias
+n The gym changed its hours. = 1
+n The gym closes at 10 pm now. = 0
+x Extract the location. = 93
+x Extract the opening time. = 6 am
+c Which app should handle this? [calendar|maps|music|banking] = calendar
+s How important is the update? [low|medium|high] = low
+
+@en Hey! Your Netflix plan is changing to the standard tier on Jan 5. The price goes up by $2 a month. No action needed if you're fine with it.
+n The plan price is going up. = 1
+n The plan is being cancelled. = 0
+x Extract the new tier. = standard
+x Extract the date. = Jan 5
+c What kind of message is this? [subscription notice|bank alert|job offer|travel deal] = subscription notice
+s How urgent is this notice? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Llegué al hotel en Girardot, pero the room is not ready hasta las 3, ¿me puedes avisar si el spa abre antes? I'm kinda hangry
+n The sender arrived at a hotel in Girardot. = 1
+n The room is ready now. = 0
+x Extract the town. = Girardot
+x Extract the time the room is ready. = 3
+c What is the sender asking? [if the spa opens early|how to cook rice|who to call|where to buy shoes] = if the spa opens early
+s How hungry is the sender? [not hungry|a bit hungry|very hungry] = very hungry
+
+@es Doctora, quería confirmar la cita de mañana a las 9 con el laboratorio. Ayunar desde anoche, ¿cierto? Y traer la orden que me dieron.
+n The sender wants to confirm a lab appointment. = 1
+n La cita es pasado mañana. = 0
+x Extrae la hora de la cita. = 9
+x Extrae el documento a traer. = orden
+c ¿Qué pregunta el remitente? [si debe ayunar|dónde queda el banco|cuánto cuesta el vuelo|qué cocinar] = si debe ayunar
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix ey, the Bogotá hub is closed Monday por el festivo, so the packages will go out el martes, the tracking will update tomorrow
+n The hub is closed on Monday. = 1
+n The packages will go out Monday. = 0
+x Extract the city. = Bogotá
+x Extract the day packages go out. = martes
+x Extract the tracking provider. = -
+c What is the message type? [logistics update|job offer|a family photo|a bank loan] = logistics update
+s How important is the notice? [low|medium|high] = low
+
+@mix Me dieron el aumento! Desde enero el sueldo sube a 3.200.000, and my boss said la evaluación fue muy buena. Brindemos el viernes.
+n The sender got a raise. = 1
+n The sender's salary went down in January. = 0
+x Extrae el nuevo sueldo. = 3.200.000
+x Extrae el día para celebrar. = viernes
+x Extrae el nombre del jefe. = -
+c ¿Qué tipo de mensaje es? [buena noticia laboral|alerta de deuda|oferta de viaje|spam] = buena noticia laboral
+s ¿Qué tan emocionado está? [poco|algo|muy] = muy
+
+@mix Adjunto the plan de la campaña, look at slide 4 y dime si el presupuesto está bien, me preocupa que sea muy alto pa' lo que ofrecemos
+n The sender attached a campaign plan. = 1
+n The sender says the budget is too low. = 0
+x Extract the slide number. = 4
+x Extract the document. = plan de la campaña
+c What does the sender want? [feedback on a budget|a new bike|a dinner menu|a bank code] = feedback on a budget
+s How sure is the sender that the budget is right? [not sure|somewhat sure|very sure] = not sure
+
+@mix Sofía, the kids' vaccine appointment is Wednesday at 8, pero la clinic says we need the carnet, ¿lo tienes? I'm at the office until 6
+n The kids' vaccine appointment is on Wednesday. = 1
+n The clinic does not need the vaccine card. = 0
+x Extract the child's name. = -
+x Extract the document to bring. = carnet
+c What is the sender asking? [whether the card is available|how to fix a sink|which bank to use|where to park] = whether the card is available
+s How rushed is the message? [calm|a bit rushed|very rushed] = a bit rushed
+
+@es Hola, mi mamá quiere saber si el sábado sí vamos a la finca en Girardota o si cambiamos al domingo. Ella ya compró la carne, ojo.
+n The sender's mom wants to know about the farm trip. = 1
+n La mamá compró los pollos. = 0
+x Extrae la finca. = Girardota
+x Extrae el día alterno. = domingo
+x Extrae el tipo de carne. = -
+c ¿Qué quiere saber el remitente? [si el plan cambia de día|cuánto cuesta el carro|quién paga el arriendo|dónde queda el banco] = si el plan cambia de día
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Okay so the rent check bounced again, the bank says insufficient funds, pero yo deposité el lunes, so I'm calling the landlord tomorrow
+n The rent check bounced. = 1
+n The sender deposited money on Friday. = 0
+x Extract the bank's reason. = insufficient funds
+x Extract the landlord's phone. = -
+c What is the sender about to do? [call the landlord|buy a plane ticket|cook dinner|join a choir] = call the landlord
+s How upset is the sender? [calm|a bit upset|very upset] = very upset
+
+@es Nos vemos el viernes en la Feria de las Flores en Medellín, yo pongo el transporte y tú los tiquetes para el desfile, confirma el lugar del encuentro.
+n El remitente quedó de verse el viernes en la feria. = 1
+n La feria es en Cali. = 0
+x Extrae el evento. = Feria de las Flores
+x Extrae quién pone los tiquetes. = tú
+x Extrae el costo del tiquete. = -
+c ¿Qué pide el remitente? [confirmar un plan|pagar una deuda|vender un auto|cancelar la clase] = confirmar un plan
+s ¿Qué tan emocionado está? [poco|algo|muy] = muy

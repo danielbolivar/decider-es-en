@@ -1,0 +1,293 @@
+@es Vendo freidora de aire casi nueva, 80 mil, la compré en diciembre. Recojo en Usaquén. Escribe al 300 444 1212.
+n La freidora se vende. = 1
+n La freidora se compró hace dos años. = 0
+n El precio es 800 mil. = 0
+x Extrae el precio. = 80 mil
+x Extrae el número de teléfono. = 300 444 1212
+x Extrae el número de serie. = -
+c ¿Qué tipo de mensaje es? [anuncio de venta|recibo|invitación|alerta] = anuncio de venta
+s ¿Qué tan formal es? [informal|neutral|formal] = neutral
+
+@en Hi! Your package from the pharmacy is ready for pickup at counter 3. Bring your ID and the order number, 88210. Open until 9pm.
+n The package is ready for pickup. = 1
+n The store closes at 8pm. = 0
+n Pickup requires a credit card. = 0
+x Extract the counter number. = 3
+x Extract the order number. = 88210
+x Extract the pharmacy name. = -
+c What category fits best? [health|finance|travel|music] = health
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ey, the gym membership vence el 15, pero I'm not sure si lo renuevo. Can you check the price?
+n The membership expires on the 15th. = 1
+n The sender is sure about renewing. = 0
+n The sender already renewed. = 0
+x Extract the expiry day. = 15
+x Extract the item to check. = price
+x Extract the gym's name. = -
+c What is the sender asking? [to check the price|to cancel the gym|to send a photo] = to check the price
+
+@en Mom says dinner is at 7 on Sunday at Aunt Lupe's. Bring the flan, no the rice. Let me know if you can make it?
+n Dinner is on Sunday. = 1
+n The sender asks the recipient to bring rice. = 0
+n Dinner is at 6pm. = 0
+x Extract the time. = 7
+x Extract the dish to bring. = flan
+x Extract the host's name. = Lupe
+c What does the sender want? [a reply about attendance|a loan|a taxi|a password] = a reply about attendance
+
+@es Holaa, soy de la asociación del barrio. Vamos a hacer la jornada de reciclaje el sábado 9 de agosto de 8 a 12 en el parque. Trae tus botellas plásticas!
+n La jornada es un sábado. = 1
+n La jornada es el domingo. = 0
+n El evento es en el parque. = 1
+x Extrae la fecha. = 9 de agosto
+x Extrae el horario. = 8 a 12
+x Extrae la dirección del evento. = -
+c ¿Qué tipo de mensaje es? [invitación|recibo|spam|alerta bancaria] = invitación
+
+@en Final notice: your car warranty expires 6/30. Call 1-800-555-0137 to renew now or lose coverage.
+n The message is about a car warranty. = 1
+n The warranty expires on 6/30. = 1
+n The warranty expires in July. = 0
+x Extract the phone number. = 1-800-555-0137
+x Extract the expiry date. = 6/30
+x Extract the company name. = -
+c Which category fits best? [reminder|receipt|advertisement|news] = advertisement
+s How urgent does it sound? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Ya salí del trabajo, the bus is late again. Voy en 20 min, so start la sopa without me por favor.
+n The sender left work. = 1
+n The sender will arrive in 10 minutes. = 0
+n The sender wants the others to wait. = 0
+x Extract the time to arrive. = 20 min
+x Extract the food item. = sopa
+x Extract the transport. = bus
+c What does the sender ask? [to start the soup without them|to wait for them|to buy groceries] = to start the soup without them
+
+@es Oye bro, ¿tienes el cargador tipo C? Se me quedó en tu casa el sábado. Me lo puedes dejar en la portería mañana.
+n El remitente olvidó un cargador en la casa del otro. = 1
+n El cargador es de tipo USB-A. = 0
+n El cargador se quedó en la oficina. = 0
+x Extrae el tipo de cargador. = tipo C
+x Extrae el día en que se olvidó. = sábado
+x Extrae el lugar para dejarlo. = portería
+c ¿Qué pide el remitente? [que le dejen el cargador|dinero|una cita|un libro] = que le dejen el cargador
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Good morning team, the standup is canceled today because half of us are on the road. Post your updates in Slack by noon.
+n The standup is canceled today. = 1
+n Updates must be posted by 5pm. = 0
+n Half the team is traveling. = 1
+x Extract the platform for updates. = Slack
+x Extract the deadline time. = noon
+x Extract the name of the meeting. = standup
+c Which category fits best? [work|family|travel|shopping] = work
+
+@mix Mi hermano dice que the wedding is moved to the 12 de octubre, pero el lugar sigue igual. Confirm con él, porfa.
+n The wedding date changed. = 1
+n The place changed. = 0
+n The wedding is on the 21 de octubre. = 0
+x Extract the new date. = 12 de octubre
+x Extract who should confirm. = él
+x Extract the venue. = -
+c What does the sender ask? [to confirm the details|to send money|to cancel the trip] = to confirm the details
+
+@en Tell Jake his bike is in the garage, not the shed. And don't let the dog out when you leave, he's been sick.
+n The bike is in the garage. = 1
+n The dog has been sick. = 1
+n The bike is in the shed. = 0
+x Extract the name of the person to tell. = Jake
+x Extract the location of the bike. = garage
+x Extract the dog's breed. = -
+c What is the sender asking? [to keep the dog inside|to sell the bike|to call a doctor] = to keep the dog inside
+
+@es ¡Feliz cumple! Te mandé un regalo a la casa, lo recibe el portero. Disfruta el día con tu familia, nos vemos el viernes.
+n El mensaje es para celebrar un cumpleaños. = 1
+n El regalo llegará a la oficina. = 0
+n Se verán el domingo. = 0
+x Extrae el día del encuentro. = viernes
+x Extrae quién recibe el regalo. = portero
+x Extrae el número de la tarjeta. = -
+c ¿Qué tipo de mensaje es? [saludo|factura|alerta|oferta] = saludo
+s ¿Qué tan cariñoso es el mensaje? [neutral|cariñoso|muy cariñoso] = muy cariñoso
+
+@mix Lunch en Tacos Don Beto? Mañana a la 1, I'll book a table. Are you coming or no?
+n The sender wants to meet for lunch. = 1
+n The lunch is at 3pm. = 0
+n The sender already booked a table. = 0
+x Extract the restaurant name. = Tacos Don Beto
+x Extract the day. = Mañana
+x Extract the phone number. = -
+c What does the sender want? [to plan a lunch|to sell tacos|to cancel a trip] = to plan a lunch
+
+@en Your Amazon order #AB-5521 has shipped and arrives Thursday. Track it in the app. Reply STOP to unsubscribe from texts.
+n The order has shipped. = 1
+n The order arrives on Monday. = 0
+n The sender wants the user to pay today. = 0
+x Extract the order number. = AB-5521
+x Extract the day of arrival. = Thursday
+x Extract the sender's phone number. = -
+c What category fits best? [shipping|health|education|music] = shipping
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Hola Carlos, te llamé dos veces. Necesito que me confirmes la cita del martes con el contador, es importante para los impuestos. Respóndeme hoy.
+n El remitente llamó dos veces. = 1
+n La cita es con el abogado. = 0
+n La cita es el miércoles. = 0
+x Extrae el nombre de la persona. = Carlos
+x Extrae el día de la cita. = martes
+x Extrae el motivo de la cita. = impuestos
+c ¿Qué pide el remitente? [confirmar una cita|pagar una multa|cancelar el viaje] = confirmar una cita
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@mix Please don't forget the permiso firmado for la excursión del jueves. Dile a tu mamá que pague the fee antes del lunes.
+n The trip is on Thursday. = 1
+n The fee must be paid after Monday. = 0
+n The form must be signed. = 1
+x Extract the payment deadline. = lunes
+x Extract the event name. = excursión
+x Extract the amount of the fee. = -
+c Which category fits best? [school|finance|travel|health] = school
+
+@en Quick reminder: the dentist appointment is tomorrow at 8:30, and they said to arrive 15 minutes early for paperwork.
+n The appointment is tomorrow. = 1
+n The appointment is at 9:30. = 0
+n The sender must bring paperwork. = 0
+x Extract the appointment time. = 8:30
+x Extract the minutes to arrive early. = 15
+x Extract the clinic's name. = -
+c What type of message is this? [reminder|advertisement|receipt|invitation] = reminder
+s How important is it? [low|medium|high] = high
+
+@mix Hace calor en Cartagena, the AC is broken en el apartamento. Llamé al dueño, pero no contesta. Can you check?
+n The AC in the apartment is broken. = 1
+n The owner answered the call. = 0
+n The apartment is in Bogotá. = 0
+x Extract the city. = Cartagena
+x Extract the appliance that is broken. = AC
+x Extract the owner's name. = -
+c What is the sender asking? [to check the AC|to pay rent|to book a flight] = to check the AC
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Pls confirm: the yoga class moved to 7am Saturday. It's at the park by the lake, bring a mat.
+n The yoga class moved. = 1
+n The class is in a studio. = 0
+n The class is at 9am. = 0
+x Extract the time. = 7am
+x Extract what to bring. = mat
+x Extract the instructor name. = -
+c Which app should handle this? [calendar|maps|camera|shopping] = calendar
+s How formal is the tone? [informal|neutral|formal] = informal
+
+@mix Acabo de ver el noticiero, the dólar is up to 4.200 pesos hoy. Qué locura, ¿tú vas a cambiar?
+n The dollar rose today. = 1
+n The sender is changing money now. = 0
+n The price is 4.000 pesos. = 0
+x Extract the price. = 4.200 pesos
+x Extract the news source. = noticiero
+x Extract the sender's bank. = -
+c What is the sender asking? [if the recipient will exchange money|to book a hotel|to buy a car] = if the recipient will exchange money
+
+@en Hi! Just checking if you got the invoice for the design work. Let me know if anything is missing and I'll send a corrected one by Friday.
+n The sender is checking if an invoice was received. = 1
+n The corrected invoice will be sent Monday. = 0
+n The sender is asking for a refund. = 0
+x Extract the type of work. = design work
+x Extract the deadline for the corrected invoice. = Friday
+x Extract the client's company name. = -
+c What does the sender want? [confirmation of an invoice|a loan|a flight refund] = confirmation of an invoice
+s How formal is the message? [informal|neutral|formal] = neutral
+
+@es Llegamos bien a Mérida, el hotel está bonito, pero la piscina está cerrada por mantenimiento. Mañana vamos al cenote, ¿quieres venir?
+n El grupo llegó a Mérida. = 1
+n La piscina del hotel está abierta. = 0
+n El viaje es a Cancún. = 0
+x Extrae el destino. = Mérida
+x Extrae el lugar que visitarán mañana. = cenote
+x Extrae el nombre del hotel. = -
+c ¿Qué pregunta el remitente? [si quieres venir|cuánto cuesta el hotel|dónde está el aeropuerto] = si quieres venir
+
+@mix Bro, the bank card got blocked otra vez, can you call me? Necesito el código para desbloquearla hoy.
+n The card was blocked. = 1
+n The sender needs the code tomorrow. = 0
+n The sender wants a phone call. = 1
+x Extract the object that got blocked. = card
+x Extract when the code is needed. = hoy
+x Extract the bank's name. = -
+c What is the sender asking for? [a phone call|a photo|a payment] = a phone call
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Your Spotify Family plan renews on the 3rd for $16.99. If you no longer want it, cancel before then in account settings.
+n The plan renews on the 3rd. = 1
+n The plan costs $19.99. = 0
+n The plan renews on the 13th. = 0
+x Extract the price. = $16.99
+x Extract the renewal day. = 3rd
+x Extract the payment method. = -
+c What category fits best? [billing|music|travel|health] = billing
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix La cita con el psicólogo es el jueves a las 4, but I can't go, estoy en Medellín. Can you reschedule it, por favor?
+n The appointment is on Thursday. = 1
+n The sender is in Medellín. = 1
+n The appointment is at 6. = 0
+x Extract the time. = 4
+x Extract the city. = Medellín
+x Extract the doctor's license number. = -
+c What does the sender want? [to reschedule|to pay a fee|to order food] = to reschedule
+
+@es Hola, este es tu recordatorio de vacunación para el perro, Max. Puedes llevarlo a la clínica veterinaria Patitas el martes 2 a las 10.
+n El recordatorio es para un perro. = 1
+n La vacuna es para un gato. = 0
+n La cita es el martes 12. = 0
+x Extrae el nombre del perro. = Max
+x Extrae el nombre de la clínica. = Patitas
+x Extrae el número de tarjeta. = -
+c ¿Qué tipo de mensaje es? [recordatorio|factura|spam|noticia] = recordatorio
+s ¿Qué tan importante es? [baja|media|alta] = media
+
+@mix Okay so the flight to Quito is delayed 2 horas, pero no te preocupes. Puedo recogerte a las 9 si quieres, I'll be at the airport.
+n The flight is delayed. = 1
+n The sender will pick up the recipient at 7. = 0
+n The flight to Quito was canceled. = 0
+x Extract the delay time. = 2 horas
+x Extract the pickup time. = 9
+x Extract the flight number. = -
+c What does the sender offer? [a ride from the airport|a hotel room|a loan] = a ride from the airport
+
+@mix Nos vemos at the café at 5? I'm bringing the books de la biblioteca, the ones you asked for. Traigo café también.
+n The sender is bringing books. = 1
+n The meeting is at 6. = 0
+n The sender is bringing the coffee. = 1
+x Extract the meeting place. = café
+x Extract the time. = 5
+x Extract the book source. = biblioteca
+c What category fits best? [invitation|receipt|spam|alert] = invitation
+
+@en Congrats on the baby!! We'll drop off a casserole Tuesday. Let me know if you want it warm or cold, and whether to leave it at the door.
+n The sender congratulates someone on a baby. = 1
+n The casserole arrives Friday. = 0
+n The sender asks whether to leave it at the door. = 1
+x Extract the food. = casserole
+x Extract the day of delivery. = Tuesday
+x Extract the name of the baby. = -
+c What is the sender asking? [how the food should be served|a loan|a taxi] = how the food should be served
+
+@en Hey, have you tried the new ramen place downtown? Heard it's closed Mondays so go on Tuesday. Want to come Friday?
+n The ramen place is downtown. = 1
+n The place is closed on Tuesdays. = 0
+n The sender wants to go on Friday. = 1
+x Extract the food type. = ramen
+x Extract the day it's closed. = Mondays
+x Extract the restaurant's phone number. = -
+c What does the sender ask? [to go out together|to lend money|to cancel a meeting] = to go out together
+
+@mix Ayer el bus no llegó, y I waited 40 min en la parada. Can you please file a complaint for me? Gracias.
+n The bus did not arrive. = 1
+n The sender waited 30 minutes. = 0
+n The sender asks for a refund. = 0
+x Extract the waiting time. = 40 min
+x Extract the place where the sender waited. = parada
+x Extract the bus company name. = -
+c What is the sender asking? [to file a complaint|to book a bus|to cancel a trip] = to file a complaint
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset

@@ -1,0 +1,247 @@
+@en The hotel charged my card for the minibar but I never opened it. Can you dispute the $38 on the statement?
+n The sender disputes a charge. = 1
+n The sender used the minibar. = 0
+c What kind of request is this? [billing dispute|room service|flight change|password reset] = billing dispute
+c Which app should handle this? [banking|maps|fitness|music] = banking
+x Extract the amount. = $38
+x Extract the hotel item. = minibar
+
+@es Mijo, ya le pagué la matrícula del semestre a la universidad. Te mando el recibo para que lo guardes en la carpeta.
+n El remitente pagó la matrícula. = 1
+n El remitente debe pagar la matrícula. = 0
+c ¿De qué tema es? [educación|salud|finanzas|música] = educación
+c ¿Qué tipo de mensaje es? [aviso de pago|oferta de crédito|invitación a fiesta|alerta del clima] = aviso de pago
+x Extrae el tipo de documento. = recibo
+x Extrae el nombre de la universidad. = -
+
+@mix wait, el taller says the brake pads need to change, ¿cuánto cuesta más o menos?
+n The sender is asking about brake pad costs. = 1
+n The sender is buying a new car. = 0
+c ¿De qué tema es? [transporte|salud|cocina|deportes] = transporte
+c Which app should handle this? [maps|banking|photos|news] = maps
+x Extract the repair item. = brake pads
+x Extract the place. = taller
+
+@en Hi, my name is Lila and I'm one of the new hires in accounting. Could we find 20 minutes this week to meet?
+n The sender wants to schedule a meeting. = 1
+n The sender is leaving the company. = 0
+c What is the message about? [meeting request|tax refund|car service|wedding plans] = meeting request
+c Which team does the sender belong to? [accounting|marketing|engineering|support] = accounting
+x Extract the name. = Lila
+x Extract the length of the meeting. = 20 minutes
+
+@es Qué pena, pero el pedido de las flores llegó con las rosas marchitas. Necesito que me manden un reemplazo para el sábado.
+n El cliente quiere un reemplazo. = 1
+n El cliente quiere un reembolso total. = 0
+c ¿Qué tipo de mensaje es? [reclamo de pedido|aviso de cita|alerta bancaria|oferta de viaje] = reclamo de pedido
+c ¿Qué área debe responder? [atención al cliente|recursos humanos|finanzas|legal] = atención al cliente
+x Extrae el producto. = flores
+x Extrae el día para el reemplazo. = sábado
+
+@mix the kids están peleando again, ¿me puedes llamar en 10 min? I need a break
+n The sender needs a break. = 1
+n The sender is calling someone in 10 minutes. = 0
+c ¿Qué tipo de mensaje es? [pedido de llamada|factura|aviso de vuelo|receta de cocina] = pedido de llamada
+c Which app should handle this? [phone|music|maps|bank] = phone
+x Extract the time. = 10 min
+x Extract the action. = llamar
+
+@mix New version 2.4 is live. Changes include faster search and a fix for the login loop on Android, pero ¿ya lo viste?
+n The release includes a search improvement. = 1
+n The release removed the search feature. = 0
+c What kind of message is this? [release notes|bank alert|party invite|job application] = release notes
+c Which team should handle this? [engineering|finance|catering|facilities] = engineering
+x Extract the version number. = 2.4
+x Extract the platform that was fixed. = Android
+
+@es Ya quedó la reserva en el restaurante de la 85 para el 14 de febrero a las 8, son seis personas.
+n El mensaje confirma una reserva. = 1
+n La reserva es para cuatro personas. = 0
+c ¿De qué tema es? [viajes|salud|eventos|finanzas] = eventos
+c ¿Qué app debe manejarlo? [calendario|banca|música|clima] = calendario
+x Extrae el número de personas. = seis
+x Extrae el nombre del restaurante. = -
+
+@mix pa' the weekend necesito un plan para ir con los niños, ideas? I'm out of ideas
+n The sender needs weekend plans with kids. = 1
+n The sender has already booked a trip. = 0
+c ¿Qué tipo de consulta es? [ideas de plan|reclamo|pago de cuota|cita médica] = ideas de plan
+c Which category fits best? [family activities|finance|health|school grades] = family activities
+x Extract the group. = niños
+x Extract the time frame. = weekend
+
+@en Your Costco membership expires on the 9th. Renew by then to keep your rewards and member prices
+n The membership is expiring. = 1
+n The membership is lifetime. = 0
+c What kind of message is this? [membership renewal|job offer|government notice|car sale] = membership renewal
+c Which app should handle this? [banking|shopping|photos|weather] = shopping
+x Extract the store name. = Costco
+x Extract the renewal discount. = -
+
+@es Hola, buenas noches. Quisiera saber si el saldo de mi tarjeta de crédito ya fue actualizado después del abono.
+n El remitente pregunta por el saldo de una tarjeta. = 1
+n El remitente reporta una tarjeta robada. = 0
+c ¿Qué tipo de consulta es? [saldo de cuenta|pedido de comida|cita dental|oferta de empleo] = saldo de cuenta
+c ¿De qué tema es? [finanzas|salud|música|deportes] = finanzas
+x Extrae el tipo de tarjeta. = crédito
+x Extrae el número de la tarjeta. = -
+
+@mix the new coworker is so nice, she brought arepas pa' todo el equipo this morning jaja
+n The sender praised a coworker. = 1
+n The sender is complaining about a coworker. = 0
+c ¿De qué tema es? [trabajo|salud|viajes|deportes] = trabajo
+c What is the tone? [positive|negative|angry|urgent] = positive
+x Extract the food. = arepas
+x Extract the time she brought it. = this morning
+
+@en Please remember to submit your timesheets by 5pm Friday or your pay could be delayed next cycle
+n The sender asks to submit timesheets. = 1
+n The pay will be delayed no matter what. = 0
+c What kind of notice is this? [payroll reminder|vacation sale|product recall|weather warning] = payroll reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the deadline. = by 5pm Friday
+x Extract the form name. = -
+
+@mix Vecino, le aviso que el portón del parqueadero va a estar cerrado mañana por el mantenimiento, use la entrada de la calle 10. I think it's fine, let me know
+n El mensaje avisa de un cierre. = 1
+n El portón estará abierto mañana. = 0
+c ¿De qué tema es? [convivencia|finanzas|salud|educación] = convivencia
+c ¿Qué tipo de aviso es? [cierre temporal|oferta de tarjeta|invitación a boda|alerta de estafa] = cierre temporal
+x Extrae la entrada alternativa. = entrada de la calle 10
+x Extrae la fecha del cierre. = mañana
+
+@mix ¿me compras un café? I'm at the office y se me olvidó la billetera en casa, te lo devuelvo mañana
+n The sender forgot their wallet. = 1
+n The sender is paying for their own coffee. = 0
+c ¿Qué tipo de petición es? [pedido de favor|reclamo de cobro|aviso de cita|invitación de viaje] = pedido de favor
+c Which app should handle this? [messages|banking|maps|weather] = messages
+x Extract the item. = café
+x Extract the bank name. = -
+
+@en Final call for the company holiday party! RSVP today so we can order enough food for everyone
+n The party needs RSVPs today. = 1
+n The holiday party was cancelled. = 0
+c What kind of message is this? [event reminder|bank alert|job offer|dentist note] = event reminder
+c Which team should handle this? [events|legal|IT|accounting] = events
+x Extract the deadline. = today
+x Extract the venue name. = -
+
+@es Nos vemos en la clase de salsa el miércoles a las 7. Lleva zapatos cómodos, que hay que girar mucho.
+n El remitente recuerda una clase. = 1
+n La clase de salsa es el jueves. = 0
+c ¿De qué tema es? [deportes|finanzas|salud|educación] = deportes
+c ¿Qué app debe guardar la cita? [calendario|bancos|mapas|fotos] = calendario
+x Extrae la hora de la clase. = 7
+x Extrae el tipo de calzado. = zapatos cómodos
+
+@mix Acabé de ver el partido, the Millonarios ganó 2-1, que locura!! mañana te cuento
+n The sender watched a football match. = 1
+n The sender says the team lost. = 0
+c ¿De qué tema es? [deportes|finanzas|viajes|música] = deportes
+c What is the tone? [excited|sad|angry|bored] = excited
+x Extract the team. = Millonarios
+x Extract the score. = 2-1
+
+@en My lease renewal form is due Monday but the landlord wants a copy of my pay stubs first
+n The sender needs to send pay stubs. = 1
+n The lease renewal form was already submitted. = 0
+c Which category fits best? [housing|sports|cooking|weather] = housing
+c Which app should handle this? [documents|music|maps|games] = documents
+x Extract the day it is due. = Monday
+x Extract the name of the bank. = -
+
+@es Doctor, ¿puedo tomar el ibuprofeno con el antibiótico? Me duele mucho la cabeza desde ayer.
+n La persona pregunta sobre medicinas. = 1
+n La persona quiere cancelar el antibiótico. = 0
+c ¿De qué tema es? [salud|finanzas|educación|viajes] = salud
+c ¿Qué tipo de consulta es? [interacción de medicinas|cobro de cita|reserva de hotel|pago de servicio] = interacción de medicinas
+x Extrae el medicamento. = ibuprofeno
+x Extrae cuándo empezó el dolor. = ayer
+
+@mix Yo sé, bro, I should go to the gym más seguido, pero mi trabajo está muy pesado
+n The sender feels they should exercise more. = 1
+n The sender is going to the gym every day. = 0
+c ¿Qué tipo de mensaje es? [reflexión personal|factura|alerta de seguridad|oferta de empleo] = reflexión personal
+c Which category fits best? [health|finance|travel|shopping] = health
+x Extract the place. = gym
+x Extract the job issue. = mi trabajo está muy pesado
+
+@en The water board says the outage in your area is fixed. Let us know if you still have low pressure
+n The water outage was fixed. = 1
+n The outage is still ongoing for everyone. = 0
+c What kind of message is this? [service update|travel alert|tax notice|dating reminder] = service update
+c Which app should handle this? [messages|maps|photos|music] = messages
+x Extract the service affected. = water
+x Extract the phone number to call. = -
+
+@es Te escribo para pedirte perdón por lo que dije ayer en la reunión. No fue mi intención ofenderte.
+n El remitente pide disculpas. = 1
+n El remitente felicita a alguien. = 0
+c ¿Qué tipo de mensaje es? [disculpa|reclamo|aviso de pago|oferta comercial] = disculpa
+c ¿Qué tono tiene el mensaje? [arrepentido|furioso|alegre|indiferente] = arrepentido
+x Extrae cuándo fue la reunión. = ayer
+x Extrae el nombre de la persona ofendida. = -
+
+@mix hey, la bici está lista, pero the mechanic wants 40 mil for the chain, ¿lo arreglo?
+n The mechanic asks for 40 mil. = 1
+n The bike is not ready yet. = 0
+c ¿Qué tipo de mensaje es? [aviso de reparación|oferta de viaje|alerta bancaria|receta de cocina] = aviso de reparación
+c Which app should handle this? [messages|maps|bank|news] = messages
+x Extract the amount. = 40 mil
+x Extract the part to fix. = chain
+
+@en I'm so proud of my daughter, she just won first place at the science fair with her volcano project!
+n The sender is proud of their child. = 1
+n The sender's child lost at the science fair. = 0
+s How positive is the tone? [negative|neutral|positive] = positive
+c What is the message about? [family pride|tax filing|car repair|job layoff] = family pride
+x Extract the place. = science fair
+x Extract the project. = volcano project
+
+@mix mami llegó la carta del banco, the envelope says urgent, ¿la abro o te espero?
+n The sender received a letter from the bank. = 1
+n The letter is from the school. = 0
+c ¿Qué tipo de mensaje es? [aviso bancario|factura de agua|invitación a cumpleaños|oferta de viaje] = aviso bancario
+c Which app should handle this? [messages|music|weather|games] = messages
+x Extract the sender. = banco
+x Extract the phone number. = -
+
+@es La señora de la tienda llamó para avisar que los zapatos que pidió ya llegaron, puede pasar cuando quiera.
+n El mensaje avisa que llegó un pedido. = 1
+n El pedido llegó dañado. = 0
+c ¿De qué tema es? [compras|salud|educación|viajes] = compras
+c ¿Qué tipo de mensaje es? [aviso de llegada|alerta de virus|factura vencida|propuesta de trabajo] = aviso de llegada
+x Extrae el objeto pedido. = zapatos
+x Extrae la hora de recogida. = -
+
+@en Reminder: dog vaccines are due next Tuesday at the clinic. Bring the vaccine card and a leash
+n The dog needs vaccines. = 1
+n The dog's vaccines were done last year. = 0
+c What kind of message is this? [pet care reminder|bank alert|car sale|job offer] = pet care reminder
+c Which app should handle this? [reminders|music|photos|banking] = reminders
+x Extract the day. = next Tuesday
+x Extract the cost of the vaccine. = -
+
+@mix Quiero que me recuerdes el turno del dentista el martes a las 9, pero I already have a plan that day
+n The sender wants a reminder about the dentist. = 1
+n The sender has no plans on Tuesday. = 0
+c ¿Qué tipo de mensaje es? [recordatorio de cita|pedido de comida|alerta de tránsito|oferta de empleo] = recordatorio de cita
+c Which app should handle this? [reminders|weather|banking|camera] = reminders
+x Extract the time. = a las 9
+x Extract the dentist's name. = -
+
+@es Ya llegué al aeropuerto de Bogotá. Gracias por recogerme en la mañana, te debo un café.
+n El remitente llegó al aeropuerto. = 1
+n El remitente todavía está en Medellín. = 0
+c ¿De qué tema es? [viajes|salud|finanzas|música] = viajes
+c ¿Qué tono tiene el mensaje? [agradecido|enojado|urgente|triste] = agradecido
+x Extrae la ciudad del aeropuerto. = Bogotá
+x Extrae el nombre de la aerolínea. = -
+
+@mix bro the Rappi order llegó frío, can you tell them que lo quiero cambiar?
+n The sender wants to complain about the order. = 1
+n The sender loved the order. = 0
+c ¿Qué tipo de mensaje es? [reclamo de pedido|oferta de empleo|alerta de seguridad|recibo de nómina] = reclamo de pedido
+c Which app should handle this? [messages|banking|maps|music] = messages
+x Extract the service. = Rappi
+x Extract the food temperature. = frío

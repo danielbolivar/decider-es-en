@@ -1,0 +1,248 @@
+@mix hola team, the invoice de Acme llegó con el total mal, can you check before el viernes?
+c Which department should handle this? [finanzas|ventas|soporte|recursos humanos] = finanzas
+c ¿Qué tipo de mensaje es? [consulta de facturación|queja de envío|oferta de empleo|saludo] = consulta de facturación
+n The sender needs a reply before Friday. = 1
+n El mensaje es sobre una reunión de equipo. = 0
+x Extract the company. = Acme
+x Extrae la fecha límite. = el viernes
+
+@es Mami llegué bien al aeropuerto de Medellín, el vuelo salió con 40 minutos de retraso pero ya estoy aquí
+c ¿De qué tema trata? [viajes|salud|finanzas|educación] = viajes
+c ¿Para quién es el mensaje? [familia|cliente|banco|profesor] = familia
+n El mensaje dice que el vuelo salió a tiempo. = 0
+n The sender is in Medellín. = 1
+x Extrae la ciudad. = Medellín
+x Extract the flight delay. = 40 minutos
+
+@en Quarterly review moved to Thursday 2:30, can you update the deck and send it to Priya before then?
+c What kind of task is this? [schedule change|bug report|expense claim|travel booking] = schedule change
+c Which app should handle this? [calendar|photos|weather|podcasts] = calendar
+n The sender asks someone to update a deck. = 1
+n The review was cancelled. = 0
+x Extract the person to send to. = Priya
+x Extract the new time. = Thursday 2:30
+
+@mix ya pedí el uber but the driver is cancelling again, pa' qué me hacen esto jaja
+c ¿Qué tipo de problema es? [cancelación de viaje|cobro duplicado|cuenta bloqueada|cita médica] = cancelación de viaje
+c Which app should handle this? [rides|music|banking|notes] = rides
+n The sender already requested a ride. = 1
+n El conductor llegó a tiempo. = 0
+x Extract the service. = uber
+x Extract the destination address. = -
+
+@es Hola Carlos, te mando la cotización del techo de la casa en Pereira, son 4 millones y medio con mano de obra incluida
+c ¿Qué área debe responder? [ventas|soporte técnico|recursos humanos|contabilidad] = ventas
+c ¿Qué tipo de documento es? [cotización|factura|contrato|recibo de pago] = cotización
+n El mensaje incluye un precio. = 1
+n El mensaje pide pagar la factura de luz. = 0
+x Extrae el nombre de la persona. = Carlos
+x Extrae el monto. = 4 millones y medio
+
+@en Hey just got the keys to the new apartment!! movers come tomorrow at 9, can you bring coffee lol
+c Which category fits best? [personal life|finance|work|health] = personal life
+c Which app should handle this? [calendar|reminders|shopping|news] = reminders
+n The sender needs help with moving. = 1
+n The sender is looking for a job. = 0
+x Extract the time. = tomorrow at 9
+x Extract what to bring. = coffee
+
+@mix Doctora says I need to do the blood tests antes del 15, pero I'm not sure if mi seguro covers el lab
+c ¿De qué tema es? [salud|finanzas|deportes|viajes] = salud
+c Which department or service should handle this? [insurance|sales|IT support|legal] = insurance
+n The sender needs blood tests. = 1
+n The doctor already approved the insurance. = 0
+x Extract the deadline. = antes del 15
+x Extract the test type. = blood tests
+
+@es Señora Patricia, el pago de la mensualidad del colegio quedó pendiente, por favor pagar antes del 5 para evitar recargo. Gracias
+c ¿Cuál es el tema principal? [educación|finanzas|salud|transporte] = educación
+c ¿Qué tipo de mensaje es? [recordatorio de pago|invitación|queja|felicitación] = recordatorio de pago
+n El mensaje es un recordatorio de pago. = 1
+n El mensaje dice que el pago ya se hizo. = 0
+x Extrae el monto. = -
+x Extrae la fecha límite. = antes del 5
+
+@mix Dinner reservation for 4 at Lupita's is confirmed for Saturday at 7:45. Bring your ID, the place is strict, pero ¿ya lo viste?
+c What is this message? [booking confirmation|job offer|bank alert|gym promo] = booking confirmation
+c Which app should handle this? [calendar|email|camera|fitness] = calendar
+n The reservation is for four people. = 1
+n The reservation is cancelled. = 0
+x Extract the restaurant name. = Lupita's
+x Extract the phone number. = -
+
+@mix Ey pana, ¿me puedes mandar el link del Zoom? the 3 pm call was moved to 4 pm
+c ¿Qué tipo de mensaje es? [pedido de enlace|oferta de trabajo|aviso de spam|saludo] = pedido de enlace
+c Which app should handle this? [calendar|maps|music|banking] = calendar
+n The sender asks for a meeting link. = 1
+n The meeting moved to 3 pm. = 0
+x Extract the new time. = 4 pm
+x Extrae el nombre de la plataforma. = Zoom
+
+@en lol my cat just knocked a whole glass off the counter, send help or a broom
+c What kind of message is this? [casual chat|invoice|work request|legal notice] = casual chat
+c Which topic fits best? [home|finance|work|travel] = home
+n The sender is describing an accident. = 1
+n The sender asks for a grocery list. = 0
+s How serious is the situation? [not serious|a bit messy|very serious] = not serious
+x Extract the animal. = cat
+x Extract the item that broke. = glass
+
+@es Hola doctor, me ardió la garganta toda la semana y ahora tengo fiebre de 38.5, ¿puedo tomar lo de siempre?
+c ¿De qué tema es? [salud|finanzas|deportes|viajes] = salud
+c ¿A quién debe responder? [el médico|el jefe|el banco|el vecino] = el médico
+n El mensaje describe síntomas. = 1
+n La persona quiere cancelar una cita. = 0
+x Extrae la temperatura. = 38.5
+x Extrae el nombre del medicamento. = -
+
+@mix Recordarme llamar a la abuela el domingo, she misses us and I need to buy flores pa' ella
+c ¿Qué tipo de mensaje es? [recordatorio personal|factura|boletín de noticias|alerta de seguridad] = recordatorio personal
+c Which app should handle this? [reminders|banking|news|video] = reminders
+n The sender wants a reminder for Sunday. = 1
+n The grandmother is sick. = 0
+x Extract the person to call. = abuela
+x Extract the day. = domingo
+
+@en Your statement for March is ready. Balance: $1,204.19. Log in to view PDF
+n The message is a bank statement notice. = 1
+n The message asks the reader to pay a fee now. = 0
+c Which app should handle this? [banking|music|photos|travel] = banking
+c What kind of message is this? [account notice|party invite|job offer|news digest] = account notice
+x Extract the amount. = $1,204.19
+x Extract the month. = March
+
+@mix bro el wifi de la oficina se cayó otra vez, can't join the call with the team, ¿alguien lo puede reiniciar?
+c ¿Qué área debe atender esto? [soporte de TI|recursos humanos|ventas|legal] = soporte de TI
+c What kind of problem is this? [network outage|payroll error|lost badge|expense claim] = network outage
+n The sender cannot join a video call. = 1
+n The office wifi works fine today. = 0
+x Extract the place. = oficina
+x Extract the software name. = -
+
+@mix Compré los boletos para el partido de la selección en Barranquilla, sección 204 fila 12, pagué 320 mil pesos so can you check it, thanks
+c ¿Qué tipo de mensaje es? [confirmación de compra|queja|oferta de empleo|alerta de spam] = confirmación de compra
+c ¿De qué tema es? [deportes|finanzas|salud|educación] = deportes
+n El mensaje confirma una compra. = 1
+n El partido es en Bogotá. = 0
+x Extrae la sección. = 204
+x Extrae el número de la tarjeta. = -
+
+@en Hi, I am writing to ask if the repair on my laptop is done. Order #88213. Thank you for your help
+c What is the best category? [customer support|sales|human resources|legal] = customer support
+c Which app should handle this? [email|calendar|weather|photos] = email
+n The sender is asking about a repair status. = 1
+n The sender wants to buy a new laptop. = 0
+x Extract the order number. = 88213
+x Extract the product. = laptop
+
+@mix Ahí va el reporte de ventas del Q3 pero the número de Chile está mal, you need to fix antes de la junta del lunes
+c ¿Qué tipo de tarea es? [corregir un reporte|pagar una factura|agendar una cita|cancelar un vuelo] = corregir un reporte
+c Which app should handle this? [documents|music|maps|fitness] = documents
+n The meeting is on Monday. = 1
+n The sender already sent the corrected report. = 0
+x Extract the quarter. = Q3
+x Extract the country with the error. = Chile
+
+@en Your package is out for delivery today between 2 and 6pm. Track it at parcel-route.co
+n The package arrives this morning. = 0
+n The message contains a tracking link. = 1
+x Extract the link. = parcel-route.co
+x Extract the delivery window. = between 2 and 6pm
+c What kind of message is this? [delivery update|bank alert|dating match|school notice] = delivery update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ojo: el banco reportó un cargo de $89.900 en Rappi que no reconoces? Revisa tu app y bloquea la tarjeta si no es tuyo
+c ¿Qué tipo de mensaje es? [alerta de cargo|oferta de crédito|invitación a evento|saludo] = alerta de cargo
+c ¿Qué app debe manejarlo? [bancos|mapas|música|fotos] = bancos
+n El mensaje pide revisar un cargo. = 1
+n El mensaje es una oferta de viaje. = 0
+x Extrae el monto del cargo. = $89.900
+x Extrae el comercio. = Rappi
+
+@en my flight to Lima got moved to 6:10am. ugh, can you set an alarm for 4:30 and call me a ride?
+c What kind of task is this? [set alarm and book ride|cancel a subscription|pay tuition|renew passport] = set alarm and book ride
+c Which app should handle this? [clock|weather|games|recipes] = clock
+n The sender wants an alarm at 4:30. = 1
+n The flight was cancelled. = 0
+x Extract the destination. = Lima
+x Extract the new departure time. = 6:10am
+
+@mix Oye, the landlord says el contrato termina en junio pero yo quiero quedarme, ¿qué digo?
+c ¿De qué tema es? [vivienda|salud|deportes|cocina] = vivienda
+c ¿Qué quiere la persona? [renovar el contrato|cambiar de banco|cancelar un seguro|comprar un auto] = renovar el contrato
+n The sender wants to stay in the place. = 1
+n The sender is moving out in June. = 0
+x Extract the month. = junio
+x Extract the person they talk to. = landlord
+
+@es Hola, quiero cambiar mi plan de celular a uno con 30 gigas, ¿cuánto cobran de más por mes?
+c ¿De qué tema es? [telefonía|salud|educación|música] = telefonía
+c ¿Qué tipo de solicitud es? [cambio de plan|reclamo|cancelación|pago] = cambio de plan
+n La persona quiere un plan con más datos. = 1
+n La persona quiere cancelar su línea. = 0
+x Extrae la cantidad de gigas. = 30 gigas
+x Extrae el nombre de la empresa. = -
+
+@en Team lunch is moved to the rooftop place, same time. Please RSVP by end of day so we can book the table
+n The sender wants an RSVP. = 1
+n The lunch was cancelled. = 0
+c What kind of message is this? [event update|security alert|expense claim|bug report] = event update
+c Which app should handle this? [calendar|maps|camera|fitness] = calendar
+x Extract the deadline. = end of day
+x Extract the venue type. = rooftop place
+
+@mix Necesito que me expliques qué significa el error 503 en el dashboard, the team says it's the API, ¿es grave?
+n The sender asks for an explanation. = 1
+n The sender reports a payment error. = 0
+c ¿Qué tipo de problema es? [error técnico|queja de cliente|cancelación|oferta] = error técnico
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the error code. = 503
+x Extract the team name. = -
+
+@es Feliz cumpleaños mamá!! Te quiero mucho, nos vemos el sábado en la casa del pueblo. Un beso grande 🎂
+c ¿Qué tipo de mensaje es? [felicitación|factura|aviso de seguridad|oferta de trabajo] = felicitación
+c ¿Para quién es? [familia|un cliente|el banco|un jefe] = familia
+n El mensaje felicita a alguien. = 1
+n El mensaje confirma una reunión de trabajo. = 0
+x Extrae el día del encuentro. = sábado
+x Extrae el lugar. = la casa del pueblo
+
+@en URGENT: payroll file rejected by the bank. Need someone from finance to look at it asap
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c Which department should handle this? [finance|marketing|facilities|support] = finance
+n The message is about payroll. = 1
+n The bank approved the payroll file. = 0
+x Extract the entity that rejected it. = bank
+x Extract the name of the employee. = -
+
+@mix me llegó un SMS que says I won an iPhone, click here pa' reclamarlo, I already sent it to mi mamá lol
+n The message is a prize scam. = 1
+n The sender received a legitimate prize. = 0
+c ¿Qué tipo de mensaje es? [posible estafa|reporte del clima|alerta de vuelo|oferta de empleo] = posible estafa
+c What should be done? [ignorar y reportar|pagar la comisión|compartir el enlace|guardar como cita] = ignorar y reportar
+x Extract the prize. = iPhone
+x Extract the phone number. = -
+
+@es Confirmamos su cita de control para el martes 9 de diciembre a las 10:30 con el doctor Ruiz, llegue 15 minutos antes.
+c ¿De qué tema es? [salud|finanzas|viajes|trabajo] = salud
+c ¿Qué app debe manejarlo? [calendario|mensajes|mapas|bancos] = calendario
+n El mensaje confirma una cita médica. = 1
+n La cita es el miércoles. = 0
+x Extrae la hora de la cita. = 10:30
+x Extrae el correo electrónico del paciente. = -
+
+@mix hey can you cover my shift on friday? I have a dentist thing at 11 and then I'm wiped out y me avisas si sí, porfa
+c What kind of request is this? [shift swap|expense report|software bug|refund] = shift swap
+c Which area should handle this? [scheduling|accounting|IT|legal] = scheduling
+n The sender asks someone to take a shift. = 1
+n The sender is offering to work extra. = 0
+x Extract the day. = friday
+x Extract the time of the appointment. = 11
+
+@mix Hoy tuve reunión con el cliente de Monterrey and they want la propuesta antes del 20, pero no tenemos el presupuesto aún
+c ¿Qué tipo de tarea es? [enviar una propuesta|pagar una multa|cancelar un viaje|renovar licencia] = enviar una propuesta
+c ¿Qué área debe encargarse? [ventas|soporte|recursos humanos|legal] = ventas
+n The client wants a proposal before the 20th. = 1
+n The budget is already approved. = 0
+x Extrae la ciudad del cliente. = Monterrey
+x Extract the amount of the budget. = -

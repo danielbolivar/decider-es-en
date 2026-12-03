@@ -1,0 +1,241 @@
+@mix lol el grupo de WhatsApp de la oficina se volvió un caos, alguien mandó 40 memes y the boss is still typing, so ¿silenciamos el chat o qué?
+n The office group chat is chaotic. = 1
+n The boss has already replied to everyone. = 0
+n The sender is asking whether to mute the chat. = 1
+x Extract the number of memes. = 40
+x Extract the name of the group. = -
+c What is the sender asking? [whether to mute the chat|how to bake bread|where to get a visa|when the bus leaves] = whether to mute the chat
+
+@es Doña Rosa, le encargo que mañana recoja a mi hijo del colegio a las 12, yo salgo tarde de la reunión. Le dejo la llave en el tejado de la portería.
+n The sender asks someone to pick up her son. = 1
+n La reunión de la sender es en la mañana. = 0
+n La llave se deja dentro de la casa. = 0
+x Extrae la hora de recogida. = 12
+x Extrae el lugar donde queda la llave. = tejado de la portería
+c ¿Qué tipo de mensaje es? [encargo familiar|alerta de seguridad|factura de agua|oferta de trabajo] = encargo familiar
+
+@en Congrats on the Bogotá move! The moving truck is booked for Saturday 8 am, and the building says the elevator is free after 9.
+n The moving truck is booked for Saturday. = 1
+n The elevator is free before 8 am. = 0
+x Extract the city. = Bogotá
+x Extract the moving company. = -
+c What kind of message is this? [a moving update|a bank alert|a dinner plan|a parking fine] = a moving update
+s How helpful is the information? [not helpful|somewhat helpful|very helpful] = very helpful
+
+@mix Lo de la cuenta de ahorros quedó: the bank opens it el lunes, pero necesitan el RUT y dos recibos, so tráete todo, no te olvides del carné
+n The savings account opens on Monday. = 1
+n The sender must bring a passport. = 0
+x Extract the day. = lunes
+x Extract the document to bring. = RUT
+c What should the reader bring? [the tax ID and receipts|a plane ticket|a bike|a bottle of wine] = the tax ID and receipts
+
+@mix ey, I finally got the scholarship al programa de maestría en Medellín, the letter says que empiezo en agosto, can you believe it?
+n The sender got a scholarship. = 1
+n The master's program is in Bogotá. = 0
+x Extract the program type. = maestría
+x Extract the city. = Medellín
+x Extract the start month. = agosto
+c What is the message about? [good news about school|a flat tire|a dentist visit|a concert ticket] = good news about school
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@es Oiga, ¿usted sabe si el banco de la 72 atiende hoy sábado? Es que necesito hacer un cambio de cuenta y me toca antes de las 2 si o si.
+n The sender needs a bank change. = 1
+n El banco de la 72 atiende todos los sábados. = 0
+x Extrae el día de la consulta. = sábado
+x Extrae la hora límite. = las 2
+c ¿Qué pregunta el remitente? [si el banco atiende hoy|cómo preparar sopa|dónde comprar zapatos|cuándo llega el bus] = si el banco atiende hoy
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@mix Lucas, the server in Medellín is back up, pero el backup de anoche no corrió, so we'll need to re-run it, ¿tú puedes hacerlo?
+n The server in Medellín is back up. = 1
+n The backup from last night ran fine. = 0
+n The sender asks the reader to rerun the backup. = 1
+x Extract the city. = Medellín
+x Extract the person's name. = Lucas
+c What is the job? [rerun a backup|cook dinner|book a flight|cut hair] = rerun a backup
+
+@es Ay mi amor, perdóname, se me olvidó el cumpleaños de tu mamá. Ya le compré la orquídea y se la llevo el domingo, ¿sí te parece?
+n The sender forgot a birthday. = 1
+n El remitente ya llevó la orquídea. = 0
+x Extrae el regalo. = orquídea
+x Extrae el día de la entrega. = domingo
+x Extrae el precio del regalo. = -
+c ¿Qué tipo de mensaje es? [disculpa personal|alerta bancaria|oferta de trabajo|factura de luz] = disculpa personal
+s ¿Qué tan arrepentido está? [poco|algo|muy] = muy
+
+@mix llegué a la clínica pero the receptionist dice que mi cita era ayer, I'm sure it was today, ¿me puedes llamar pa' aclarar?
+n The sender arrived at the clinic. = 1
+n The sender's appointment was yesterday for sure. = 0
+x Extract the place. = clínica
+x Extract the detail being disputed. = ayer
+c What does the sender want? [a call to clear up a date|a bank loan|a bike repair|a plane ticket] = a call to clear up a date
+
+@en Your appointment at Clínica del Country has been moved to Thursday at 2:15 pm. Please arrive 15 minutes early with your ID.
+n The appointment is on Thursday. = 1
+n The appointment was cancelled. = 0
+x Extract the clinic name. = Clínica del Country
+x Extract the arrival time. = 15 minutes
+c What kind of message is this? [appointment change|bank alert|party invite|job offer] = appointment change
+s How urgent is the change? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Hermano, ya hablé con el dueño de la moto, he says that se la vendo en 9 millones, pero quiere pagar en dos cuotas, what should I say?
+n The motorcycle owner wants 9 million. = 1
+n The owner wants to pay in one cash payment. = 0
+x Extract the price. = 9 millones
+x Extract the payment plan. = dos cuotas
+c What is the sender asking? [advice on a payment|a tattoo|a movie|a hotel] = advice on a payment
+s How unsure is the sender? [very unsure|a bit unsure|sure] = a bit unsure
+
+
+@es Acá en la tienda de electrodomésticos dicen que la lavadora llega el 20 de enero y que la garantía es de dos años. ¿Confirmamos la compra?
+n The washing machine arrives on January 20. = 1
+n La garantía es de un año. = 0
+x Extrae el electrodoméstico. = lavadora
+x Extrae el tiempo de garantía. = dos años
+x Extrae la tienda. = -
+c ¿Qué quiere el remitente? [confirmar una compra|cancelar una cita|pedir una receta|vender un carro] = confirmar una compra
+s ¿Qué tan seguro está de comprar? [poco|algo|muy] = algo
+
+@mix ya salí del hospital pero the doctor said que tengo que volver el martes, I have to take la pastilla con comida y me siento mejor, gracias por la visita
+n The sender left the hospital. = 1
+n The sender must return on Friday. = 0
+x Extract the day to return. = martes
+x Extract the medicine instruction. = con comida
+c What is the message about? [a health update|a job offer|a sports match|a car sale] = a health update
+s How relieved is the sender? [not relieved|a bit relieved|very relieved] = a bit relieved
+
+@en Hey neighbor, the pipes under the sink are leaking again. I called the plumber, he can come Monday between 9 and noon.
+n The plumber can come on Monday. = 1
+n The leak has been fixed already. = 0
+x Extract the time window. = 9 and noon
+x Extract the plumber's name. = -
+c What kind of message is this? [a repair update|a dating app ping|a bank alert|a trip plan] = a repair update
+
+@mix uy, qué frío en Bogotá, the sensor at home says 9 grados, y el sofá está tan cómodo, mañana no me quiero levantar pa' nada
+n The sender feels cold in Bogotá. = 1
+n The temperature is 19 degrees. = 0
+x Extract the temperature. = 9 grados
+x Extract the city. = Bogotá
+c What is the sender's mood? [cozy and lazy|furious|bored and hungry|excited for a flight] = cozy and lazy
+
+@es Tía Alba, me escribió la universidad: me aceptaron en el programa de enfermería para el segundo semestre. Hay que pagar la matrícula el 15 de diciembre.
+n The sender was accepted to a nursing program. = 1
+n La matrícula se paga en enero. = 0
+x Extrae el programa. = enfermería
+x Extrae la fecha de pago. = 15 de diciembre
+x Extrae el nombre de la universidad. = -
+c ¿Qué tipo de mensaje es? [noticia académica|alerta bancaria|oferta de empleo|invitación de fiesta] = noticia académica
+s ¿Qué tan emocionado está? [poco|algo|muy] = muy
+
+@mix Quick note: the Falabella cashback que me dieron es de 35 mil, and se vence el 31, so úsalo antes de comprar el regalo de Nico
+n The cashback is 35 thousand pesos. = 1
+n The cashback expires on the 13th. = 0
+x Extract the store. = Falabella
+x Extract the expiration day. = 31
+c What is the sender suggesting? [using the cashback before buying a gift|buying a car|booking a flight|paying a loan] = using the cashback before buying a gift
+
+@mix pa' la parranda del viernes llevo el ron y tú traes el hielo, I'll do the playlist, pero ojo que el portero no deja entrar después de las 11
+n The sender will bring rum. = 1
+n The sender will bring the ice. = 0
+x Extract the item the reader brings. = hielo
+x Extract the time limit. = 11
+x Extract the day. = viernes
+c What is the message about? [a party plan|a flight refund|a bank alert|a job offer] = a party plan
+
+@es Papá, el señor del taller dice que el alternador ya está listo, pero el carro quedó en 430 mil. ¿Lo pago con tarjeta o en efectivo?
+n The car's alternator is ready. = 1
+n El señor del taller cobró 340 mil. = 0
+x Extrae el precio del carro. = 430 mil
+x Extrae la pieza reparada. = alternador
+c ¿Qué pregunta el remitente? [cómo pagar|dónde vender|a quién llamar para el viaje|qué hora es] = cómo pagar
+s ¿Qué tan preocupado está? [tranquilo|algo preocupado|muy preocupado] = tranquilo
+
+@mix Bro, the Uber from the aeropuerto se demoró 40 minutos, I'm still outside, ¿me puedes pedir otro carro o el ride share?
+n The sender is still outside the airport. = 1
+n The sender already got into a car. = 0
+x Extract the airport. = aeropuerto
+x Extract the time they waited. = 40 minutos
+c What does the sender want? [another ride|a restaurant|a movie|a haircut] = another ride
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Vecino, ya le pagué a la administración el aseo del mes, pero el recibo sale con 20.000 de más. ¿Me ayuda a corregir eso en la oficina?
+n The sender paid the cleaning fee. = 1
+n El remitente debe 20.000 a la administración. = 0
+x Extrae el monto de más. = 20.000
+x Extrae el lugar donde corregir. = oficina
+c ¿Qué quiere el remitente? [corregir un cobro|vender una moto|cancelar el gym|pedir una pizza] = corregir un cobro
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix Just got the email from the registrar, the exam del lunes ya no es presencial, es virtual, so check the link in the portal, see you en la clase
+n The Monday exam is now virtual. = 1
+n The exam is in person on Monday. = 0
+x Extract the exam day. = lunes
+x Extract the platform. = portal
+c What is the message about? [an exam change|a family dinner|a bank promo|a parking fine] = an exam change
+
+@es Mi cielo, ya llegaron los muebles de la sala. Los pusieron donde me dijiste y el sofá quedó bien, pero la mesa de centro se rayó un poquito.
+n The living room furniture arrived. = 1
+n La mesa de centro está intacta. = 0
+x Extrae el mueble que se rayó. = mesa de centro
+x Extrae el lugar donde quedó el sofá. = sala
+c ¿Qué tipo de mensaje es? [reporte de entrega|alerta de spam|invitación de boda|oferta de viaje] = reporte de entrega
+s ¿Qué tan contento está? [molesto|neutral|contento] = contento
+
+@mix Ey hermano, the cousin's wedding es en Villa de Leyva, we will rent a bus de Bogotá el sábado a las 6, ¿te subes o nos vemos allá?
+n The wedding is in Villa de Leyva. = 1
+n The bus leaves from Medellín. = 0
+x Extract the destination. = Villa de Leyva
+x Extract the day. = sábado
+x Extract the number of people. = -
+c What is the question? [ride or meet there|bank loan|car sale|dinner menu] = ride or meet there
+
+@mix Okay so the company gym is now closed on Fridays, the new hours are Monday to Thursday, pero la piscina de adultos sigue abierta, not sure about the sauna
+n The company gym is closed on Fridays. = 1
+n The pool is closed now. = 0
+x Extract the closed day. = Fridays
+x Extract the open area. = piscina
+c What is the notice about? [gym hours|a bank strike|a school test|a wedding] = gym hours
+s How sure is the sender about the sauna? [very unsure|a bit unsure|sure] = a bit unsure
+
+@mix bro, the Rappi cupón venció ayer y I still have the code, ¿lo puedo usar hoy o ya no sirve?
+n The coupon expired yesterday. = 1
+n The sender can use the code today for sure. = 0
+x Extract the app. = Rappi
+x Extract the store name. = -
+c What is the sender asking? [whether the code still works|how to bake bread|where to park|when to renew a passport] = whether the code still works
+
+@mix mamá, the Netflix plan is paid, ya no tienes que pagar nada este mes, I'll pay the rest next month, así que no te preocupes
+n The Netflix plan is paid. = 1
+n The mother has to pay this month. = 0
+x Extract the service. = Netflix
+x Extract the next payer. = -
+c What is the message about? [reassuring a family member|a car auction|a school test|a bank fraud] = reassuring a family member
+s How relaxed is the tone? [formal|neutral|relaxed] = relaxed
+
+@mix Mijo, tu cita con el psicólogo es el jueves a las 4 pm en el consultorio de la 85, I already told the doctor que llegas a tiempo, so no te me enrolles
+n The son has an appointment with a psychologist. = 1
+n The appointment is on Friday. = 0
+x Extract the day. = jueves
+x Extract the address. = -
+c What is the message about? [a medical appointment|a bank loan|a new puppy|a flight deal] = a medical appointment
+
+@mix Compa, the rent for the apartment en El Poblado subió 200 mil, the landlord says it's from January, pero yo ya tengo el contrato firmado, así que nada cambia
+n The rent went up by 200 mil. = 1
+n The sender's contract was not signed. = 0
+x Extract the neighborhood. = El Poblado
+x Extract the amount increase. = 200 mil
+c What is the sender worried about? [a rent increase|a broken tooth|a lost wallet|a school trip] = a rent increase
+
+@mix Hey Valen, the meeting con los del banco se pasó a las 10 y media, I'll send the link, ¿me confirmas si estás disponible? Gracias
+n The bank meeting moved to 10:30. = 1
+n The bank meeting is at noon. = 0
+x Extract the people. = los del banco
+x Extract the time. = 10 y media
+c What is the message asking? [confirm availability|cancel a holiday|pay a loan|buy a ticket] = confirm availability
+
+@es Cuñada, ¿me puedes prestar el taladro pa' colgar los cuadros este fin de semana? Te lo devuelvo el lunes con una botella de vino.
+n The sender wants to borrow a drill. = 1
+n La cuñada le pide prestado un taladro al remitente. = 0
+x Extrae el objeto que se pide. = taladro
+x Extrae el día de devolución. = lunes
+c ¿Qué quiere el remitente? [pedir prestado|vender algo|cancelar una cita|reportar un robo] = pedir prestado

@@ -1,0 +1,222 @@
+@mix jaja no manches, el perro se comió el control del TV otra vez, can u check if the garantía cubre el remote?
+n The sender reports a broken remote control. = 1
+n The sender wants a refund for a TV. = 0
+x Extract the appliance. = TV
+x Extract the store name. = -
+s How frustrated is the sender? [not at all|a little|quite a bit] = a little
+
+@en yo just got the email, the interview is moved to Thursday 10:30 am, zoom link is in the calendar invite
+n La entrevista es el jueves. = 1
+n La entrevista fue cancelada. = 0
+x Extrae la hora de la entrevista. = 10:30 am
+x Extrae la plataforma de la reunión. = zoom
+c ¿Qué tipo de mensaje es? [cambio de horario|factura|oferta de trabajo|spam] = cambio de horario
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@es Hola mami, ya llegué al aeropuerto de Medellín, el vuelo salió con 40 minutos de retraso pero todo bien. Te llamo cuando aterrice.
+n El vuelo llegó a tiempo. = 0
+n La persona avisa que llegó al aeropuerto. = 1
+x Extract the city. = Medellín
+x Extrae el número de vuelo. = -
+c What does the sender promise to do? [call when landing|send a photo|book a hotel|pay the rent] = call when landing
+
+@mix Hey team, the deck is ready pero le falta el slide de costos. Can someone send me the Q3 numbers by 5pm? Gracias!
+n The sender is asking for Q3 numbers. = 1
+n The deck is complete. = 0
+x Extract the missing slide. = costos
+x Extrae la hora límite. = 5pm
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Your order #88213 has shipped and will arrive Friday between 2pm and 6pm. Track it at rapidoenvios.co/t/88213
+n The order has shipped. = 1
+n The order is delayed. = 0
+x Extract the order number. = 88213
+x Extrae el enlace. = rapidoenvios.co/t/88213
+x Extract the delivery window. = between 2pm and 6pm
+c ¿Qué tipo de mensaje es? [notificación de envío|oferta|queja|chiste] = notificación de envío
+
+@es ojo: no le den clic a ese link que dice que ganaste un iPhone 🙄 es phishing, bórrenlo
+n The message warns about a scam. = 1
+n The message is a prize announcement to share. = 0
+x Extract the prize. = iPhone
+x Extrae el enlace sospechoso. = -
+s ¿Qué tan peligroso es? [nada|algo|mucho] = mucho
+
+@mix mañana the water is going to be off from 8 to 12 por el mantenimiento de la tubería, so fill the buckets antes
+n The water will be cut tomorrow. = 1
+n The maintenance is in the afternoon. = 0
+x Extract the time window. = from 8 to 12
+x Extract the reason. = mantenimiento
+c Which app should handle this? [reminders|music|banking|photos] = reminders
+
+@en Mom asked if we can bring the dessert to Sunday dinner, she said the pie is fine but she wants something without nuts
+n The sender's mom wants no nuts in dessert. = 1
+n The dinner is on Saturday. = 0
+x Extract the day. = Sunday
+x Extrae la comida. = pie
+s How urgent is the message? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Acabo de ver el partido, Chivas perdió 2 a 0 con Tigres, qué mal jugaron
+n The team lost the game. = 1
+n The sender watched a basketball game. = 0
+x Extract the score. = 2 a 0
+x Extrae el equipo rival. = Tigres
+c ¿Qué tipo de mensaje es? [comentario deportivo|factura|cita médica|oferta] = comentario deportivo
+s ¿Qué tan molesto está el remitente? [nada|algo|mucho] = algo
+
+@mix Ya es tarde, I'm going to bed. Mañana te escribo con lo de la renta, I promise
+n The sender will write about rent tomorrow. = 1
+n The sender is awake and working. = 0
+x Extract the topic for tomorrow. = renta
+x Extract the time they'll message. = Mañana
+c What is the sender doing right now? [going to bed|paying rent|calling a landlord|cooking] = going to bed
+
+@en Dude the rent is due on the 1st and my landlord says he'll charge a late fee if it's after the 5th. Can u send the transfer today?
+n The sender asks someone to send money today. = 1
+n The rent is due on the 5th. = 0
+x Extract the due date. = 1st
+x Extract the late-fee deadline. = 5th
+c ¿Qué necesita el remitente? [una transferencia|un apartamento nuevo|una reparación|una copia del contrato] = una transferencia
+
+@es Hola, le escribo para confirmar su cita de mañana a las 9:15 en el consultorio del Dr. Ramírez. Por favor llegue 10 minutos antes.
+n The message is a reminder of an appointment. = 1
+n The appointment is today. = 0
+x Extract the time. = 9:15
+x Extract the doctor's surname. = Ramírez
+c What kind of message is this? [appointment reminder|bank alert|sales offer|job interview] = appointment reminder
+s How formal is the message? [informal|neutral|formal] = formal
+
+@en Just got my test results back and everything is normal except my vitamin D is low. Doc wants me to take 2000 IU daily.
+n The sender has low vitamin D. = 1
+n The doctor prescribed antibiotics. = 0
+x Extract the dosage. = 2000 IU
+x Extract the vitamin. = vitamin D
+c ¿Qué tipo de mensaje es? [actualización personal|solicitud de trabajo|promoción|estafa] = actualización personal
+
+@mix alguien sabe si the Costco de Chapinero ya tiene el café de Colombia? I'd buy 2 bolsas para mi mom, so tell me
+n The sender wants to buy coffee. = 1
+n The sender wants to buy a car. = 0
+x Extract the product. = café de Colombia
+x Extract the quantity. = 2
+c ¿Qué quiere el remitente? [información|dinero|un reembolso|un taxi] = información
+
+@en Thinking about moving to Medellín next year, anyone have tips on neighborhoods? Laureles or El Poblado?
+n The sender is asking for advice on housing. = 1
+n The sender already moved to Medellín. = 0
+x Extract the first neighborhood. = Laureles
+x Extract the second neighborhood. = El Poblado
+s How certain is the sender about moving? [not sure|somewhat sure|very sure] = somewhat sure
+
+@es No sé si pedir el préstamo o esperar a que bajen las tasas. ¿Tú qué harías?
+n El remitente pide una opinión. = 1
+n El remitente ya firmó el préstamo. = 0
+x Extrae la decisión que duda. = pedir el préstamo
+x Extrae lo que espera. = que bajen las tasas
+c What kind of message is this? [question|reminder|invoice|offer] = question
+
+@mix ok so the wedding venue cancelo, pero el photographer sí confirmed. Tell mom que no se preocupe
+n The wedding venue was cancelled. = 1
+n The photographer has not confirmed. = 0
+x Extract who confirmed. = photographer
+x Extract who should be told not to worry. = mom
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@en omg the concert tickets for Saturday are sold out, but there's a resale page with 2 left at $180 each, sketchy tho
+n The concert tickets are sold out. = 1
+n The sender is selling their tickets. = 0
+x Extract the price per ticket. = $180
+x Extrae cuántos boletos quedan. = 2
+c ¿Qué sugiere el mensaje? [comprar ya|tener cuidado|vender los boletos|ignorar el concierto] = tener cuidado
+
+@es Ayer me quedé dormido y llegué tarde a la reunión con el jefe. Me regañó feo y creo que me van a despedir.
+n The sender was late to a meeting. = 1
+n The sender had a good day at work. = 0
+x Extrae con quién fue la reunión. = el jefe
+x Extrae el motivo de la llegada tarde. = me quedé dormido
+c What is the sender worried about? [getting fired|a raise|a holiday|a new laptop] = getting fired
+s ¿Qué tan preocupado está? [tranquilo|algo preocupado|muy preocupado] = muy preocupado
+
+@mix Hey, ¿me mandas la foto de la factura de la luz? The one from October, I need it para el banco
+n The sender needs an electricity bill photo. = 1
+n The bill is from December. = 0
+x Extract the month of the bill. = October
+x Extrae para qué la necesita. = el banco
+c What kind of document is it? [utility bill|passport|menu|boarding pass] = utility bill
+
+@en Hi Jessica, just following up on the apartment viewing. Are you still available Thursday at 6? Let me know asap so I can book the time slot.
+n The sender wants to reschedule the viewing. = 0
+n The sender is asking whether the time works. = 1
+x Extract the day of the viewing. = Thursday
+x Extract the time. = 6
+s How urgent is the reply? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Tía, ¿te acuerdas de la receta de la natilla? La necesito para el domingo, que vienen todos los primos 🙏
+n The sender wants a recipe. = 1
+n The family dinner is on Monday. = 0
+x Extrae el plato. = natilla
+x Extrae el día. = domingo
+c ¿Qué tipo de mensaje es? [pregunta familiar|oferta de trabajo|factura|alerta] = pregunta familiar
+
+@mix Yo sé que no tengo el mejor timing, but can we talk about my salary? El raise es lo que necesito.
+n The sender wants to discuss salary. = 1
+n The sender is happy with the salary. = 0
+x Extract what they want. = raise
+x Extract the subject. = salary
+s How nervous is the sender? [not nervous|a bit nervous|very nervous] = a bit nervous
+
+@en Lost my keys somewhere between the gym and the bakery, if anyone finds a black keychain with a blue tag hit me up
+n The sender lost their keys. = 1
+n The sender found a keychain. = 0
+x Extract the lost item. = keys
+x Extract the color of the tag. = blue
+c ¿Qué quiere el remitente? [que le devuelvan las llaves|una cerradura nueva|un préstamo|un aventón] = que le devuelvan las llaves
+
+@es Qué bonito el atardecer en Cartagena hoy, mándame una foto de la playa cuando puedas 🌅
+n The sender wants a photo of the beach. = 1
+n The sender sent a photo of the sunset. = 0
+x Extrae la ciudad. = Cartagena
+x Extrae lo que pide. = foto de la playa
+s ¿Qué tan emotivo es el tono? [neutral|algo emotivo|muy emotivo] = algo emotivo
+
+@mix Vale, Monday works para la reunión. Send me the calendar link y I'll confirm
+n The sender agrees to meet on Monday. = 1
+n The sender declines the meeting. = 0
+x Extract the day. = Monday
+x Extract what the sender asks for. = calendar link
+c ¿Qué tipo de mensaje es? [aceptación de reunión|pago|queja|saludo] = aceptación de reunión
+
+@en Every Tuesday I forget to take out the recycling, make a recurring reminder that's annoying enough to work
+n The sender wants a recurring reminder. = 1
+n The sender wants to cancel the reminder. = 0
+x Extract the day. = Tuesday
+x Extrae la tarea a recordar. = take out the recycling
+c Which app should handle this? [reminders|music|photos|weather] = reminders
+s How often does this happen? [rarely|sometimes|every week] = every week
+
+@es Me llegó un correo de Netflix diciendo que mi pago fue rechazado, dice que actualice la tarjeta en un link. Es real?
+n The email is from Netflix. = 1
+n El mensaje dice que el pago fue aceptado. = 0
+x Extrae qué debe actualizar. = la tarjeta
+x Extract the URL in the email. = -
+c ¿Qué debe hacer la persona? [verificar en la app oficial|pagar ahora|enviar la tarjeta|ignorar el correo] = verificar en la app oficial
+
+@en can someone recommend a good barber near the Hollywood Park station? Need a fade for a job interview Thursday morning
+n The sender wants a haircut for an interview. = 1
+n The interview is on Friday. = 0
+x Extract the day of the interview. = Thursday
+x Extract the place. = Hollywood Park station
+c What kind of request is it? [recommendation|payment|cancellation|complaint] = recommendation
+
+@mix Abuela me dice que el pollo "ya está" but it's still rosado por dentro, ¿lo meto otros 15 min?
+n The chicken is fully cooked. = 0
+n The sender is asking about cooking time. = 1
+x Extract the cooking time. = 15 min
+x Extrae el ingrediente. = pollo
+s How worried is the sender about food safety? [not worried|a bit worried|very worried] = a bit worried
+
+@es Fin de semana con mis primos en Jericó. Viajamos el viernes a las 6 am, llevo la cámara 📸
+n The sender is traveling this weekend. = 1
+n The sender leaves on Sunday. = 0
+x Extrae la ciudad. = Jericó
+x Extrae la hora de salida. = 6 am
+c ¿Qué lleva el remitente? [una cámara|una nevera|un perro|una bicicleta] = una cámara

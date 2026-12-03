@@ -1,0 +1,303 @@
+@en ok ok add "pick up the drycleaning" to today's list
+c Which app should handle this? [reminders|notes|music|maps] = reminders
+n The sender wants a task added. = 1
+x Extract the task. = pick up the drycleaning
+x Extract the time frame. = today
+n The sender wants a task removed. = 0
+x Extract the place. = -
+
+@mix bro, can the app remind me of my mom's birthday every year? Es el 14 de febrero y nunca me acuerdo
+c What kind of request is this? [note to save|question for the assistant|request to act now] = question for the assistant
+n The sender asks if the app can set a yearly reminder. = 1
+x Extract the person. = mom
+x Extract the date. = 14 de febrero
+x Extract the frequency. = every year
+n The sender often forgets the birthday. = 1
+x Extract the app feature. = remind me
+
+@es Acuérdame pagar la luz antes del 20, ya llegó el recibo por 112 mil
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = nota para guardar
+n La persona quiere un recordatorio de pago. = 1
+x Extrae el servicio. = luz
+x Extrae la fecha límite. = antes del 20
+x Extrae el monto. = 112 mil
+n El recibo ya fue pagado. = 0
+x Extrae el nombre de la empresa. = -
+
+@mix Coffee con Tomás at 10 en el lugar cerca de Parque Lleras, ask him about the grant. Also bring the printouts
+c Which app should handle this? [calendar|music|maps|banking] = calendar
+x Extract the person. = Tomás
+x Extract the time. = 10
+x Extract the place. = Parque Lleras
+x Extract the topic. = the grant
+n The sender wants to cancel the coffee. = 0
+n The sender has to bring printouts. = 1
+
+@mix jaja the group chat is on fire otra vez, la gente discute del viaje de Cartagena y nadie sabe nada. Mejor lo resuelvo yo con un Doodle?
+c What is the sender mainly doing? [venting|asking for help|saving a note] = asking for help
+n The group chat is arguing about a trip. = 1
+x Extract the trip place. = Cartagena
+x Extract the tool to use. = Doodle
+x Extract the group. = group chat
+n Someone in the group already has the trip plan. = 0
+x Extract the sender's plan. = lo resuelvo yo
+
+@es Necesito encontrar una cafetería en Chapinero que tenga enchufes y wifi rápido para trabajar 3 horas el jueves
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = pedido para hacer ya
+n La persona busca un lugar para trabajar. = 1
+x Extrae el barrio. = Chapinero
+x Extrae las dos cosas que necesita. = enchufes y wifi rápido
+x Extrae el tiempo de trabajo. = 3 horas
+x Extrae el día. = jueves
+n La persona ya encontró el lugar. = 0
+x Extrae el nombre del café. = -
+
+@en Something to remember: Kevin says the Kubernetes course on Udemy is 80% off until the 31st. He said the instructor is solid
+c Which kind of message is this? [note to save|question for the assistant|request to act now] = note to save
+n The sender wants to remember a course deal. = 1
+x Extract the course platform. = Udemy
+x Extract the discount. = 80%
+x Extract the deadline. = the 31st
+x Extract the friend. = Kevin
+n The course is full price. = 0
+x Extract the instructor name. = -
+s How much does the sender trust the tip? [not much|somewhat|a lot] = somewhat
+
+@mix oye, cuánto tiempo tarda el envío de Shein a Pereira? I ordered on Monday, the tracking hasn't moved in 3 days
+c What is the sender mainly doing? [venting|asking for help|saving a note] = asking for help
+n The sender asks about shipping time. = 1
+x Extract the store. = Shein
+x Extract the city. = Pereira
+x Extract the day ordered. = Monday
+x Extract how long no update. = 3 days
+n The tracking has moved today. = 0
+x Extract the tracking number. = -
+
+@es Mi jefe quiere que el informe esté listo el viernes, pero yo le prometí el martes a Sandra. Cuál le digo?
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = pregunta para el asistente
+n La persona tiene dos fechas que cumplir. = 1
+x Extrae el documento. = informe
+x Extrae la fecha del jefe. = viernes
+x Extrae a quién le prometió una fecha. = Sandra
+x Extrae la fecha prometida a Sandra. = martes
+n La persona ya entregó el informe. = 0
+x Extrae la hora de entrega. = -
+s ¿Qué tan difícil es la situación? [fácil|algo difícil|muy difícil] = algo difícil
+
+@en quick one: what's the difference between a Wi-Fi extender and a mesh system? Our office has dead spots in the back room
+c Which kind of request is this? [note to save|question for the assistant|request to act now] = question for the assistant
+n The sender asks a tech question. = 1
+x Extract the first device. = Wi-Fi extender
+x Extract the second device. = mesh system
+x Extract the problem place. = the back room
+n The office has no dead spots. = 0
+x Extract the company name. = -
+s How technical is the question? [not technical|somewhat technical|very technical] = somewhat technical
+
+@mix mañana tengo que ir a la notaría a firmar la escritura, no sé qué documentos llevar. I have el RUT y la cédula, anything else?
+c What kind of request is this? [note to save|question for the assistant|request to act now] = question for the assistant
+n The sender needs to sign at a notary. = 1
+x Extract the day. = mañana
+x Extract the document. = escritura
+x Extract the documents already ready. = el RUT y la cédula
+x Extract the question. = anything else
+n The sender already has all documents. = 0
+x Extract the notary's name. = -
+
+@es Ojo, el gato de la vecina se metió al apartamento por el balcón otra vez. Hay que sellar la reja
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = nota para guardar
+n El mensaje dice que un gato entró al apartamento. = 1
+x Extrae el animal. = gato
+x Extrae por dónde entró. = balcón
+x Extrae qué hay que sellar. = la reja
+n La persona ya selló la reja. = 0
+x Extrae de quién es el gato. = la vecina
+
+@en Hi, this is Sarah from the Fulton Street office. Your appointment for Thursday at 3 has been moved to Friday at 10. Reply Y to confirm
+c Which kind of message is this? [work update|casual chat|invoice|alert] = alert
+n The appointment was moved to Friday. = 1
+x Extract the sender's name. = Sarah
+x Extract the office. = Fulton Street
+x Extract the new time. = 10
+x Extract the reply word. = Y
+n The appointment is still on Thursday. = 0
+x Extract the phone number. = -
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix y si lo cancelamos? ya no tengo ganas de ir al cumpleaños de mi primo, the drinks are on him anyway. Dime si es mala idea no ir
+c What is the sender mainly doing? [venting|asking for help|saving a note] = asking for help
+n The sender no longer wants to go to the party. = 1
+x Extract the event. = cumpleaños
+x Extract the relative. = primo
+x Extract the detail about drinks. = the drinks are on him
+n The sender wants to go to the party. = 0
+x Extract the question. = Dime si es mala idea no ir
+s How sure is the sender? [unsure|a bit unsure|very sure] = a bit unsure
+
+@en Two options for the offsite: the lake house in Guatavita for 12 people, or the hotel in Bogotá for 20. Vote in the channel by Wed
+c Which kind of message is this? [work update|casual chat|invoice|alert] = work update
+n The offsite has two location options. = 1
+x Extract the first option. = lake house in Guatavita
+x Extract the people count for the first option. = 12 people
+x Extract the second option. = hotel in Bogotá
+x Extract the voting deadline. = Wed
+n The hotel option is for 12 people. = 0
+x Extract the vote method. = channel
+
+@mix buenas, ¿la farmacia de la 80 abre hoy domingo? Necesito comprar un antibiótico y the bigger one is far. Gracias
+c What is the sender mainly doing? [venting|asking for help|saving a note] = asking for help
+n The sender needs an antibiotic. = 1
+x Extract the place. = farmacia de la 80
+x Extract the day. = domingo
+x Extract the medicine. = antibiótico
+n The sender knows the pharmacy opens today. = 0
+x Extract the distance issue. = the bigger one is far
+
+@mix Hola, can you help me organizar las fotos del viaje a Chile por año? Son como 800 y la mayoría están sin nombre
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = pedido para hacer ya
+n La persona quiere ayuda para ordenar fotos. = 1
+x Extrae el viaje. = viaje a Chile
+x Extrae cuántas fotos hay. = 800
+x Extrae cómo quiere ordenarlas. = por año
+n La persona ya organizó las fotos. = 0
+x Extrae el número de fotos sin nombre. = -
+s ¿Qué tan desordenadas están? [poco|algo|muy] = muy
+
+@en Reminder: get the oil changed when the light comes on, and rotate the tires at the same time. The dealer said free rotation for 2 years
+c Which app should handle this? [reminders|music|maps|weather] = reminders
+n The sender needs an oil change reminder. = 1
+x Extract the service. = oil changed
+x Extract the trigger. = when the light comes on
+x Extract the second service. = rotate the tires
+x Extract the free period. = 2 years
+n The sender needs the tires replaced. = 0
+x Extract the dealer's name. = -
+
+@mix hola! soy Mauro. Quiero saber si el gym cobra el servicio de la piscina por separado, it's for my partner también. Gracias :)
+c What is the sender mainly doing? [venting|asking for help|saving a note] = asking for help
+n The sender asks about a pool fee. = 1
+x Extract the sender's name. = Mauro
+x Extract the facility. = gym
+x Extract the service. = piscina
+x Extract who else it's for. = partner
+n The sender already paid the pool fee. = 0
+x Extract the price. = -
+
+@en every time I open the app it asks me to rate it. Just let me close it. Can you turn that off? Please
+c Which kind of request is this? [note to save|question for the assistant|request to act now] = request to act now
+n The sender wants the rating prompt turned off. = 1
+x Extract the complaint. = asks me to rate it
+x Extract the action. = turn that off
+n The app stopped asking for ratings. = 0
+x Extract the frequency. = every time
+s How annoyed is the sender? [a little|somewhat|very] = somewhat
+
+@es Me quedé pensando en la charla de hoy sobre liderazgo: escuchar más, hablar menos. Voy a practicarlo en las reuniones de la semana
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = nota para guardar
+n La persona quiere guardar una idea de liderazgo. = 1
+x Extrae el tema. = liderazgo
+x Extrae la idea principal. = escuchar más, hablar menos
+x Extrae cuándo lo va a practicar. = en las reuniones de la semana
+n La persona ya practicó en la reunión de hoy. = 0
+x Extrae el nombre del conferencista. = -
+s ¿Qué tan motivada está? [poco|algo|muy] = muy
+
+@mix Ey ¿cuál es el mejor momento para publicar en LinkedIn? I'm doing a post about the product launch, the team wants it live this week
+c Which kind of request is this? [note to save|question for the assistant|request to act now] = question for the assistant
+n The sender asks for posting timing advice. = 1
+x Extract the platform. = LinkedIn
+x Extract the topic. = product launch
+x Extract the deadline. = this week
+n The sender already published the post. = 0
+x Extract the job title. = -
+
+@en okay here's the deal: the landlord wants $2,400 by the 1st, the deposit is extra. Write down that I have till the 5th if i pay half now
+c Which app should handle this? [notes|calendar|banking|music] = notes
+n The sender owes rent of 2,400 dollars. = 1
+x Extract the rent amount. = $2,400
+x Extract the due day. = the 1st
+x Extract the extra fee. = the deposit
+x Extract the new deadline. = the 5th
+n The landlord has accepted a half payment. = 0
+x Extract the payment split. = half now
+
+@es ¡Qué bueno! La conferencia fue el 14 y el ponente dijo que el video sale en diez días. Guarda eso y mándame un recordatorio el día 24
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = nota para guardar
+n El mensaje dice que el video saldrá en diez días. = 1
+x Extrae el evento. = conferencia
+x Extrae el plazo del video. = diez días
+x Extrae el día del recordatorio. = 24
+n El video ya salió. = 0
+x Extrae quién dio la charla. = ponente
+
+@mix ayer me llamaron del banco por un cargo de 320 mil que no reconozco. Es el de Netflix? No sé, I'll check the statement
+c What is the sender mainly doing? [venting|asking for help|saving a note] = asking for help
+n The sender does not recognize a charge. = 1
+x Extract the amount. = 320 mil
+x Extract the caller. = banco
+x Extract the store they wonder about. = Netflix
+x Extract the day. = ayer
+n The sender is sure about the Netflix charge. = 0
+x Extract the statement month. = -
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Llevar la botella de vino a la casa de Julián, pero que sea la de la mesa no la de la nevera. Llegamos a las 8 y media
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = nota para guardar
+n El mensaje indica que alguien va a llevar vino. = 1
+x Extrae a quién visitan. = Julián
+x Extrae qué llevar. = la botella de vino
+x Extrae la hora de llegada. = 8 y media
+n La persona va a llevar la botella de la nevera. = 0
+x Extrae el número de personas. = -
+s ¿Qué tan importante es? [poco|algo|muy] = algo
+
+@mix the dentist's office just called, mi cita es hoy a las 4, not tomorrow. I thought I had until tomorrow, yikes. Can you move my 3pm meeting?
+c Which kind of message is this? [work update|casual chat|invoice|alert] = alert
+n The dentist appointment is today. = 1
+x Extract the office. = dentist's office
+x Extract the new time. = 4
+x Extract the meeting to move. = 3pm meeting
+x Extract the expected day. = tomorrow
+n The sender had the appointment tomorrow. = 0
+x Extract the mistake the sender made. = I thought I had until tomorrow
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@mix mi compañera de cuarto says que vamos a estar en la mesa 4 en el karaoke, pero I already told them we'd be 6. Confirm with el lugar?
+c What is the sender mainly doing? [venting|asking for help|saving a note] = asking for help
+n The sender said there would be six people. = 1
+x Extract the roommate. = compañera de cuarto
+x Extract the table. = mesa 4
+x Extract the place. = karaoke
+x Extract the number of people. = 6
+n The sender wants to confirm with the venue. = 1
+
+@en Did you see the new Starbucks app update? They added a loyalty tier, I'm already at Gold. Worth keeping the old card or not?
+c Which kind of request is this? [note to save|question for the assistant|request to act now] = question for the assistant
+n The sender asks whether to keep an old card. = 1
+x Extract the company. = Starbucks
+x Extract the loyalty status. = Gold
+x Extract the update. = loyalty tier
+n The sender is at the lowest tier. = 0
+x Extract the phone model. = -
+s How curious is the sender? [not curious|somewhat curious|very curious] = somewhat curious
+
+@es Mejor comprar el seguro de viaje antes de salir, que el año pasado me tocó pagar una cirugía sin cobertura. Anotado: revisar cuál cubre enfermedades preexistentes
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = nota para guardar
+n La persona quiere comprar un seguro de viaje. = 1
+x Extrae el tipo de seguro. = seguro de viaje
+x Extrae qué debe revisar. = cuál cubre enfermedades preexistentes
+x Extrae la experiencia pasada. = una cirugía sin cobertura
+n La persona ya compró el seguro. = 0
+x Extrae el tiempo de la compra. = antes de salir
+s ¿Qué tan importante es? [poco|algo|muy] = muy
+
+@mix Ay no, la llave se quedó dentro del carro otra vez, the locksmith said 120 mil mínimo, and ¿llamo al seguro o pago yo?
+c What is the sender mainly doing? [venting|asking for help|saving a note] = asking for help
+n The sender locked the keys in the car. = 1
+x Extract the object. = llave
+x Extract the place. = dentro del carro
+x Extract the price. = 120 mil
+x Extract the other choice. = seguro
+n The locksmith already came. = 0
+x Extract the car brand. = -
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed

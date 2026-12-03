@@ -1,0 +1,241 @@
+@mix ok so the defensa is el 8 de julio, pero my advisor wants a dry run el 2, can you book the room?
+n The defense is on July 8. = 1
+n The advisor wants a dry run on the 5th. = 0
+x Extract the defense date. = 8 de julio
+x Extract the day of the dry run. = 2
+c What should the sender do? [book a room|buy a ticket|cancel a class|order food] = book a room
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en The reviewers accepted our revision! Camera-ready is due Monday, so please upload your figures to the shared drive today.
+n The reviewers rejected the revision. = 0
+n The camera-ready version is due on a Monday. = 1
+x Extract the deadline day. = Monday
+x Extract where to upload the figures. = shared drive
+c What is the message about? [publication process|grocery list|gym schedule|car repair] = publication process
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es Oye, ¿alguien tiene el PDF del artículo de Kahneman? Lo necesito para la clase de sesgos cognitivos de mañana.
+n La persona necesita un artículo. = 1
+n La persona quiere el archivo para la clase de mañana. = 1
+x Extrae el autor del artículo. = Kahneman
+x Extrae la clase para la que lo necesita. = sesgos cognitivos
+c ¿Qué quiere la persona? [pedir un archivo|pagar una cuenta|cancelar una cita|reservar un salón] = pedir un archivo
+
+@en Final grades go up on the portal by Dec 18. If you think there's a mistake, email the registrar before the 20th.
+n The grades will be posted by December 18. = 1
+n Students may report errors after the 20th. = 0
+x Extract the posting deadline. = Dec 18
+x Extract who to email. = registrar
+c Which app should handle this? [email|music|maps|banking] = email
+s How serious is the notice? [routine|important|urgent] = important
+
+@mix tenemos que cerrar el budget del grant antes del viernes, I already did the travel line pero falta el personal
+n The team still needs to finish the budget. = 1
+n The travel line is still missing. = 0
+x Extract the deadline day. = viernes
+x Extract the missing line item. = personal
+c What is the topic? [research funding|vacation planning|sports|movies] = research funding
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Gracias profe por la retroalimentación del ensayo. Voy a reescribir la introducción y te mando la versión nueva el lunes.
+n La persona agradece una retroalimentación. = 1
+n La persona entregó la versión final hoy. = 0
+x Extrae la parte que va a reescribir. = introducción
+x Extrae cuándo enviará la nueva versión. = el lunes
+s ¿Qué tan agradecido está? [poco|algo|muy agradecido] = muy agradecido
+c ¿De qué trata el mensaje? [trabajos académicos|compras|viajes|salud] = trabajos académicos
+
+@en ugh the journal wants APA 7 and my refs are all in APA 6. Anyone know a good citation tool?
+n The sender needs help with citations. = 1
+n The sender already fixed all the references. = 0
+x Extract the citation style. = APA 7
+x Extract the current style. = APA 6
+c What is the sender asking for? [a tool recommendation|a flight|a recipe|a loan] = a tool recommendation
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix bro the library wifi no me deja entrar al catálogo, is it down or is it just me? tengo que buscar 3 papers ya
+n The sender cannot access the library catalog. = 1
+n The sender needs three papers. = 1
+x Extract the place. = library
+x Extract the number of papers. = 3
+c Which service is the problem? [wifi|electricity|water|elevator] = wifi
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Me rechazaron la solicitud de la beca de movilidad. Dice que faltó la carta del tutor. ¿Me puedes ayudar a conseguirla?
+n La solicitud de beca fue rechazada. = 1
+n La carta del tutor ya estaba incluida. = 0
+x Extrae qué documento faltó. = la carta del tutor
+x Extrae el tipo de beca. = movilidad
+c ¿Qué necesita la persona? [ayuda para conseguir un documento|un préstamo|un taxi|una receta] = ayuda para conseguir un documento
+s ¿Qué tan molesto está? [tranquilo|algo molesto|muy molesto] = algo molesto
+
+@en Hey, quick PSA: the microscope room is closed for maintenance until Friday, so no bookings. Sorry for the short notice!
+n The microscope room is open this week. = 0
+n The notice is a public announcement. = 1
+x Extract the equipment. = microscope
+x Extract the reason. = maintenance
+c What kind of message is this? [facility notice|job offer|bank alert|sale] = facility notice
+
+@mix mi compañera de cuarto me dijo que va a estudiar en la biblioteca toda la noche, so can I use the room para mi examen de cálculo?
+n The sender is asking to use a room. = 1
+n The roommate plans to study at home all night. = 0
+x Extract the subject of the exam. = cálculo
+x Extract where the roommate will study. = biblioteca
+c What does the sender want? [use the room|borrow a laptop|sell a bike|get a refund] = use the room
+s How polite is the request? [rude|neutral|polite] = neutral
+
+@es La convocatoria de investigación cierra el 30 de abril, sube tu propuesta en la plataforma del departamento. No hay prórroga.
+n La convocatoria cierra en abril. = 1
+n Hay prórroga si se pide antes del cierre. = 0
+x Extrae la fecha de cierre. = 30 de abril
+x Extrae dónde se sube la propuesta. = la plataforma del departamento
+s ¿Qué tan firme es el aviso? [flexible|firme|muy estricto] = muy estricto
+c ¿De qué tema es? [convocatorias de investigación|comida|moda|fútbol] = convocatorias de investigación
+
+@en Our lab's new ultrasound machine arrives Wednesday. Everyone needs to complete the calibration training first, sign-up sheet is on the door.
+n The machine arrives on Wednesday. = 1
+n Training is not required before use. = 0
+x Extract the equipment. = ultrasound machine
+x Extract where the sign-up sheet is. = on the door
+c Which app should handle this? [calendar|maps|music|banking] = calendar
+x Extract the training name. = -
+
+@mix ya subí las notas de los quizzes al portal, pero I think 4 students no aparecen, can you check if se les cayó el registro?
+n The sender has uploaded the quiz grades. = 1
+n All students appear on the portal. = 0
+x Extract the number of missing students. = 4
+x Extract the thing to check. = registro
+c What is the sender asking for? [a check on records|a parking pass|a meeting room|a discount] = a check on records
+s How concerned is the sender? [not concerned|slightly concerned|very concerned] = slightly concerned
+
+@es Recordatorio: el seminario de metodología es hoy a las 3 pm en el auditorio Gómez. Lleva tu laptop para la práctica.
+n El seminario es mañana. = 0
+n El seminario es en la tarde. = 1
+x Extrae la hora del seminario. = 3 pm
+x Extrae el lugar. = auditorio Gómez
+c ¿Qué tipo de aviso es? [recordatorio de evento|factura|oferta|mensaje personal] = recordatorio de evento
+
+@en Can someone share their notes from the genetics lecture? I missed the second half, I'm so sorry. Happy to pay for coffee
+n The sender missed part of a lecture. = 1
+n The sender offers to pay for lunch. = 0
+x Extract the class. = genetics
+x Extract the item offered. = coffee
+c What is the sender asking for? [lecture notes|a textbook|a ride|a deadline extension] = lecture notes
+s How apologetic is the tone? [not at all|a bit|very] = very
+
+@mix el thesis advisor me pidió cambiar el título, dice que suena muy genérico. I have no idea what to put, any suggestions?
+n The advisor asked the sender to change the title. = 1
+n The title sounds very specific. = 0
+x Extract the thing to change. = título
+x Extract who asked for the change. = advisor
+c What is the main request? [suggest a new title|book a hotel|cancel a class|order coffee] = suggest a new title
+s How lost is the sender? [confident|a bit lost|very lost] = very lost
+
+@en Scholarship committee: we need your signed letter of support by 5 pm Monday. Attach it as a PDF, no Word files please
+n The committee needs a signed letter. = 1
+n The committee accepts Word files. = 0
+x Extract the file type. = PDF
+x Extract the deadline time. = 5 pm
+s How important is it? [routine|important|urgent] = urgent
+c What kind of document is needed? [a letter of support|a passport|a receipt|a lease] = a letter of support
+
+@es Javi, perdón, no alcancé a revisar tu capítulo 2 ayer. Te lo devuelvo con comentarios antes de la reunión del martes
+n El remitente se disculpa por algo. = 1
+n El capítulo 2 ya fue revisado. = 0
+x Extrae qué capítulo es. = capítulo 2
+x Extrae cuándo es la reunión. = martes
+c ¿Qué va a hacer el remitente? [devolver el capítulo con comentarios|cancelar la reunión|pagar la cuenta|comprar libros] = devolver el capítulo con comentarios
+
+@mix uni me mandó un email que dice mi beca de intercambio está en revisión, pero the deadline was last week, am I still in?
+n The sender may have lost the exchange scholarship. = 1
+n The scholarship review is complete. = 0
+x Extract the scholarship. = beca de intercambio
+x Extract the status. = en revisión
+c What is the sender worried about? [losing a scholarship|a parking fine|a noisy neighbor|a lost wallet] = losing a scholarship
+s How anxious is the sender? [calm|a bit anxious|very anxious] = a bit anxious
+
+@en Sorry, the lab coat sizes ran out. There are medium ones on the second shelf in room 210 if you need them.
+n The sender is apologizing for something. = 1
+n The lab coat sizes are all available. = 0
+x Extract the size that is available. = medium
+x Extract the room number. = 210
+c What is the topic? [lab supplies|cooking|travel|fitness] = lab supplies
+
+@es No puedo ir mañana a la defensa de mi compañera, tengo que trabajar en el turno de la tarde. Mándale un abrazo de mi parte.
+n El remitente no asistirá a una defensa. = 1
+n El remitente trabaja en la mañana. = 0
+x Extrae el evento que se pierde. = defensa
+x Extrae el motivo. = tengo que trabajar
+c ¿Qué pide el remitente? [enviar un saludo|pagar una cuenta|reservar un vuelo|cambiar de carrera] = enviar un saludo
+
+@mix the dean emailed the whole cohort, wants us all at the orientation the 22nd, por favor no falte nadie, it's mandatory
+n The orientation is mandatory. = 1
+n The dean wants the orientation postponed. = 0
+x Extract the day of the orientation. = 22nd
+x Extract who the dean emailed. = the whole cohort
+c What kind of event is this? [academic orientation|soccer match|dental visit|concert] = academic orientation
+s How strict is the requirement? [optional|expected|mandatory] = mandatory
+
+@es Hola! ¿Ya tienes el código del laboratorio de física? La puerta de la sala B no abre con mi tarjeta. Gracias!
+n La persona necesita un código de acceso. = 1
+n La puerta de la sala B abre con la tarjeta de la persona. = 0
+x Extrae el laboratorio. = física
+x Extrae la sala que no abre. = sala B
+c ¿Qué problema reporta? [acceso a un salón|factura doble|multa de tránsito|lentes rotos] = acceso a un salón
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Can't believe the reviewer asked for another experiment. Six more weeks on this paper. Pretty sure I'm going to cry lol
+n The sender is frustrated about a paper. = 1
+n The reviewer asked for a new experiment. = 1
+x Extract the time added. = Six more weeks
+x Extract the emotion. = cry
+s How upset is the sender? [a little|somewhat|very upset] = very upset
+c What is the topic? [academic research|fashion|finance|weather] = academic research
+
+@mix ni modo, ya pedí la ampliación del plazo. We'll see if the committee says yes, pero I'm not optimistic
+n The sender requested a deadline extension. = 1
+n The committee has already said yes. = 0
+x Extract what was requested. = ampliación del plazo
+x Extract the sender's mood. = not optimistic
+c Who is the audience for this message? [a committee|a bank|a doctor|a neighbor] = a committee
+s How hopeful is the sender? [pessimistic|unsure|hopeful] = pessimistic
+
+@en Please remember to include your student ID number on the exam sheet. Exams without the ID will not be graded.
+n The exam sheet needs a student ID number. = 1
+n Exams without an ID will still be graded. = 0
+x Extract the item to include. = student ID number
+x Extract the consequence. = will not be graded
+c What is the notice about? [exam rules|a sports game|a bank transfer|a delivery] = exam rules
+s How strict is the rule? [optional|recommended|mandatory] = mandatory
+
+@es Te reenvío el correo del comité. Dicen que el proyecto de tesis tiene que estar en PDF y no en Word, por favor revisa el formato.
+n El comité pide un formato específico. = 1
+n El comité acepta el archivo en Word. = 0
+x Extrae el formato requerido. = PDF
+x Extrae el objeto del correo. = proyecto de tesis
+c ¿Qué tipo de mensaje es? [reenvío de un aviso|oferta de trabajo|recibo|chiste] = reenvío de un aviso
+s ¿Qué tan importante es? [poco importante|importante|muy importante] = muy importante
+
+@mix gracias por la ayuda con el Stata, I finally got the regression to run. Thanks a lot, you're a lifesaver
+n The sender thanks someone for help. = 1
+n The regression is still not running. = 0
+x Extract the software. = Stata
+x Extract what was fixed. = regression
+c What is the message about? [data analysis|car repair|cooking|travel] = data analysis
+s How relieved is the sender? [not at all|a bit|very] = very
+
+@en The lecture hall is flooded near entrance B. Use entrance A for today's class and check the portal for updates.
+n The lecture hall is flooded. = 1
+n Today's class uses entrance B. = 0
+x Extract the entrance to use. = entrance A
+x Extract the place where the flood is. = entrance B
+c What should students do? [use another entrance|pay a fee|buy a book|cancel enrollment] = use another entrance
+s How urgent is the notice? [routine|important|urgent] = urgent
+
+@es Acabo de recibir la carta de aceptación del doctorado en Madrid!! Lloré de la emoción. Ahora sí tengo que buscar piso.
+n La persona fue aceptada en un doctorado. = 1
+n La persona va a estudiar un máster. = 0
+x Extrae la ciudad. = Madrid
+x Extrae qué tiene que buscar. = piso
+c ¿Qué tipo de mensaje es? [buenas noticias|factura|spam|aviso de pago] = buenas noticias
+s ¿Qué tan emocionado está? [tranquilo|contento|muy emocionado] = muy emocionado

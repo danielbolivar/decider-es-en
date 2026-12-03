@@ -1,0 +1,247 @@
+@en Case 30-DR-882: the judge set the custody review for Oct 14 at 2 pm in Courtroom 2. Both parents must attend. Bring school records.
+n The custody review is in October. = 1
+n Only one parent must attend. = 0
+x Extract the case code. = 30-DR-882
+x Extract the judge's name. = -
+c What kind of case is this? [custody|tax audit|car accident|wedding] = custody
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Señor Quintero, el juzgado de tránsito revisó su apelación y la declaró admisible. Se fijó audiencia para el 9 de abril a las 8 a. m.
+n The traffic court found the appeal admissible. = 1
+n The hearing is set for April 19. = 0
+x Extrae la fecha de la audiencia. = 9 de abril
+x Extrae el número de expediente. = -
+c ¿De qué trata el aviso? [apelación de tránsito|pedido de pizza|oferta de viaje|cita dental] = apelación de tránsito
+s ¿Qué tan importante es? [baja|media|alta] = alta
+
+@mix hey, the notary says la firma del acta is ok, pero necesito el sello del consulado, so I need to go to the consulate el jueves, can you come?
+n The notary approved the signature. = 1
+n The sender already has the consulate stamp. = 0
+x Extract the day to go. = jueves
+x Extract the missing item. = sello del consulado
+c What does the sender ask the reader? [come along|buy groceries|call a cab|book a hotel] = come along
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@en Reminder from the probate court: the will reading is set for Feb 3 at 10 am in Room 210. All beneficiaries should bring a photo ID.
+n The will reading is in February. = 1
+n Beneficiaries do not need ID. = 0
+x Extract the reading date. = Feb 3
+x Extract the executor's name. = -
+c What is this reminder about? [will reading|movie premiere|dentist visit|gym schedule] = will reading
+s How important is this? [low|medium|high] = medium
+
+@es Querida mamá: el notario me dijo que el poder tarda 3 semanas. Mientras tanto no firmes nada con el banco, ¿sí? Te quiero.
+n The notary said the power takes three weeks. = 1
+n The mom should sign with the bank now. = 0
+x Extrae cuánto tarda el poder. = 3 semanas
+x Extrae el número de la notaría. = -
+c ¿Qué tipo de mensaje es? [consejo familiar|aviso de tránsito|recibo de compra|oferta de trabajo] = consejo familiar
+s ¿Qué tan urgente es? [baja|media|alta] = baja
+
+@mix Ey man, the court date is moved to next month, pero I'm still waiting on the lawyer's reply, so I can't confirm nada todavía
+n The court date moved to next month. = 1
+n The sender has confirmed the new date. = 0
+x Extract the time frame. = next month
+x Extract the person awaited. = lawyer
+c What is the sender waiting for? [the lawyer's reply|a package|a train|a refund] = the lawyer's reply
+s How unsure is the sender? [sure|a bit unsure|very unsure] = very unsure
+
+@es Estimado residente: la notificación de embargo de su vehículo fue levantada tras el pago de la deuda. Puede retirar el documento en el juzgado.
+n The vehicle lien was lifted after payment. = 1
+n The sender must go to the bank to get the document. = 0
+x Extrae el lugar para retirar. = juzgado
+x Extrae el tipo de bien. = vehículo
+c ¿Qué tipo de aviso es? [levantamiento de embargo|cita odontológica|oferta de crédito|recibo de gas] = levantamiento de embargo
+s ¿Qué tan importante es? [baja|media|alta] = media
+
+@en Clerk's notice: the filing fee for your motion is $35. Pay online or in person at the window before the cutoff at 4:30 pm today.
+n The motion fee is $35. = 1
+n The sender can pay after 5 pm today. = 0
+x Extract the fee. = $35
+x Extract the clerk's name. = -
+c What kind of notice is this? [court fee|pet adoption|flight refund|home repair] = court fee
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix bueno, the judge approved the modification, so la pensión baja a $600, pero tú tienes que avisar a la empresa antes del 1 de junio, ok?
+n The judge approved the pension change. = 1
+n The pension will rise to $800. = 0
+x Extract the new amount. = $600
+x Extract the deadline. = 1 de junio
+c What must the reader do? [notify the company|pay the fine|sign a lease|book a flight] = notify the company
+s How relieved is the sender? [not relieved|a bit relieved|very relieved] = a bit relieved
+
+@es El Ministerio de Trabajo recibió su reclamo por salarios no pagados. Será programada una conciliación en los próximos 15 días calendario.
+n The labor complaint was received. = 1
+n The conciliation was already scheduled. = 0
+x Extrae la entidad que recibió el reclamo. = Ministerio de Trabajo
+x Extrae el plazo de la conciliación. = 15 días calendario
+c ¿De qué área es el reclamo? [laboral|tributaria|penal|ambiental] = laboral
+s ¿Qué tan urgente es? [baja|media|alta] = media
+
+@en Hi, your name is on the list for the next juror pool. You do not need to report until the court sends a summons. Keep your mailing address current.
+n The sender is in the next juror pool. = 1
+n The sender must report this week. = 0
+x Extract the next step. = summons
+x Extract the juror's age. = -
+c What is this about? [jury pool|car lease|bank card|pet food] = jury pool
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Hola, the consulate in Bogotá no tiene la cita hasta mayo, so la visa va a tardar, pero I already paid, ¿me devuelven el dinero?
+n The consulate has no appointment until May. = 1
+n The sender has not paid yet. = 0
+x Extract the city. = Bogotá
+x Extract what the sender asks. = dinero
+c What is the sender asking for? [a refund|a faster visa|a new passport|a travel insurance] = a refund
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@es Usted tiene una audiencia de conciliación con la aseguradora el 27 de febrero a las 3 p. m. Lleve la póliza original y la factura del taller.
+n The sender has a conciliation hearing with an insurer. = 1
+n The sender must bring a photocopy of the policy. = 0
+x Extrae la fecha de la audiencia. = 27 de febrero
+x Extrae el documento a llevar. = póliza original
+c ¿Qué tipo de audiencia es? [conciliación|pesca|nutrición|jardinería] = conciliación
+s ¿Qué tan importante es? [baja|media|alta] = alta
+
+@en The clerk confirms that your appeal bond has been posted. The release order will be sent to the jail within 24 hours. Keep this email for your records.
+n The appeal bond has been posted. = 1
+n The release order will take a week. = 0
+x Extract the time frame. = 24 hours
+x Extract the document type. = release order
+c What is the message about? [bail release|dental insurance|grocery delivery|car sale] = bail release
+s How positive is the news? [negative|neutral|positive] = positive
+
+@mix Eh, I think the state ya dio la licencia, pero the paper says que tengo que renovarla en diez días, so ¿cuándo me toca ir?
+n The state already issued the license. = 1
+n The sender has no need to renew. = 0
+x Extract the renewal period. = diez días
+x Extract the question asked. = cuándo me toca ir
+c What is the sender asking? [when to renew|where to eat|how to sing|what movie to see] = when to renew
+s How unsure is the sender? [sure|a bit unsure|very unsure] = a bit unsure
+
+@es Se le recuerda que la audiencia de custodia del menor se mantiene para el martes 12. Confirme su asistencia con la secretaría antes del lunes 11.
+n The custody hearing is on Tuesday the 12th. = 1
+n The sender must confirm by Tuesday. = 0
+x Extrae el nombre del menor. = -
+x Extrae el día límite de confirmación. = lunes 11
+c ¿De qué trata el aviso? [audiencia de custodia|cita de peluquería|pedido de comida|oferta de viaje] = audiencia de custodia
+s ¿Qué tan urgente es? [baja|media|alta] = alta
+
+@en Heads up: the immigration attorney says your visa renewal can be filed online starting Monday. The filing fee is $250 and takes 48 hours to process.
+n The visa renewal can be filed online. = 1
+n The renewal must be filed in person. = 0
+x Extract the fee. = $250
+x Extract the attorney's name. = -
+c What is the update about? [visa renewal|car title|tax refund|vet bill] = visa renewal
+s How important is this? [low|medium|high] = medium
+
+@mix ¿Sabes qué pasó? the clerk closed the file, pero sigue pendiente el pago, so the court may send a letter, I think es para mañana
+n The clerk closed the file. = 1
+n The payment is no longer pending. = 0
+x Extract what is still pending. = pago
+x Extract when the letter may come. = mañana
+c What is the sender asking? [what happened to the file|where to buy a ticket|how to cook rice|when to visit] = what happened to the file
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@es La Dirección de Catastro notifica que la nueva área de su lote es de 320 metros cuadrados. Si no está de acuerdo, puede presentar reclamo en 10 días.
+n The new lot area was registered as 320 square meters. = 1
+n The sender cannot dispute the measurement. = 0
+x Extrae el área del lote. = 320 metros cuadrados
+x Extrae el plazo para reclamar. = 10 días
+c ¿Qué tipo de aviso es? [notificación de catastro|oferta de tarjeta|cita dental|recibo de celular] = notificación de catastro
+s ¿Qué tan importante es? [baja|media|alta] = media
+
+@en Final notice: the court will issue a warrant if you miss the Friday hearing. Please call the clerk to confirm your attendance by noon Thursday.
+n A warrant may be issued for missing the hearing. = 1
+n The clerk can be called after Thursday. = 0
+x Extract the day of the hearing. = Friday
+x Extract the courtroom number. = -
+c What kind of notice is this? [final court notice|movie ticket|tax refund|pet adoption] = final court notice
+s How serious is this? [minor|moderate|serious] = serious
+
+@mix vale, I'll tell mi mamá que el abogado says the paperwork is fine, pero que tiene que firmar el martes, so no te preocupes, ¿ok?
+n The lawyer says the paperwork is fine. = 1
+n The mother must sign on Monday. = 0
+x Extract the signing day. = martes
+x Extract who must sign. = mamá
+c What is the sender trying to reassure? [a family about paperwork|a bill|a traffic ticket|a flight] = a family about paperwork
+s How worried is the sender? [not worried|a bit worried|very worried] = not worried
+
+@es Estimado señor Ruiz: el consulado requiere la traducción oficial del acta de nacimiento antes del 10 de abril. Puede presentarla en la ventanilla de documentos.
+n The consulate requires an official translation. = 1
+n The translation is due in May. = 0
+x Extrae la fecha límite. = 10 de abril
+x Extrae el nombre del consulado. = -
+c ¿Qué trámite se menciona? [traducción oficial|boleto de tren|recibo de luz|cita dental] = traducción oficial
+s ¿Qué tan urgente es? [baja|media|alta] = alta
+
+@mix Bro, the lawyer sent the draft, pero yo no lo he leído, so I'll review it tonight, ¿me mandas el resumen también?
+n The lawyer sent the draft. = 1
+n The sender has already read the draft. = 0
+x Extract when the sender will review. = tonight
+x Extract what the sender asks for. = resumen
+c What does the sender ask for? [a summary|a plane ticket|a dinner recipe|a dental plan] = a summary
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Acta de matrimonio ya inscrita. Retire su copia certificada en la oficina de registro civil de Ibagué. Costo del trámite: $12.000.
+n The marriage record has been registered. = 1
+n The sender must pay $1.200 for the copy. = 0
+x Extrae la ciudad. = Ibagué
+x Extrae el número de acta. = -
+c ¿Qué tipo de documento es? [acta de matrimonio|licencia de pesca|pasaporte|factura] = acta de matrimonio
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@en Notice of pending adoption finalization: the social worker will visit the home on Tuesday morning. Please have the documents ready in one folder.
+n The social worker will visit on Tuesday. = 1
+n The documents must be in two folders. = 0
+x Extract the visit day. = Tuesday
+x Extract the social worker's name. = -
+c What is the notice about? [adoption finalization|car rental|grocery order|wedding venue] = adoption finalization
+s How important is this? [low|medium|high] = high
+
+@mix oye, the notary sent the bill, son $350, pero el banco no lo quiere pagar, so ahora me toca a mí, can you help me with the transfer?
+n The notary sent a bill for $350. = 1
+n The bank agreed to pay the bill. = 0
+x Extract the amount. = $350
+x Extract the help requested. = transfer
+c What is the sender asking? [help with a bank transfer|a car repair|a flight|a recipe] = help with a bank transfer
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es Estimada señora Ponce: su expediente de solicitud de nacionalidad está en la fase de entrevista. Reciba nuestra felicitación por avanzar.
+n The nationality file is in the interview phase. = 1
+n The file has been closed. = 0
+x Extrae el tipo de solicitud. = nacionalidad
+x Extrae el apellido de la destinataria. = Ponce
+c ¿De qué trata el aviso? [solicitud de nacionalidad|oferta de gimnasio|cita dental|recibo de tienda] = solicitud de nacionalidad
+s ¿Qué tan positivo es el mensaje? [negativo|neutral|positivo] = positivo
+
+@en Your claim for the damaged luggage was filed with the airline. The airline has 14 days to respond. We will update you as soon as we hear back.
+n The luggage claim was filed. = 1
+n The airline has already responded. = 0
+x Extract the flight number. = -
+x Extract the response window. = 14 days
+c What kind of claim is this? [luggage damage|parking ticket|tax refund|bank fraud] = luggage damage
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix hey, the probate attorney dice que el testamento es válido, pero the cousin is disputing it, so tenemos que ir a la corte en mayo
+n The will is valid according to the attorney. = 1
+n The cousin accepted the will. = 0
+x Extract who is disputing. = cousin
+x Extract the court month. = mayo
+c What is the family planning? [going to court|moving houses|buying a boat|a cruise] = going to court
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Usted fue seleccionado para la encuesta del censo judicial. Responda en línea antes del 15 de mayo. Sus datos son confidenciales.
+n The sender was selected for a survey. = 1
+n The survey responses are public. = 0
+x Extrae el nombre del censista. = -
+x Extrae el tipo de encuesta. = censo judicial
+c ¿Qué tipo de mensaje es? [encuesta oficial|oferta de tarjeta|cita dental|pedido de comida] = encuesta oficial
+s ¿Qué tan importante es? [baja|media|alta] = baja
+
+@en Final reminder: your hearing for the restitution case is at 11 am on Wednesday. Missing it could result in a default judgment. Please arrive 15 minutes early.
+n The sender has a restitution hearing on Wednesday. = 1
+n Arriving 15 minutes early is not needed. = 0
+x Extract the hearing time. = 11 am
+x Extract the case type. = restitution
+c What is this reminder about? [a court hearing|a dinner date|a car service|a flight check] = a court hearing
+s How serious is missing it? [minor|moderate|serious] = serious

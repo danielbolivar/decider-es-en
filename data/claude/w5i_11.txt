@@ -1,0 +1,255 @@
+@mix ok mom, I'll be home at 9, pero I need to stop at the pharmacy para la receta de Papi, the line is crazy
+s How urgent is the pharmacy stop? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+n The sender will be home at nine. = 1
+n The sender is already home. = 0
+x Extract the arrival time. = 9
+x Extract the medicine errand. = la receta de Papi
+
+@es Rosario, ¿me puedes mandar el número de la señora que hace las empanadas? La de la reunión del domingo, la que tiene el puesto en el mercado.
+s ¿Qué tan urgente es? [baja|media|alta] = baja
+s ¿Qué tan amable es el tono? [seco|neutral|amable] = amable
+n El remitente pide un contacto. = 1
+n El remitente quiere vender empanadas. = 0
+x Extrae qué pide. = el número de la señora
+x Extrae dónde está el puesto. = en el mercado
+
+@en Hey friends, the trivia night is canceled this Thursday because the venue flooded. We'll reschedule soon and send a new date.
+s How disappointed are the players? [not at all|a little|very] = a little
+s How soon will the next date come? [unknown|soon|tomorrow] = soon
+n The trivia night is canceled. = 1
+n The trivia night will happen Thursday. = 0
+x Extract the day. = Thursday
+x Extract the reason. = the venue flooded
+
+@mix I'm writing to you because mi hija se cayó en el parque y se rompió el brazo, she is at the ER now
+s How panicked is the sender? [calm|a bit panicked|very panicked] = very panicked
+s How urgent is the message? [low|medium|high] = high
+n The sender's daughter is at the hospital. = 1
+n The daughter is playing at the park. = 0
+x Extract the injury. = se rompió el brazo
+x Extract the place. = the ER
+
+@es Buenas noches, hermano. Aquí todo bien en la casa. El abuelo ya comió y se durmió temprano. Te llamo mañana para hablar de la finca.
+s ¿Qué tan tranquilo suena? [preocupado|neutral|tranquilo] = tranquilo
+s ¿Qué tan importante es el tema? [poco|importante|muy importante] = importante
+n El mensaje dice que todo está bien. = 1
+n El abuelo está en el hospital. = 0
+x Extrae de qué hablarán. = la finca
+x Extrae cuándo llamará. = mañana
+
+@mix the event is at 7, but mi jefe wants us there a las 6 para el setup, ¿puedes llevar las mesas?
+s How pressed is the sender? [not pressed|a bit pressed|very pressed] = a bit pressed
+s How clear is the instruction? [vague|clear|very clear] = clear
+n The sender needs help with tables. = 1
+n The event starts at six. = 0
+x Extract the task. = llevar las mesas
+x Extract the setup time. = a las 6
+
+@en I need a babysitter Saturday night for about four hours. Two kids, ages 6 and 9. Pay is $18 an hour plus snacks.
+s How urgent is the request? [not urgent|soon|very urgent] = soon
+s How generous is the pay offer? [low|fair|generous] = fair
+n The sender needs a babysitter. = 1
+n The sender is offering to babysit. = 0
+x Extract the day. = Saturday night
+x Extract the pay. = $18 an hour
+
+@mix ya llegué al concierto, la fila está enorme, but my friends are already inside, can u tell me where to go?
+s How lost is the sender? [fine|a bit lost|very lost] = a bit lost
+s How urgent is the question? [not urgent|somewhat urgent|very urgent] = very urgent
+n The sender is at the concert. = 1
+n The sender's friends are outside. = 0
+x Extract the problem. = la fila está enorme
+x Extract the people. = my friends
+
+@es Julio, le escribí al gerente sobre el aumento de tarifa del servicio. Espero que me responda antes del martes. Mantengo la oferta.
+s ¿Qué tan firme es el tono? [suave|normal|firme] = firme
+s ¿Qué tan urgente es? [baja|media|alta] = media
+n El remitente espera una respuesta. = 1
+n El remitente ya aceptó el aumento. = 0
+x Extrae la fecha límite. = antes del martes
+x Extrae a quién escribió. = al gerente
+
+@mix lleva dos semanas sin contestar, I'm worried ya no le gusto, me siento fatal if you can
+s How anxious is the sender? [calm|a bit anxious|very anxious] = very anxious
+s How sure is the sender about the relationship? [certain|unsure|very unsure] = unsure
+n The sender feels rejected by a friend. = 1
+n The friend has been replying every day. = 0
+x Extract the time gap. = dos semanas
+x Extract the feeling. = me siento fatal
+
+@en Welcome to the team, Eva! Your laptop is ready at the front desk, and your first meeting is Monday at 9 with Jordan.
+s How warm is the greeting? [neutral|warm|very warm] = very warm
+s How important is the info? [minor|useful|essential] = essential
+n The sender welcomes a new employee. = 1
+n Eva was not hired. = 0
+x Extract the new hire. = Eva
+x Extract the meeting person. = Jordan
+
+@mix dile a Rodrigo que ya no necesito el prestamo de la moto, I found a cheaper one en otra ciudad and you know
+s How relieved is the sender? [not relieved|a bit relieved|very relieved] = a bit relieved
+s How firm is the message? [soft|neutral|firm] = neutral
+n The sender no longer needs the motorcycle loan. = 1
+n The sender still needs the loan. = 0
+x Extract the person. = Rodrigo
+x Extract the item. = prestamo de la moto
+
+@es ¿Me acompañas al centro de salud mañana? Me dieron cita a las 8 pero no quiero ir sola, me da miedo que me pongan una inyección.
+s ¿Qué tan nerviosa está? [tranquila|algo nerviosa|muy nerviosa] = algo nerviosa
+s ¿Qué tan urgente es? [baja|media|alta] = media
+n El remitente pide compañía. = 1
+n El remitente va a ir sola. = 0
+x Extrae la hora. = a las 8
+x Extrae el temor. = me da miedo
+
+@mix estoy so proud de mi hijo, he got an A en matemáticas, y el maestro lo felicitó en clase if you can
+s How proud is the sender? [neutral|proud|very proud] = very proud
+s How excited is the tone? [calm|excited|very excited] = excited
+n The sender's son got an A. = 1
+n The son failed math. = 0
+x Extract the grade. = A
+x Extract the subject. = matemáticas
+
+@en Your reservation for two at Olive Garden is confirmed for 7:30pm Friday. Please arrive 10 minutes early for check-in.
+s How important is the confirmation? [minor|useful|important] = useful
+s How early should guests arrive? [on time|a little early|very early] = a little early
+n The reservation is confirmed. = 1
+n The reservation was canceled. = 0
+x Extract the restaurant. = Olive Garden
+x Extract the time. = 7:30pm
+
+@es ¿Qué hora es la reunión del comité? Me llegó un correo con dos horarios diferentes y no sé cuál es el correcto.
+s ¿Qué tan confundido está? [claro|algo confundido|muy confundido] = algo confundido
+s ¿Qué tan urgente es? [baja|media|alta] = media
+n El remitente pregunta por un horario. = 1
+n El remitente ya sabe la hora exacta. = 0
+x Extrae qué reunión. = la reunión del comité
+x Extrae qué tiene de problema. = dos horarios diferentes
+
+@mix hey I made the cake again and it sank in the middle, dime que no es tan malo, please
+s How embarrassed is the sender? [not at all|a little|very] = a little
+s How much reassurance is wanted? [none|some|a lot] = a lot
+n The sender's cake sank. = 1
+n The cake turned out perfect. = 0
+x Extract the food. = cake
+x Extract the problem. = sank in the middle
+
+@en Thanks for the lovely housewarming gift! The candles smell amazing and the plant is already on the windowsill. Come by soon!
+s How thankful is the sender? [neutral|thankful|very thankful] = very thankful
+s How inviting is the tone? [cold|neutral|inviting] = inviting
+n The sender received a housewarming gift. = 1
+n The sender didn't like the gift. = 0
+x Extract the gift. = candles
+x Extract the place for the plant. = the windowsill
+
+@mix pa ma, the tire is flat en la autopista, I'm waiting pero no tengo gato, can u send someone?
+s How stressed is the sender? [calm|a bit stressed|very stressed] = very stressed
+s How urgent is the help? [not urgent|soon|right away] = right away
+n The sender needs help with a flat tire. = 1
+n The tire is fine. = 0
+x Extract the problem. = the tire is flat
+x Extract the item missing. = gato
+
+@es Oye, la tienda ya tiene tu pedido, pero necesitas venir hoy antes de las 6 porque mañana cierran por inventario.
+s ¿Qué tan urgente es? [baja|media|alta] = alta
+s ¿Qué tan formal es? [informal|neutral|formal] = neutral
+n El mensaje avisa que un pedido está listo. = 1
+n La tienda cerrará hoy. = 0
+x Extrae la hora límite. = antes de las 6
+x Extrae por qué cierran. = inventario
+
+@mix el wifi del hotel no sirve, the receptionist says mañana lo arreglan, but I have a call at 8 am, what do I do?
+s How stressed is the sender? [calm|a bit stressed|very stressed] = very stressed
+s How urgent is the call? [not urgent|somewhat urgent|very urgent] = very urgent
+n The sender has a call in the morning. = 1
+n The hotel's wifi is working fine. = 0
+x Extract the time. = 8 am
+x Extract the fix timing. = mañana
+
+@es Ya te pasé el número del electricista. Dile que vaya de lunes a viernes después de las 4, que ese es el horario que le sirve a él.
+s ¿Qué tan formal es? [informal|neutral|formal] = neutral
+s ¿Qué tan claro es el mensaje? [vago|claro|muy claro] = muy claro
+n El remitente pasó un contacto. = 1
+n El remitente pidió cancelar al electricista. = 0
+x Extrae el oficio. = electricista
+x Extrae el horario. = de lunes a viernes después de las 4
+
+@en Ugh, my coworker took my lunch from the fridge again. It was labeled and everything. I'm going to put a note on it tomorrow.
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = very annoyed
+s How playful is the plan? [serious|a little playful|very playful] = a little playful
+n The sender's lunch was taken. = 1
+n The sender ate the lunch themselves. = 0
+x Extract the item. = lunch
+x Extract the place. = the fridge
+
+@mix ok el taxi llegó, but the driver no conoce la dirección, can u send me el mapa?
+s How lost is the sender? [fine|a little lost|very lost] = a little lost
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+n The driver knows the address. = 0
+n The sender needs a map. = 1
+x Extract the item. = el mapa
+x Extract the problem. = the driver no conoce la dirección
+
+@es Hola Sonia, ¿seguimos con la reunión del jueves o la movemos? Tengo una emergencia familiar y no sé si llego a la hora.
+s ¿Qué tan preocupado está? [tranquilo|algo preocupado|muy preocupado] = algo preocupado
+s ¿Qué tan urgente es la respuesta? [baja|media|alta] = alta
+n El remitente quiere cambiar una reunión. = 1
+n El remitente confirma que todo sigue igual. = 0
+x Extrae con quién habla. = Sonia
+x Extrae el motivo. = una emergencia familiar
+
+@mix mi novio cumple años mañana y no sé qué regalarle, he likes hiking y cocinar, ideas? if you can
+s How stuck is the sender? [clear|a bit stuck|very stuck] = a bit stuck
+s How much time is left? [plenty|some|very little] = very little
+n The sender needs a gift idea. = 1
+n The partner's birthday was last month. = 0
+x Extract the day. = mañana
+x Extract the hobbies. = hiking y cocinar
+
+@en Thanks so much for watching my cat last week! She missed you. I left a bottle of wine on the counter as a thank-you.
+s How warm is the tone? [neutral|warm|very warm] = warm
+s How grateful is the sender? [a little|grateful|very grateful] = grateful
+n The sender thanks someone for pet care. = 1
+n The sender forgot to thank the neighbor. = 0
+x Extract the pet. = cat
+x Extract the gift. = a bottle of wine
+
+@mix ni idea cómo pagar el curso del semestre, the form asks for la tarjeta del padre, pero él no quiere and you know
+s How stuck is the sender? [clear|a bit stuck|very stuck] = very stuck
+s How firm is the other person? [open|firm|firm and unwilling] = firm and unwilling
+n The sender needs a parent's card for payment. = 1
+n The course is free. = 0
+x Extract the payment item. = curso del semestre
+x Extract the person. = padre
+
+@es Buenas, le escribo para avisar que la mudanza se pasó al 12. El camión llega a las 7, favor tener las llaves listas.
+s ¿Qué tan importante es el aviso? [baja|media|alta] = alta
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+n El mensaje avisa de un cambio de fecha. = 1
+n La mudanza fue cancelada. = 0
+x Extrae la fecha nueva. = 12
+x Extrae la hora de llegada. = a las 7
+
+@en Dear customer, your refund request has been received. Our team will review it within 48 hours. We appreciate your patience.
+s How polite is the message? [blunt|neutral|polite] = polite
+s How soon will the answer come? [unknown|within two days|tomorrow] = within two days
+n The refund request has been received. = 1
+n The refund was approved immediately. = 0
+x Extract the timeframe. = within 48 hours
+x Extract the refund amount. = -
+
+@mix bro, la tienda cerró y I still need the glue for the project de mañana, ¿hay otra tienda cerca?
+s How desperate is the sender? [calm|a bit desperate|very desperate] = a bit desperate
+s How urgent is the question? [not urgent|somewhat urgent|very urgent] = very urgent
+n The sender needs glue for a project. = 1
+n The store is still open. = 0
+x Extract the item. = glue
+x Extract the day of the project. = mañana
+
+@es Ayer me dieron de alta en el hospital, pero me siento muy débil. ¿Puedo volver al trabajo la próxima semana o es muy pronto?
+s ¿Qué tan débil se siente? [normal|algo débil|muy débil] = muy débil
+s ¿Qué tan urgente es? [baja|media|alta] = media
+n El remitente salió del hospital. = 1
+n El remitente sigue internado. = 0
+x Extrae cuándo fue el alta. = Ayer
+x Extrae cuándo quiere volver. = la próxima semana

@@ -1,0 +1,278 @@
+@en Hey, can you send me the updated pricing sheet before the investor call? The one from March still has old tiers.
+n The sender asks for an updated pricing sheet. = 1
+n The pricing sheet is current. = 0
+x Extract the requested document. = pricing sheet
+x Extract the month of the new sheet. = -
+c What is the request? [an updated pricing sheet|a flight|a dinner menu|a car rental] = an updated pricing sheet
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the name of the investor. = -
+
+@es Ojo, el cliente de Quito pidió reembolso total por la demora. Dice que el servicio llegó 3 semanas tarde. ¿Qué hacemos?
+n The Quito client asks for a full refund. = 1
+n The client received the service on time. = 0
+x Extrae la ciudad. = Quito
+x Extrae el número de factura. = -
+c What is the client asking for? [a full refund|a new product|a discount on taxes|a free trip] = a full refund
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+x Extrae el nombre del cliente. = -
+
+@mix okay the pilot with Acme went fine, pero they want to extend el pilot 3 meses más. Can you check the budget with finance?
+n The Acme pilot went fine. = 1
+n The pilot is ending now. = 0
+x Extract the cancellation fee. = -
+x Extract the team to check with. = finance
+x Extract the company name. = Acme
+c What does the sender ask? [check the budget|cancel the pilot|book a trip|buy a sofa] = check the budget
+s How pleased is the sender? [not pleased|pleased|very pleased] = pleased
+
+@en Our hiring funnel is leaking at the phone screen stage. 60% of candidates drop before the take-home. Let's look at the questions.
+n Sixty percent of candidates drop before the take-home. = 1
+n Candidates drop mostly after the take-home. = 0
+x Extract the stage with the highest cost. = -
+x Extract the percentage. = 60%
+c What is the topic? [hiring funnel|a sales tax|a parking plan|a holiday] = hiring funnel
+s How big is the problem? [small|medium|large] = large
+x Extract the name of the recruiter. = -
+
+@mix tenemos que cambiar el copy del CTA porque la gente no entiende 'activar'. Ya lo probé con Ana, pero no sé si funciona, what do you think?
+n The sender tested the CTA copy with Ana. = 1
+n The sender tested the CTA with 500 users. = 0
+x Extract the element to change. = CTA
+x Extract the word people don't understand. = activar
+x Extract the name of the tester. = Ana
+c What does the sender want? [an opinion on copy|a plane ticket|a bank loan|a garden tool] = an opinion on copy
+s How sure is the sender it works? [not sure|somewhat sure|very sure] = not sure
+
+@es Acabo de salir de la reunión con el banco. Nos dieron línea de crédito por 300 mil dólares, pero con tasa del 14% anual.
+n The bank offered a credit line. = 1
+n The credit line has no interest. = 0
+x Extrae el monto. = 300 mil dólares
+x Extrae la tasa. = 14%
+c What did the bank offer? [a credit line|a new office|a jet|a gift] = a credit line
+s ¿Qué tan positivo es? [negativo|mixto|positivo] = mixto
+x Extrae el nombre del banco. = -
+
+@en Quick win: the onboarding email now has a 1-click link to the setup guide. Early numbers show 18% more finished setups.
+n The onboarding email has a one-click setup link. = 1
+n The onboarding email has no link. = 0
+x Extract the cost reduction. = -
+x Extract the email type. = onboarding
+c What is the update about? [an email improvement|a sales tax|a lunch menu|a new car] = an email improvement
+s How positive is the news? [negative|neutral|positive] = positive
+x Extract the name of the designer. = -
+
+@mix ya salimos con el release 4.0 pero the mobile app still crashes en Android 12. Lo arreglamos en 1.1, so don't worry tanto
+n Release 4.0 is out. = 1
+n The mobile app works on Android 12. = 0
+x Extract the hotfix number. = -
+x Extract the platform with crashes. = Android 12
+x Extract the fix version. = 1.1
+c What is the sender reassuring about? [the crash fix in 1.1|the bank loan|the new lobby|the office plants] = the crash fix in 1.1
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Investor asked why our CAC went up 30% this quarter. I need a clean answer by tomorrow. Can someone pull the channel mix?
+n The investor asked about CAC. = 1
+n The CAC went down this quarter. = 0
+x Extract the payback period. = -
+x Extract the percentage. = 30%
+c What is needed? [a channel mix report|a flight|a cake|a dinner] = a channel mix report
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+x Extract the deadline. = tomorrow
+
+@es ¿Me puedes mandar la lista de los 40 candidatos del proceso de diseño? Quiero revisar los portafolios antes del jueves.
+n The sender asks for a list of design candidates. = 1
+n The sender has already reviewed the portfolios. = 0
+x Extrae el número de candidatos. = 40
+x Extrae el día límite. = jueves
+c What does the sender ask for? [a candidate list|a parking pass|a loan|a menu] = a candidate list
+s ¿Qué tan urgente es? [nada|algo|muy] = algo
+x Extrae el nombre del reclutador. = -
+
+@mix hey the Berlin office asked for a call, pero el time zone es complicado. So can you ver si mañana a las 8am CDMX works?
+n The Berlin office asked for a call. = 1
+n The Berlin office wants a call on Friday. = 0
+x Extract the city. = Berlin
+x Extract the time. = 8am
+x Extract the time zone. = CDMX
+x Extract the day. = mañana
+c What is the request? [schedule a call|cancel an order|sign a lease|buy a van] = schedule a call
+s How hard is the scheduling? [easy|tricky|hard] = tricky
+
+@en Thanks for the quick turnaround on the deck. The board loved the appendix. One small fix: the logo on slide 9 is outdated.
+n The board liked the appendix. = 1
+n The logo on slide 9 is current. = 0
+x Extract the revenue figure. = -
+x Extract the problem. = outdated
+c What kind of feedback is this? [deck review|a bank statement|a tax form|a recipe] = deck review
+s How positive is it? [negative|mixed|positive] = positive
+x Extract the name of the designer. = -
+
+@mix ya mandé el contrato al cliente de Perú. they should sign by Friday, pero si no responden, we pause el onboarding
+n The contract was sent to the Peru client. = 1
+n The Peru client has already signed. = 0
+x Extract the currency. = -
+x Extract the deadline. = Friday
+x Extract the document. = contrato
+c What happens if there is no reply? [pause the onboarding|buy a boat|cancel lunch|renew a car] = pause the onboarding
+s How firm is the deadline? [flexible|firm|strict] = firm
+
+@en We finally hit 500 weekly active users. It took eleven months and a lot of late nights. Thank you to every single one of you.
+n The app has 500 weekly active users. = 1
+n The app has fewer than 100 weekly users. = 0
+x Extract the metric. = weekly active users
+x Extract the duration. = eleven months
+x Extract the number of users. = 500
+c What is the message celebrating? [a usage milestone|a lost bet|a tax refund|a broken car] = a usage milestone
+s How emotional is the message? [flat|warm|very emotional] = very emotional
+
+@es Mañana vamos a lanzar la versión para tablets. Ya están listos los textos y las capturas. Falta que legal apruebe los términos.
+n The tablet version launches tomorrow. = 1
+n The tablet version already launched. = 0
+x Extrae el dispositivo. = tablets
+x Extrae quién debe aprobar. = legal
+c What is missing before launch? [legal approval|a new chair|a snack|a bus] = legal approval
+s ¿Qué tan cerca está el lanzamiento? [lejos|cerca|muy cerca] = muy cerca
+x Extrae el nombre del director. = -
+
+@mix Quick question: ¿ya hiciste el cálculo de burn? I think el runway is 11 months, but the forecast says 13. Who's right?
+n The sender thinks the runway is 11 months. = 1
+n The forecast says the runway is 11 months. = 0
+x Extract the first runway number. = 11 months
+x Extract the forecast number. = 13
+x Extract the metric. = burn
+c What does the sender ask? [which number is right|book a trip|buy a plant|cancel a lease] = which number is right
+s How sure is the sender about 11? [not sure|somewhat sure|very sure] = somewhat sure
+
+@mix Feedback del pitch: the market story is strong, pero el equipo de producto suena muy junior. So tenemos que mostrar más traction
+n The pitch feedback says the market story is strong. = 1
+n The feedback praises the product team. = 0
+x Extract the strong part. = market story
+x Extract the weak part. = el equipo de producto
+x Extract the metric to show. = traction
+c What is the feedback about? [a pitch|a menu|a lease|a parking ticket] = a pitch
+s How negative is the feedback? [mild|mixed|harsh] = mixed
+
+@en Heads up: the Canada office lease is up in June. Facilities asked if we want to renew for 2 years or go month to month.
+n The Canada lease ends in June. = 1
+n The Canada lease ends in December. = 0
+x Extract the city. = Canada
+x Extract the renewal term option. = 2 years
+x Extract the team. = Facilities
+c What is the decision? [renew or go month to month|buy a tractor|book a boat|sell the plants] = renew or go month to month
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Customer call summary: they're happy with onboarding but want SSO by Q2. They'll renew at 25 seats if that ships.
+n The customer wants SSO by Q2. = 1
+n The customer is unhappy with onboarding. = 0
+x Extract the feature. = SSO
+x Extract the seat count. = 25 seats
+c What is the summary about? [a customer call|a flight|a bank loan|a holiday] = a customer call
+s How positive is the call? [negative|mixed|positive] = positive
+x Extract the team that owns SSO. = -
+
+@es Me acaba de escribir el fundador de la startup de Medellín. Quiere una demo del producto para la próxima semana.
+n The founder wants a product demo. = 1
+n The founder wants a call about hiring. = 0
+x Extrae la ciudad. = Medellín
+x Extrae cuándo quiere la demo. = la próxima semana
+c What does the founder want? [a product demo|a loan|a parking pass|a cake] = a product demo
+s ¿Qué tan interesado está? [poco|algo|muy] = muy
+x Extrae el nombre de la startup. = -
+
+@mix ok the app store reply is ready, pero necesitamos la legal read. Can you add the refund line? Gracias por el apoyo
+n The app store reply is ready. = 1
+n The app store reply needs no review. = 0
+x Extract the review needed. = legal read
+x Extract the line to add. = refund line
+c What should be added? [a refund line|a birthday|a coupon|a parking pass] = a refund line
+s How polite is the message? [rude|neutral|polite] = polite
+
+@mix So the Miami show got 40 demo requests. Our booth had a line todo el día. Let's do a recap on Monday con el equipo de sales.
+n The Miami show produced 40 demo requests. = 1
+n The Miami booth was empty all day. = 0
+x Extract the event city. = Miami
+x Extract the number of requests. = 40
+x Extract the recap day. = Monday
+c What is the recap about? [an event result|a sports game|a recipe|a bank loan] = an event result
+s How good was the event? [poor|fair|great] = great
+
+@mix tenemos pendiente el feedback de los 5 clientes beta, but the product team already shipped la v2, so revisemos eso el lunes
+n The sender has pending beta feedback. = 1
+n The v2 has not shipped yet. = 0
+x Extract the number of beta clients. = 5
+x Extract the version. = v2
+x Extract the team. = product team
+c What should be done? [review the feedback on Monday|cancel the product|book a plane|send flowers] = review the feedback on Monday
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Our refund rate is 3.1% para el mes, which is above the 2% target. La mayoría son de planes anuales comprados por error.
+n The refund rate is above target. = 1
+n The refund rate is below 2%. = 0
+x Extract the refund rate. = 3.1%
+x Extract the target. = 2%
+x Extract the type of plan. = planes anuales
+c What is the message about? [refund rates|a birthday|a tax filing|a parking fine] = refund rates
+s How concerned is the team? [not concerned|somewhat concerned|very concerned] = somewhat concerned
+
+@es La oficina de Bogotá se queda sin internet cada tarde a las 5. Ya llamamos al proveedor dos veces, pero dicen que no hay falla.
+n The Bogotá office loses internet every afternoon. = 1
+n The provider found a fault. = 0
+x Extrae la ciudad. = Bogotá
+x Extrae la hora. = 5
+x Extrae cuántas veces llamaron. = dos
+c What is the issue? [internet outages|a lunch order|a new hire|a sale] = internet outages
+s ¿Qué tan frustrante es? [poco|algo|mucho] = mucho
+
+@mix tenemos el budget para el evento de Q4, but the venue is still pending. Me dijo Lupe que ya casi está, so let's close it this week
+n The team has the event budget. = 1
+n The venue is confirmed. = 0
+x Extract the event quarter. = Q4
+x Extract the person who gave an update. = Lupe
+x Extract the deadline. = this week
+c What is pending? [the venue|the budget|the menu|the flights] = the venue
+s How close is it? [far|close|done] = close
+
+@en Sales team: please don't promise the Q1 feature to any customer until product confirms. We got burned on the export promise last quarter.
+n The sales team should not promise the Q1 feature. = 1
+n The product team confirmed the Q1 feature. = 0
+x Extract the feature. = Q1 feature
+x Extract the earlier broken promise. = export promise
+x Extract the time frame. = last quarter
+c What is the message about? [sales promises|a lunch|a flight|a lease] = sales promises
+s How firm is the tone? [friendly|neutral|firm] = firm
+
+@mix Oye, the NPS survey went out to 2,000 users. Ya tenemos 180 respuestas en la primera hora. Esto va bien, so keep it open
+n The NPS survey went to 2,000 users. = 1
+n The survey got no answers yet. = 0
+x Extract the number of users surveyed. = 2,000
+x Extract the number of responses. = 180
+x Extract the time window. = primera hora
+c What is the message about? [a survey status|a bank loan|a flight|a gym] = a survey status
+s How good is the start? [slow|okay|strong] = okay
+
+@en Launched the new help center this morning. 40 articles up, search is faster, and the chat widget is live on all pages.
+n The help center launched this morning. = 1
+n The chat widget is only on one page. = 0
+x Extract the number of articles. = 40
+x Extract the feature improved. = search
+c What is the message about? [a product launch|a tax form|a dinner|a sports game] = a product launch
+s How big is the launch? [small|medium|large] = medium
+x Extract the name of the designer. = -
+
+@en Pamela says the hosting contract expires in May. We need to decide if we renew or migrate to another vendor.
+n The hosting contract expires in May. = 1
+n The hosting contract expires in June. = 0
+x Extract the person's name. = Pamela
+x Extract the month. = May
+x Extract the contract amount. = -
+c What decision is needed? [renew or migrate|buy a car|book a hotel|cancel a lunch] = renew or migrate
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix bro I just saw the Argentina numbers, the conversion is 4% y el churn es 9%. Pero the trend is up, so no todo es malo
+n The conversion in Argentina is 4%. = 1
+n The churn in Argentina is 3%. = 0
+x Extract the country. = Argentina
+x Extract the churn rate. = 9%
+x Extract the conversion. = 4%
+c What is the sender's take? [the trend is up|the trend is down|no data|a flight] = the trend is up
+s How positive is the sender? [negative|mixed|positive] = mixed

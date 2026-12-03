@@ -1,0 +1,286 @@
+@en Hey Marcus, saw your post about the churn spike. Would you be open to a quick call on how you handled it?
+n The sender saw a post by Marcus. = 1
+n Marcus has no churn problem. = 0
+x Extract the name. = Marcus
+x Extract the topic. = churn spike
+c What does the sender want? [a quick call|a refund|a visa|a pizza] = a quick call
+s How warm is the tone? [cold|neutral|warm] = warm
+x Extract the meeting length. = -
+
+@es Hola Lupita, me recomendó Gaby que hablara contigo sobre logística. ¿Tienes 20 minutos esta semana para platicar la idea?
+n The sender was referred by Gaby. = 1
+n The sender wants to talk about marketing. = 0
+x Extrae quién recomendó. = Gaby
+x Extrae el tema. = logística
+c What is the message about? [a meeting request|a parking fine|a dentist bill|a flight] = a meeting request
+s ¿Qué tan cálido es el tono? [frío|neutral|cálido] = cálido
+x Extrae la duración. = 20 minutos
+
+@mix lol the deploy went out at 3am, and la app is down pa' los usuarios de Chile. Not my fault but I'll fix it, can someone wake up ops?
+n The app is down for Chile users. = 1
+n The deploy went out at noon. = 0
+x Extract the time of the deploy. = 3am
+x Extract the affected country. = Chile
+c What should someone do? [wake up ops|book a flight|cook dinner|renew a domain] = wake up ops
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+x Extract the name of the engineer. = -
+
+@en Q2 numbers are final. Net new ARR $1.3M, gross churn 6%, 4 enterprise logos. Board pack goes out Friday morning.
+n Net new ARR was $1.3M. = 1
+n Gross churn was 16%. = 0
+x Extract the ARR. = $1.3M
+x Extract the churn. = 6%
+c What is the message? [quarterly numbers|a lunch order|a car|a recipe] = quarterly numbers
+s How good are the numbers? [weak|solid|strong] = solid
+x Extract the day the pack goes out. = Friday
+
+@mix Me urge saber cuánto nos cuesta el SMS vendor al mes. Me dijeron que son como 15 mil pesos, but I haven't verified it.
+n The sender wants the SMS vendor cost. = 1
+n The sender has verified the SMS cost. = 0
+x Extrae el costo estimado. = 15 mil pesos
+x Extrae el tipo de servicio. = SMS
+x Extrae el nombre del proveedor. = -
+c What does the sender need? [the monthly cost|a haircut|a car|a bank loan] = the monthly cost
+s ¿Qué tan urgente es? [nada|algo|muy] = algo
+
+@mix our Brazilian partner wants a Portuguese version of the app. Pero no tenemos un traductor. Can you check with ops?
+n The Brazilian partner wants a Portuguese app. = 1
+n The app already has a Portuguese version. = 0
+x Extract the language. = Portuguese
+x Extract the person to ask. = ops
+c What should the reader do? [check with ops|cancel a flight|buy a plant|sign a lease] = check with ops
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the translator's name. = -
+
+@en Subscriptions jumped 22% after the pricing test. Keep the variant running another two weeks before we call it.
+n Subscriptions rose 22% after the test. = 1
+n The pricing test ended last week. = 0
+x Extract the percentage. = 22%
+x Extract the test length. = two weeks
+c What is the message about? [a pricing test|a holiday|a tax filing|a gym] = a pricing test
+s How clear is the result? [unclear|mixed|clear] = clear
+x Extract the variant holder. = -
+
+@es Alerta: el API de pagos está respondiendo con error 503 desde las 10:15. Ya se abrió incidente y están trabajando en eso.
+n The payments API is returning 503 errors. = 1
+n The payments API is fully working. = 0
+x Extrae el código de error. = 503
+x Extrae la hora de inicio. = 10:15
+c What kind of message is this? [incident alert|a lunch menu|a sales report|a birthday] = incident alert
+s ¿Qué tan grave es? [leve|moderada|grave] = grave
+x Extrae el nombre del equipo que trabaja. = -
+
+@mix ya quedó el logo nuevo en el website, so the colors match the brand guide. Mañana lo subimos a las redes, ok?
+n The new logo is on the website. = 1
+n The logo will go out next month. = 0
+x Extract the item. = logo nuevo
+x Extract the day. = Mañana
+c What is the message about? [a brand update|a tax form|a restaurant|a flight] = a brand update
+s How relaxed is the sender? [tense|neutral|relaxed] = relaxed
+x Extract the platform. = redes
+
+@en Customers in Mexico keep asking if we have a student plan. Maybe worth a test in the fall. Thoughts?
+n Customers keep asking about a student plan. = 1
+n The company already has a student plan. = 0
+x Extract the country. = Mexico
+x Extract the season. = fall
+c What is the idea? [a student plan test|a new office|a company car|a bank loan] = a student plan test
+s How sure is the sender? [not sure|somewhat sure|very sure] = not sure
+x Extract the sender's city. = -
+
+@es Ojo con el dato: el 40% de los clientes nuevos no completó el alta de usuario. Quiero una reunión para revisar el paso de verificación.
+n Forty percent of new clients did not finish signup. = 1
+n Most new clients finish signup. = 0
+x Extrae el porcentaje. = 40%
+x Extrae el paso problemático. = verificación
+c What is the message about? [onboarding drop-off|a bank fee|a holiday|a lunch] = onboarding drop-off
+s ¿Qué tan urgente es? [nada|algo|muy] = algo
+x Extrae el nombre del cliente. = -
+
+@mix Our Peru partner pidió decks co-branded. Can the marketing team set up un template para el miércoles?
+n The Peru partner wants co-branded decks. = 1
+n The Peru partner wants a logo change. = 0
+x Extract the country. = Peru
+x Extract the deadline. = miércoles
+x Extract the department. = marketing
+c What does the sender want? [a co-branded template|a new car|a salary|a flight] = a co-branded template
+s How big is the request? [small|medium|large] = medium
+
+@mix hey, el lead de Kenia me escribió: they want a demo this week pero el CTO no está disponible. Qué hacemos? Ayúdame con esto
+n The Kenya lead wants a demo this week. = 1
+n The CTO is available this week. = 0
+x Extract the country. = Kenia
+x Extract the role that is unavailable. = CTO
+c What is the sender asking? [what to do next|a bank loan|a car|a holiday] = what to do next
+s How urgent? [not urgent|somewhat urgent|very urgent] = very urgent
+x Extract the lead's name. = -
+
+@en Finance closed the books for October. Operating expenses came in 9% under budget. Good job everyone, thank you.
+n Operating expenses were under budget. = 1
+n Expenses went over budget in October. = 0
+x Extract the percentage under budget. = 9%
+x Extract the month. = October
+c What is the message about? [monthly close|a party|a lease|a flight] = monthly close
+s How positive is the message? [negative|neutral|positive] = positive
+x Extract the team thanked. = -
+
+@mix Gracias por pasar la propuesta a the board, so I heard que aprobaron el presupuesto de 80 mil dólares para la campaña de otoño.
+n The board approved the campaign budget. = 1
+n The board rejected the proposal. = 0
+x Extrae el monto aprobado. = 80 mil dólares
+x Extrae la estación. = otoño
+x Extrae el nombre de la persona que lo dice. = -
+c What was approved? [a campaign budget|a new car|a holiday|a bank loan] = a campaign budget
+s ¿Qué tan contento está el remitente? [poco|algo|muy] = muy
+
+@mix Ayer me cayó la carta de la aceleradora, we're in!! pero necesito firmar el acuerdo antes del 15, so let's call the lawyer
+n The sender was accepted into an accelerator. = 1
+n The sender has rejected the accelerator. = 0
+x Extract the deadline. = 15
+x Extract what must be signed. = el acuerdo
+x Extract when the letter arrived. = Ayer
+c What should happen next? [call the lawyer|pay the rent|book a cruise|cancel the trip] = call the lawyer
+s How excited is the sender? [calm|excited|ecstatic] = ecstatic
+
+@en Our top customer just asked for a custom report every Monday. Can we scope it and price it before the QBR on the 19th?
+n The top customer wants a custom weekly report. = 1
+n The top customer asked for a daily report. = 0
+x Extract the frequency. = every Monday
+x Extract the meeting date. = 19th
+c What is the request? [scope and price a report|book a holiday|cancel a meeting|buy a van] = scope and price a report
+s How important is the customer? [minor|important|key] = key
+x Extract the meeting name. = QBR
+
+@es Confirmo que el ticket #7733 quedó cerrado. El cliente de Guatemala ya tiene su acceso y dice que todo funciona bien.
+n Ticket #7733 is closed. = 1
+n The Guatemala client still has no access. = 0
+x Extrae el número de ticket. = 7733
+x Extrae el país del cliente. = Guatemala
+c What is the message about? [a closed ticket|a lunch order|a car|a flight] = a closed ticket
+s ¿Qué tan bien salió? [mal|regular|bien] = bien
+x Extrae el nombre del agente. = -
+
+@en Hey team, I'm out Thursday and Friday for my sister's wedding. Priya will cover on-call, and Diego has the customer calls.
+n The sender is out Thursday and Friday. = 1
+n The sender is on call this Friday. = 0
+x Extract the person covering on-call. = Priya
+x Extract the person with customer calls. = Diego
+x Extract the event. = wedding
+c What is the message about? [an absence notice|a sale|a bank alert|a recipe] = an absence notice
+s How formal is it? [informal|neutral|formal] = neutral
+
+@mix ojalá podamos cerrar la negociación del partnership esta semana, but the counsel says we still need two more clauses. Let's push
+n The partnership negotiation is still open. = 1
+n The partnership is already signed. = 0
+x Extract the timeframe. = esta semana
+x Extract the number of clauses. = two
+c What does the counsel say? [more clauses are needed|the deal is done|cancel it|sign now] = more clauses are needed
+s How hopeful is the sender? [not hopeful|somewhat hopeful|very hopeful] = somewhat hopeful
+x Extract the counsel's name. = -
+
+@en Please add the new SOC 2 policy to the employee handbook before Friday. HR will send a link once it's in the doc.
+n The SOC 2 policy goes in the handbook. = 1
+n HR already sent the link. = 0
+x Extract the policy. = SOC 2 policy
+x Extract the deadline. = Friday
+c What is the task? [update a handbook|book a boat|plan a party|cancel a lease] = update a handbook
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the sender's name. = -
+
+@mix ¿Cuánto cuesta la licencia anual del software de diseño? Queremos 8 asientos, and they're asking us to facturar en pesos chilenos.
+n The sender wants a yearly price for design software. = 1
+n The sender wants a monthly plan. = 0
+x Extrae el número de asientos. = 8
+x Extrae la moneda. = pesos chilenos
+x Extrae el nombre del proveedor. = -
+c What does the sender ask? [a price quote|a travel refund|a bank loan|a gym plan] = a price quote
+s ¿Qué tan urgente? [nada|algo|muy] = algo
+
+@en Team, the Q3 OKR scores are in. We hit 4 of 6 objectives. The two misses are both growth. Let's review them together.
+n The team hit four of six objectives. = 1
+n The team missed three objectives. = 0
+x Extract the number of objectives hit. = 4
+x Extract the area of the misses. = growth
+x Extract the quarter. = Q3
+c What is the update? [OKR results|a salary raise|a birthday|a travel refund] = OKR results
+s How did the team do? [poorly|mixed|well] = mixed
+
+@mix Te mandé el reporte de bugs, pero en la parte de checkout hay algo raro. Can you look at the logs antes del standup?
+n The sender sent a bug report. = 1
+n The bug report was sent last month. = 0
+x Extract the flow with bugs. = checkout
+x Extract the time limit. = antes del standup
+x Extract the name of the tester. = -
+c What does the sender ask? [look at logs|book a hotel|buy a sandwich|sign a lease] = look at logs
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en We're switching payroll providers in January. Migration docs are in the drive, please review by December 15th.
+n The company is switching payroll providers. = 1
+n The payroll provider is staying the same. = 0
+x Extract the month. = January
+x Extract the review deadline. = December 15th
+x Extract the document location. = drive
+c What is the notice about? [a payroll change|a lunch menu|a holiday|a flight] = a payroll change
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Mañana tenemos el piloto con el hospital de Cali. Llevo el equipo de integración y el técnico de soporte. ¿Confirmas?
+n The pilot with the hospital is tomorrow. = 1
+n The pilot was canceled. = 0
+x Extrae la ciudad. = Cali
+x Extrae cuándo es el piloto. = Mañana
+x Extrae el tipo de cliente. = hospital
+c What is the sender asking? [confirm the pilot|book a flight|buy a boat|pay a fine] = confirm the pilot
+s ¿Qué tan formal es? [informal|neutral|formal] = neutral
+
+@mix Mira, the press kit ya está listo, pero the logo files are still in review con el diseñador. Te aviso cuando salgan
+n The press kit is ready. = 1
+n The logo files are final. = 0
+x Extract the item still in review. = logo files
+x Extract the designer's role. = diseñador
+c What is the update? [press kit status|a tax filing|a team lunch|a car rental] = press kit status
+s How close to done is it? [far|close|done] = close
+
+@en Thanks everyone for the feedback on the price page. We're testing three new layouts, and we'll share the results on Thursday.
+n The team is testing three new layouts. = 1
+n The team already picked a layout. = 0
+x Extract the number of layouts. = three
+x Extract the results day. = Thursday
+c What is the message about? [a price page test|a bank loan|a new car|a flight] = a price page test
+s How thankful is the tone? [neutral|grateful|very grateful] = grateful
+x Extract the product name. = -
+
+@mix me cayó la factura de AWS: 6,800 dólares, un 30% más que el mes pasado. Revisemos con el equipo de infra, so we don't overspend
+n The AWS bill is 6,800 dollars. = 1
+n The AWS bill went down this month. = 0
+x Extract the amount. = 6,800 dólares
+x Extract the increase. = 30%
+x Extract the vendor. = AWS
+c What should the team do? [review costs with infra|buy a sofa|book a cruise|sell the logo] = review costs with infra
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Hi! Thanks for signing up for our beta. Your access code is 7XQ-2291 and it expires on Sunday. Happy testing!
+n The beta access code expires Sunday. = 1
+n The beta access code never expires. = 0
+x Extract the access code. = 7XQ-2291
+x Extract the expiry day. = Sunday
+x Extract the sender's name. = -
+c What kind of message is this? [a beta welcome|a bank alert|a job offer|a car ad] = a beta welcome
+s How friendly is the tone? [formal|neutral|friendly] = friendly
+
+@mix necesito que me digas si el contrato de la agencia sigue vigente. Lo quiero renovar, pero so the lawyers want to review primero
+n The sender wants to renew the agency contract. = 1
+n The sender wants to cancel the agency contract. = 0
+x Extract the contract type. = contrato
+x Extract who needs to review. = lawyers
+x Extract the name of the agency. = -
+c What is the sender asking? [whether the contract is still valid|a lunch order|a flight|a refund] = whether the contract is still valid
+s How firm is the decision? [unsure|leaning|decided] = leaning
+
+@es Buenas tardes, les escribo porque la factura de noviembre quedó con un error en el nombre de la empresa. Ya generé la nota de crédito.
+n The November invoice has a company name error. = 1
+n The November invoice is perfect. = 0
+x Extrae el mes de la factura. = noviembre
+x Extrae el error. = nombre de la empresa
+x Extrae el número de factura. = -
+c What was done? [a credit note was created|a holiday was booked|a car was sold|a chef was hired] = a credit note was created
+s ¿Qué tan grave es el error? [leve|moderado|grave] = leve

@@ -1,0 +1,255 @@
+@mix idea pa la app: un podcast sobre finanzas personales con casos de gente real. I think it could be like a Netflix doc style. Tal vez lo llamo Plata Real
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+n The message asks the assistant to write the podcast. = 0
+x Extract the podcast name idea. = Plata Real
+x Extract the reference style. = Netflix doc style
+n El mensaje es una idea para guardar. = 1
+x Extrae el público objetivo. = -
+
+@es Oye, la clave del wifi de la oficina cambió, ahora es Tulipán-88. Guárdala en notas porfa
+c ¿Es una nota para guardar o una pregunta para el asistente? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = nota para guardar
+n El mensaje pide que el asistente busque la clave. = 0
+x Extract the new password. = Tulipán-88
+x Extrae el lugar. = la oficina
+n The note is about a wifi password change. = 1
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en remind me to call the bank on Monday about the card fee, and ask if they waive it
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+n The sender wants a reminder for a future call. = 1
+n The sender wants the assistant to call the bank now. = 0
+n The message is about a bank fee. = 1
+x Extract the day. = Monday
+x Extract the bank name. = -
+
+@mix ok so la reunión del jueves con Pedro, what time was it again? and did I say I'd send him the deck?
+c What is the sender mainly doing? [venting|asking for help|saving a note] = asking for help
+n The sender is asking the assistant to recall details. = 1
+x Extract the day. = jueves
+x Extract the person's name. = Pedro
+n The sender is not sure about a promise they made. = 1
+x Extract what might need to be sent. = deck
+
+@es Idea para el blog: escribir sobre cómo organizamos las compras del hogar con una hoja de cálculo. Que no se me olvide.
+c ¿Qué tipo de contenido es? [idea para guardar|pregunta para el asistente|tarea para hacer ya] = idea para guardar
+n El mensaje es una idea para un blog. = 1
+n El mensaje pide ayuda para escribir el artículo ahora. = 0
+x Extrae el tema del blog. = cómo organizamos las compras del hogar
+x Extrae la herramienta mencionada. = una hoja de cálculo
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@en Quick question: what's the difference between a Roth IRA and a traditional one? I keep mixing them up
+c What is the sender doing? [saving a note|asking a question|scheduling a call] = asking a question
+n The sender asks a question. = 1
+n The sender wants to save a note. = 0
+x Extract the first account type. = Roth IRA
+x Extract the second account type. = traditional
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@mix Acordarme de comprar el regalo de la tía Carmen antes del 15. She likes plants, so the clay pots are a good idea
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+n The sender wants a reminder about a gift. = 1
+x Extract the gift recipient. = tía Carmen
+x Extract the deadline. = antes del 15
+n The sender already bought the gift. = 0
+x Extract what the recipient likes. = plants
+
+@mix Ok ok I'm bored, can you find me 5 cheap things to do en Medellín este fin de semana? Algo tranqui
+c Which kind of request is this? [note to save|question for the assistant|request to act now] = request to act now
+n The sender wants the assistant to search now. = 1
+x Extract the number of options. = 5
+x Extract the city. = Medellín
+s How bored is the sender? [not bored|a bit bored|very bored] = a bit bored
+n The sender wants a list for next week. = 0
+
+@mix hey, so the Q3 numbers look off to me, can you check if the revenue total matches the bank export? esta mañana no pude abrir el sheet
+c Which kind of request is this? [note to save|question for the assistant|request to act now] = request to act now
+n The sender asks the assistant to verify figures. = 1
+x Extract the report period. = Q3
+x Extract what to compare with. = bank export
+n The sender says the revenue total is correct. = 0
+x Extract the file they could not open. = sheet
+
+@es Qué diferencia hay entre el plan de ahorro y el CDT? Lo estoy pensando para diciembre
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = pregunta para el asistente
+n La persona pregunta algo al asistente. = 1
+x Extrae el primer producto. = plan de ahorro
+x Extrae el mes. = diciembre
+n La persona quiere guardar una nota. = 0
+s ¿Qué tan urgente es la respuesta? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Dentist appt moved to 3:30 Thursday, 1 hour later than before. Add to calendar pls
+c Which kind of request is this? [note to save|question for the assistant|request to act now] = request to act now
+n The sender wants the assistant to add an event. = 1
+x Extract the new time. = 3:30
+x Extract the day. = Thursday
+n The appointment is at 1:30. = 0
+x Extract the clinic name. = -
+
+@mix Idea: un newsletter de recetas con ingredientes de la plaza de mercado, call it "Mercado y Mesa" 🥑 we should test with 20 people first
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+n The message is a product idea. = 1
+x Extract the newsletter name. = Mercado y Mesa
+x Extract the group size for the test. = 20 people
+n The message asks for a list of newsletter sources. = 0
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@es Nota para mí: el seguro del carro vence el 28 de febrero, tengo que renovar en la aseguradora de siempre
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = nota para guardar
+x Extrae la fecha de vencimiento. = 28 de febrero
+x Extrae la aseguradora. = -
+n The message is a reminder about a deadline. = 1
+n El mensaje pide que se busque el mejor seguro. = 0
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix bro pregunta: is it normal que el gym cobre matrícula cada año? I'm thinking of cancelling
+c Which kind of message is this? [note to save|question for the assistant|request to act now] = question for the assistant
+n The sender asks whether a fee is normal. = 1
+x Extract the fee type. = matrícula
+x Extract the time frame of the fee. = cada año
+n The sender has already cancelled the gym. = 0
+x Extract the gym name. = -
+
+@en Weird thought: maybe the app should auto-tag notes with the place where I wrote them. Save this for the roadmap
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+n The message is a feature idea. = 1
+x Extract what should be tagged. = notes
+x Extract the document where it should go. = roadmap
+n The sender asks the assistant to build the feature today. = 0
+s How big a priority is it? [low|medium|high] = low
+
+@mix me preguntan a qué hora abre la notaría mañana? i can't find the website, can you look it up
+c Which kind of request is this? [note to save|question for the assistant|request to act now] = request to act now
+n The sender asks the assistant to look something up. = 1
+x Extract the day. = mañana
+x Extract the place. = la notaría
+n The notary office is closed tomorrow. = 0
+x Extract the website URL. = -
+
+@es Lista para el fin de semana: arreglar la llave del baño, llamar a Ximena por el arriendo, y comprar pilas
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = nota para guardar
+n El mensaje tiene más de una tarea. = 1
+x Extrae lo que hay que arreglar. = la llave del baño
+n El mensaje pide que el asistente llame a Ximena. = 0
+x Extrae el nombre de la persona a llamar. = Ximena
+s ¿Qué tan urgente es la lista? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Can you tell me the Wi-Fi password? Lo guardé en mis notas pero no lo encuentro, I think it's in the "casa" folder
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = question for the assistant
+n The sender asks the assistant to find a saved password. = 1
+x Extract the folder name. = casa
+x Extract what they are asking for. = Wi-Fi password
+n The sender has the password in their phone. = 0
+x Extract the phone number. = -
+
+@en just finished reading "Thinking in Systems", the part about feedback loops is wild. want to remember the Donella Meadows quote about leverage points
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+n The sender wants to keep a reading note. = 1
+x Extract the book title. = Thinking in Systems
+x Extract the author. = Donella Meadows
+n The sender asks the assistant for the quote now. = 0
+x Extract the page number. = -
+
+@mix Hoy tuve la idea de usar el tiempo de viaje en metro para escuchar audiolibros. I think I'd read more if the app reminded me every Monday
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+n The sender has an idea about commuting. = 1
+x Extract the day for the reminder. = Monday
+x Extract the mode of transport. = metro
+n The sender asks the assistant to set the reminder now. = 0
+s How clear is the idea? [vague|somewhat clear|very clear] = somewhat clear
+
+@es Qué significa en derecho laboral cuando dicen "periodo de prueba", ¿es lo mismo que contrato a término fijo?
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = pregunta para el asistente
+n La persona pide una definición. = 1
+x Extrae el primer término. = periodo de prueba
+x Extrae el tipo de contrato comparado. = contrato a término fijo
+n La persona quiere guardar una nota sobre contratos. = 0
+s ¿Qué tan formal es el mensaje? [informal|neutral|formal] = neutral
+
+@en Saving this for later: the Lisbon Airbnb address is Rua da Madalena 45, 2nd floor. Door code 4471
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+x Extract the address. = Rua da Madalena 45
+x Extract the door code. = 4471
+n The message contains a door code. = 1
+n The sender asks where the Airbnb is. = 0
+x Extract the city. = Lisbon
+
+@mix porfa busca cuánto cuesta un tiquete a Cali con Avianca, and compare it with Viva. Para el 20 de diciembre, thanks!
+c Which kind of request is this? [note to save|question for the assistant|request to act now] = request to act now
+n The sender asks for a price comparison. = 1
+x Extract the destination. = Cali
+x Extract the departure date. = 20 de diciembre
+x Extract the passenger count. = -
+n The sender wants a note saved for later. = 0
+
+@en Thought: I should stop checking Slack first thing in the morning. Feels like it kills my focus. Notes for the next weekly review
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+n The sender wants to keep a habit note. = 1
+x Extract the thing to stop. = checking Slack
+x Extract when they check it. = first thing in the morning
+n The sender asks the assistant to schedule a review now. = 0
+s How strong is the feeling? [mild|moderate|strong] = moderate
+
+@mix ya no puedo con el ruido del vecino, qué hago? ya le escribí al administrador pero no contesta, what are my legal options?
+c Which kind of message is this? [note to save|question for the assistant|request to act now] = question for the assistant
+n The sender asks for advice. = 1
+x Extract who they already contacted. = administrador
+x Extract the problem. = el ruido del vecino
+n The sender has not contacted anyone yet. = 0
+s How frustrated is the sender? [calm|annoyed|very frustrated] = very frustrated
+
+@es Cuando llegue a casa recuérdame sacar la basura de reciclaje, es martes y pasan temprano
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = nota para guardar
+n El mensaje es un recordatorio para cuando llegue a casa. = 1
+x Extrae lo que hay que sacar. = la basura de reciclaje
+x Extrae el día. = martes
+n El mensaje pide que se saque la basura ahora. = 0
+x Extrae la hora exacta de recolección. = -
+
+@mix Is it true que no puedes congelar huevos con cáscara? I have 12 eggs and don't want them to go bad
+c Which kind of message is this? [note to save|question for the assistant|request to act now] = question for the assistant
+n The sender asks a food-storage question. = 1
+x Extract the food. = eggs
+x Extract the number of eggs. = 12
+n The sender wants to save a shopping note. = 0
+s How urgent is the question? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix quick note: the dentist said que Lorena needs braces, cost around 2.4 millones, check with Sura si está cubierto
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+n The message includes a cost estimate. = 1
+x Extract the cost. = 2.4 millones
+x Extract the insurer to check. = Sura
+x Extract the patient's name. = Lorena
+n The dentist already confirmed the coverage. = 0
+
+@en lol my mom just texted "did you finish the tax form?" and I said "almost". I'm not almost. Nothing to save here, just need to finish it
+c What is the sender mainly doing? [venting|asking for help|saving a note] = venting
+n The sender wants to save this as a note. = 0
+x Extract the form name. = tax form
+x Extract who sent the text. = my mom
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed
+n The sender asks the assistant to finish the form. = 0
+
+@mix Idea de regalo para Juan: un libro de cocina de Oaxaca + mezcal de Santo Domingo Albarradas, he would love that. Anota eso
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+x Extract the gift idea. = un libro de cocina de Oaxaca
+x Extract the person. = Juan
+x Extract the mezcal origin. = Santo Domingo Albarradas
+n The message asks the assistant to buy the gift. = 0
+n The message is a gift idea to keep. = 1
+
+@es Oye, ¿me recomiendas un libro para aprender sobre inversiones sin tanta matemática? Lo quiero para leer en el viaje
+c ¿Qué tipo de mensaje es? [nota para guardar|pregunta para el asistente|pedido para hacer ya] = pregunta para el asistente
+n La persona pide una recomendación. = 1
+x Extrae el tema. = inversiones
+x Extrae cuándo lo va a leer. = en el viaje
+n La persona ya tiene el libro. = 0
+s ¿Qué tan específica es la petición? [general|algo específica|muy específica] = algo específica
+
+@en Pls remind me to send the Iberia confirmation to Sam once it arrives, he needs it for the visa
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to act now] = note to save
+n The sender needs the confirmation for a visa. = 1
+x Extract the recipient. = Sam
+x Extract the airline. = Iberia
+n The confirmation has already arrived. = 0
+n The sender wants the assistant to send a file right now. = 0

@@ -1,0 +1,258 @@
+@mix Hoy no fui al gym, I felt so lazy, and me quedé viendo series toda la tarde, pero mañana sí voy
+n The sender skipped the gym today. = 1
+n The sender watched series all morning. = 0
+x Extract the day of the plan. = mañana
+x Extract the show type. = series
+c What did the sender do instead of going? [watched shows|ran a race|cooked a feast|went to the bank] = watched shows
+s How guilty does the sender feel? [not guilty|a bit guilty|very guilty] = a bit guilty
+
+@en Could you send the meal plan again? The PDF link in my inbox is broken and I need it before Monday
+n The sender asks for a meal plan. = 1
+n The sender has the meal plan already. = 0
+x Extract the file type. = PDF
+x Extract the deadline. = Monday
+c What is the sender asking for? [a meal plan|a refund|a boarding pass|a utility bill] = a meal plan
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ya llegué a la carrera de 21K. Hace frío pero el cielo está bonito. Si me ves en la meta, grita fuerte.
+n The sender has arrived at a 21K race. = 1
+n The sender is running a 42K. = 0
+x Extract the race sponsor. = -
+x Extrae qué debe hacer alguien en la meta. = grita fuerte
+c What is the sender doing? [running a half marathon|cooking dinner|moving apartments|paying taxes] = running a half marathon
+s How excited is the sender? [calm|a bit excited|very excited] = very excited
+
+@en My coach just messaged: sprints on Thursday, 8 reps, 30 sec rest. Let's gooo
+n The message describes a sprint workout. = 1
+n The workout is on Monday. = 0
+x Extract the coach's city. = -
+x Extract the sprint distance. = -
+c What is the message? [a training plan|a bank alert|a shipping update|a dinner invite] = a training plan
+s How excited is the tone? [flat|neutral|excited] = excited
+
+@mix Recuerda que el dietista dijo: nada de azúcar después de las 6 pm, bro, or your glucose will go crazy
+n The dietitian said no sugar after 6 pm. = 1
+n The dietitian said sugar is fine all day. = 0
+x Extract the time limit. = 6 pm
+x Extract the name of the dietitian. = -
+c What is the advice about? [sugar intake|bike repairs|gas prices|flight times] = sugar intake
+s How serious is the advice? [light|moderate|strict] = strict
+
+@es Mi sobrino de 9 años ya terminó el curso de natación. ¡Lo logró! Ahora quiere ir a clases de fútbol.
+n The nephew finished a swimming course. = 1
+n The nephew is 19 years old. = 0
+x Extract the school name. = -
+x Extrae el deporte que quiere practicar. = fútbol
+c What is the message about? [a child's progress|a bank loan|a car accident|a holiday trip] = a child's progress
+s How proud does the sender sound? [neutral|proud|very proud] = proud
+
+@en Tracking my steps this month: 230k total, 7.6k average. Not bad for someone who used to take the elevator
+n The sender walked an average of 7.6k steps. = 1
+n The sender walked 230 steps total. = 0
+x Extract the step goal. = -
+x Extract the average. = 7.6k
+c What is the sender tracking? [steps|calories|sleep time|bank fees] = steps
+s How pleased is the sender? [not pleased|somewhat pleased|very pleased] = somewhat pleased
+
+@mix hey, ¿me mandas la rutina de abdominales? the one with planks y crunches, para hacerla en casa
+n The sender asks for an ab routine. = 1
+n The sender wants a cooking recipe. = 0
+x Extract the exercises. = planks y crunches
+x Extrae el lugar donde la hará. = casa
+c What does the sender want? [an ab routine|a dinner recipe|a car service|a new phone] = an ab routine
+
+@es Me pesé esta mañana y bajé 0.4 kilos. Poco a poco, sin locuras.
+n The sender lost weight this morning. = 1
+n The sender gained a kilo this morning. = 0
+x Extract the weight lost. = 0.4 kilos
+x Extrae cuándo se pesó. = esta mañana
+c What is the sender's approach? [slow and steady|crash diet|fasting for a week|buying supplements] = slow and steady
+s How calm is the message? [anxious|neutral|calm] = calm
+
+@en Happy birthday to my running buddy Ana! Let's do the 5k on Sunday to celebrate
+n The sender is wishing someone happy birthday. = 1
+n The sender wants to skip Sunday's run. = 0
+x Extract the name of the person. = Ana
+x Extract the event day. = Sunday
+x Extract the cake flavor. = -
+c What is the sender's tone? [warm|angry|sarcastic|bored] = warm
+
+@mix Coach Mayo: el test de resistencia es el jueves a las 7, pero if you're sick, avísame antes. Don't skip it
+n The coach announced a resistance test. = 1
+n The test is on Friday. = 0
+x Extract the day. = jueves
+x Extract the test location. = -
+c What is the message? [a coach announcement|a bank alert|a sale notice|a dating message] = a coach announcement
+s How strict is the coach? [lenient|neutral|strict] = strict
+
+@es ¿Cuánto cuesta el plan mensual del gimnasio con clases ilimitadas? Vengo de otra ciudad.
+n The sender is asking about a monthly price. = 1
+n The sender lives in this city. = 0
+x Extract the gym's address. = -
+x Extrae el beneficio que quiere. = clases ilimitadas
+c What is the sender asking? [a price|a bus route|a dinner menu|a doctor's name] = a price
+s How polite is the message? [blunt|neutral|polite] = polite
+
+@en Ok new routine: 20 min of yoga before bed, no phone after 10, and water before coffee. Let's see if it sticks
+n The sender is setting a bedtime routine. = 1
+n The sender plans to drink coffee before water. = 0
+x Extract the yoga mat color. = -
+x Extract the phone cutoff time. = 10
+c What is the message? [a personal routine|a bank notice|a shipping alert|a sale flyer] = a personal routine
+s How committed does the sender sound? [unsure|somewhat committed|fully committed] = somewhat committed
+
+@mix me duele la espalda after the long drive, creo que necesito estirar y a massage maybe
+n The sender has back pain. = 1
+n The sender is driving a car right now. = 0
+x Extract the body part. = espalda
+x Extrae qué necesita. = estirar
+c What might help the sender? [stretching|eating candy|skipping sleep|buying a car] = stretching
+s How much pain? [a little|moderate|a lot] = moderate
+
+@es Acabé de inscribirme en el curso de nutrición, empieza el 3 de febrero y cuesta 180 mil. ¡Vamos!
+n The sender enrolled in a nutrition course. = 1
+n The course starts in March. = 0
+x Extract the course location. = -
+x Extrae el precio del curso. = 180 mil
+x Extrae el nombre del instructor. = -
+c What is the message? [course enrollment|apartment rental|car purchase|flight change] = course enrollment
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@en Don't forget to bring your heart-rate strap to Tuesday's HIIT class. We're testing zones!
+n The message reminds the reader of a strap. = 1
+n The class is on Wednesday. = 0
+x Extract the item to bring. = heart-rate strap
+x Extract the class type. = HIIT
+c What should the reader bring? [a heart-rate strap|a bike|a towel only|a tent] = a heart-rate strap
+s How urgent is this reminder? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ya quiero dejar de comer tarde de noche, I always end up snacking after 11pm. ¿Alguna idea?
+n The sender wants to stop eating late. = 1
+n The sender never snacks at night. = 0
+x Extract the brand of the snack. = -
+x Extrae qué quiere cambiar. = comer tarde de noche
+c What is the sender asking for? [ideas to stop late snacks|a plane ticket|a dog's name|a lawyer] = ideas to stop late snacks
+s How frustrated is the sender? [not at all|a bit|very] = a bit
+
+@en Pizza night with the crew after the 10k! I'm allowed one slice, that's the rule 🍕
+n The sender ran a 10k. = 1
+n The sender is allowed three slices. = 0
+x Extract the food. = Pizza
+x Extract the race distance. = 10k
+c What is the sender's mood? [happy|upset|confused|scared] = happy
+s How strict is the diet rule? [flexible|moderate|strict] = moderate
+
+@es Mamá, mañana te voy a llevar a la fisioterapia a las 10. Ya pedí el permiso en el trabajo.
+n The sender will take their mother to physio. = 1
+n The sender will take mom to physio today. = 0
+x Extract the time. = 10
+x Extrae el lugar al que va. = fisioterapia
+x Extract the treatment name. = -
+c Who is the message for? [a mother|a boss|a bank|a coach] = a mother
+s How caring is the tone? [neutral|caring|very caring] = caring
+
+@mix Just got my DEXA scan results. Body fat 18%, muscle mass up 2 kg, y estoy feliz con el resultado
+n The sender got body scan results. = 1
+n The sender's body fat is 28%. = 0
+x Extract the body fat. = 18%
+x Extract the muscle gain. = 2 kg
+c What did the sender get? [body scan results|a parking ticket|a bank loan|a phone bill] = body scan results
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@en Need a new running jacket. Something lightweight for cold mornings, under $80
+n The sender wants a running jacket. = 1
+n The sender wants winter boots. = 0
+x Extract the shop name. = -
+x Extract the item color. = -
+c What does the sender need? [a running jacket|a pair of boots|a blender|a laptop] = a running jacket
+s How urgent is the purchase? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Llevo cuatro semanas con dolor en el tendón de Aquiles y el fisio me pidió reposo. ¿Puedo nadar?
+n The sender has an Achilles tendon problem. = 1
+n The physio asked the sender to run a marathon. = 0
+x Extract the body part. = tendón de Aquiles
+x Extrae cuánto tiempo lleva con el dolor. = cuatro semanas
+c What is the sender asking? [whether swimming is allowed|how to cook rice|where to buy a car|when to pay tax] = whether swimming is allowed
+s How serious does it sound? [mild|moderate|serious] = moderate
+
+@mix Le hablé al coach para cambiar la clase, pero he's not answering, so I'll try again mañana
+n The sender tried to contact the coach. = 1
+n The coach replied right away. = 0
+x Extrae qué cambio quiere hacer. = la clase
+x Extract when they will try again. = mañana
+c What is the sender trying to do? [change a class|pay a debt|buy a flight|sell a bike] = change a class
+s How patient is the sender? [impatient|neutral|patient] = neutral
+
+@es Esta semana no hice ni un entrenamiento. Mañana lo arreglo. Eso lo dije también la semana pasada, jaja
+n The sender skipped all workouts this week. = 1
+n The sender trained every day this week. = 0
+x Extract the time of the fix. = Mañana
+x Extrae cuándo lo dijo también. = la semana pasada
+c What is the message? [self-criticism|a bank alert|a meal recipe|a movie review] = self-criticism
+s How serious is the sender about change? [not serious|somewhat serious|very serious] = somewhat serious
+
+@en fitness tracker says I'm a "sleep champion" lol, 8h 15m last night. Y'all can stop asking
+n The sender slept 8 hours and 15 minutes. = 1
+n The sender slept 6 hours. = 0
+x Extract the bedtime. = -
+x Extract the award name. = sleep champion
+c What is the sender's tone? [playful|angry|worried|sad] = playful
+s How amused is the sender? [not amused|a bit amused|very amused] = a bit amused
+
+@mix Mi vecina dice que el spinning de las 6 am es insane, pero I'm not going to wake up that early, sorry
+n The sender declines the 6 am spinning class. = 1
+n The sender's neighbor loves the 6 pm class. = 0
+x Extract the class. = spinning
+x Extrae la hora de la clase. = 6 am
+c What is the sender's decision? [skip the early class|buy a bike|move the class|sign up now] = skip the early class
+s How polite is the refusal? [blunt|neutral|polite] = polite
+
+@es Acabo de ver la foto de la nueva bici. ¡Qué belleza! ¿Cuánto te costó y en qué tienda la compraste?
+n The sender is asking about a bike purchase. = 1
+n The sender is selling a bike. = 0
+x Extract the item. = bici
+x Extrae el nombre de la tienda. = -
+c What is the message? [a friendly question about a purchase|a bank notice|a fitness challenge|a travel alert] = a friendly question about a purchase
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@mix The test results are back, my cholesterol is ok pero el triglicérido está un poco alto, we need to change the diet
+n The sender's cholesterol is fine. = 1
+n The sender's triglycerides are normal. = 0
+x Extract the lab value that is high. = triglicérido
+x Extrae qué hay que cambiar. = diet
+c What is the message about? [health results|flight booking|bank loan|car repair] = health results
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Yes we can start the 12-week program Monday. Send me your current weight and your goal, I'll set it up
+n The sender agreed to start a program. = 1
+n The program starts next year. = 0
+x Extract the program length. = 12-week
+x Extract the start day. = Monday
+x Extract the goal weight. = -
+c What is the reply about? [starting a program|paying a fee|booking a flight|cancelling a trip] = starting a program
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@es Ok, ya recibí el paquete con el monitor de frecuencia cardíaca. Lo pongo a cargar y mañana lo estreno.
+n The sender received a heart rate monitor. = 1
+n The sender will test the monitor tonight. = 0
+x Extract the device. = monitor de frecuencia cardíaca
+x Extrae cuándo lo estrenará. = mañana
+c What did the sender receive? [a fitness device|a pizza|a dog|a car part] = a fitness device
+s How happy is the sender? [not happy|a bit happy|very happy] = a bit happy
+
+@mix Quick Q: how many rest days should I take per week? Estoy haciendo cardio cada día y estoy agotado
+n The sender asks about rest days. = 1
+n The sender is resting every day. = 0
+x Extract the type of training. = cardio
+x Extrae cómo se siente. = agotado
+c What is the sender asking? [how many rest days to take|how to pay a bill|which phone to buy|where to eat] = how many rest days to take
+s How tired is the sender? [not tired|a bit tired|very tired] = very tired
+
+@es Antes de la carrera revisen el cordón de sus tenis y lleven gel de energía. Los veo en la salida a las 6.
+n The message gives race prep tips. = 1
+n The race starts at 8 am. = 0
+x Extract the start time. = 6
+x Extrae qué deben llevar. = gel de energía
+x Extrae el objeto a revisar. = cordón de sus tenis
+c What is the message? [race instructions|a bank statement|a car sale|a movie review] = race instructions
+s How formal is the tone? [informal|neutral|formal] = neutral

@@ -1,0 +1,273 @@
+@en Congrats on the seed round, Tomás! Let me know when the press release is final so we can coordinate the LinkedIn posts.
+n The sender congratulates someone on a seed round. = 1
+n The press release has already been published. = 0
+x Extract the recipient's name. = Tomás
+x Extract the type of round. = seed
+c What should happen next? [coordinate LinkedIn posts|cancel the press|order a cake|file taxes] = coordinate LinkedIn posts
+s How warm is the tone? [cold|neutral|warm] = warm
+x Extract the investor's name. = -
+
+@es Acabo de terminar el MVP de la app de delivery para restaurantes. Ya tenemos 12 restaurantes piloto en Guadalajara. ¿Me ayudas a armar el deck esta noche?
+n The sender finished an MVP. = 1
+n The sender has 12 pilot restaurants in Monterrey. = 0
+x Extract the number of pilot restaurants. = 12
+x Extrae la ciudad de los pilotos. = Guadalajara
+c What is the sender asking for? [help with a deck|a refund|a dental appointment|a flight] = help with a deck
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ok the Series A term sheet came in, pero me preocupa el liquidation preference. Can you review it before I reply to the VC mañana?
+n The sender is worried about the liquidation preference. = 1
+n The sender already replied to the VC. = 0
+x Extract the term to review. = liquidation preference
+x Extract the deadline for the reply. = mañana
+c Which investor document is in question? [term sheet|lease|menu|invoice] = term sheet
+s How worried is the sender? [not worried|somewhat worried|very worried] = somewhat worried
+x Extract the name of the VC. = -
+
+@en Our new pricing page is live. Free tier is now 3 projects instead of 5, pro is still $19/mo. Watch for support tickets this week.
+n The free tier now allows 3 projects. = 1
+n The pro plan price has gone up. = 0
+x Extract the new project limit. = 3 projects
+x Extract the pro price. = $19/mo
+c What is the topic? [pricing change|hiring|a holiday|a lease] = pricing change
+s How big is the change for users? [small|moderate|big] = moderate
+x Extract the time frame to watch tickets. = this week
+
+@es Buenos días equipo, la reunión de planeación de Q1 se mueve al martes a las 11. Llevar el forecast de ventas impreso, por favor.
+n The Q1 planning meeting moved to Tuesday. = 1
+n The meeting is on Monday. = 0
+x Extrae la hora nueva. = 11
+x Extrae qué deben llevar. = el forecast de ventas impreso
+c What kind of message is this? [meeting change|bank alert|job offer|recipe] = meeting change
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+x Extract the room number. = -
+
+@mix Gracias por tu tiempo en la entrevista! Me encantó tu visión del producto, so we'd love to move forward con una segunda ronda la próxima semana
+n The sender wants to schedule a second interview. = 1
+n The sender rejected the candidate. = 0
+x Extract the interview round. = segunda ronda
+x Extract the timing. = la próxima semana
+c What is the message? [job interview follow-up|bank alert|parking ticket|party invite] = job interview follow-up
+s How warm is the tone? [cold|neutral|warm] = warm
+x Extract the candidate's favorite tool. = -
+
+@en Hiring freeze is lifted for engineering only. Sales and marketing roles stay on hold until the board meeting in April.
+n The freeze is lifted for engineering. = 1
+n The freeze is lifted for sales. = 0
+x Extract the team with the lifted freeze. = engineering
+x Extract the month of the board meeting. = April
+c What kind of message is this? [hiring policy|a restaurant review|a coupon|a sports score] = hiring policy
+s How big is the change? [minor|notable|major] = notable
+x Extract the salary range. = -
+
+@mix bro acabo de ver los números de Q2 y la retención subió a 61%!! so proud of the team, pero the churn still hurts
+n The sender is proud of the team. = 1
+n The retention rate fell in Q2. = 0
+x Extract the retention rate. = 61%
+x Extrae el trimestre. = Q2
+c What is the sender's main feeling? [pride|anger|boredom|fear] = pride
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@es Hola, te escribí por el puesto de Community Manager. ¿Sigue disponible? Tengo 3 años en marketing de contenido y manejo Notion y HubSpot.
+n The sender is applying for a job. = 1
+n The sender is hiring a community manager. = 0
+x Extract the years of experience. = 3 años
+x Extrae las herramientas. = Notion y HubSpot
+c What does the sender want? [to know if a job is open|to cancel an order|to order food|to report a bug] = to know if a job is open
+x Extract the salary expectation. = -
+
+@mix Quick ping: el Figma file tiene los 14 screens nuevos, can you check the spacing on mobile? Gracias
+n The sender asks for a design check. = 1
+n The file has 12 screens. = 0
+x Extract the number of screens. = 14
+x Extract the platform to check. = mobile
+c What is the request about? [design review|a tax refund|a gym pass|a flight] = design review
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+x Extract the file tool name. = Figma
+
+@en Need the list of all customers who churned in October with their MRR. Board wants the breakdown by plan by Monday
+n The sender needs a churn report. = 1
+n The board wants the report in November. = 0
+x Extract the month of churn. = October
+x Extract the deadline. = Monday
+c What is needed? [churn data|lunch plan|a new logo|a parking permit] = churn data
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the password for the dashboard. = -
+
+@mix ojo con el sitio, the checkout gives 500 error desde las 3am. Ya abrimos ticket con AWS pero no contestan, so can someone escalate?
+n The checkout is returning errors. = 1
+n The support ticket was resolved. = 0
+x Extract the error code. = 500
+x Extrae la hora en que empezó. = 3am
+c What should happen? [escalate the ticket|book a holiday|pay the rent|cancel the sale] = escalate the ticket
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+x Extract the vendor name. = AWS
+
+@mix Our first hire en Mexico City starts el 15, se llama Renata, she's a product designer. Please set up her Figma seat
+n The new hire starts on the 15th. = 1
+n Renata is a backend developer. = 0
+x Extract the new hire's name. = Renata
+x Extract the city. = Mexico City
+c What kind of request is this? [account setup|lunch order|travel refund|car repair] = account setup
+s How important is this task? [not important|somewhat important|very important] = somewhat important
+x Extract the tool to set up. = Figma
+
+@mix me pidieron 3 mockups para mañana y the designer is on vacation. Alguien me ayuda porfa?
+n The sender needs help with mockups. = 1
+n The designer is available today. = 0
+x Extract the number of mockups. = 3
+x Extract the deadline. = mañana
+c What is the sender asking for? [help with mockups|a refund|a flight|a pet sitter] = help with mockups
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+x Extract the designer's status. = on vacation
+
+@en Hi all, the Stripe Connect onboarding is done for the marketplace. Vendors can start getting paid next week. Thanks Diego!
+n The marketplace can start paying vendors next week. = 1
+n Vendors can get paid today. = 0
+x Extract the name of the person thanked. = Diego
+x Extract the integration. = Stripe Connect
+c What is the message? [project update|scam alert|a parking fine|a dentist reminder] = project update
+s How pleased is the sender? [not pleased|pleased|very pleased] = pleased
+
+@mix my cofounder wants to pivot al enterprise y yo no sé. Te cuento el lunes en el café? I think we need data first
+n The sender is unsure about the pivot. = 1
+n The sender already decided on the pivot. = 0
+x Extract the target segment. = enterprise
+x Extract the day to talk. = lunes
+c What is the sender suggesting? [gather data first|sell the office|hire a chef|cancel meetings] = gather data first
+s How confident are they? [not confident|somewhat confident|very confident] = not confident
+x Extract the place to meet. = café
+
+@es Buenos días Sr. Herrera, le confirmamos la reunión del comité de inversión para el 12 de marzo a las 9:30. Por favor envíe el plan de negocio en PDF.
+n The meeting is confirmed for March. = 1
+n The business plan must be sent in Word format. = 0
+x Extract the date. = 12 de marzo
+x Extrae el formato del archivo. = PDF
+c What is this message? [meeting confirmation|customer complaint|job offer|promotion] = meeting confirmation
+s How formal is it? [informal|neutral|formal] = formal
+x Extract the recipient's surname. = Herrera
+
+@en Subscription count hit 10k today!!! Biggest day we've had. Thank you all for the hard work, drinks on me Friday
+n The subscription count reached 10,000. = 1
+n The team had a bad sales day. = 0
+x Extract the milestone number. = 10k
+x Extract the day for drinks. = Friday
+c What is the message celebrating? [a milestone|a lost deal|a lease|a holiday] = a milestone
+s How excited is the sender? [calm|happy|ecstatic] = ecstatic
+x Extract the drink location. = -
+
+@mix so I need el contrato de the reseller in Chile firmado antes del cierre de mes, o perdemos el trimestre
+n The sender needs a signed contract. = 1
+n The reseller is based in Peru. = 0
+x Extract the country. = Chile
+x Extract the document. = contrato
+c What does the sender need? [a signed contract|a flight|a menu|a bank loan] = a signed contract
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+x Extract the deadline. = cierre de mes
+
+@en Automated report: 17 bugs closed this sprint, 4 still open with priority P0. Retro is Thursday at 2.
+n Four bugs with top priority are still open. = 1
+n The retro is on Friday. = 0
+x Extract the number of bugs closed. = 17
+x Extract the priority level. = P0
+c What kind of message is this? [automated report|personal letter|sales pitch|invoice] = automated report
+s How urgent is the status? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the meeting day. = Thursday
+
+@mix bro la beta de iOS ya está en TestFlight, pero the Android build crashed again, so send me the log cuando puedas
+n The iOS beta is on TestFlight. = 1
+n The Android build works fine. = 0
+x Extract the platform that crashed. = Android
+x Extract what to send. = the log
+c What kind of message is this? [bug report|sales offer|job application|bank alert] = bug report
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the phone number. = -
+
+@es Ayer hablé con el cliente de Puebla, dijo que quiere cancelar en enero si no le arreglamos el reporte de inventario.
+n The client is threatening to cancel. = 1
+n The client is happy with the inventory report. = 0
+x Extrae la ciudad del cliente. = Puebla
+x Extrae el mes de cancelación. = enero
+c What is the message about? [a customer risk|a holiday|a new car|a sports team] = a customer risk
+s ¿Qué tan grave es? [leve|moderada|grave] = moderada
+x Extrae el nombre del cliente. = -
+
+@en Congrats on the launch, the landing page looks sharp. Quick note: the pricing toggle on mobile is cut off on iPhone SE
+n The sender reports a layout issue. = 1
+n The sender congratulates the team on the launch. = 1
+x Extract the device. = iPhone SE
+x Extract the page. = landing page
+c What is the sender's main message? [praise and a bug report|a salary request|a job offer|a refund] = praise and a bug report
+s How positive is the tone? [negative|mixed|positive] = positive
+x Extract the bank name. = -
+
+@mix tenemos que hablar de la comisión de Ana, the numbers don't add up for Q4 y eso no me gusta nada, so let's meet
+n The sender wants to talk about commissions. = 1
+n The sender is happy with the Q4 numbers. = 0
+x Extract the person's name. = Ana
+x Extract the quarter. = Q4
+c What is the sender's feeling? [unhappy|thrilled|bored|neutral] = unhappy
+s How upset is the sender? [calm|concerned|upset] = concerned
+x Extract the amount of the commission. = -
+
+@en Pitch practice tomorrow at 8am with the advisors. Bring the revised deck and the one-pager. Don't be late this time
+n The pitch practice is tomorrow. = 1
+n The advisors are meeting today. = 0
+x Extract the time. = 8am
+x Extract the document to bring. = revised deck
+c What kind of event is this? [pitch rehearsal|birthday party|tax audit|music festival] = pitch rehearsal
+s How firm is the tone? [friendly|neutral|firm] = firm
+x Extract the advisors' company. = -
+
+@mix ey, ya llegamos a 1M de usuarios!! the growth team did it, tenemos que celebrar, so let's do a team lunch el viernes
+n The team reached one million users. = 1
+n The sender wants a team lunch on Friday. = 1
+x Extract the user count. = 1M
+x Extract the day for lunch. = viernes
+c What is the message about? [a milestone|a tax form|an invoice|a parking fine] = a milestone
+s How happy is the sender? [not happy|happy|thrilled] = thrilled
+x Extract the restaurant name. = -
+
+@mix Dear investors, we cerramos $6M en nuevos compromisos this month. The full update is attached. Gracias por su apoyo
+n The company closed new commitments. = 1
+n The investors are asking for money. = 0
+x Extract the amount. = $6M
+x Extract the period. = this month
+c What type of message is this? [investor update|bank statement|job rejection|event invite] = investor update
+s How formal is it? [informal|neutral|formal] = formal
+x Extract the attachment type. = -
+
+@mix Hola Dani, el contrato con Vértice venció ayer, we need to renew it before the audit. ¿Puedes revisarlo?
+n The contract with Vértice expired. = 1
+n The audit already passed. = 0
+x Extract the name of the company. = Vértice
+x Extract the person's name. = Dani
+c What does the sender want? [renewal review|a bonus|a parking spot|a vacation] = renewal review
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+x Extract the number of contract years. = -
+
+@en Our seed deck is 14 slides. Please cut it to 10 before Wednesday, the VC wants 'less text, more numbers'
+n The deck needs fewer slides. = 1
+n The deck has 10 slides now. = 0
+x Extract the target slide count. = 10
+x Extract the day. = Wednesday
+c What is the task? [shorten a deck|book a flight|order lunch|renew a domain] = shorten a deck
+s How strong is the request? [suggestion|request|demand] = request
+x Extract the VC's name. = -
+
+@mix Mi startup está en Chile pero los clientes son de Brasil, so the taxes are a mess. Necesito un contador ya
+n The sender needs an accountant. = 1
+n The clients are based in Chile. = 0
+x Extract the country of the startup. = Chile
+x Extract the country of the clients. = Brasil
+c What does the sender need? [an accountant|a dog walker|a painter|a flight] = an accountant
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Okay honest feedback from the pilot: setup takes 40 minutes and that's too long. Can we get it under 10?
+n The pilot feedback says setup is too long. = 1
+n The setup takes 10 minutes now. = 0
+x Extract the setup time. = 40 minutes
+x Extract the target time. = 10
+c What is the feedback about? [product onboarding|payroll|sales tax|parking] = product onboarding
+s How negative is the feedback? [mild|mixed|harsh] = mixed
+x Extract the number of pilot users. = -

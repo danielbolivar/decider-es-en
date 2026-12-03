@@ -1,0 +1,247 @@
+@mix Buenas, the immigration lawyer me mandó el paquete para la green card, pero falta mi foto y el I-485 no tiene firma, so I'm worried, ¿qué hago?
+n The package is missing a photo. = 1
+n The I-485 form is signed. = 0
+x Extract the form number. = I-485
+x Extract the bank name. = -
+c What is the sender asking? [what to do next|a flight|a refund|a recipe] = what to do next
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@en Customer complaint #5-6612: the rental car was returned with a $150 damage charge, but the damage was there before we picked it up. Please send photos and a claim form.
+n The customer disputes a damage charge. = 1
+n The damage happened after pickup. = 0
+x Extract the complaint number. = 5-6612
+x Extract the charge amount. = $150
+c What is the customer asking for? [a claim review|a new car|a loyalty point|a vacation] = a claim review
+s How upset is the customer? [calm|a bit upset|very upset] = a bit upset
+
+@es Estimado Jorge, le informamos que el juicio de divorcio quedó programado para el 22 de abril a las 2 p. m. Traiga sus pruebas originales.
+n The divorce trial is in April. = 1
+n The trial was canceled. = 0
+x Extrae el número de expediente. = -
+x Extrae la hora del juicio. = 2 p. m.
+c ¿Qué tipo de proceso es? [familiar|penal|laboral|tributario] = familiar
+s ¿Qué tan importante es? [baja|media|alta] = alta
+
+@en Your deed of trust has been recorded with the county. The original will be mailed to you within 30 days. Keep the recording number for your records: 2026-44019.
+n The deed of trust was recorded. = 1
+n The original deed will be mailed in 60 days. = 0
+x Extract the recording number. = 2026-44019
+x Extract the sender's bank name. = -
+c What is this notice about? [recorded property document|car rental|grocery coupon|dental visit] = recorded property document
+s How important is this? [low|medium|high] = medium
+
+@mix Ey, el juez ya dijo que el caso se cierra si no llegan los papeles, pero the other side says they sent them, so vamos a revisar el correo mañana
+n The judge said the case closes without papers. = 1
+n The sender has already received the papers. = 0
+x Extract the day they will check. = mañana
+x Extract what is missing. = papeles
+c What is the sender planning? [check email tomorrow|book a flight|sign a lease|buy a car] = check email tomorrow
+s How tense is the situation? [calm|somewhat tense|very tense] = somewhat tense
+
+@es Hola, le escribimos de la alcaldía para avisarle que el permiso de obra fue aprobado. Puede retirar la resolución en ventanilla 5 con su cédula.
+n The construction permit was approved. = 1
+n The resolution is sent by email only. = 0
+x Extrae el número de ventanilla. = 5
+x Extrae el documento que debe llevar. = cédula
+c ¿Qué trámite es? [permiso de obra|renovación de pasaporte|cita médica|pago de luz] = permiso de obra
+s ¿Qué tan urgente es? [baja|media|alta] = baja
+
+@en Reminder from the courthouse: your juror badge must be picked up before your first day. Report to room 120 at 8:15 am on Monday, Feb 2.
+n The sender must pick up a juror badge. = 1
+n The sender reports on Tuesday. = 0
+x Extract the juror's age. = -
+x Extract the reporting time. = 8:15 am
+c What kind of obligation is this? [jury duty|car wash|gym class|airport pickup] = jury duty
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Mira, I got a letter from the clerk, dice que mi caso está en la lista para el martes, pero si no respondo al correo antes del lunes, lo cancelan
+n The sender's case is on the list for Tuesday. = 1
+n The sender already replied to the email. = 0
+x Extract the day to reply by. = lunes
+x Extract the sender's bank. = -
+c What is the sender worried about? [the case being canceled|a dental bill|a broken oven|a lost bag] = the case being canceled
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@es Su solicitud de certificado de libertad y tradición fue radicada hoy. Según el sistema, el documento estará listo en 3 días hábiles en la oficina de registro.
+n The certificate request was filed today. = 1
+n The document will be ready in 3 weeks. = 0
+x Extrae el tiempo de espera. = 3 días hábiles
+x Extrae el nombre del solicitante. = -
+c ¿Qué tipo de documento es? [certificado de libertad y tradición|boleta de pago|receta médica|tiquete aéreo] = certificado de libertad y tradición
+s ¿Qué tan urgente es? [baja|media|alta] = media
+
+@en Dispute on your insurance claim #CL-30281 has been reviewed. The adjuster found the roof damage was pre-existing. We cannot cover it. You may appeal within 60 days.
+n The claim was denied for roof damage. = 1
+n The sender can appeal immediately without a deadline. = 0
+x Extract the claim number. = CL-30281
+x Extract the adjuster's name. = -
+c What is the decision about? [claim denial|pizza delivery|gym credit|concert refund] = claim denial
+s How important is this? [low|medium|high] = high
+
+@mix Hola Dani, te paso el número del abogado: 555-0143. Llámalo mañana, pero antes, check if he speaks español, my cousin said he's good
+n The sender suggests calling the lawyer tomorrow. = 1
+n The lawyer is from another country. = 0
+x Extract the phone number. = 555-0143
+x Extract the language to check. = español
+c What is the sender sharing? [a lawyer's contact|a recipe|a flight number|a loan code] = a lawyer's contact
+s How formal is the message? [informal|neutral|formal] = informal
+
+@es Su cita en el consulado de Quito fue confirmada para el 11 de febrero a las 7:20 a. m. Lleve el formulario impreso y la foto tamaño carné.
+n The consulate appointment was confirmed. = 1
+n The appointment is in Bogotá. = 0
+x Extrae la ciudad del consulado. = Quito
+x Extrae el número de formulario. = -
+c ¿Qué tipo de cita es? [consulado|dentista|peluquería|banco] = consulado
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Your pension beneficiary form was received but is incomplete. Please add the second beneficiary's date of birth and resubmit within 14 days.
+n The beneficiary form is incomplete. = 1
+n The form was fully accepted. = 0
+x Extract the time limit. = 14 days
+x Extract the missing field. = date of birth
+c What is the sender supposed to do? [resubmit the form|cancel the pension|pay a fine|book a trip] = resubmit the form
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ya estoy en el juzgado, the security guard says no puedo entrar con el celular, so ¿dónde lo dejo? Creo que hay un locker cerca
+n The sender is already at the courthouse. = 1
+n The sender is allowed to bring a phone inside. = 0
+x Extract where to leave the phone. = locker
+x Extract who is at the entrance. = security guard
+c What is the sender asking? [where to store a phone|how to file a claim|what to order|when to leave] = where to store a phone
+s How rushed is the sender? [calm|a bit rushed|very rushed] = a bit rushed
+
+@es Atención: el juez concedió la prórroga hasta el 30 de junio. Los documentos faltantes deben entregarse en la secretaría en horario de 8 a 12.
+n The judge granted an extension. = 1
+n The documents are due by June 1. = 0
+x Extrae la fecha límite. = 30 de junio
+x Extrae el horario de entrega. = 8 a 12
+c ¿Qué ocurrió con el plazo? [prórroga concedida|caso cerrado|multa pagada|cita cancelada] = prórroga concedida
+s ¿Qué tan importante es? [poco|regular|muy importante] = muy importante
+
+@en Hi, this is the notary's assistant. We need the seller's signature on the transfer form before Wednesday. Please ask them to call 555-0199.
+n The seller needs to sign a transfer form. = 1
+n The notary has already received the signature. = 0
+x Extract the notary's name. = -
+x Extract the phone number. = 555-0199
+c What is the call about? [a transfer form|a hotel booking|a dental cleaning|a music lesson] = a transfer form
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Pa' tu información, the DMV says la licencia nueva se entrega en 2 semanas, pero if you pay the rush fee, puede ser en 3 días
+n The new license takes two weeks by default. = 1
+n The rush fee is not available. = 0
+x Extract the default time. = 2 semanas
+x Extract the rush time. = 3 días
+c What is the message about? [a license|a visa|a bank card|a pension] = a license
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Recibimos su denuncia por extorsión. Un investigador se comunicará en 48 horas. Mientras tanto, no responda a los mensajes sospechosos.
+n The sender filed a complaint about extortion. = 1
+n The investigator will call in one week. = 0
+x Extrae el tipo de denuncia. = extorsión
+x Extrae el plazo de contacto. = 48 horas
+c ¿Qué debe hacer el remitente? [no responder mensajes sospechosos|pagar la deuda|enviar fotos|llamar a la secretaría] = no responder mensajes sospechosos
+s ¿Qué tan grave es el caso? [leve|moderado|grave] = grave
+
+@en Your bail hearing is now at 9 am on Thursday in courtroom 3B. The bond amount has not changed. Please arrive 30 minutes early for security.
+n The bail hearing is on Thursday. = 1
+n The bond amount was changed. = 0
+x Extract the judge's name. = -
+x Extract the arrival buffer. = 30 minutes
+c What is the notice about? [bail hearing|flight schedule|movie tickets|water bill] = bail hearing
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Mi tía firmó el poder, pero the bank still wants the notarized copy, so la notaria dice que vuelva el jueves a sellarlo, I'm tired of this
+n The power of attorney was signed. = 1
+n The bank has the notarized copy. = 0
+x Extract the day to return. = jueves
+x Extract the person who signed. = tía
+c What is the sender's main complaint? [slow paperwork|cold food|a broken car|a missed flight] = slow paperwork
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@es Hola, soy el secretario del juzgado. Su audiencia de conciliación se cambió a la sala 2. Traiga la copia del acuerdo que firmó con la otra parte.
+n The conciliation hearing moved to another room. = 1
+n The sender must bring the original agreement. = 0
+x Extrae el número de sala. = 2
+x Extrae el número de teléfono. = -
+c ¿Qué tipo de audiencia es? [conciliación|pesca|cocina|educación] = conciliación
+s ¿Qué tan urgente es? [baja|media|alta] = media
+
+@en Good morning. Your traffic school certificate has been mailed to the address on file. Allow up to 10 business days. Let us know if you did not receive it.
+n The certificate was mailed. = 1
+n The certificate was delivered in person. = 0
+x Extract the waiting period. = 10 business days
+x Extract the document. = traffic school certificate
+c What kind of notice is this? [traffic school update|airline boarding|grocery receipt|sports schedule] = traffic school update
+s How important is this? [low|medium|high] = low
+
+@mix ¿Me puedes ayudar? The court rejected my motion porque la firma no coincide, and I need to resubmit antes del 15, can you check the form?
+n The sender's motion was rejected. = 1
+n The sender's signature matches the form. = 0
+x Extract the reason for rejection. = la firma no coincide
+x Extract the deadline. = 15
+c What is the sender asking for? [help with a form|a dinner suggestion|a bus route|a movie list] = help with a form
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@es Notificación de la Dirección de Tránsito: su vehículo fue retenido en el patio del municipio por estacionar en zona prohibida. Pague la multa para retirarlo.
+n The vehicle was towed. = 1
+n The vehicle was parked legally. = 0
+x Extrae la placa del vehículo. = -
+x Extrae el motivo de la retención. = estacionar en zona prohibida
+c ¿Qué tipo de aviso es? [retención de vehículo|oferta de seguro|recibo de luz|cita médica] = retención de vehículo
+s ¿Qué tan grave es? [leve|moderado|grave] = moderado
+
+@en Heads up: the state tax office sent a letter about your 2024 return. The letter says the refund is on hold until you respond. No need to call.
+n The refund is on hold. = 1
+n The sender must call the tax office today. = 0
+x Extract the tax year. = 2024
+x Extract the phone number. = -
+c What is the letter about? [a tax refund|a dinner party|a music download|a dental plan] = a tax refund
+s How important is this? [low|medium|high] = medium
+
+@mix Ojo, the wedding license expires el 9 de mayo, so I should sacar la copia certificada antes de la boda, pero la oficina cierra temprano
+n The wedding license expires in June. = 0
+n The sender needs a certified copy. = 1
+x Extract the expiry date. = 9 de mayo
+x Extract the document to obtain. = copia certificada
+c What is the sender planning? [get a certified copy|rent a boat|order a cake|buy tickets] = get a certified copy
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Su acta de defunción ya fue inscrita. Puede solicitar copias en la notaría 4 o en línea. Costo: $18.500 por copia.
+n The death certificate has been registered. = 1
+n Copies are free of charge. = 0
+x Extrae el costo por copia. = $18.500
+x Extrae el número de notaría. = 4
+c ¿Qué tipo de documento es? [acta de defunción|licencia de conducir|tarjeta de salud|escritura de venta] = acta de defunción
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@en Quick heads up: the court interpreter for your Tuesday hearing is confirmed. Speak with the clerk if you need a different language for your witness.
+n The interpreter is confirmed. = 1
+n The hearing is on Wednesday. = 0
+x Extract the day of the hearing. = Tuesday
+x Extract the language. = -
+c Who should the sender talk to? [the clerk|the chef|the pilot|the dentist] = the clerk
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Hola, para el trámite de la visa, I need a letter from my job que diga el salario y la fecha de inicio, can you ask RRHH for it?
+n The sender needs an employment letter. = 1
+n The sender already has the letter. = 0
+x Extract the department to ask. = RRHH
+x Extract what the letter includes. = el salario
+c What is the sender asking for? [a letter from work|a plane ticket|a dinner reservation|a gym pass] = a letter from work
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Estimado usuario, su cuenta del registro de vehículos requiere verificación. Ingrese sus datos en 24 horas o será suspendida.
+n The message says the account needs verification. = 1
+n The account will be suspended only after 30 days. = 0
+x Extrae el plazo. = 24 horas
+x Extrae el tipo de cuenta. = registro de vehículos
+c ¿Qué es lo más probable? [estafa|cita dental|factura de luz|invitación de boda] = estafa
+s ¿Qué tan sospechoso es? [nada|algo|mucho] = mucho
+
+@en Your passport appointment at the embassy is set for Friday, Feb 6, at 11:00. Please bring a printed copy of this email and your old passport.
+n The appointment is on a Friday. = 1
+n The sender must bring a birth certificate. = 0
+x Extract the appointment date. = Feb 6
+x Extract the time. = 11:00
+c What should the reader prepare? [documents for the visit|a meal plan|a car wash|a flight route] = documents for the visit
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent

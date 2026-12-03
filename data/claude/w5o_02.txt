@@ -1,0 +1,284 @@
+@es Compré la licuadora en la tienda de la 80 y en dos días el vaso ya tenía una grieta. Ni la garantía me quieren dar, dicen que el daño fue mío.
+n The blender was bought at a store on Calle 80. = 1
+n El cliente dice que el vaso se rompió por mal uso. = 0
+x Extract the product. = licuadora
+x Extrae la tienda. = -
+s ¿Qué tan molesto está el cliente? [nada|algo|mucho] = mucho
+c What does the customer want? [a warranty replacement|a discount|a delivery|a gift card] = a warranty replacement
+
+@en Booked a room for 3 nights and the front desk gave us a room facing the highway. Honestly the noise was brutal, didn't sleep.
+n The sender got a room facing the highway. = 1
+n The sender slept very well. = 0
+x Extract the number of nights. = 3
+x Extract the room number. = -
+x Extract the problem. = noise
+s How happy is the guest? [very unhappy|unhappy|okay|happy] = unhappy
+c What is the complaint about? [noise|food|wifi|parking] = noise
+
+@mix Ya subí el video del tutorial pero the upload keeps failing en el paso de 80%, me toca empezar de cero otra vez.
+n The tutorial video uploaded successfully. = 0
+n The upload failed at a certain step. = 1
+x Extract the step where it failed. = 80%
+x Extract the type of file. = video
+x Extract the file size. = -
+c What is the problem? [upload failure|password reset|slow search|color theme] = upload failure
+s How frustrated is the sender? [not frustrated|somewhat frustrated|very frustrated] = very frustrated
+
+@en The new headphones sound amazing for the price. Bass is tight, mids are clear, and the case feels solid. Would buy again.
+n The sender would buy the headphones again. = 1
+n The sender says the bass is weak. = 0
+n The sender is talking about a speaker. = 0
+x Extract the product. = headphones
+x Extract the price opinion. = amazing for the price
+x Extract the case quality. = solid
+s How positive is the review? [negative|neutral|positive] = positive
+
+@es Qué pena pero la sopa del día llegó tibia y el arroz estaba pasado. El domingo pasado estuvo mucho mejor.
+n The soup arrived warm. = 0
+n El cliente compara con una visita anterior. = 1
+x Extract the dish. = sopa del día
+x Extrae el día de la visita anterior. = domingo pasado
+c What is the complaint? [cold food|slow service|dirty table|wrong order] = cold food
+s ¿Qué tan decepcionado está? [nada|algo|mucho] = algo
+x Extrae el postre pedido. = -
+
+@en Ten days waiting for the bank to unfreeze my account. I called three times, each agent said "one more day". Please escalate this.
+n The account has been frozen for ten days. = 1
+n The sender is happy with the bank's response. = 0
+x Extract the bank's action. = unfreeze
+x Extract how many calls were made. = three times
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c What does the sender want? [an escalation|a new card|a coupon|a loan] = an escalation
+
+@mix Llamé al soporte de la aerolínea porque perdieron mi maleta, the agent was super nice y me dio un voucher de 50 dólares.
+n The sender lost a suitcase. = 1
+n The agent was rude to the sender. = 0
+x Extract the company. = aerolínea
+x Extract the compensation amount. = 50 dólares
+x Extract the item lost. = maleta
+s How positive is the sender's tone? [negative|neutral|positive] = positive
+c Which department was contacted? [customer support|engineering|marketing|legal] = customer support
+
+@es Restaurante Tierra Caliente: la carne asada es lo mejor de Monterrey. Atienden rápido aun con fila larga. 10 de 10.
+n The restaurant is in Monterrey. = 1
+n El cliente se quejó del servicio lento. = 0
+x Extract the restaurant. = Tierra Caliente
+x Extrae el plato favorito. = carne asada
+s ¿Qué tan positiva es la reseña? [negativa|neutral|positiva] = positiva
+c ¿De qué trata la reseña? [restaurante|banco|aerolínea|gimnasio] = restaurante
+
+@mix Bro this gym app is trash, el cobro salió dos veces en mi tarjeta y I can't cancel my plan from the app, cancelen ya.
+n The sender was charged twice. = 1
+n The sender can cancel from the app. = 0
+x Extract the company. = gym app
+x Extrae el tipo de cobro. = -
+x Extract the request. = cancelen ya
+s How angry is the sender? [a bit|annoyed|furious] = furious
+c What does the sender want? [cancel the plan|upgrade the plan|share the plan|read the terms] = cancel the plan
+
+@es Me registré en la app de citas y el perfil no me deja subir fotos desde el celular. Ya reinicié todo, sigue igual.
+n The sender uploads photos fine from the phone. = 0
+n The sender restarted the phone. = 0
+x Extract the app type. = citas
+x Extract the device. = celular
+c What is the problem? [photo upload|password|billing|language] = photo upload
+s How serious is the problem? [minor|moderate|serious] = moderate
+
+@en The Uber driver was chill, car smelled like pine and the AC was on full blast, perfect for a hot day. Rating: 5.
+n The driver was chatty to the point of annoyance. = 0
+n The sender gave a rating of 5. = 1
+x Extract the air freshener smell. = pine
+x Extract the rating number. = 5
+x Extract the price paid. = -
+c What is the review about? [ride|food|bank|hotel] = ride
+s How positive is the sender? [negative|neutral|positive] = positive
+
+@mix No sé si es un error o es así, pero el hotel me cobró la noche extra sin avisar, and nobody at the front desk knew why.
+n The hotel charged an extra night without notice. = 1
+n The front desk knew why the charge happened. = 0
+x Extract the type of charge. = noche extra
+x Extract the department. = front desk
+x Extract the currency. = -
+s How confused is the sender? [not confused|a little confused|very confused] = a little confused
+c What does the sender want? [an explanation|a new room|a bigger bed|a pool pass] = an explanation
+
+@es Me gustó el curso de Excel, las prácticas están bien pensadas, aunque el audio del profesor se corta a veces.
+n El curso tiene prácticas bien diseñadas. = 1
+n La persona quiere cancelar el curso. = 0
+x Extrae el tema del curso. = Excel
+x Extrae el problema técnico. = el audio
+s ¿Qué tan positiva es la reseña? [negativa|neutral|positiva] = positiva
+c ¿Qué tipo de servicio es? [educación|comida|transporte|banca] = educación
+
+@en Picked up my order at the store but they gave me the wrong size. Staff was helpful with the exchange though. Not a bad day.
+n The sender got the wrong size. = 1
+n The staff refused to help with the exchange. = 0
+n The sender had a bad day. = 0
+x Extract the item problem. = wrong size
+x Extract the store action. = exchange
+x Extract the store's brand. = -
+c What is the review about? [store pickup|hotel stay|restaurant|car wash] = store pickup
+s How did the staff perform? [poorly|fine|well] = well
+
+@mix Ayer comí en el food truck de la Roma, the tacos de pastor estaban brutales, pero la salsa roja me quemó la boca jaja.
+n The sender ate at a food truck. = 1
+n The sender enjoyed the tacos de pastor. = 1
+n The sender says the salsa was mild. = 0
+x Extract the place. = food truck de la Roma
+x Extract the dish. = tacos de pastor
+x Extrae la hora de la comida. = -
+s How positive is the sender? [negative|neutral|positive] = positive
+c What is the main topic? [restaurant|bank|gym|phone] = restaurant
+
+@en Subscription renewed without any email reminder. Charged $89 and the app still says "trial". Canceling and writing to support.
+n The sender got a renewal reminder email. = 0
+n The sender was charged $89. = 1
+x Extract the amount. = $89
+x Extract the app status. = trial
+x Extract the support email address. = -
+c What does the customer intend to do? [cancel|upgrade|pause|renew] = cancel
+s How upset is the customer? [not upset|a bit upset|very upset] = very upset
+
+@es El pedido de Amazon llegó bien empacado pero le faltaba el cargador. Me lo reponen mañana? Gracias por la rapidez.
+n The order arrived well packed. = 1
+n The charger was included in the order. = 0
+x Extract the missing item. = cargador
+x Extrae cuándo lo reponen. = mañana
+x Extrae el número de pedido. = -
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = neutral
+c ¿Qué pide el cliente? [reposición|reembolso|descuento|cancelación] = reposición
+
+@mix Pagué 120 mil por la clase de yoga pero the instructor cancelled twice, qué fastidio, quiero mi plata de vuelta.
+n The sender paid 120 mil for a yoga class. = 1
+n The instructor cancelled once. = 0
+x Extract the amount paid. = 120 mil
+x Extract the activity. = yoga
+x Extract the refund request. = mi plata de vuelta
+s How upset is the sender? [a little|upset|very upset] = upset
+c What does the sender want? [refund|free class|new teacher|a coupon] = refund
+
+@en Five days in Oaxaca and the hotel pool was the highlight. Staff gave us extra towels every morning without asking. Perfect.
+n The sender spent five days in Oaxaca. = 1
+n The sender disliked the pool. = 0
+x Extract the city. = Oaxaca
+x Extract the number of days. = Five days
+x Extract the room cost. = -
+s How positive is the review? [negative|neutral|positive] = positive
+c What is the highlight? [pool|breakfast|parking|wifi] = pool
+
+@es Qué servicio tan malo del internet. Llevo cuatro horas sin conexión y el técnico dijo que venía a las 2 pero nunca llegó.
+n The sender waited four hours without internet. = 1
+n El técnico llegó a tiempo. = 0
+x Extract the time the technician was supposed to come. = 2
+x Extrae cuánto tiempo lleva sin conexión. = cuatro horas
+x Extrae el nombre de la empresa. = -
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+c ¿Cuál es la queja principal? [técnico que no llegó|cobro extra|cambio de plan|mala señal de TV] = técnico que no llegó
+
+@mix Stop sending me push notifications de la app de comida, I didn't order anything in 3 weeks and you keep spamming me.
+n The sender wants the notifications to stop. = 1
+n The sender ordered food this week. = 0
+x Extract the app type. = app de comida
+x Extract the time without orders. = 3 weeks
+x Extract the sender's city. = -
+s How annoyed is the sender? [a little|annoyed|furious] = annoyed
+c What does the sender want from the app? [stop notifications|more discounts|a new menu|a refund] = stop notifications
+
+@es Llevo meses pagando la membresía del gym y ya ni voy. ¿Cómo cancelo sin pagar el mes completo? Por favor respondan.
+n El cliente quiere cancelar la membresía. = 1
+n The sender is a regular attendee. = 0
+x Extrae cuánto tiempo lleva pagando. = meses
+x Extrae el tipo de cuenta. = -
+c ¿Qué quiere saber el cliente? [cómo cancelar|cómo cambiar de plan|dónde está el gimnasio|cuánto cuesta el yoga] = cómo cancelar
+s ¿Qué tan frustrado está? [nada|algo|mucho] = algo
+
+@mix Got the new phone case and it's so thin, pero the corners cracked after a week, eso sí, la atención fue rápida.
+n The phone case is thick. = 0
+n The sender praises customer support speed. = 1
+n The corners cracked within a week. = 1
+x Extract the product. = phone case
+x Extract the time before cracking. = a week
+x Extract the quality of the support. = rápida
+s How positive is the review? [negative|mixed|positive] = mixed
+c What is the main complaint? [cracked corners|slow delivery|wrong color|loud noise] = cracked corners
+
+@en Bought the Bluetooth speaker for the beach trip. Sound is loud, battery lasts maybe 6 hours, but the strap is flimsy. 3.5 stars.
+n The speaker is loud. = 1
+n The battery lasts 12 hours. = 0
+n The sender gives the speaker 3.5 stars. = 1
+x Extract the product. = Bluetooth speaker
+x Extract the battery life. = 6 hours
+x Extract the weak part. = strap
+s How positive is the review? [negative|mixed|positive] = mixed
+
+@mix Mi hijo perdió el uniforme del colegio y the school says they'll charge us 80 mil, can you help me check the policy?
+n The child lost the school uniform. = 1
+n The school already charged 80 mil. = 0
+x Extract the item lost. = uniforme del colegio
+x Extract the fee amount. = 80 mil
+x Extract the policy name. = -
+s How stressed is the parent? [not stressed|a bit stressed|very stressed] = a bit stressed
+c What does the parent want? [check the policy|buy a uniform|pay the fee|call the teacher] = check the policy
+
+@en Ordered the sushi combo and it came with mayo on everything. Allergic to mayo, I asked twice. Please fix this before I'm stuck with it.
+n The sender is allergic to mayo. = 1
+n The kitchen followed the request. = 0
+x Extract the food. = sushi combo
+x Extract the allergen. = mayo
+x Extract the restaurant name. = -
+s How serious is the complaint? [minor|moderate|serious] = serious
+c What does the customer want? [a remake|a discount|a refund|a taxi] = a remake
+
+@es Muy buen servicio del taller, cambiaron las pastillas de freno en una hora y no me cobraron de más. Gracias Don Pepe.
+n El taller tardó más de tres horas. = 0
+n The sender thanks the mechanic. = 1
+x Extract the service. = pastillas de freno
+x Extrae el nombre del mecánico. = Don Pepe
+x Extrae el precio pagado. = -
+s ¿Qué tan contento está? [nada|algo|muy contento] = muy contento
+c ¿De qué trata la reseña? [taller|hotel|aeropuerto|bar] = taller
+
+@mix Yo quería pagar con tarjeta pero the terminal rejected it 3 veces, I had to pay en efectivo y ya no tenía cash.
+n The sender paid by card in the end. = 0
+n The terminal rejected the card three times. = 1
+x Extract the payment method wanted. = tarjeta
+x Extract the number of rejections. = 3 veces
+x Extract the store name. = -
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = very frustrated
+c What is the main issue? [card rejected|menu error|long line|bad smell] = card rejected
+
+@mix Ojalá pudieran arreglar el cobro automático, I get charged on the 5th y luego me llega el aviso del 10, it's a mess.
+n The charge happens on the 5th. = 1
+n The notice arrives on the 3rd. = 0
+x Extract the charge day. = 5th
+x Extrae qué quiere la persona. = arreglar el cobro automático
+x Extract the service name. = -
+c What does the sender want? [a fix to the billing|a new card|a bigger plan|a coupon] = a fix to the billing
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Mi reserva del vuelo cambió de hora dos veces y nadie me avisó. Ya perdí la conexión, qué desastre de aerolínea.
+n El cliente perdió una conexión. = 1
+n The sender was informed of the time change. = 0
+x Extrae el número de cambios de hora. = dos veces
+x Extrae qué perdió la persona. = la conexión
+x Extract the airport name. = -
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+c ¿Qué tipo de queja es? [servicio|comida|ruido|precio] = servicio
+
+@en Honestly they fixed my cracked screen in 40 minutes and the tech explained everything. Worth every penny, five stars.
+n The screen repair took two hours. = 0
+n The sender is happy with the repair. = 1
+x Extract the repair time. = 40 minutes
+x Extract the item repaired. = screen
+x Extract the cost paid. = -
+s How satisfied is the customer? [unhappy|mixed|happy] = happy
+c What is the review about? [repair shop|restaurant|airline|bank] = repair shop
+
+@es Lo mejor de la clínica es la recepcionista, súper atenta. Lo peor: el consultorio tenía la silla rota y nadie la arregló en un mes.
+n La recepcionista fue grosera. = 0
+n La silla del consultorio estaba rota. = 1
+x Extrae quién fue atenta. = la recepcionista
+x Extrae cuánto tiempo estuvo rota la silla. = un mes
+x Extrae el tipo de lugar. = clínica
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+c ¿De qué trata la reseña? [clínica|banco|restaurante|hotel] = clínica

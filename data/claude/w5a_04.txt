@@ -1,0 +1,245 @@
+@mix hola profe, I want to know si puedo entregar el reporte de lab el lunes en vez del viernes, my flight back is on Friday
+n The sender wants to change the lab report deadline. = 1
+n The sender's flight leaves on Monday. = 0
+x Extract the day the sender wants. = lunes
+x Extract the reason. = flight
+c What is the sender asking the professor? [a deadline extension|a bank loan|a gym pass|a concert ticket] = a deadline extension
+s How polite is the request? [rude|neutral|polite] = polite
+
+@en Our grad school's TA training workshop is canceled this Thursday. Please fill in the availability form again if you already sent it.
+n The TA workshop is canceled. = 1
+n The availability form must be sent every month. = 0
+x Extract the event. = TA training workshop
+x Extract the day. = Thursday
+c What kind of message is this? [program update|a bank alert|a dinner invite|a phone bill] = program update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Mañana es la última clase de estadística, habrá examen final sorpresa?? Traigan calculadora científica
+n La clase de estadística es la última. = 1
+n No habrá calculadora en el examen. = 0
+x Extrae la materia. = estadística
+x Extrae qué deben traer. = calculadora científica
+c ¿Qué tipo de mensaje es? [aviso de clase|oferta|factura|receta] = aviso de clase
+
+@mix I just got the Erasmus letter. Tengo que confirmar antes de finales de mayo o pierdo el cupo, so I need to talk to mi mamá first
+n The sender has received an Erasmus letter. = 1
+n The sender has already confirmed the spot. = 0
+x Extract the program. = Erasmus
+x Extract the month of the deadline. = mayo
+c What is the sender deciding? [whether to accept a study abroad spot|what to cook|which phone to buy|where to park] = whether to accept a study abroad spot
+s How pressed for time is the sender? [not pressed|a bit pressed|very pressed] = a bit pressed
+
+@es Ojo: el laboratorio de microbiología cerrará por fumigación del 10 al 14 de noviembre. Los cultivos deben estar congelados antes.
+n El laboratorio cerrará por fumigación. = 1
+n Los cultivos pueden quedarse sin congelar. = 0
+x Extrae el tipo de laboratorio. = microbiología
+x Extrae las fechas del cierre. = del 10 al 14 de noviembre
+c ¿De qué trata el aviso? [seguridad de laboratorio|pagos|comida|viajes] = seguridad de laboratorio
+s ¿Qué tan importante es? [poco|importante|muy importante] = muy importante
+
+@en You got the Chevening scholarship! Congrats. Your official acceptance packet is attached and due back by March 30.
+n The sender is congratulating someone. = 1
+n The acceptance packet is due in April. = 0
+x Extract the scholarship. = Chevening
+x Extract the due date. = March 30
+c What is the message about? [a scholarship award|a car lease|a medical result|a utility bill] = a scholarship award
+s How excited is the tone? [neutral|excited|very excited] = excited
+
+@mix el examen de química fue fácil, pero I think I bombed the last question, ojalá me den al menos un 3.5
+n The sender thinks they did well on the exam. = 0.3
+n The sender hopes to get at least a 3.5. = 1
+x Extract the subject. = química
+x Extract the grade hoped for. = 3.5
+c What is the sender's feeling? [worried|excited|bored|angry] = worried
+s How confident is the sender? [not confident|a bit confident|very confident] = not confident
+
+@es Hola, quería preguntar si ya salieron los resultados del concurso de posgrado. Mi hermana los está esperando desde el mes pasado.
+n La persona pregunta por resultados de un concurso. = 1
+n El remitente ya recibió los resultados. = 0
+x Extrae el tipo de concurso. = posgrado
+x Extrae quién espera los resultados. = Mi hermana
+c ¿Qué quiere la persona? [saber si ya hay resultados|cancelar una cita|comprar pasajes|pedir un préstamo] = saber si ya hay resultados
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Hi Dr. Patel, I'm attaching my revised abstract for the poster session. Let me know if the word count is still too high.
+n The sender attached an abstract. = 1
+n The abstract is for a radio interview. = 0
+x Extract the document. = revised abstract
+x Extract the event. = poster session
+c What is the sender asking? [feedback on word count|a salary raise|a parking permit|a new laptop] = feedback on word count
+s How formal is the email? [casual|neutral|formal] = formal
+
+@mix bro la beca de posgrado sale en junio, pero I think the letters tenemos que mandarlas en abril, so pon tus recomendaciones pronto
+n The scholarship results come out in June. = 1
+n The letters are due in May. = 0
+x Extract the program type. = posgrado
+x Extract the month the letters are due. = abril
+c What is the message asking for? [recommendation letters|a plane ticket|a gym pass|a rent check] = recommendation letters
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Mamá, ya me dieron la nota del TOEFL, saqué 102! Ahora sí puedo aplicar a la maestría en Canadá.
+n La persona obtuvo un buen puntaje. = 1
+n La persona todavía no tiene la nota del TOEFL. = 0
+x Extrae el puntaje. = 102
+x Extrae el destino de la maestría. = Canadá
+c ¿Qué tipo de mensaje es? [noticia académica|factura|spam|aviso médico] = noticia académica
+s ¿Qué tan feliz está la persona? [neutral|feliz|muy feliz] = muy feliz
+
+@mix it's 2am y la tesis sigue hecha un desastre, the abstract doesn't match the results, I can fix it mañana lol
+n The sender is working on their thesis late at night. = 1
+n The abstract already matches the results. = 0
+x Extract the document. = tesis
+x Extract the problem. = doesn't match the results
+c What is the sender's plan? [fix it tomorrow|submit it now|call a lawyer|book a trip] = fix it tomorrow
+s How messy is the thesis? [mostly fine|a bit messy|a total mess] = a total mess
+
+@en Your lab group has been assigned the new microscope schedule. Mondays are reserved for second-year students and Fridays are open to everyone.
+n Mondays are reserved for second-year students. = 1
+n Fridays are closed to all students. = 0
+x Extract who the Mondays are for. = second-year students
+x Extract the open day. = Fridays
+c What kind of notice is this? [schedule update|dinner invite|bank statement|sports news] = schedule update
+
+@es Doctora, ¿puedo cambiar mi cita de análisis de sangre al jueves? Tengo parcial el miércoles a las 8.
+n La persona pide cambiar una cita médica. = 1
+n La persona tiene parcial el jueves. = 0
+x Extrae el tipo de análisis. = análisis de sangre
+x Extrae la hora del parcial. = 8
+c ¿Qué quiere la persona? [reprogramar una cita|comprar un seguro|pagar una deuda|vender un libro] = reprogramar una cita
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix oye, the Fulbright office sent a reminder: los documentos de visa deben estar listos antes de la orientación, the orientation is on June 3
+n The documents must be ready before orientation. = 1
+n The orientation is on June 30. = 0
+x Extract the office. = Fulbright office
+x Extract the orientation date. = June 3
+c What kind of message is this? [a reminder|a fitness plan|a bank statement|a joke] = a reminder
+s How urgent is the reminder? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Hi everyone, the mock exam answers are up on the course page. Please don't share them with the other section, that's cheating.
+n The mock exam answers are posted online. = 1
+n The sender encourages sharing answers with other sections. = 0
+x Extract where the answers are. = course page
+x Extract the warning. = cheating
+c What is the message about? [academic integrity|gym membership|dog walking|pizza order] = academic integrity
+s How firm is the warning? [a suggestion|a warning|a strict order] = a warning
+
+@es Papá, ya no tengo para pagar la matrícula del semestre. La beca no salió y el banco me cobró intereses. ¿Me prestas algo?
+n La persona necesita dinero para la matrícula. = 1
+n La beca salió a tiempo. = 0
+x Extrae qué debe pagar. = matrícula
+x Extrae a quién se le pide ayuda. = Papá
+c ¿Qué pide la persona? [un préstamo|una receta|un viaje|una cita médica] = un préstamo
+s ¿Qué tan preocupado está? [nada|algo|muy preocupado] = muy preocupado
+
+@mix ok so the grant renewal form is in the drive, pero the budget tab is empty, can someone fill la parte de equipos?
+n The grant renewal form is in the drive. = 1
+n The budget tab already has all the data. = 0
+x Extract the missing section. = equipos
+x Extract the place where the form is. = drive
+c What is the request? [fill in a section|cancel a flight|send a gift|book a dentist] = fill in a section
+s How stuck is the sender? [not stuck|a bit stuck|very stuck] = a bit stuck
+
+@en Heads up: the library's printing system is down until Tuesday. You can still print from the computer lab on the third floor.
+n The printing system is working now. = 0
+n Printing is possible in the computer lab. = 1
+x Extract the place. = computer lab
+x Extract the day it returns. = Tuesday
+c What should students do? [print in the computer lab|buy a printer|cancel a class|order food] = print in the computer lab
+s How disruptive is it? [minor|moderate|major] = moderate
+
+@es Hola, le escribo porque mi evaluación de tesis fue reprogramada al 5 de diciembre, pero mi jurado no confirmó la hora.
+n La evaluación se movió a diciembre. = 1
+n El jurado ya confirmó la hora. = 0
+x Extrae la nueva fecha. = 5 de diciembre
+x Extrae qué falta confirmar. = la hora
+c ¿Qué tipo de evento es? [evaluación académica|reunión de familia|cita de dentista|concierto] = evaluación académica
+s ¿Qué tan molesto está? [tranquilo|algo molesto|muy molesto] = algo molesto
+
+@mix guys, I finished the coding for the survey! Pero the pilot data is not clean yet, we need to fix the duplicates antes de correr el análisis
+n The survey coding is finished. = 1
+n The pilot data is clean. = 0
+x Extract the work done. = coding
+x Extract the problem to fix. = duplicates
+c What is the sender reporting? [progress on research|a broken car|a dinner plan|a utility bill] = progress on research
+s How ready is the data? [not ready|almost ready|ready] = not ready
+
+@en Dear applicant, we regret to inform you that your application for the summer fellowship was not selected this cycle. You are welcome to reapply.
+n The sender reports the application was not selected. = 1
+n The sender was offered the fellowship. = 0
+x Extract the program. = summer fellowship
+x Extract the next step. = reapply
+c What is the message? [application decision|job offer|parking notice|shipping delay] = application decision
+s How positive is the tone? [negative|neutral|positive] = neutral
+
+@es Por favor no entren al laboratorio sin bata. Hubo un derrame de reactivo ayer y el piso ya se limpió. Nos vemos en la reunión del viernes.
+n Hubo un derrame de reactivo ayer. = 1
+n El piso sigue sucio y mojado. = 0
+x Extrae qué pasó ayer. = derrame de reactivo
+x Extrae el día de la reunión. = viernes
+c ¿Qué tipo de aviso es? [seguridad de laboratorio|oferta de empleo|cobro|receta] = seguridad de laboratorio
+s ¿Qué tan grave es? [leve|moderado|grave] = moderado
+
+@en Did you get the email from the registrar? They changed the course code for research methods to RM-204. Update your schedule.
+n The research methods course code is RM-240. = 0
+n The course code has changed. = 1
+x Extract the new course code. = RM-204
+x Extract the course name. = research methods
+c What is the message about? [course schedule|a car insurance claim|a holiday|a bank loan] = course schedule
+s How urgent is updating? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix hay 3 slots de tutoría esta semana, pero i'm not sure which one is mine. ¿Puedes revisar el calendario del curso?
+n There are three tutoring slots this week. = 1
+n The sender knows which slot is theirs. = 0
+x Extract the number of slots. = 3
+x Extract the thing to check. = calendario del curso
+c What does the sender need? [check the course calendar|pay a parking ticket|rent a bike|renew a passport] = check the course calendar
+s How unsure is the sender? [sure|a bit unsure|very unsure] = a bit unsure
+
+@en Thanks for coming to the defense Q&A tonight. Your question about sample size was really helpful, I'm revising section 3.
+n The sender thanks people for attending. = 1
+n The defense Q&A was held last week. = 0
+x Extract the topic of the question. = sample size
+x Extract the section being revised. = section 3
+c What kind of message is this? [thank you note|parking fine|bank alert|flight change] = thank you note
+s How grateful is the tone? [neutral|grateful|very grateful] = grateful
+
+@es Señor Ramírez, le confirmo que el taller de escritura académica será el martes 9. Inscríbase en el portal antes del lunes 8.
+n El taller de escritura es el martes. = 1
+n La inscripción es después del lunes 8. = 0
+x Extrae el tipo de taller. = escritura académica
+x Extrae el lugar de inscripción. = el portal
+c ¿Qué tipo de aviso es? [confirmación de taller|factura|oferta de viaje|alerta de seguridad] = confirmación de taller
+s ¿Qué tan formal es el mensaje? [informal|neutral|formal] = formal
+
+@mix dear TA, mi código de la beca no funciona en el portal, can you check it for me? Gracias
+n The sender cannot use their scholarship code. = 1
+n The scholarship code works on the portal. = 0
+x Extract the item. = código de la beca
+x Extract the platform. = portal
+c What kind of problem is this? [account access|car trouble|meal plan|noise complaint] = account access
+s How urgent is the problem? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Research ethics review board meets Wednesday at noon, room 118. Bring your protocol draft, and no late submissions this time.
+n The board meets on Wednesday. = 1
+n Late submissions will be accepted. = 0
+x Extract the time. = noon
+x Extract the room. = 118
+c What is the message about? [a committee meeting|a sports event|a tax filing|a grocery run] = a committee meeting
+s How strict is the policy? [flexible|firm|very strict] = firm
+
+@es Estoy en la biblioteca y el wifi está caído otra vez. ¿Alguien tiene datos o hotspot? Necesito subir la tarea antes de las 6.
+n La persona necesita internet para subir una tarea. = 1
+n La persona está en la casa. = 0
+x Extrae el lugar donde está. = biblioteca
+x Extrae la hora límite. = 6
+c ¿Qué problema tiene la persona? [falta de internet|dolor de cabeza|problema de pago|robo de bici] = falta de internet
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@mix te cuento que mi tesis fue aprobada con distinción!! my advisor cried, I cried, mami is so proud, now a celebrar
+n The thesis was approved. = 1
+n The thesis was rejected. = 0
+x Extract the honor. = distinción
+x Extract the emotion of the advisor. = cried
+c What is the news about? [academic achievement|car purchase|a health problem|a flight delay] = academic achievement
+s How happy is the sender? [neutral|happy|very happy] = very happy

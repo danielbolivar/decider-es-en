@@ -1,0 +1,246 @@
+@mix tía we need to change the pañales de la abuela before the nurse comes at 2, the box is in the closet. ya sé que es un lío, pero gracias
+n The nurse is coming at 2. = 1
+n The diapers are in the car. = 0
+n The sender thanks someone. = 1
+x Extract where the diapers are. = the closet
+x Extract the nurse's last name. = -
+c What is the message about? [personal care|a car repair|a holiday|a wedding] = personal care
+
+@es Ya agendé el turno de la fisioterapia para el miércoles a las 2:30. Llévele la bata de hospital de la otra vez, que no la deje en casa.
+n La fisioterapia es el miércoles. = 1
+n La fisioterapia es el martes. = 0
+n La persona debe llevar una bata. = 1
+x Extrae la hora del turno. = 2:30
+x Extrae qué prenda debe llevar. = la bata de hospital
+c ¿Qué tipo de mensaje es? [agenda médica|oferta de viaje|alerta de banco|publicidad] = agenda médica
+
+@en The pharmacy called back, your mother's cough syrup is on backorder until Monday. They can sub the generic, do you want that? Please call by 4pm.
+n The cough syrup is on backorder. = 1
+n The pharmacy can deliver the syrup today. = 0
+n The pharmacy needs a reply by 4pm. = 1
+x Extract the day the syrup returns. = Monday
+x Extract the name of the caller. = -
+c What is the sender asking? [whether to accept the generic|whether to buy a car|where to park|what to wear] = whether to accept the generic
+
+@mix Fíjate que la trabajadora social llamó otra vez, she wants the medical history for the nursing home. Lo tengo en la carpeta roja, ¿lo mando hoy o mañana?
+n The social worker called again. = 1
+n The medical history is in the blue folder. = 0
+x Extract the color of the folder. = roja
+x Extract the nursing home's name. = -
+c What is the sender deciding? [when to send the file|where to park|what to cook|how to pay] = when to send the file
+s How pressed is the sender? [not pressed|a bit pressed|very pressed] = a bit pressed
+
+@es Doña Josefa, el señor Lara me avisó que mañana no va a poder venir al centro de día porque tiene una visita al dentista a las 9.
+n Don Lara no podrá ir al centro de día mañana. = 1
+n Don Lara tiene cita con el dentista hoy. = 0
+x Extrae la hora de la cita. = 9
+x Extrae el nombre del dentista. = -
+c ¿Qué tipo de mensaje es? [aviso de asistencia|oferta de tarjeta|alerta de tránsito|publicidad] = aviso de asistencia
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@en Good news: Dad's blood pressure is steady at 128 over 82. Keep giving the morning pill and skip the evening one on weekends, per the nurse.
+n Dad's blood pressure is steady. = 1
+n Dad should take the evening pill every weekend. = 0
+x Extract the blood pressure reading. = 128 over 82
+x Extract when to skip the pill. = on weekends
+c What kind of message is this? [health update|food review|travel plan|car ad] = health update
+s How positive is the news? [negative|neutral|positive] = positive
+
+@mix El lunes me toca cuidar a papá, pero tengo una entrevista. Can you swap with me? Te debo una, en serio. Dime algo antes del viernes
+n The sender is asking for a shift swap. = 1
+n The sender has an interview on Monday. = 0.7
+x Extract the day of the shift. = lunes
+x Extract the deadline to answer. = antes del viernes
+c What is the sender asking for? [a shift swap|a bank loan|a flight|a recipe] = a shift swap
+
+@es Tía, ¿ya le diste la inyección a mamá? Tenías que hacerlo a las 8 y me llegó un mensaje de la enfermera que no lo viste.
+n La tía tenía que dar la inyección a las 8. = 1
+n La enfermera confirmó que la inyección se dio. = 0
+x Extrae a qué hora era la inyección. = 8
+x Extrae quién avisó por mensaje. = la enfermera
+c ¿Qué pregunta el remitente? [si ya se dio la inyección|cómo cocinar arroz|cuánto cuesta el gas|dónde están las llaves] = si ya se dio la inyección
+s ¿Qué tan molesto está el remitente? [nada|algo|mucho] = algo
+
+@en pls don't let grandpa near the stove alone, he left the burner on again yesterday and the smoke alarm went off. Can someone check the knobs? thx
+n The grandpa left the burner on yesterday. = 1
+n The smoke alarm did not go off. = 0
+n The sender is asking someone to check the knobs. = 1
+x Extract where the grandpa should not be alone. = near the stove
+x Extract what was left on. = the burner
+c What is the sender asking? [check the stove|a recipe|a bank loan|a flight] = check the stove
+
+@mix Ya me dieron el número de la asociación de cuidadores, lo guardé en el teléfono. Mañana voy a llamar, pero I want to see if they have someone for weekends.
+n The sender saved the association's number. = 1
+n The sender will call the association today. = 0
+x Extract the day the sender will call. = Mañana
+x Extract what the sender wants to ask about. = someone for weekends
+c What is the sender planning? [a call to a caregiver group|a dinner|a trip|a wedding] = a call to a caregiver group
+s How hopeful is the sender? [not hopeful|somewhat hopeful|very hopeful] = somewhat hopeful
+
+@es Vecino, muchas gracias por traer las bolsas del súper. Dejé la cuenta sobre la mesa para que me diga cuánto le debo y ya le pago el domingo.
+n El vecino trajo las bolsas del súper. = 1
+n El remitente ya pagó al vecino. = 0
+x Extrae dónde dejó la cuenta. = sobre la mesa
+x Extrae el día del pago. = domingo
+c ¿Qué tipo de mensaje es? [agradecimiento y pago|oferta de empleo|alerta de incendio|receta de pan] = agradecimiento y pago
+s ¿Qué tan agradecido suena? [nada|algo|mucho] = mucho
+
+@es Mamá dijo que los zapatos nuevos le duelen otra vez. ¿Me traes el otro par del armario del pasillo? Y quiere la sopa del viernes, no la de pollo.
+n A la mamá le duelen los zapatos nuevos. = 1
+n La mamá quiere la sopa de pollo. = 0
+n La sopa es del viernes. = 1
+x Extrae dónde están los otros zapatos. = el armario del pasillo
+x Extrae qué sopa quiere la mamá. = la sopa del viernes
+c ¿Qué pide el remitente? [traer zapatos y sopa|pagar una cuenta|vender un auto|reservar un vuelo] = traer zapatos y sopa
+
+@mix bro I'm so done con la farmacia, siempre cometen errores con la receta de mamá. Ayer me dieron las pastillas de la presión en vez de las de la tiroides, can u believe it?
+n The sender had a problem with the pharmacy. = 1
+n The pharmacy gave the right thyroid pills yesterday. = 0
+x Extract the medicine they gave by mistake. = las pastillas de la presión
+x Extract the store name. = -
+c What is the sender's main complaint? [a pharmacy error|a bad restaurant|a loud neighbor|a flat tire] = a pharmacy error
+s How angry is the sender? [calm|a bit angry|very angry] = very angry
+
+@es ¿Me puede ayudar con el papeleo del seguro de salud de mi papá? Ya tengo las facturas, solo falta la firma del médico.
+n El remitente tiene las facturas listas. = 1
+n Falta la firma del paciente. = 0
+x Extrae qué falta. = la firma del médico
+x Extrae qué seguro es. = seguro de salud
+c ¿Qué pide el remitente? [ayuda con papeleo|un préstamo|un viaje|una receta] = ayuda con papeleo
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Thinking about moving Grandma's bed downstairs for the winter. The stairs are icy and she's scared. What do you think, should we do it now?
+n The sender is thinking about moving the bed. = 1
+n Grandma's bed is already downstairs. = 0
+x Extract the reason for the move. = The stairs are icy
+x Extract the season mentioned. = winter
+c What kind of help is the sender asking for? [an opinion|a loan|a cake|a bike] = an opinion
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@mix Acabo de salir de la clínica con mamá. The doctor says the cough is better, pero todavía no quiere comer carne. Mañana pasamos por la farmacia.
+n The mother's cough is better. = 1
+n The mother has eaten meat today. = 0
+x Extract the place they will visit tomorrow. = la farmacia
+x Extract when they will pass by the pharmacy. = Mañana
+c What is the sender sharing? [a health update|a sports score|a store sale|a flight deal] = a health update
+s How relieved is the sender? [not relieved|somewhat relieved|very relieved] = somewhat relieved
+
+@es ¿Cuándo es la próxima visita de la enfermera? No me acuerdo si era el jueves o el viernes, y mamá quiere saber para cocinarle algo.
+n El remitente no recuerda el día de la visita. = 1
+n La visita de la enfermera es el martes. = 0
+x Extrae el día de la visita que duda. = jueves o el viernes
+x Extrae el nombre de la enfermera. = -
+c ¿Qué quiere saber el remitente? [cuándo llega la enfermera|cómo llegar al banco|qué comprar|cuánto cuesta el taxi] = cuándo llega la enfermera
+s ¿Qué tan seguro está? [nada seguro|algo seguro|seguro] = nada seguro
+
+@en Kids keep asking when grandma will be out of the hospital. Honestly I don't know, but the nurses say maybe Friday if her fever stays down.
+n Grandma might leave the hospital on Friday. = 0.7
+n Grandma has already left the hospital. = 0
+x Extract the condition for the discharge. = if her fever stays down
+x Extract the day of discharge. = Friday
+c What is the sender talking about? [a hospital stay|a holiday|a sports game|a car sale] = a hospital stay
+s How sure is the sender about the date? [not sure|somewhat sure|very sure] = not sure
+
+@mix Acá en Medellín el tiempo está horrible, the bus was late again, así que llegué tarde a la residencia. Avísale a la señora de la cocina que llego a las 3
+n The sender arrived late to the residence. = 1
+n The sender arrived early. = 0
+x Extract the city. = Medellín
+x Extract the arrival time. = 3
+c Who should be told? [the kitchen lady|the bank|the mailman|the neighbor] = the kitchen lady
+s How annoyed is the sender about the trip? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Hola Ruth, te cuento que la señora Esperanza estuvo muy bien hoy. Desayunó, caminó al jardín y hasta cantó con las enfermeras. Mañana sigue el tratamiento.
+n La señora Esperanza desayunó hoy. = 1
+n La señora Esperanza no caminó hoy. = 0
+x Extrae qué hizo en el jardín. = caminó
+x Extrae el número de la habitación. = -
+c ¿De qué trata el mensaje? [progreso de una paciente|alerta de banco|oferta de viaje|noticia deportiva] = progreso de una paciente
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@mix Papá quiere ir a misa el domingo, pero the church is far y el carro no arranca. Can someone drive him? Yo lo puedo recoger pero a las 11
+n Papá wants to go to mass on Sunday. = 1
+n The car is working fine. = 0
+x Extract the time the sender can pick him up. = a las 11
+x Extract the car problem. = el carro no arranca
+c What does the sender want? [someone to drive dad|a new car|a bank loan|a holiday] = someone to drive dad
+s How urgent is the ride? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Hi, it's Dr. Patel's office. Tu papá ya tiene los resultados de laboratorio. Llámennos para agendar la consulta before the 20th, we're closed el viernes.
+n Dr. Patel's office says the lab work is ready. = 1
+n The office is open on Friday. = 0
+x Extract the deadline to schedule. = before the 20th
+x Extract the name of the nurse. = -
+c What does the office want the reader to do? [call to schedule a consult|pay a parking fine|order a pizza|sign a lease] = call to schedule a consult
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ya quedó la cita de la residencia para el 5 de mayo, pero they need the medical form by April. Mandame la foto cuando la tengas, porfa
+n The nursing home appointment is set for May 5. = 1
+n The medical form is due in May. = 0
+x Extract the due month for the form. = April
+x Extract how the form should be sent. = la foto
+c What is the sender asking? [send a photo of the form|book a flight|cook a meal|sell a bike] = send a photo of the form
+s How friendly is the tone? [cold|neutral|friendly] = friendly
+
+@es Me avisaron que el doctor Lozano se va de vacaciones el 15, así que la cita de mamá pasa para el 22 a las 10. Llame si no puede ir.
+n La cita de mamá pasó para el 22. = 1
+n El doctor Lozano estará de vacaciones el 22. = 0
+n El doctor se va de vacaciones el 15. = 1
+x Extrae la nueva fecha de la cita. = 22
+x Extrae la hora de la cita nueva. = 10
+c ¿Qué tipo de mensaje es? [cambio de cita|oferta de seguro|alerta de fraude|cupón] = cambio de cita
+
+@en Please don't give Grandpa the grapefruit juice, the pharmacist said it interacts with his heart meds. Water or apple juice is fine.
+n Grandpa's heart meds interact with grapefruit juice. = 1
+n Grandpa can drink grapefruit juice. = 0
+x Extract the drink to avoid. = grapefruit juice
+x Extract the drinks that are fine. = Water or apple juice
+c What is the message mainly about? [a medication warning|a dinner menu|a sports score|a bike sale] = a medication warning
+s How firm is the instruction? [a suggestion|a bit firm|very firm] = very firm
+
+@mix lo siento, no pude ir hoy, my boss said no. Pero llamé a la enfermera y me dijo que papá está bien, ya cenó and he went to sleep early.
+n The sender did not visit dad today. = 1
+n Dad has not eaten dinner. = 0
+x Extract who the sender called. = la enfermera
+x Extract when dad went to sleep. = early
+c What is the sender apologizing for? [missing a visit|a late bill|a broken plate|a wrong order] = missing a visit
+s How calm is the update? [worried|neutral|calm] = calm
+
+@es Apunta: el jueves a las 4 viene el técnico a revisar la cama eléctrica de la tía. Alguien tiene que estar en casa, que no quiere que entre cualquiera.
+n El técnico viene el jueves. = 1
+n La tía no quiere que entre nadie. = 0
+n Alguien tiene que estar en casa. = 1
+x Extrae qué debe revisar el técnico. = la cama eléctrica
+x Extrae la hora de la visita. = 4
+c ¿Qué tipo de mensaje es? [aviso de visita técnica|oferta de viaje|alerta de tránsito|cupón] = aviso de visita técnica
+
+@en Thanks for coming by yesterday with the groceries. The cake was perfect and dad said it was the best he's had since 2019. You're spoiling us lol
+n The cake was perfect. = 1
+n Dad said the cake was the worst. = 0
+x Extract the year dad mentioned. = 2019
+x Extract what the sender thanks for. = the groceries
+c What kind of message is this? [thank you note|bank alert|work request|parking ticket] = thank you note
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@mix pa' la cena: el sancocho ya está, pero la abuela no quiere la sopa sin sal. Hice una aparte con poca sal, you can take it to her later? gracias mi amor
+n The sancocho is ready. = 1
+n The grandmother wants the unsalted soup. = 0
+x Extract how the second soup was made. = con poca sal
+x Extract where the soup should go. = her
+c What is the sender asking? [take soup to grandma|buy a car|book a hotel|cancel a bill] = take soup to grandma
+s How caring is the tone? [neutral|caring|very caring] = caring
+
+@es No se preocupe, señora, la medicina de la presión la guardé en el cajón de arriba. La receta vence el 30 y yo le aviso antes.
+n La medicina de la presión está en el cajón de arriba. = 1
+n La receta vence el 15. = 0
+x Extrae la fecha de vencimiento de la receta. = 30
+x Extrae dónde se guardó la medicina. = en el cajón de arriba
+c ¿Qué tipo de mensaje es? [aviso de medicina|oferta de crédito|alerta de correo|receta de cocina] = aviso de medicina
+s ¿Qué tan tranquilo es el tono? [preocupado|neutral|tranquilo] = tranquilo
+
+@en Hey Grandpa's walker has a broken wheel, it's in the garage. The repair shop says Monday. Please don't use it until it's fixed, use the cane.
+n Grandpa's walker has a broken wheel. = 1
+n Grandpa should use the walker until it's fixed. = 0
+n The repair shop is open Monday. = 1
+x Extract where the walker is. = the garage
+x Extract the item to use instead. = the cane
+c What is the message about? [equipment repair|a flight|a recipe|a sale] = equipment repair

@@ -1,0 +1,264 @@
+@en mom's bday dinner sat 7pm, pls bring ice 🧊
+n The sender reminds someone about a birthday dinner. = 1
+n The dinner is on Sunday. = 0
+x Extract the day. = sat
+x Extract the item to bring. = ice
+x Extract the restaurant. = -
+c ¿Qué tipo de mensaje es? [recordatorio|factura|oferta|spam] = recordatorio
+
+@es Quedé muy triste con la noticia de don Ramón. Mañana voy al velorio a las 10, si quieres te paso a buscar.
+n El remitente va al velorio mañana. = 1
+n Don Ramón está vivo. = 0
+x Extrae la hora del velorio. = 10
+x Extrae el nombre de la persona fallecida. = don Ramón
+x Extrae la hora de la misa. = -
+c ¿Qué ofrece el remitente? [llevar en auto|prestar dinero|cocinar|pagar la cuenta] = llevar en auto
+s ¿Qué tono tiene? [neutral|triste|alegre] = triste
+
+@mix yo: la reunión de la junta is cancelada, the chairman got sick. Reprogramamos la próxima semana, o sea el 18?
+n The board meeting was cancelled. = 1
+n The board meeting is happening today. = 0
+x Extract the reason. = the chairman got sick
+x Extrae la nueva fecha. = el 18
+x Extract the chairman's name. = -
+c What is the sender's update? [a cancellation|a promotion|a birthday|a travel plan] = a cancellation
+
+@mix Hey, I'll be at the library hasta las 9. Can you send los apuntes de la clase? I missed the part about photosynthesis
+n The sender is at the library now. = 1
+n The sender missed the whole class. = 0
+x Extract the topic missed. = photosynthesis
+x Extract the closing time. = 9
+x Extract the class name. = -
+c ¿Qué pide el remitente? [los apuntes|un préstamo|un taxi|una cita] = los apuntes
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@es Ojo que el pago de la luz se debita automáticamente el 15. No cambié la tarjeta, así que no hay que hacer nada más. Gracias.
+n El pago de la luz se hace solo el 15. = 1
+n Hay que pagar manualmente el 15. = 0
+x Extrae la fecha de débito. = 15
+x Extrae la tarjeta que debe actualizarse. = -
+c ¿Qué tipo de mensaje es? [aviso de pago|oferta|chiste|saludo] = aviso de pago
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@mix Mi hermana is engaged!!! I can't believe it, ella dijo que sí, la boda es en junio en Cartagena. Vamos a celebrar el sábado?
+n The sender's sister got engaged. = 1
+n The wedding is in Cartagena in December. = 0
+x Extract the person who got engaged. = Mi hermana
+x Extract the wedding month. = junio
+x Extract the venue name. = -
+c What kind of message is this? [good news|bank notice|traffic alert|scam] = good news
+s How excited is the sender? [calm|a bit excited|very excited] = very excited
+
+@en Hiring: part-time barista, mornings, $16/hr + tips. Apply in person at Kettle Rd Coffee or send resume to jobs@kettleroad.co
+n The coffee shop is hiring. = 1
+n The job is full-time. = 0
+x Extract the pay rate. = $16/hr
+x Extract the email address. = jobs@kettleroad.co
+x Extract the job's start date. = -
+c ¿Qué es este mensaje? [una oferta de trabajo|una cancelación|una factura|una invitación] = una oferta de trabajo
+
+@es Buen día, le confirmamos que su pedido de muebles será entregado el martes 22 entre 2 y 6 pm. Favor tener la puerta disponible.
+n El pedido será entregado el martes. = 1
+n El pedido se entregará el lunes. = 0
+x Extrae el día de entrega. = martes 22
+x Extrae el horario de entrega. = entre 2 y 6 pm
+x Extrae el número de la factura. = -
+c ¿Qué tipo de mensaje es? [aviso de entrega|oferta de empleo|alerta de robo|invitación] = aviso de entrega
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+
+@mix I took el examen de manejo, passed! Ahora sí puedo manejar solo, pero mi mamá says that mañana empiezo con el carro de ella
+n The sender passed the driving test. = 1
+n The sender failed the driving test. = 0
+x Extract the test type. = examen de manejo
+x Extract the car brand. = -
+x Extract when they start driving. = mañana
+c ¿Qué tipo de noticia es? [buena noticia|factura|alerta de seguridad|spam] = buena noticia
+
+@en yo this is the third time the printer jammed today, can someone pls call IT?? I'm so done
+n The printer jammed for the third time today. = 1
+n The printer works fine now. = 0
+x Extract the device. = printer
+x Extract the department to call. = IT
+x Extract the floor number. = -
+c ¿Qué pide el mensaje? [llamar a soporte|pagar una cuenta|comprar tinta|cancelar un viaje] = llamar a soporte
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@es Te tengo una noticia: el perrito de la vecina apareció en el parque. Ya lo llevamos a casa, estaba todo sucio pero bien. 🐶
+n El perrito de la vecina apareció. = 1
+n El perrito sigue perdido. = 0
+x Extrae dónde apareció el perro. = el parque
+x Extrae el animal. = perrito
+x Extrae el número de teléfono de la vecina. = -
+c ¿Qué tipo de mensaje es? [buena noticia|factura|oferta|alerta de robo] = buena noticia
+s ¿Qué tono tiene? [triste|neutral|alegre] = alegre
+
+@mix Oye, ¿puedes pasar por la farmacia? Necesito Ibuprofeno 400 mg, the one for children no, the normal one. Gracias!
+n The sender needs medicine picked up. = 1
+n The sender needs medicine for children. = 0
+x Extract the medicine. = Ibuprofeno 400 mg
+x Extract the place. = la farmacia
+x Extract the hospital name. = -
+c ¿Qué quiere el remitente? [que compren un medicamento|un préstamo|un viaje|una factura] = que compren un medicamento
+
+@mix hey! random question, do u know si el Thai place by the mall is still open on Mondays? Want to try it before the trip
+n The sender is asking about a restaurant. = 1
+n The sender is going on a trip to Japan. = 0
+x Extract the cuisine. = Thai
+x Extract the day asked. = Mondays
+x Extract the trip's destination. = -
+c ¿Qué quiere saber? [si está abierto|cuánto cuesta un vuelo|cómo cambiar la cita|cuál es la receta] = si está abierto
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@es Muchacho, la camioneta se quedó sin batería en el estacionamiento del centro comercial. ¿Me pasas los cables pasa-corriente? Estoy en el nivel 2.
+n El carro tiene problemas de batería. = 1
+n El remitente necesita un mecánico para frenos. = 0
+x Extrae el nombre del centro comercial. = -
+x Extrae el nivel del estacionamiento. = nivel 2
+x Extrae qué necesita. = cables pasa-corriente
+c ¿Qué pide el remitente? [cables pasa-corriente|pastillas de freno|un préstamo|un café] = cables pasa-corriente
+
+@mix Good morning team, la presentación del Q4 se movió al jueves 9 am. Please update your calendars and bring the printed copies
+n The Q4 presentation moved to Thursday. = 1
+n The Q4 presentation is on Tuesday. = 0
+x Extract the quarter. = Q4
+x Extrae la hora. = 9 am
+x Extract the printed items. = printed copies
+c What is the message about? [a schedule change|a sports score|a grocery list|a travel ticket] = a schedule change
+s How formal is the message? [informal|neutral|formal] = formal
+
+@mix Bro I'm literally shaking. El contratista dijo que the roof fix is $4,800 y necesita un depósito tonight. Is this a scam?
+n The contractor wants a deposit tonight. = 1
+n The roof fix costs $480. = 0
+x Extract the cost. = $4,800
+x Extract the time they need the deposit. = tonight
+x Extract the contractor's company. = -
+c ¿De qué tiene miedo el remitente? [una estafa|un pastel|un día de lluvia|un viaje] = una estafa
+s How worried is the sender? [calm|a bit worried|very worried] = very worried
+
+@es Mijo, ya compré la pantalla nueva para el carro. Barata, $600 mil, la de la tienda de la esquina. ¿Cuándo la instalamos?
+n El remitente compró una pantalla nueva. = 1
+n La pantalla fue cara. = 0
+x Extrae el precio. = $600 mil
+x Extrae dónde la compró. = la tienda de la esquina
+x Extrae la marca de la pantalla. = -
+c ¿Qué pregunta el remitente? [cuándo instalarla|cuánto cuesta el pan|qué hora es|dónde comer] = cuándo instalarla
+
+@en Can someone tell me how to reset the router? It keeps dropping every hour, the modem light is orange. Tried unplugging it already
+n The router keeps dropping the connection. = 1
+n The sender has not tried unplugging the router. = 0
+x Extract the light color. = orange
+x Extract the device. = router
+x Extract the router's brand. = -
+c ¿Qué pide el remitente? [pasos para reiniciar el router|un auto nuevo|una receta|un préstamo] = pasos para reiniciar el router
+
+@es Mamita, no te preocupes por el examen de sangre. Ya me lo hicieron, dicen que salió bien, mañana te llamo con los resultados. Besitos 💕
+n El remitente ya se hizo el examen de sangre. = 1
+n El examen de sangre todavía no se ha hecho. = 0
+x Extrae el tipo de examen. = examen de sangre
+x Extrae cuándo llamará. = mañana
+x Extrae el nombre del laboratorio. = -
+c ¿Qué tipo de mensaje es? [aviso de salud|oferta|factura|broma] = aviso de salud
+s ¿Qué tan tranquilo está? [preocupado|algo tranquilo|muy tranquilo] = muy tranquilo
+
+@en Hey neighbor, the package for 14B came to my door by mistake. I'll leave it with the building super, just FYI so it doesn't get lost
+n The sender has a package for apartment 14B. = 1
+n The package will stay with the sender. = 0
+x Extract the apartment. = 14B
+x Extract where it will be left. = building super
+x Extract the delivery company. = -
+c ¿De qué trata? [un paquete mal entregado|una invitación|una multa|un perro perdido] = un paquete mal entregado
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Oigan, la app del banco no me deja entrar, dice "error 503". Ya intenté tres veces, what should I do? Llamo al banco?
+n The sender can't log into the bank app. = 1
+n The bank app is working perfectly. = 0
+x Extract the error code. = 503
+x Extrae cuántas veces lo intentó. = tres veces
+x Extract the bank's name. = -
+c ¿Qué pregunta el remitente? [si debe llamar al banco|si quiere vacaciones|si quiere un postre|si quiere un préstamo] = si debe llamar al banco
+
+@es La profe dijo la lista de útiles: lápices, cuadernos de 100 hojas, una regla y 2 marcadores.
+n La lista de útiles incluye marcadores. = 1
+n La lista de útiles incluye tijeras. = 0
+x Extrae el número de marcadores. = 2
+x Extrae el tamaño del cuaderno. = 100 hojas
+x Extrae la materia. = -
+c ¿Qué tipo de mensaje es? [lista escolar|factura|oferta|alerta] = lista escolar
+s ¿Qué tan formal es? [informal|neutral|formal] = neutral
+
+@mix Ok so mi hija lost her third tooth this week lol. Tooth fairy budget is officially out of control. $5 each, next one is $10
+n The sender's daughter lost a tooth. = 1
+n The tooth fairy pays $2 per tooth. = 0
+x Extract the tooth number. = third
+x Extract the price per tooth. = $5
+x Extract the daughter's name. = -
+c What is the message about? [a family moment|a car bill|a sports score|a legal notice] = a family moment
+s How funny is the message? [not funny|a little funny|very funny] = very funny
+
+@es Buenas tardes, le informamos que el cupo para el curso de fotografía ya está lleno. Puede anotarse en la lista de espera escribiendo al correo del instituto.
+n El curso de fotografía está lleno. = 1
+n El remitente puede inscribirse hoy mismo. = 0
+x Extrae el tipo de curso. = fotografía
+x Extrae qué debe hacer para entrar a la lista de espera. = escribiendo al correo del instituto
+x Extrae el precio del curso. = -
+c ¿Qué tipo de mensaje es? [aviso de inscripción|oferta de viajes|factura|broma] = aviso de inscripción
+
+@mix ok, so the rent check bounced again. Mi casera va a cobrar $50 de multa. ¿Puedes ayudarme a pagar en efectivo esta semana?
+n The rent check bounced. = 1
+n The landlord will charge a $5 fee. = 0
+x Extract the fee amount. = $50
+x Extract the payment method asked. = en efectivo
+x Extract the landlord's name. = -
+c ¿Qué pide el remitente? [ayuda para pagar en efectivo|un auto nuevo|un plan de cena|un vuelo] = ayuda para pagar en efectivo
+
+@en I need a week off in April for my cousin's wedding in Oaxaca. Can u put it in the calendar and tell HR? Thanks!!
+n The sender needs a week off in April. = 1
+n The sender wants to take off in May. = 0
+x Extract the event. = wedding
+x Extract the destination. = Oaxaca
+x Extract the cousin's name. = -
+c ¿Qué pide el remitente? [un permiso de una semana|un préstamo|una cita médica|una factura] = un permiso de una semana
+s How polite is the request? [rude|neutral|polite] = polite
+
+@es Me acaba de llegar el recibo de la tarjeta de crédito, $1.250.000 por cuotas. Tengo que revisar qué compras fueron esas porque no me acuerdo.
+n El recibo de la tarjeta llegó. = 1
+n El remitente ya revisó las compras. = 0
+x Extrae el monto del recibo. = $1.250.000
+x Extrae el tipo de pago. = por cuotas
+x Extrae el nombre del banco. = -
+c ¿Qué tipo de mensaje es? [aviso de factura|oferta|chiste|invitación] = aviso de factura
+s ¿Qué tan preocupado está? [tranquilo|algo preocupado|muy preocupado] = muy preocupado
+
+@en Breaking: the city council voted 5-2 to extend the bike lanes on 5th Street through next summer. Work starts in March
+n The city council approved bike lanes. = 1
+n The city council voted against the plan. = 0
+x Extract the vote count. = 5-2
+x Extract the street. = 5th Street
+x Extract the project cost. = -
+c What kind of message is this? [local news|job offer|bank alert|sports recap] = local news
+s How big is the news? [minor|moderate|major] = moderate
+
+@es Ya cuadré todo con el proveedor: 500 cajas de jabón en la bodega del sur el viernes a las 8. Avísame si el camión llega antes
+n El proveedor entregará los productos el viernes. = 1
+n El proveedor entregará en la bodega del norte. = 0
+x Extrae la cantidad. = 500 cajas
+x Extrae el producto. = jabón
+x Extrae la hora de entrega. = las 8
+c ¿Qué quiere el remitente? [avisarle si llega antes|cancelar la compra|pedir un préstamo|comprar un auto] = avisarle si llega antes
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Quick one: the Spotify playlist for the road trip is done, I added 40 songs incluyendo las de Shakira. Share it con el grupo?
+n The playlist has 40 songs. = 1
+n The playlist has 14 songs. = 0
+x Extract the number of songs. = 40
+x Extract the artist mentioned. = Shakira
+x Extract the playlist's price. = -
+c ¿Qué quiere hacer el remitente? [compartirla|borrarla|venderla|imprimirla] = compartirla
+
+@mix Lo siento mucho, coach. I know I missed the last 3 practices, pero my grandma was in the hospital. Puedo recuperar el trabajo?
+n The sender skipped practice for a family emergency. = 1
+n The sender missed practice on purpose. = 0
+x Extract the number of missed practices. = 3
+x Extrae el motivo de las faltas. = my grandma was in the hospital
+x Extract the coach's name. = -
+c ¿Qué pide el remitente? [recuperar el trabajo|un aumento|un viaje|un préstamo] = recuperar el trabajo

@@ -1,255 +1,255 @@
 @mix vale, la inscripción al colegio nuevo es el 15 de enero, pero we need the birth certificate original, no solo la copia, ¿ok?
 n The enrollment deadline is January 15. = 1
 n A photocopy of the birth certificate is enough. = 0
+n The sender needs an original birth certificate. = 1
 x Extract the document needed. = birth certificate
-x Extract the date. = 15 de enero
-x Extract the type of copy needed. = original
+x Extract the phone number. = -
 c What is the message about? [school enrollment|car insurance|a gym pass|a restaurant bill] = school enrollment
 
 @es Hola, ¿el colegio tiene cupo para segundo grado en la jornada de la tarde? Mi hijo se mudó a Medellín y necesitamos cambiar el colegio.
 n La familia se mudó a Medellín. = 1
 n El hijo ya está inscrito en otro colegio de Medellín. = 0
+s ¿Qué tan urgente es el cambio? [no urgente|algo urgente|muy urgente] = muy urgente
 x Extrae el grado solicitado. = segundo grado
 x Extrae la jornada. = tarde
-x Extrae el nombre del colegio anterior. = -
 c ¿Qué pregunta la familia? [si hay cupo para su hijo|cuánto cuesta el bus|dónde queda el parque|si hay huelga] = si hay cupo para su hijo
 
 @en Hi, we're interested in the 6th grade spots for next fall. Is there a waitlist? Our daughter is currently in a private school.
 n The sender wants a 6th grade spot for fall. = 1
 n The daughter is already enrolled in this school. = 0
+s How formal is the message? [casual|neutral|formal] = neutral
 x Extract the grade. = 6th grade
-x Extract the season. = fall
-x Extract the current school type. = private school
+x Extract the phone number. = -
 c What does the family want to know? [if there is a waitlist|the bus price|the lunch menu|the teacher's name] = if there is a waitlist
 
 @mix Mamá, the school tour es el jueves, pero yo ya no quiero ir al colegio nuevo, I like mi escuela actual, ¿podemos hablar?
 n The child likes the current school. = 1
 n The child wants to go on the tour. = 0
+n The child wants to talk about the plan. = 1
 x Extract the event. = school tour
-x Extract the day. = jueves
-x Extract the school they like. = escuela actual
+x Extract the time of the tour. = -
 c What does the child want to do? [talk about changing plans|buy tickets|sell a bike|cancel the bus] = talk about changing plans
 
 @en Admissions update: your application has been received. An interview slot will be emailed within 10 business days.
 n The application was received. = 1
 n The interview is scheduled for tomorrow. = 0
-x Extract the number of days. = 10
-x Extract the type of notice. = Admissions update
-x Extract the contact method. = emailed
+c What kind of message is this? [an admissions update|a bank alert|a sale|a bus notice] = an admissions update
+c How will the interview slot be sent? [by email|by mail|by phone|by text] = by email
 s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+x Extract the number of days. = 10
 
 @es Señora, adjunto el certificado de notas del año pasado y el formulario de inscripción. Quedo pendiente de la cita para la entrevista.
 n La madre adjunta el certificado de notas. = 1
 n La madre ya tuvo la entrevista. = 0
+n La madre espera una cita para la entrevista. = 1
 x Extrae el documento adjunto. = certificado de notas
-x Extrae qué espera la madre. = cita para la entrevista
 x Extrae el año del certificado. = -
 c ¿Qué tipo de mensaje es? [solicitud de inscripción|oferta de viaje|alerta de banco|chiste] = solicitud de inscripción
 
 @mix ojo, el colegio pide the medical exam antes de empezar, pero the clinic is closed on Sunday, so mejor el sábado, ¿ok?
 n The medical exam is required before school starts. = 1
 n The clinic is open on Sunday. = 0
+s How casual is the tone? [formal|neutral|casual] = casual
 x Extract the exam type. = medical exam
-x Extract the closed day. = Sunday
-x Extract the day to go. = sábado
+x phone number. = -
 c What is the parent deciding? [which day to go to the clinic|which school to pick|how to pay the tuition|what to pack for lunch] = which day to go to the clinic
 
 @en Our open house for prospective families is Saturday, Nov 8 from 10 to noon. Free parking in the lot behind the gym.
 n The open house is on a Saturday. = 1
 n Parking costs money at the open house. = 0
+s How formal is the message? [casual|neutral|formal] = formal
 x Extract the event. = open house
-x Extract the date. = Nov 8
-x Extract the parking place. = lot behind the gym
+x Extract the price of parking. = -
 c Who is the open house for? [prospective families|bus drivers|the cafeteria|the board] = prospective families
 
 @es Hola, quisiera saber si el colegio acepta estudiantes con necesidades especiales. Mi hijo tiene TDAH y necesitamos apoyo.
 n La madre pregunta por apoyo para estudiantes con TDAH. = 1
 n El hijo no tiene ninguna necesidad especial. = 0
+n La familia necesita apoyo para su hijo. = 1
 x Extrae la condición del hijo. = TDAH
-x Extrae qué necesitan. = apoyo
 x Extrae el costo del apoyo. = -
 c ¿Qué quiere saber la familia? [si aceptan estudiantes con necesidades especiales|el precio del bus|el menú|la fecha de vacaciones] = si aceptan estudiantes con necesidades especiales
 
 @mix amiga, the enrollment form I sent yesterday está mal, the address is wrong, pero ya lo corregí, can you check the new one?
 n The sender corrected the form. = 1
 n The address on the new form is wrong. = 0
-x Extract the document. = enrollment form
-x Extract the error. = address is wrong
-x Extract the time sent. = yesterday
 c What does the sender ask? [check the new form|pay the bill|buy a bike|sell the house] = check the new form
+c What was wrong with the form? [the address|the name|the date|the photo] = the address
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the error. = address is wrong
 
 @en Dear Mrs. Park, we received your transfer request. Please upload the last two report cards to the portal by Friday.
 n The school received a transfer request. = 1
 n The school does not need report cards. = 0
+n The school wants report cards uploaded. = 1
 x Extract the name of the teacher. = Park
 x Extract the number of report cards. = two
-x Extract the deadline. = Friday
 c What does the school want? [report cards uploaded|a new uniform|a bus route|a trip fee] = report cards uploaded
 
 @es Buenas, para la inscripción de primaria necesito el registro civil, la cartilla de vacunas y dos fotos tamaño carné. ¿Me confirman?
 n Necesito la cartilla de vacunas para la inscripción. = 1
 n Las fotos deben ser tamaño pasaporte. = 0
+s ¿Qué tan formal es el mensaje? [informal|neutro|formal] = neutro
 x Extrae el documento de vacunas. = cartilla de vacunas
-x Extrae el tamaño de foto. = carné
-x Extrae el número de fotos. = dos
+x Extrae el tamaño de foto. = -
 c ¿Qué quiere confirmar el remitente? [los documentos para primaria|el precio del bus|el color del uniforme|la fecha del recreo] = los documentos para primaria
 
 @mix ok so la prueba de admisión es Saturday, pero mi hija is so nervous, can she take it at the second campus? gracias
 n The admission test is on Saturday. = 1
 n The daughter is calm about the test. = 0
+s How nervous is the daughter? [calm|a bit nervous|very nervous] = very nervous
 x Extract the test. = prueba de admisión
-x Extract the day. = Saturday
 x Extract the place option. = second campus
 c What is the parent asking? [if she can take the test at another campus|the cost of books|a bus pass|the school colors] = if she can take the test at another campus
 
 @mix Buenos días, I need la constancia de estudio para the beca, ¿me la pueden enviar por correo antes del martes?
 n The sender needs a study certificate. = 1
 n El remitente quiere el documento para un viaje. = 0
+n The sender wants the document by mail. = 1
 x Extrae el documento. = constancia de estudio
-x Extrae el plazo. = martes
-x Extrae el medio de envío. = correo
+x phone number. = -
 c ¿Para qué trámite es el documento? [la beca|el pasaporte|el carro|un préstamo] = la beca
 
 @en Parent portal reminder: enrollment for next year opens Monday at 8am. Log in early to avoid the wait.
 n Enrollment for next year opens Monday. = 1
 n Enrollment opens at noon on Monday. = 0
-x Extract the time. = 8am
-x Extract the platform. = portal
-x Extract the reason to log in early. = avoid the wait
+c What kind of message is this? [a portal reminder|a bank alert|a sale|a bus notice] = a portal reminder
+c What does the notice tell parents to do? [log in early|pay the bill|buy a bike|sign a waiver] = log in early
 s How important is logging in early? [not important|somewhat important|very important] = somewhat important
+x Extract the time. = 8am
 
 @mix bro, I'm applying to the bilingual school pero el form dice 'guardian signature' y mi mamá vive en otro país, what do I do?
 n The sender's mother lives in another country. = 1
 n The sender's mother lives in the same city. = 0
+n The form asks for a guardian signature. = 1
 x Extract the school type. = bilingual school
 x Extract the required signature. = guardian signature
-x Extract the name of the form. = -
 c What is the sender asking? [what to do about the signature|how to pay tuition|where the bus stops|when the school opens] = what to do about the signature
 
 @es Hijo, hoy tienes cita para la vacuna en el centro de salud. Tienes que llevar el carnet y no te olvides del tapabocas.
 n Hoy hay una cita de vacunación. = 1
 n La cita de vacunación fue ayer. = 0
+s ¿Qué tan importante es el recordatorio? [poco importante|importante|muy importante] = importante
 x Extrae el lugar. = centro de salud
-x Extrae qué debe llevar. = carnet
 x Extrae el nombre de la vacuna. = -
 c ¿Qué debe hacer el hijo? [llevar el carnet|cancelar la cita|pagar el bus|cambiar de colegio] = llevar el carnet
 
 @en Hi, the school nurse says Mateo needs his tetanus shot before the trip. Can you bring the record by Thursday?
 n The nurse wants a tetanus shot record. = 1
 n Mateo already has the tetanus record. = 0
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
 x Extract the child's name. = Mateo
-x Extract the vaccine. = tetanus shot
 x Extract the deadline. = Thursday
 c What does the nurse ask? [bring the vaccine record|buy a bike|pay a fee|sign a waiver] = bring the vaccine record
 
 @mix mijo ya desayunaste? the nurse called, she wants you to go to la enfermería after recess, what happened?
 n The nurse wants the child to visit the infirmary. = 1
 n The child is already in the nurse's office. = 0
+n The sender asks what happened. = 1
 x Extract the place. = enfermería
-x Extract the time. = after recess
-x Extract the sender's question. = what happened
+x email address. = -
 c What does the sender want? [to know what happened|a bus route|a loan|a bike] = to know what happened
 
 @mix Please remember que the taller de nutrición es el jueves a las 3 para los papás que quieren aprender a preparar loncheras sanas.
 n El taller de nutrición es para los papás. = 1
 n El taller de nutrición es el lunes. = 0
-x Extrae el día del taller. = jueves
-x Extrae la hora. = 3
-x Extrae el costo del taller. = -
 c ¿Quiénes son el público del taller? [papás|profesores|choferes|porteros] = papás
+c What is the workshop about? [loncheras sanas|carros|música|deportes] = loncheras sanas
+s ¿Qué tan detallado es el aviso? [poco|algo|muy] = algo
+x Extrae el día del taller. = jueves
 
 @en Coffee with the principal this Friday at 8am in the library. Bring your questions about the new schedule!
 n The principal is hosting coffee on Friday. = 1
 n The new schedule is confirmed for Monday. = 0
+n Parents can bring questions about the schedule. = 1
 x Extract the day. = Friday
-x Extract the place. = library
-x Extract the topic. = new schedule
+x Extract the phone number. = -
 c What is the event? [coffee with the principal|a car show|a bake sale|a graduation] = coffee with the principal
 
 @mix is the parent meeting de 4A virtual? my husband wants to join desde Madrid, pero no sé si hay link
 n The sender's husband wants to join from Madrid. = 1
 n The sender knows there is a link. = 0
+s How sure is the sender about the link? [not sure|somewhat sure|very sure] = not sure
 x Extract the class. = 4A
 x Extract the city. = Madrid
-x Extract the meeting type. = virtual
 c What does the sender ask? [if the meeting is virtual|a loan|a field trip|a dentist] = if the meeting is virtual
 
 @mix Ojo: the taller de robótica para niños de 8 a 10 años se cambió al martes. Los inscritos ya recibieron el correo, but they should confirm igual.
 n El taller de robótica se cambió al martes. = 1
 n Los inscritos ya no reciben correos. = 0
+s ¿Qué tan importante es confirmar? [poco importante|importante|muy importante] = importante
 x Extrae la actividad. = taller de robótica
-x Extrae la nueva fecha. = martes
-x Extrae la edad. = 8 a 10 años
+x Extrae el costo del taller. = -
 c ¿Qué deben hacer los inscritos? [confirmar igual|pagar la multa|cancelar la matrícula|vender el carro] = confirmar igual
 
 @en Attention: picture packets are ready for pickup in the front office. Parents who ordered early can get theirs today.
 n Picture packets are ready. = 1
 n Picture packets are not ready yet. = 0
+n Parents who ordered early can pick up today. = 1
 x Extract the item. = picture packets
 x Extract the place. = front office
-x Extract the group that can pick up early. = Parents who ordered early
 c Where can parents pick up the picture packets? [the front office|the gym|the bus stop|the library] = the front office
 
 @mix ya subí the archivo del proyecto al portal, but it says 'error 404', ¿alguien más tiene ese problema? mi hijo está desesperado
 n The sender uploaded the project file. = 1
 n The portal upload worked without errors. = 0
-x Extract the error code. = error 404
-x Extract the file. = archivo del proyecto
-x Extract the child's state. = desesperado
 c What is the sender asking? [if others have the same problem|for a bus pass|for a loan|for a new laptop] = if others have the same problem
+c What error does the portal show? [error 404|error 500|no error|a timeout] = error 404
+s How desperate is the child? [calm|a bit desperate|very desperate] = very desperate
+x Extract the error code. = error 404
 
 @es Profesora Ruiz: le mando la foto del examen que me devolvieron. Creo que me pusieron mal una pregunta de geometría. ¿Me puede revisar?
 n El remitente cree que una pregunta de geometría está mal calificada. = 1
 n El remitente pide revisar la nota de biología. = 0
+n El remitente envía una foto del examen. = 1
 x Extrae la materia. = geometría
-x Extrae qué envía. = foto del examen
-x Extrae el nombre de la profesora. = Ruiz
+x Extrae el número de teléfono. = -
 c ¿Qué le pide el remitente? [que revise la pregunta|un préstamo|un viaje|un cambio de sección] = que revise la pregunta
 
 @en Is anyone else's kid having trouble with the online math platform? My son keeps getting logged out every 10 minutes.
 n The sender's son is logged out often. = 1
 n The sender's son has no trouble with the platform. = 0
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
 x Extract the subject. = math
 x Extract the frequency. = every 10 minutes
-x Extract the platform type. = online math platform
 c What is the sender asking? [if others have the same issue|for a new bike|about the bus|about the cafeteria] = if others have the same issue
 
 @es Ayer en el recreo un niño le pegó a mi hijo y el profe no vio nada. Quiero hablar con el director esta semana, es importante.
 n La madre quiere hablar con el director sobre un incidente. = 1
 n El profesor vio el incidente del recreo. = 0
+s How serious is the incident? [minor|moderate|serious] = serious
 x Extrae quién recibió el golpe. = mi hijo
 x Extrae el lugar del incidente. = recreo
-x Extrae el cargo que necesita. = director
-s How serious is the incident? [minor|moderate|serious] = serious
+c ¿Con quién quiere hablar la madre? [el director|el chofer|la cocinera|el portero] = el director
 
 @mix uy, la chaperona del viaje no pudo ir, pero I can still go, la mamá de Diego no va, can I count on you? gracias
 n The chaperone could not go on the trip. = 1
 n Diego's mom will go on the trip. = 0
+n The sender offers to go on the trip. = 1
 x Extract the role. = chaperona
-x Extract the event. = viaje
-x Extract the child's name. = Diego
+x phone number. = -
 c What is the sender asking? [if they can go as a chaperone|a bus fare|the lunch menu|a dentist] = if they can go as a chaperone
 
 @es Me avisan si el curso de verano de ciencias incluye transporte? Mi hija vive lejos y no tengo carro. Gracias de antemano.
 n La madre pregunta si el curso incluye transporte. = 1
 n La madre tiene carro propio. = 0
-x Extrae el curso. = curso de verano de ciencias
-x Extrae la razón. = vive lejos
-x Extrae el número de teléfono. = -
 c ¿Qué pregunta la madre? [si incluye transporte|cuánto cuesta el almuerzo|cuál es el color|cuándo es el examen] = si incluye transporte
+c ¿Por qué necesita transporte? [no tiene carro|no tiene casa|tiene examen|está enferma] = no tiene carro
+s ¿Qué tan preocupada está la madre? [tranquila|algo preocupada|muy preocupada] = algo preocupada
+x Extrae el curso. = curso de verano de ciencias
 
 @mix Last reminder: el depósito del summer camp vence el viernes. Please pay online through the family portal, los cupos se llenan fast!
 n The summer camp deposit is due Friday. = 1
 n The deposit can be paid in cash only. = 0
+n The deposit can be paid online. = 1
 x Extract the event. = summer camp
-x Extract the payment method. = online
 x Extract the platform. = family portal
 c What is the last reminder about? [a camp deposit|a parking fine|a bus route|a dental check] = a camp deposit
 
 @es Papás de sexto: el examen de admisión para el colegio técnico es el 12 de febrero. Traigan lápiz y cédula, no se acepta nada más.
 n El examen de admisión es el 12 de febrero. = 1
 n El examen se puede presentar sin cédula. = 0
+s ¿Qué tan estricto es el aviso? [flexible|normal|estricto] = estricto
 x Extrae el tipo de colegio. = técnico
 x Extrae la fecha. = 12 de febrero
-x Extrae qué deben traer. = lápiz y cédula
 c ¿A quién va dirigido? [papás de sexto|choferes|cocineros|médicos] = papás de sexto

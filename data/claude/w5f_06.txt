@@ -1,0 +1,249 @@
+@en Black Friday is over but the 25% code still shows in my cart. Does it work till Cyber Monday or should I just pay full?
+n The sender's cart still shows a 25% code. = 1
+n The sender is asking if the code works until Cyber Monday. = 1
+x Extract the discount percent. = 25%
+x Extract the day they are asking about. = Cyber Monday
+c What is the sender trying to decide? [whether to use the code|which size to buy|how to return|when to ship] = whether to use the code
+s How sure is the sender the code is valid? [not sure|fairly sure|very sure] = not sure
+
+@es Oye, el envío salió de Cali hace tres días y sigue en el mismo punto. ¿Está retenido o es normal?
+n El envío lleva tres días sin moverse. = 1
+n El envío ya llegó a su destino. = 0
+x Extrae la ciudad de salida. = Cali
+x Extrae cuántos días lleva. = tres días
+c ¿Qué quiere saber el cliente? [si el envío está retenido|cómo cambiar la dirección|cuál es la talla|dónde pagar] = si el envío está retenido
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@mix I got the shoes pero the box says size 42 and the shoes say 41. ¿Cuál es la real size? Need to know antes de usarlos
+n The sender is confused about the size. = 1
+n The shoes say size 42 inside. = 0
+x Extract the size on the box. = 42
+x Extract the size on the shoes. = 41
+c What is the sender asking? [which size is correct|how to return|the price|the color] = which size is correct
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Do you guys do gift wrapping gratis? The box is para el cumple de mi sobrino, 8th birthday on the 14th
+n The sender wants gift wrapping. = 1
+n The sender already paid for gift wrap. = 0
+x Extract the birthday number. = 8th
+x Extract the date. = 14th
+c What is the sender asking? [free gift wrap|a refund|a size chart|a coupon] = free gift wrap
+s How important is the wrapping to the sender? [not important|somewhat important|very important] = somewhat important
+
+@es ¿Puedo cancelar el pedido de los audífonos si todavía no lo han enviado? Lo pedí anoche
+n El cliente pidió los audífonos anoche. = 1
+n El pedido ya fue enviado. = 0
+x Extrae el producto. = audífonos
+x Extrae cuándo lo pidió. = anoche
+c ¿Qué quiere hacer el cliente? [cancelar el pedido|devolver|cambiar la talla|pagar en cuotas] = cancelar el pedido
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Any chance the coupon STUDENT20 still works? I'm a student and my school email is verified but it says expired
+n The sender is a student. = 1
+n The sender's school email is not verified. = 0
+x Extract the coupon name. = STUDENT20
+x Extract the status shown. = expired
+c What is the sender checking? [whether a coupon still works|shipping time|return rules|sizes] = whether a coupon still works
+s How sure is the sender about the discount? [unsure|fairly sure|very sure] = fairly sure
+
+@mix Pedí el perfume en Navidad pero the order says pending, y el 24 es mi cumple, I need to know. Cuánto tarda el envío a Pereira?
+n The sender's birthday is on the 24th. = 1
+n The perfume has already shipped. = 0
+x Extract the status shown. = pending
+x Extract the city. = Pereira
+c What is the sender asking? [shipping time|return policy|color options|warranty] = shipping time
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en I need to change my billing address because my card got reissued. Will the order still go to the old one?
+n The sender wants to update the billing address. = 1
+n The sender's card was not reissued. = 0
+x Extract the reason for the change. = card got reissued
+x Extract the new card's expiry date. = -
+c What is the sender asking? [whether the order goes to the old address|a size change|a coupon|a warranty] = whether the order goes to the old address
+s How important is it? [not important|somewhat important|very important] = somewhat important
+
+@es Me llegó el juguete con las piezas bien, pero la caja estaba mojada. Así no se puede regalar. Qué pena.
+n El cliente dice que la caja estaba mojada. = 1
+n El juguete llegó con piezas faltantes. = 0
+x Extrae el estado de la caja. = mojada
+x Extrae el producto. = juguete
+c ¿Qué tipo de mensaje es? [queja por empaque|pregunta de talla|alerta de fraude|oferta de empleo] = queja por empaque
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix hola, the hoodie is out of stock so I signed up for the alert, pero nadie me avisó. Can you check el status?
+n The sender signed up for a stock alert. = 1
+n The hoodie is available now. = 0
+x Extract the product. = hoodie
+x Extract the alert problem. = nadie me avisó
+c What is the sender asking for? [an update on the alert|a refund|a bigger size|a discount code] = an update on the alert
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@en Wait, I was charged twice for the same order? Both charges show $58.40 in my app. Please refund one
+n The sender was charged twice. = 1
+n The sender was charged once. = 0
+x Extract the amount. = $58.40
+x Extract the number of charges. = twice
+c What does the sender want? [refund one charge|cancel the account|change the address|a new coupon] = refund one charge
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Compré dos camisetas, la talla L me sirve pero la M no. ¿Puedo devolver solo una?
+n El cliente quiere devolver una camiseta. = 1
+n El cliente quiere devolver las dos camisetas. = 0
+x Extrae la talla que no sirve. = M
+x Extrae el número de camisetas. = dos
+c ¿Qué quiere hacer? [devolver una|cambiar el color|cancelar todo|pagar otra vez] = devolver una
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@mix Bought el drone as a Christmas gift para mi hijo and the battery wasn't charged cuando llegó. Can I charge it in the box?
+n The sender bought a gift for a child. = 1
+n The drone arrived fully charged. = 0
+x Extract the gift recipient. = hijo
+x Extract the problem. = battery wasn't charged
+c What is the sender asking? [whether it can be charged in the box|a refund|a color change|a bigger box] = whether it can be charged in the box
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Vi el mismo bolso en otra tienda por menos plata, ¿me pueden igualar el precio?
+n El cliente encontró el bolso más barato en otra tienda. = 1
+n El cliente quiere cancelar la compra. = 0
+x Extrae el producto. = bolso
+x Extrae el lugar donde lo vio más barato. = otra tienda
+c ¿Qué pide el cliente? [igualar el precio|cambiar la talla|devolver|reportar fraude] = igualar el precio
+s ¿Qué tan importante es el precio? [poco importante|importante|muy importante] = importante
+
+@mix Hi, is the warranty on the blender 1 year or 2? The box only says "limited warranty" y no encuentro los años anywhere
+n The sender is asking about warranty length. = 1
+n The box clearly states the warranty years. = 0
+x Extract the product. = blender
+x Extract the warranty term written on the box. = limited warranty
+x Extract the warranty years listed. = -
+c What is the question about? [warranty length|shipping cost|store hours|payment methods] = warranty length
+s How important is the answer? [not important|somewhat important|very important] = somewhat important
+
+@mix Hola! me llegó el reloj con la pila gastada, can you send me otra pila? Lo quiero rápido porque I need it para el trabajo
+n The sender got a watch with a used battery. = 1
+n El cliente quiere cancelar el pedido. = 0
+x Extract the item. = reloj
+x Extract the reason for urgency. = para el trabajo
+c What does the customer want? [a new battery|a full refund|a different store|a tracking link] = a new battery
+s How urgent? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix The Christmas tree stand was missing the bolts. Do you sell repuestos de los tornillos o devuelvo el stand?
+n The sender is missing parts. = 1
+n The stand came with all bolts. = 0
+x Extract the missing item. = bolts
+x Extract the product. = Christmas tree stand
+c What is the sender asking? [sell replacement parts or return|shipping cost|warranty length|gift wrap] = sell replacement parts or return
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola, ¿se puede agendar la entrega para el domingo 7 de diciembre entre 8 y 10 am? Vivo en un conjunto cerrado
+n El cliente pide una entrega en una fecha específica. = 1
+n El cliente vive en una casa independiente. = 0
+x Extrae la fecha. = domingo 7 de diciembre
+x Extrae el horario. = entre 8 y 10 am
+x Extrae el número de contacto. = -
+c ¿Qué pide el cliente? [agendar entrega|cambio de talla|cancelar|rastreo] = agendar entrega
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en lol the review section says 4.8 stars but the first 3 reviews are all 1 star, what is going on
+n The sender noticed a rating mismatch. = 1
+n The first three reviews are all five stars. = 0
+x Extract the average rating. = 4.8
+x Extract the number of reviews mentioned. = 3
+c What is the sender noticing? [a rating problem|a shipping delay|a bad coupon|a missing item] = a rating problem
+s How suspicious is the sender? [not suspicious|a bit suspicious|very suspicious] = a bit suspicious
+
+@mix bro, I necesito pagar la cuota de la moto en efectivo, the store doesn't take cash online. Puedo ir a la tienda directamente?
+n The sender wants to pay in person. = 1
+n The store accepts cash online. = 0
+x Extract the payment method. = efectivo
+x Extract the thing being paid. = cuota de la moto
+c What is the sender asking? [paying in person|a refund|a bigger size|a coupon] = paying in person
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en I ordered the rug on the 1st and the tracking says delivered yesterday. I'm not home all week, can you check the photo proof?
+n The sender thinks the rug was delivered yesterday. = 1
+n The sender was home yesterday. = 0
+x Extract the order date. = the 1st
+x Extract the proof they want. = photo proof
+c What is the sender asking? [check the delivery photo|cancel the rug|change the rug color|pay the balance] = check the delivery photo
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ayer me dijeron que el producto estaba en stock, pero hoy dicen que se agotó. ¿Me guardan uno?
+n El cliente quiere que le guarden un producto. = 1
+n El producto sigue disponible en stock. = 0
+x Extrae cuándo le dijeron que estaba en stock. = Ayer
+x Extrae el estado actual del producto. = se agotó
+c ¿Qué pide el cliente? [que le guarden un producto|una devolución|una factura|un cambio de talla] = que le guarden un producto
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Reminder: the return window for the dress closes Friday. Tell me when the box goes to the post office
+n This is a reminder about a return. = 1
+n The return window closes on Monday. = 0
+x Extract the item. = dress
+x Extract the closing day. = Friday
+c What kind of message is this? [a reminder|a complaint|a receipt|a job offer] = a reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es ¿Me confirman que el envío a Bogotá es gratis si compro más de $100.000? Llevo $98.000
+n El cliente está cerca del mínimo para envío gratis. = 1
+n El cliente ya superó los $100.000. = 0
+x Extrae el monto mínimo. = $100.000
+x Extrae el total actual. = $98.000
+c ¿Qué quiere saber? [si el envío es gratis|cuánto dura la garantía|talla|color] = si el envío es gratis
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@en My parcel is marked "undeliverable" and the address is correct. Is the courier making things up? I'm super annoyed
+n The sender thinks the address is correct. = 1
+n The sender's address is wrong. = 0
+x Extract the status shown. = undeliverable
+x Extract the carrier's reason. = -
+c What is the sender most likely feeling? [annoyed|excited|bored|sleepy] = annoyed
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = very annoyed
+
+@mix Porfa ayúdame: I think the discount code BIENVENIDO no sale en la app, sólo en la web, and it's weird. Por qué?
+n The sender can't use the code in the app. = 1
+n The code works in the app. = 0
+x Extract the code. = BIENVENIDO
+x Extract the platform where it works. = web
+c What is the sender's problem? [code only works on the website|a damaged box|a wrong color|a late refund] = code only works on the website
+s How polite is the tone? [rude|neutral|polite] = polite
+
+@es Mi hijo pidió un libro para la escuela y llegó otra edición. ¿Se puede cambiar por la correcta?
+n El cliente quiere cambiar el libro. = 1
+n El libro llegó con la edición correcta. = 0
+x Extrae el objeto. = libro
+x Extrae el motivo del cambio. = otra edición
+c ¿Qué quiere el cliente? [cambiar el libro|reembolso|cancelar|cambiar la dirección] = cambiar el libro
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Got the tent but the poles are a different length than the photo shows. Can you send the right ones before the trip?
+n The sender received the wrong poles. = 1
+n The poles match the photo. = 0
+x Extract the item. = tent
+x Extract the deadline. = before the trip
+c What does the sender want? [the right poles|a refund|a discount|a new tent] = the right poles
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix ya llegó la plancha, pero the cord is too short and no alcanza pa' la mesa. Hay alguna extensión oficial?
+n The sender needs a longer cord. = 1
+n The cord reaches the table. = 0
+x Extract the item. = plancha
+x Extract the problem. = the cord is too short
+c What is the sender asking? [an official extension|a refund|a new color|a size chart] = an official extension
+s How urgent? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Please tell me what time the courier usually comes. I work till 6 and the package has to be signed for
+n The sender needs to sign for a package. = 1
+n The sender works until 5. = 0
+x Extract the work end time. = 6
+x Extract the signing requirement. = signed for
+c What is the question? [courier time|refund policy|color choice|warranty] = courier time
+s How important is the timing? [not important|somewhat important|very important] = very important
+
+@mix la caja está en mi casa, pero I can't open it because the lock is broken. Quiero devolverla, no sé cómo hacer el proceso
+n The sender wants to return a product. = 1
+n The sender can open the box easily. = 0
+x Extract the broken part. = the lock
+x Extract the store name. = -
+c What does the sender need help with? [the return process|the product color|the shipping address|the warranty] = the return process
+s How frustrated? [not frustrated|a little frustrated|very frustrated] = a little frustrated
