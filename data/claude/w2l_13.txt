@@ -1,0 +1,295 @@
+@es Jefe, el cliente de Bucaramanga pidió la cotización de 40 sillas ergonómicas a $389.000 cada una. El despacho es el 18 de octubre a la bodega de Girón, calle 45 #12-08. Confirme el pedido hoy.
+n The client asked for a quote for chairs. = 1
+n The chairs cost $398.000 each. = 0
+x Extrae la cantidad de sillas. = 40
+x Extrae el precio por silla. = $389.000
+x Extrae la fecha de despacho. = 18 de octubre
+x Extrae la dirección de la bodega. = calle 45 #12-08
+x Extrae el número de teléfono del cliente. = -
+c ¿Qué tipo de mensaje es? [pedido comercial|oferta de viaje|alerta de salud|receta] = pedido comercial
+
+@en Your Delta flight DL 2043 from Atlanta is delayed by 45 minutes. New boarding time is 4:10 PM at gate D18. Seat 3A is still yours. Text us if you need to rebook.
+n The flight is delayed. = 1
+n The flight is cancelled. = 0
+x Extract the flight number. = DL 2043
+x Extract the delay length. = 45 minutes
+x Extract the new boarding time. = 4:10 PM
+x Extract the gate. = D18
+x Extract the seat. = 3A
+c What kind of message is this? [flight delay|a grocery coupon|a bank alert|a dentist reminder] = flight delay
+
+@mix bro, el depósito de mi carro es de $1.600.000 y the company me lo devuelve en 3 cuotas, la primera el 10/12, pero I don't know si el abogado ya firmó
+n The sender expects a deposit refund. = 1
+n The sender is paying the deposit in full today. = 0
+x Extract the deposit amount. = $1.600.000
+x Extract the number of installments. = 3
+x Extract the first installment date. = 10/12
+x Extract the lawyer's name. = -
+c What is the message about? [a deposit refund|a dentist visit|a school trip|a concert] = a deposit refund
+
+@es Mamá, te dejé el paquete de pañales en la portería del conjunto. Pagué $74.900 con la tarjeta de la empresa. Son para el bebé de la vecina, Sofi tiene 4 meses. ¿Me avisas cuando lo recojas?
+n The sender left a package at the front desk. = 1
+n The sender paid with personal cash. = 0
+x Extrae el monto pagado. = $74.900
+x Extrae el lugar del paquete. = portería del conjunto
+x Extrae el nombre de la bebé. = Sofi
+x Extrae la edad de la bebé. = 4 meses
+x Extrae el número de guía. = -
+c ¿Qué quiere la persona? [que le avisen cuando recojan algo|pagar una deuda|cambiar de auto|reservar un hotel] = que le avisen cuando recojan algo
+
+@en Your TurboTax refund is ready: $1,184 on the way to Chase acct ending 2207 by Feb 28. Claim ID TT-88321. Need help? Reply to this email.
+n The tax refund is on the way. = 1
+n The refund goes to a PayPal account. = 0
+x Extract the refund amount. = $1,184
+x Extract the account digits. = 2207
+x Extract the deadline. = Feb 28
+x Extract the claim ID. = TT-88321
+x Extract the phone number. = -
+c What kind of message is this? [tax refund notice|a movie ticket|a gym invite|a sports score] = tax refund notice
+
+@mix I already llegué al gimnasio, the trainer says that el PT de hoy se pasa para las 7:30, ¿puedes llevar mi toalla? La tengo en la mochila azul del carro, placa FRX-220
+n The sender arrived at the gym. = 1
+n The PT session was moved to 6:30. = 0
+x Extract the new time. = 7:30
+x Extract the item to bring. = toalla
+x Extract the car plate. = FRX-220
+x Extract the trainer's name. = -
+c What is the message about? [a gym session|a car loan|a bank deposit|a restaurant bill] = a gym session
+
+@es Recuerde que el pago de la cuota de la hipoteca es el 5 de cada mes. El valor de este mes es $1.120.000 con el seguro incluido. Cuenta de Bancolombia terminada en 0092.
+n The mortgage payment is monthly. = 1
+n The insurance is not included. = 0
+x Extrae el día de pago. = 5 de cada mes
+x Extrae el valor de la cuota. = $1.120.000
+x Extrae los últimos dígitos de la cuenta. = 0092
+x Extrae el banco. = Bancolombia
+c ¿Qué tipo de mensaje es? [recordatorio de pago|oferta de tarjeta|alerta de sismo|receta] = recordatorio de pago
+
+@en Heads up! Your Fitbit Charge 5 shipment with tracking 1Z8842KQ92 is delayed. The new ETA is Sun Mar 2. If you'd rather cancel, email help@fitpro-support.com.
+n The shipment is delayed. = 1
+n The shipment has already arrived. = 0
+x Extract the tracking number. = 1Z8842KQ92
+x Extract the new delivery date. = Sun Mar 2
+x Extract the product name. = Fitbit Charge 5
+x Extract the support email. = help@fitpro-support.com
+x Extract the store's address. = -
+c What kind of message is this? [shipping delay|a school announcement|a bank alert|a grocery coupon] = shipping delay
+
+@mix nos vemos en el hospital a las 3:30 pm, my dad is already en cirugía, the room es la 412 de la torre A, avísale a tu tía que pase después
+n The sender is going to the hospital. = 1
+n The surgery is at the clinic. = 0
+x Extract the time. = 3:30 pm
+x Extract the room number. = 412
+x Extract the tower. = torre A
+x Extract the person to inform. = tía
+c What is the message about? [a hospital visit|a school trip|a tax refund|a concert] = a hospital visit
+
+@es Hola, le informamos que el valor de su seguro de hogar sube a $412.000 anuales desde el 1 de enero. Si no está de acuerdo, puede escribir antes del 15 de diciembre a la aseguradora.
+n The home insurance will cost more. = 1
+n The home insurance will cost less. = 0
+x Extrae el nuevo valor anual. = $412.000
+x Extrae la fecha de inicio. = 1 de enero
+x Extrae la fecha límite para reclamar. = 15 de diciembre
+x Extrae el número de póliza. = -
+c ¿Qué tipo de mensaje es? [aviso de seguro|oferta de viaje|alerta de salud|receta] = aviso de seguro
+
+@en Good morning! The sales deck is in the shared folder under Q3/decks/v4. Please update slide 7 with the new revenue number, $2.3M, by Thu 4 PM.
+n The sales deck is in a shared folder. = 1
+n The revenue number is $3.2M. = 0
+x Extract the file version. = v4
+x Extract the slide number. = 7
+x Extract the new revenue. = $2.3M
+x Extract the deadline. = Thu 4 PM
+x Extract the manager's phone. = -
+c What does the sender want? [update a slide|book a hotel|pay a bill|buy a car] = update a slide
+
+@mix oye, lo del Airbnb de Cartagena quedó en $850.000 por noche, the host is Yuri, y el check-out es el sábado a las 11, pero you no olvides cerrar la reja
+n The Airbnb costs $850.000 per night. = 1
+n The check-out is on Sunday. = 0
+x Extract the nightly price. = $850.000
+x Extract the host's name. = Yuri
+x Extract the check-out time. = 11
+x Extract the instruction. = cerrar la reja
+c What is the message about? [a rental stay|a dentist visit|a car loan|a parcel] = a rental stay
+
+@es Oiga, el ascensor del edificio de Chapinero estará en mantenimiento del 22 al 24 de noviembre. El técnico llega a las 7 a. m. Use la escalera por la portería del lado norte.
+n The elevator will be in maintenance. = 1
+n The maintenance is in December. = 0
+x Extrae las fechas de mantenimiento. = del 22 al 24 de noviembre
+x Extrae la hora de llegada del técnico. = 7 a. m.
+x Extrae el barrio. = Chapinero
+x Extrae el número de la torre. = -
+c ¿Qué tipo de mensaje es? [aviso del edificio|oferta de viaje|alerta de salud|factura de luz] = aviso del edificio
+
+@en Hi from the dental office. Your cleaning is booked for Mon Sep 14 at 3:45 PM with Dr. Kim. Please bring your insurance card. Our number is 415-555-0139.
+n The cleaning is on Monday. = 1
+n The cleaning is with Dr. Lee. = 0
+x Extract the appointment day. = Mon Sep 14
+x Extract the appointment time. = 3:45 PM
+x Extract the dentist's name. = Dr. Kim
+x Extract the office phone. = 415-555-0139
+x Extract the insurance company. = -
+c What kind of message is this? [appointment reminder|a bank alert|a travel deal|a school notice] = appointment reminder
+
+@mix ayer me dijeron que la tía Lucía tiene que hacer diálisis tres veces a la semana, the clinic is en Chapinero, la cita es el martes a las 6 am, you need to llevarle el carné
+n The aunt needs dialysis. = 1
+n The clinic is in Usaquén. = 0
+x Extract the frequency. = tres veces a la semana
+x Extract the aunt's name. = Lucía
+x Extract the clinic neighborhood. = Chapinero
+x Extract the appointment time. = 6 am
+x Extract the bank account. = -
+c What is the message about? [a medical treatment|a car sale|a sports game|a tax refund] = a medical treatment
+
+@es Estimado cliente, su reserva en el hotel de Santa Marta quedó cancelada. Si pagó con tarjeta, el reembolso de $840.000 llega en 10 días hábiles. Consulte el número de caso CR-7790.
+n The hotel booking was cancelled. = 1
+n The refund will arrive today. = 0
+x Extrae el monto del reembolso. = $840.000
+x Extrae el plazo. = 10 días hábiles
+x Extrae el número de caso. = CR-7790
+x Extrae el nombre del hotel. = -
+c ¿Qué tipo de mensaje es? [aviso de reserva|oferta de empleo|alerta de robo|receta] = aviso de reserva
+
+@en Your Costco membership renews on Jan 10 at $60/yr. Auto-renew is on for the card ending 5566. Member ID 7743-1190. Manage your plan at costco.example/member.
+n The membership renews automatically. = 1
+n The membership is monthly. = 0
+x Extract the renewal date. = Jan 10
+x Extract the annual price. = $60
+x Extract the card digits. = 5566
+x Extract the member ID. = 7743-1190
+x Extract the phone number. = -
+c What kind of message is this? [membership renewal|a bank loan|a flight refund|a school notice] = membership renewal
+
+@mix dale, ya te pasé el archivo por WeTransfer, the link es we.tl/ab83X, la contraseña es Jupiter88, you can descargarlo hasta el domingo
+n The sender sent a file. = 1
+n The file is on Google Drive. = 0
+x Extract the link. = we.tl/ab83X
+x Extract the password. = Jupiter88
+x Extract the expiry day. = domingo
+x Extract the service. = WeTransfer
+c What is the message about? [sending a file|a dentist visit|a car repair|a concert] = sending a file
+
+@es Hola, le escribo del juzgado de Medellín. La audiencia de su caso quedó para el 19 de febrero a las 8:30 a. m., sala 3. Traiga el expediente 2025-1184 y su cédula.
+n The court hearing was scheduled. = 1
+n The hearing is in the afternoon. = 0
+x Extrae la fecha de la audiencia. = 19 de febrero
+x Extrae la hora. = 8:30 a. m.
+x Extrae el número de sala. = 3
+x Extrae el número de expediente. = 2025-1184
+x Extrae el nombre del abogado. = -
+c ¿Qué tipo de mensaje es? [citación legal|oferta de viaje|alerta de salud|factura de agua] = citación legal
+
+@en Bike shop update: your Trek road bike, serial TRK-44092, is ready. Labor was $65. Pick it up before 6:30 PM today at 300 Canal St. Bring your ticket #B-2219.
+n The bike is ready. = 1
+n The bike is still in repair. = 0
+x Extract the serial number. = TRK-44092
+x Extract the labor cost. = $65
+x Extract the pickup time. = 6:30 PM
+x Extract the address. = 300 Canal St
+x Extract the phone number. = -
+c What kind of message is this? [repair notice|a grocery list|a tax form|a sports update] = repair notice
+
+@mix hermano, el tío Beto dice que el terreno de Girardot vale $95 millones, pero the real estate guy quiere $110, I think es mejor esperar hasta enero
+n The uncle thinks the land is worth $95 million. = 1
+n The land is in Bogotá. = 0
+x Extract the uncle's estimate. = $95 millones
+x Extract the broker's asking price. = $110
+x Extract the location. = Girardot
+x Extract the uncle's name. = Beto
+c What is the message about? [a land price|a dinner|a flight|a sports game] = a land price
+
+@es Recuerda: el colegio pide el uniforme de educación física para el 5 de marzo. Cuesta $98.000 y se compra en la tienda del Centro Comercial Andino. Número del pedido: 4482-01.
+n The school needs a uniform. = 1
+n The uniform is free. = 0
+x Extrae la fecha límite. = 5 de marzo
+x Extrae el costo del uniforme. = $98.000
+x Extrae el lugar de compra. = Centro Comercial Andino
+x Extrae el número del pedido. = 4482-01
+c ¿Qué tipo de mensaje es? [aviso escolar|oferta de viaje|alerta de salud|receta] = aviso escolar
+
+@es Mi suegra llega el 12 de noviembre en el bus de las 2 p. m. a la Terminal del Norte. Le pedí a Carlos que la recoja, pero él tiene el turno hasta las 4. ¿Puedes tú ir por ella?
+n The mother-in-law arrives on the 12th. = 1
+n The mother-in-law arrives by plane. = 0
+x Extrae la fecha de llegada. = 12 de noviembre
+x Extrae la hora del bus. = 2 p. m.
+x Extrae el nombre de la persona que la recogería. = Carlos
+x Extrae la terminal. = Terminal del Norte
+x Extrae el número de celular de la suegra. = -
+c ¿Qué tipo de mensaje es? [aviso de llegada|factura de agua|oferta de viaje|alerta de salud] = aviso de llegada
+
+@en Your Verizon Fios install is set for Thu Jul 9 between 8 AM and 12 PM at 17 Birch Ct, Unit 2. Tech ID VZ-44019. Someone 18+ must be home to sign.
+n The internet install is on a Thursday. = 1
+n The install is at 1 PM. = 0
+x Extract the install window. = between 8 AM and 12 PM
+x Extract the address. = 17 Birch Ct
+x Extract the unit. = Unit 2
+x Extract the tech ID. = VZ-44019
+x Extract the support phone. = -
+c What kind of message is this? [install appointment|a dentist reminder|a shipping alert|a bank loan] = install appointment
+
+@mix ey, ¿me pasas el número de la Dra. Rivas? the one que me atendió el lunes, es el 310 226 4471, I need to pedir la cita de control
+n The sender needs a doctor's phone number. = 1
+n The sender already booked the control visit. = 0
+x Extract the doctor's name. = Dra. Rivas
+x Extract the day of the visit. = lunes
+x Extract the phone number. = 310 226 4471
+x Extract the reason. = cita de control
+c What is the message asking? [a phone number|a flight|a dinner menu|a car loan] = a phone number
+
+@es Hola, el seguro del celular de Luisa, con póliza 6600-2288, se venció el 30 de agosto. El monto para renovarlo es de $52.000 mensuales. Hay que pagarlo antes del viernes 4 de septiembre.
+n The phone insurance expired on August 30. = 1
+n The phone insurance costs $25.000 monthly. = 0
+x Extrae el número de póliza. = 6600-2288
+x Extrae la fecha de vencimiento. = 30 de agosto
+x Extrae el costo mensual. = $52.000
+x Extrae la fecha límite del pago. = viernes 4 de septiembre
+x Extrae el nombre de la aseguradora. = -
+c ¿Qué tipo de mensaje es? [aviso de seguro|oferta de viaje|alerta de salud|receta] = aviso de seguro
+
+@en Your Zillow inquiry: the 3-bed at 214 Maple Dr, $2,450/mo, tour available Sat Jun 14 at 11 AM. Agent Linda Park, 310-555-0166. Reply YES to book.
+n The listing is a 2-bed. = 0
+n The listing is a 3-bed. = 1
+x Extract the address. = 214 Maple Dr
+x Extract the monthly rent. = $2,450/mo
+x Extract the tour day. = Sat Jun 14
+x Extract the agent's phone. = 310-555-0166
+x Extract the agent's last name. = Park
+c What kind of message is this? [a rental listing|a bank alert|a school notice|a tax form] = a rental listing
+
+@mix ¿ya viste el Excel? the totals no cuadran, hay $12.400.000 en la columna D pero the report says $12.040.000, can you revisar la fórmula de la fila 18?
+n The sender found a mismatch in totals. = 1
+n The totals match the report. = 0
+x Extract the column. = D
+x Extract the first total. = $12.400.000
+x Extract the report total. = $12.040.000
+x Extract the row number. = 18
+c What is the message about? [a spreadsheet error|a grocery list|a dental visit|a flight] = a spreadsheet error
+
+@es Abuelo, el médico dice que la presión está en 140/90 y que hay que cambiar la pastilla. La nueva es el losartán de 50 mg, una cada mañana. La receta está en la farmacia Ahorro Total.
+n The doctor changed the medicine. = 1
+n The pressure is normal. = 0
+x Extrae la presión. = 140/90
+x Extrae el medicamento nuevo. = losartán
+x Extrae la dosis. = 50 mg
+x Extrae la farmacia. = Ahorro Total
+x Extrae el número de la cita. = -
+c ¿Qué tipo de mensaje es? [aviso médico|oferta de viaje|alerta bancaria|factura de luz] = aviso médico
+
+@en Happy birthday Ava! The party is Sat 6/21 at 4 PM at Lakeside Park, pavilion B. Bring a swimsuit! RSVP to 503-555-0175 by Wednesday.
+n The party is at Lakeside Park. = 1
+n The party starts at 6 PM. = 0
+x Extract the birthday girl's name. = Ava
+x Extract the day. = Sat 6/21
+x Extract the pavilion. = pavilion B
+x Extract the RSVP phone. = 503-555-0175
+x Extract the gift budget. = -
+c What kind of message is this? [a party invite|a bank statement|a dentist reminder|a rent notice] = a party invite
+
+@mix bro, the team lunch es el jueves 16 a la 1 pm en el Parque de la 93, you can llevar tu perro si quieres, pero el restaurante es pet friendly?
+n The team lunch is on Thursday. = 1
+n The lunch is at the office. = 0
+x Extract the day. = jueves 16
+x Extract the time. = 1 pm
+x Extract the park. = Parque de la 93
+x Extract the restaurant question. = pet friendly
+c What is the message about? [a team lunch|a car loan|a doctor visit|a school bill] = a team lunch

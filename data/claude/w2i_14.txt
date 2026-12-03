@@ -1,0 +1,255 @@
+@en Gonna be honest, the first chapter was boring but the ending made up for it. Would recommend
+n The first chapter was boring. = 1
+n The ending was good. = 1
+n The sender recommends the book. = 1
+x Extract the weak part. = the first chapter
+x Extract the strong part. = the ending
+c What kind of message is this? [a book review|a bank alert|a recipe|a sports score] = a book review
+s How positive is the review? [negative|mixed|positive] = mixed
+
+@es Mi tía insiste en que el té de manzanilla cura la gripa, pero el doctor dijo que no está comprobado
+n The aunt says chamomile tea cures the flu. = 1
+n The doctor said chamomile tea is proven to cure the flu. = 0
+n The sender trusts the doctor more than the aunt. = 0.6
+x Extract the remedy. = té de manzanilla
+x Extrae quién dijo que no está comprobado. = el doctor
+c What is the message about? [a health myth|a bank loan|a recipe|a sports game] = a health myth
+
+@mix ugh the bus is late AGAIN, pero I'm gonna be like twenty minutes late a la reunión
+n The bus is late. = 1
+n The sender will be about twenty minutes late. = 0.85
+n The sender is at the meeting already. = 0
+x Extract the transport. = bus
+x Extract the meeting. = reunión
+c What kind of message is this? [a late arrival|a bank alert|a recipe|a sports result] = a late arrival
+
+@en Yeah sure, we can meet after the game. I'll text you when we're out, probably around 9
+n The sender agrees to meet after the game. = 1
+n The sender will text when they leave. = 1
+n The game ends at 9. = 0.4
+x Extract the time. = around 9
+x Extract the event. = the game
+c Which app should handle this? [calendar|music|banking|recipes] = calendar
+
+@es ¿Me podrías explicar otra vez cómo se hace la declaración? Lo intenté ayer pero se me cerró la página
+n The sender asks for an explanation of a tax form. = 1
+n The sender tried yesterday and the page closed. = 1
+n The sender completed the declaration. = 0
+x Extract the task. = la declaración
+x Extrae qué se cerró. = la página
+c What kind of request is this? [a how-to question|a bank loan|a recipe|a sports score] = a how-to question
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix I know you said no, pero por favor reconsiderate, the kids really want to go
+n The other person said no. = 1
+n The sender asks the other person to reconsider. = 1
+n The kids do not want to go. = 0
+x Extract who wants to go. = the kids
+x Extract the request verb. = reconsiderate
+c What is the message about? [asking for a change of mind|a bill|a recipe|a sports result] = asking for a change of mind
+
+@en We are not going to the lake this year. I checked the forecast and it looks like storms all weekend
+n The family is not going to the lake this year. = 1
+n The sender checked the forecast. = 1
+n The sender expects storms this weekend. = 1
+x Extract the destination. = the lake
+x Extract the reason. = storms all weekend
+c What is the message about? [a trip cancellation|a bank alert|a recipe|a sports result] = a trip cancellation
+s How disappointed is the sender? [not disappointed|a bit disappointed|very disappointed] = a bit disappointed
+
+@es Amor, ¿dónde dejaste las llaves del carro? Las busqué en la cocina y no están
+n The sender is looking for car keys. = 1
+n The keys are in the kitchen. = 0
+n The sender searched the kitchen. = 1
+x Extract the item. = llaves del carro
+x Extrae el lugar buscado. = cocina
+c What is the message about? [a lost item|a recipe|a sports game|a bank loan] = a lost item
+
+@mix This is my last reminder: the form is due Monday, not Tuesday, por favor no lo olvides
+n The form is due Monday. = 1
+n The form is due Tuesday. = 0
+n The sender is reminding the reader to submit. = 1
+x Extract the due day. = Monday
+x Extract the wrong day. = Tuesday
+c What kind of message is this? [a deadline reminder|a recipe|a bank alert|a sports score] = a deadline reminder
+
+@en Just got my results back and I passed! Took me three tries but I did it, so excited
+n The sender passed the test. = 1
+n The sender passed on the first try. = 0
+n The sender feels excited. = 1
+x Extract the number of tries. = three tries
+x Extract the result. = passed
+c What kind of message is this? [good news|a bill|a recipe|a sports update] = good news
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@es Lo que pasa es que ya no me alcanza para el mercado, quizás haya que cambiar de tienda
+n The sender cannot afford groceries anymore. = 0.85
+n The sender suggests changing stores. = 0.6
+n The sender is shopping today. = 0
+x Extract the store issue. = cambiar de tienda
+x Extrae el gasto afectado. = el mercado
+c What is the message about? [a budget problem|a bank statement|a sports game|a recipe] = a budget problem
+
+@mix ok, the rent is 900, pero the deposit es de 2 meses, so we need 2700 total
+n The rent is 900. = 1
+n The deposit is two months of rent. = 1
+n The total needed is 2700. = 1
+x Extract the rent. = 900
+x Extract the total. = 2700
+c What kind of message is this? [a move-in cost|a recipe|a sports result|a bank alert] = a move-in cost
+
+@en Hey I need the email address of the new hire, the one who starts Monday. Can you send it?
+n The sender needs an email address. = 1
+n The new hire starts Monday. = 1
+n The sender already has the email. = 0
+x Extract the item. = email address
+x Extract who starts. = the new hire
+c What is the sender asking? [a contact detail|a bill|a recipe|a sports score] = a contact detail
+
+@es Les escribo para avisarles que la reunión del comité se movió a la sala 3, la del piso 2 está en reparación
+n The committee meeting moved to room 3. = 1
+n Room 2 on the second floor is being repaired. = 1
+n The committee meeting is in room 2. = 0
+x Extract the new room. = sala 3
+x Extrae el piso afectado. = piso 2
+c What kind of message is this? [a meeting location update|a recipe|a bank alert|a sports result] = a meeting location update
+
+@en Sorry if I was rude earlier. I was stressed about the deadline and took it out on you
+n The sender was rude earlier. = 0.85
+n The sender was stressed about a deadline. = 1
+n The sender blames the other person for the stress. = 0
+x Extract the apology. = Sorry if I was rude earlier
+x Extract the cause of the stress. = the deadline
+c What kind of message is this? [an apology|a bill|a recipe|a sports update] = an apology
+s How sincere is the apology? [unclear|mixed|sincere] = sincere
+
+@mix ok ok, I'll think about it, pero no te prometo nada, y si el jefe dice que no, I'm out
+n The sender will think about it. = 1
+n The sender promises a yes. = 0
+n The sender will quit if the boss refuses. = 0.6
+x Extract the decision. = I'll think about it
+x Extract the condition. = si el jefe dice que no
+c What kind of message is this? [a conditional reply|a recipe|a sports score|a bill] = a conditional reply
+
+@en Did anyone order the pizza? I'm starving and the menu says it's 45 min but I think it's longer
+n The sender is hungry. = 1
+n The menu says 45 minutes. = 1
+n The sender thinks the pizza will take longer than 45 minutes. = 0.6
+x Extract the time estimate. = 45 min
+x Extract the food. = pizza
+c What is the message about? [food delivery|a bank loan|a recipe|a sports game] = food delivery
+
+@es Llevo tres horas esperando en la fila del SENA y todavía no me atienden, ¿cuánto más se puede tardar esto?
+n The sender has waited three hours. = 1
+n The sender has been served. = 0
+n The sender asks how long it will take. = 1
+x Extract the wait. = tres horas
+x Extrae el lugar. = SENA
+c What kind of message is this? [a complaint about a wait|a recipe|a sports result|a bank alert] = a complaint about a wait
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@en We could meet at the cafe or your place, honestly I don't mind. You pick, and I'll bring the cookies
+n The sender doesn't care about the place. = 1
+n The sender will bring cookies. = 1
+n The other person picks the place. = 1
+x Extract the choice. = the cafe or your place
+x Extract the item. = cookies
+c What is the message about? [a meetup plan|a bill|a recipe|a sports score] = a meetup plan
+
+@mix tu hermano me dijo que el apartamento lo alquilan en enero, but I'm not sure, mejor pregúntale a él
+n The brother said the apartment is rented in January. = 1
+n The sender is sure about the date. = 0
+n The sender suggests asking the brother. = 1
+x Extract who said it. = tu hermano
+x Extract the month. = enero
+c What is the message about? [a rental timing|a sports game|a recipe|a bank loan] = a rental timing
+
+@es Me encantó el vestido que llevabas, ¿dónde lo compraste? Quiero uno igual
+n The sender liked the dress. = 1
+n The sender already bought the same dress. = 0
+n The sender wants to buy the same dress. = 1
+x Extract the item. = vestido
+x Extrae la pregunta. = ¿dónde lo compraste?
+c What kind of message is this? [a compliment and question|a bill|a recipe|a sports result] = a compliment and question
+
+@en The dog ran off during the walk. He's wearing a red collar and his name is Max, please call me if you see him
+n The dog ran away. = 1
+n The dog's name is Max. = 1
+n The dog has a blue collar. = 0
+x Extract the dog's name. = Max
+x Extract the color of the collar. = red
+c What kind of message is this? [a lost pet alert|a bill|a recipe|a sports result] = a lost pet alert
+
+@es ¿Tú crees que el gobierno va a bajar los impuestos el año que viene? Porque mi cuñado dice que sí
+n The sender asks for an opinion about taxes. = 1
+n The brother-in-law says taxes will go down next year. = 1
+n Taxes will go down next year. = 0.2
+x Extract the topic. = impuestos
+x Extrae a quién se le pregunta. = Tú
+c What is the message about? [taxes|a recipe|a sports score|a bank loan] = taxes
+
+@mix ahí está, the recipe is in the chat, mira en la parte de arriba, I think it's the second link
+n The recipe is in the chat. = 1
+n The recipe is at the top of the chat. = 1
+n The sender is sure about which link. = 0.4
+x Extract the item. = recipe
+x Extract the uncertain detail. = I think
+c What kind of message is this? [a directions reply|a bill|a sports result|a bank alert] = a directions reply
+
+@en Don't worry about the bill this month. I already paid it and you can send me your half later
+n The sender already paid the bill. = 1
+n The other person must pay their half now. = 0
+n The sender asks the other person to send their half later. = 1
+x Extract the bill status. = already paid
+x Extract when to send the half. = later
+c What is the message about? [a shared bill|a recipe|a travel plan|a sports result] = a shared bill
+s How relaxed is the tone? [tense|neutral|relaxed] = relaxed
+
+@es Hola, quería saber si ya llegó mi pedido de la tienda online, el número es 88 3412
+n The sender asks if the order arrived. = 1
+n The order has already arrived. = 0
+n The order number is 88 3412. = 1
+x Extract the order number. = 88 3412
+x Extrae el canal de compra. = tienda online
+c What kind of message is this? [an order status question|a bill|a recipe|a sports score] = an order status question
+
+@mix ya me cansé de esperar, I've been on hold for 40 minutes, y nadie contesta, así que cuelgo
+n The sender has been on hold for 40 minutes. = 1
+n Someone answered the call. = 0
+n The sender is hanging up. = 1
+x Extract the hold time. = 40 minutes
+x Extract who has not answered. = nadie
+c What kind of message is this? [a complaint about customer service|a recipe|a bank alert|a sports result] = a complaint about customer service
+
+@en The meeting is at 10, but Ana said the room changed to the blue one on the second floor. Don't go to the old room
+n The meeting is at 10. = 1
+n The room changed to the blue room on the second floor. = 1
+n The old room is correct. = 0
+x Extract the time. = 10
+x Extract the new room color. = blue
+c Which app should handle this? [calendar|music|maps|recipes] = calendar
+
+@es Yo creo que el perro sí aprendió a sentarse, pero nomás cuando hay comida, ¿será que se acordó?
+n The dog learned to sit. = 1
+n The dog only sits when there is food. = 1
+n The sender is sure the dog remembers the trick. = 0.4
+x Extract the animal. = perro
+x Extrae la condición. = cuando hay comida
+c What kind of message is this? [a pet update|a bill|a recipe|a sports result] = a pet update
+
+@mix bro, the course is canceled, pero la universidad no mandó nada, so I'm checking el site again
+n The course was cancelled. = 1
+n The university emailed the students. = 0
+n The sender is checking the website. = 1
+x Extract the cancelled thing. = course
+x Extrae lo que no mandó. = nada
+c What kind of message is this? [a school update|a bank alert|a recipe|a sports score] = a school update
+
+@en Next time just tell me straight, I can handle bad news. Don't do the whole sugarcoat thing
+n The sender wants direct information. = 1
+n The sender can handle bad news. = 1
+n The sender prefers sugarcoating. = 0
+x Extract the preference. = tell me straight
+x Extract the thing to avoid. = sugarcoat
+c What kind of message is this? [a communication request|a recipe|a bank alert|a sports score] = a communication request
+s How firm is the request? [neutral|firm|very firm] = firm

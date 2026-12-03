@@ -1,0 +1,262 @@
+@es Ya no le hables a mi mamá de eso, te lo pido por favor, ella no tiene la culpa de nada
+n The sender asks the other person not to talk to their mom about it. = 1
+n The mom is to blame. = 0
+n The sender defends the mom. = 1
+x Extract who should not be contacted. = mi mamá
+x Extrae la razón del pedido. = ella no tiene la culpa de nada
+c What kind of message is this? [a family boundary|a recipe|a sports result|a bank alert] = a family boundary
+s How firm is the tone? [neutral|firm|very firm] = firm
+
+@en I need a break from the group project. Not quitting, just need a few days to breathe
+n The sender is quitting the project. = 0
+n The sender wants a break. = 1
+n The sender needs a few days. = 1
+x Extract the request. = a break
+x Extract the duration. = a few days
+c What kind of message is this? [a request for time off|a bill|a recipe|a sports score] = a request for time off
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@mix esta semana no puedo, my schedule is full, pero la próxima sí, I promise, dame un par de días
+n The sender cannot do this week. = 1
+n The sender can do next week. = 1
+n The sender needs a couple of days. = 1
+x Extract the week. = esta semana
+x Extract the time needed. = un par de días
+c What is the message about? [rescheduling|a bank loan|a recipe|a sports game] = rescheduling
+
+@en Our internet provider says it's a problem on their side, so there's no fix until Thursday. I'm not paying for a week of nothing
+n The provider says the problem is on their side. = 1
+n The internet will be fixed by Thursday. = 0.4
+n The sender will pay for the week. = 0
+x Extract the day. = Thursday
+x Extract who is responsible. = their side
+c What kind of message is this? [a complaint about service|a recipe|a sports result|a bank loan] = a complaint about service
+s How upset is the sender? [calm|a bit upset|very upset] = very upset
+
+@es Tranquila, ya te dije que sí fui a la farmacia, tu receta está lista en la ventanilla de la izquierda
+n The sender went to the pharmacy. = 1
+n The prescription is ready at the left window. = 1
+n The other person has to go to the pharmacy. = 0
+x Extract the place. = farmacia
+x Extract where the prescription is. = la ventanilla de la izquierda
+c What kind of message is this? [a status update|a bill|a recipe|a sports result] = a status update
+
+@en Sorry, we forgot to include the shipping label. Would you mind sending us a photo of the box so we can print a new one?
+n The sender forgot the shipping label. = 1
+n The sender asks for a photo of the box. = 1
+n The sender will print a new label. = 0.85
+x Extract the missing item. = shipping label
+x Extract the requested photo subject. = the box
+c What kind of request is this? [a photo request|a bill|a recipe|a sports score] = a photo request
+
+@mix you know what, fine, hagámoslo a tu manera, pero I'm not doing the cleanup this time
+n The sender agrees to the other person's way. = 1
+n The sender will do the cleanup. = 0
+n The sender refuses the cleanup. = 1
+x Extract the agreement. = hagámoslo a tu manera
+x Extract the refusal. = I'm not doing the cleanup this time
+c What kind of message is this? [a concession with a limit|a bill|a recipe|a sports result] = a concession with a limit
+
+@es Me avisaron que el taxi llega en diez minutos, pero el conductor ya me escribió tres veces y no lo veo
+n The taxi arrives in ten minutes. = 1
+n The sender sees the driver. = 0
+n The driver has texted the sender three times. = 1
+x Extract the time. = diez minutos
+x Extract how many texts. = tres veces
+c What is the message about? [a ride status|a bank alert|a recipe|a sports score] = a ride status
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@en Congratulations on the baby girl! I know you wanted a boy, but she's perfect in every way
+n The baby is a girl. = 1
+n The sender knows the parents wanted a boy. = 0.85
+n The sender thinks the baby is perfect. = 1
+x Extract the baby's sex. = girl
+x Extract what the sender thinks is perfect. = she's perfect
+c What kind of message is this? [a baby announcement|a bank alert|a recipe|a sports score] = a baby announcement
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@es ¿Me podrías ayudar a traducir este párrafo? Es para la beca y el plazo es hoy a las 6 de la tarde
+n The sender needs help translating a paragraph. = 1
+n The scholarship deadline is today at 6pm. = 1
+n The sender needs a translation for a bank form. = 0
+x Extract the task. = traducir este párrafo
+x Extract the deadline time. = las 6 de la tarde
+c What kind of request is this? [a translation request|a bill|a recipe|a sports result] = a translation request
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix hola, quería confirmar: the order is for 12 cupcakes, right? Porque la última vez me dieron 10 y no alcanzó
+n The sender asks to confirm the order size. = 1
+n The last order was for 10 cupcakes. = 1
+n The sender is sure the order will work this time. = 0
+x Extract the number of cupcakes. = 12
+x Extract the previous number. = 10
+c What kind of message is this? [an order check|a bill|a recipe|a sports score] = an order check
+
+@en Please bring your own tablecloth to the picnic. Last year we had none and it was miserable
+n The sender asks people to bring a tablecloth. = 1
+n The picnic last year had a tablecloth. = 0
+n The sender liked last year's picnic. = 0
+x Extract the item. = tablecloth
+x Extract the event. = picnic
+c What kind of message is this? [an event reminder|a bank alert|a recipe|a sports score] = an event reminder
+
+@es Esa señora de la esquina siempre me saluda con mala cara, ¿será que le caí mal o es su día?
+n The sender thinks the neighbor dislikes them. = 0.4
+n The neighbor greets the sender with a bad face. = 1
+n The sender is asking whether it is the neighbor's mood. = 1
+x Extract the neighbor location. = la esquina
+x Extract the greeting. = saluda
+c What is the message about? [a neighbor interaction|a bill|a recipe|a sports result] = a neighbor interaction
+
+@mix I don't know who left the lights on, pero it was not me, las luces ya estaban prendidas when I got here
+n The sender left the lights on. = 0
+n The lights were on when the sender arrived. = 1
+n The sender is sure someone else left them on. = 0.4
+x Extract the item. = lights
+x Extract the defense. = it was not me
+c What kind of message is this? [a denial|a bank alert|a recipe|a sports score] = a denial
+
+@en I don't mind if you bring a friend to the party, just let me know how many so I can order enough pizza
+n The sender doesn't mind a friend coming. = 1
+n The sender wants to know how many guests. = 1
+n The sender already ordered the pizza. = 0
+x Extract the item to order. = pizza
+x Extract what the sender needs to know. = how many
+c What is the message about? [a party guest count|a bank alert|a recipe|a sports result] = a party guest count
+
+@es Mi cuñada está muy enojada conmigo por el regalo, pero ni siquiera le compré nada, es un malentendido
+n The sister-in-law is angry with the sender. = 1
+n The sender bought a gift for the sister-in-law. = 0
+n The sender thinks it is a misunderstanding. = 1
+x Extract who is angry. = Mi cuñada
+x Extrae el tema de la pelea. = el regalo
+c What kind of message is this? [a misunderstanding|a bill|a recipe|a sports score] = a misunderstanding
+
+@mix nah man, I didn't break the window, the ball bounced off the wall and hit it, no fui yo
+n The sender broke the window. = 0
+n The ball hit the window. = 1
+n The sender claims they are not responsible. = 1
+x Extract the object broken. = window
+x Extract the cause. = the ball bounced off the wall
+c What kind of message is this? [a defense about damage|a recipe|a sports update|a bank alert] = a defense about damage
+
+@en Tell your brother I say thanks for lending the drill. It's on the porch, I gave it a quick wipe
+n The brother lent the drill. = 1
+n The drill is on the porch. = 1
+n The sender cleaned the drill. = 1
+x Extract the item lent. = drill
+x Extract the place. = porch
+c What kind of message is this? [a return note|a bank alert|a recipe|a sports score] = a return note
+
+@es Cuando llegues al hotel, avísame si el cuarto tiene la vista al mar, porque reservé el de la piscina
+n The sender booked a room with a pool view. = 1
+n The sender asks to be told if the room has a sea view. = 1
+n The sender knows the room has a sea view. = 0
+x Extract the location. = hotel
+x Extract the room type. = el de la piscina
+c What is the message about? [a hotel booking check|a bill|a recipe|a sports game] = a hotel booking check
+
+@mix ufff, the teacher gave us a 10 page essay due tomorrow, pero I still haven't started, so I'm screwed
+n The essay is ten pages long. = 1
+n The essay is due tomorrow. = 1
+n The sender has started the essay. = 0
+x Extract the length. = 10 page
+x Extract the deadline. = tomorrow
+c What kind of message is this? [a school stress note|a recipe|a sports result|a bank alert] = a school stress note
+
+@en Please confirm your attendance by Thursday so we can finalize the headcount for the dinner
+n The sender wants a confirmation by Thursday. = 1
+n The dinner headcount is already final. = 0
+n The sender is hosting a dinner. = 0.85
+x Extract the deadline. = Thursday
+x Extract the purpose of the confirmation. = the headcount
+c What kind of message is this? [an RSVP request|a bank alert|a recipe|a sports score] = an RSVP request
+
+@es Me llegó otra factura de la clínica pero no me hicieron ningún procedimiento este mes, ¿será un error?
+n The sender received another clinic bill. = 1
+n The sender had a procedure this month. = 0
+n The sender thinks the bill may be a mistake. = 0.85
+x Extract the place. = clínica
+x Extract what the sender says did not happen. = ningún procedimiento
+c What kind of message is this? [a billing question|a recipe|a sports result|a travel plan] = a billing question
+
+@mix los zapatos are too tight, I'd exchange them, pero la tienda cierra a las 6 so I need to go now
+n The shoes are too tight. = 1
+n The sender would like to exchange the shoes. = 1
+n The store closes at 6. = 1
+x Extract the product. = zapatos
+x Extract the closing time. = 6
+c What kind of message is this? [a shopping problem|a recipe|a sports score|a bank loan] = a shopping problem
+
+@en Mom says the shower is leaking into the kitchen again. Can you call the plumber on your way home?
+n The shower is leaking into the kitchen. = 1
+n Mom asks someone to call the plumber. = 1
+n The sender is the one who will call the plumber. = 0
+x Extract the problem. = leaking into the kitchen
+x Extract who says it. = Mom
+c What kind of message is this? [a household repair request|a bank alert|a recipe|a sports score] = a household repair request
+
+@es Ya casi terminamos el proyecto, solo falta la portada y la bibliografía, mañana lo entregamos
+n The project is almost finished. = 1
+n The cover page is still missing. = 1
+n The project will be submitted tomorrow. = 1
+x Extract what is missing. = la portada y la bibliografía
+x Extract the day. = mañana
+c What kind of message is this? [a project status|a bill|a recipe|a sports result] = a project status
+
+@mix I'm sorry, the dinner was amazing pero ya me tengo que ir, my ride is outside esperando
+n The sender thinks the dinner was amazing. = 1
+n The sender needs to leave. = 1
+n The sender's ride is inside. = 0
+x Extract the sentiment about dinner. = amazing
+x Extract the reason for leaving. = my ride is outside
+c What kind of message is this? [a goodbye|a bill|a recipe|a sports score] = a goodbye
+
+@en Sending the screenshot of the error. It happens every time I try to upload more than 5 files
+n The error appears when uploading more than 5 files. = 1
+n The sender asks for help. = 0.6
+n The error happens only once. = 0
+x Extract the trigger. = more than 5 files
+x Extract the attached file type. = screenshot
+c What kind of message is this? [a bug report|a bank alert|a recipe|a sports result] = a bug report
+
+@mix oye, did you see the group message? Lo de la reunión cambió a jueves, pero Pedro says es el miércoles
+n The meeting changed to Thursday. = 1
+n Pedro says the meeting is on Wednesday. = 1
+n The sender is sure about the meeting day. = 0
+x Extract the new day. = jueves
+x Extract who says Wednesday. = Pedro
+c What is the message about? [a meeting day conflict|a recipe|a sports game|a bank loan] = a meeting day conflict
+
+@es Mi hijo quiere ir al campamento, pero cuesta casi un millón de pesos y no sé si alcanza
+n The son wants to go to camp. = 1
+n The camp costs about a million pesos. = 1
+n The sender is sure they can afford the camp. = 0
+x Extract the activity. = campamento
+x Extract the price. = casi un millón de pesos
+c What is the message about? [a camp cost worry|a recipe|a sports score|a bank statement] = a camp cost worry
+
+@mix ayer me llamó Carla, she said that the job offer is still on, y que le avise antes del viernes
+n Carla called the sender yesterday. = 1
+n The job offer is still on. = 1
+n The sender must reply before Friday. = 1
+x Extract who called. = Carla
+x Extract the deadline. = antes del viernes
+c What kind of message is this? [a job offer follow-up|a bill|a recipe|a sports result] = a job offer follow-up
+
+@en Last reminder: the library books are due today. Renew online or pay the fee at the desk
+n The library books are due today. = 1
+n The sender needs to renew online or pay a fee. = 1
+n The books are due next week. = 0
+x Extract the item. = library books
+x Extract the option. = Renew online
+c What kind of message is this? [a library reminder|a bank alert|a recipe|a sports score] = a library reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Ojo con el jabón de la cocina, lo cambiaron y ahora deja un olor horrible, no lo compren de la marca nueva
+n The kitchen soap was changed. = 1
+n The new soap smells horrible. = 1
+n The sender recommends buying the new brand. = 0
+x Extract the product. = jabón de la cocina
+x Extrae la marca que no recomienda. = marca nueva
+c What kind of message is this? [a product warning|a bill|a recipe|a sports result] = a product warning

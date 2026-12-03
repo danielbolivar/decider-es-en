@@ -1,0 +1,240 @@
+@mix hey, I'm at the airport in Madrid, the flight to Bogota got delayed, pero la airline says que I'll get a voucher, can you check how much?
+n The sender is in Madrid. = 1
+n The flight to Bogota is on time. = 0
+x Extract the city. = Madrid
+x Extract the item. = voucher
+c What kind of message is this? [travel update|bank alert|job offer|recipe] = travel update
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Ayer le preste a Simon el taladro y hoy me dijo que se le dano, asi que toca pedirle que lo repare o que me pague el valor, eso no me gusta
+n El mensaje dice que el taladro se dañó. = 1
+n Simón devolvió el taladro en buen estado. = 0
+x Extract the person. = Simon
+x Extrae qué debe pagar. = el valor
+c ¿Qué tipo de mensaje es? [queja personal|oferta de viaje|alerta bancaria|cita médica] = queja personal
+s ¿Qué tan molesto está? [nada|algo|muy] = algo
+
+@en I finally finished the marathon training plan, twelve weeks! Can you put it in my calendar starting next Monday?
+n The sender finished the training plan. = 1
+n The sender wants the plan put in the calendar for Friday. = 0
+x Extract the number of weeks. = twelve weeks
+x Extract the day. = next Monday
+c Which app should handle this? [calendar|music|maps|photos] = calendar
+s How proud is the sender? [not proud|a bit proud|very proud] = very proud
+
+@es Mama, ya le dije a Lorena que la fiesta es el sabado 19 y que se ponga algo elegante, pero no le digas a la abuela que es sorpresa
+n El mensaje dice que la fiesta es el sábado 19. = 1
+n La fiesta será una sorpresa para la abuela. = 1
+n La abuela ya sabe de la fiesta. = 0
+x Extract the day. = sabado 19
+x Extrae quién debe ponerse algo elegante. = Lorena
+c ¿Qué tipo de mensaje es? [plan familiar|factura|alerta de viaje|oferta de trabajo] = plan familiar
+s ¿Qué tan emocionada está? [nada|algo|muy] = muy
+
+@mix ok I'll pay the Spotify bill now, pero can you cancel la family plan? My brother never uses it
+n The sender wants the family plan canceled. = 1
+n The brother uses the family plan every day. = 0
+x Extract the service. = Spotify
+x Extract the action. = cancel la family plan
+c Which app should handle this? [banking|music|maps|photos] = banking
+s How sure is the sender? [not sure|somewhat sure|very sure] = very sure
+
+@es Recuerde que el pago de la matricula del colegio es hasta el 20 de enero, pero el descuento por pronto pago es solo hasta el 5, asi que mejor adelantarlo
+n El mensaje advierte sobre un descuento por pronto pago. = 1
+n El pago de la matrícula es hasta el 5 de enero. = 0
+x Extract the first deadline. = 20 de enero
+x Extrae la fecha del descuento. = el 5
+c ¿Qué tipo de mensaje es? [aviso de pago|oferta de viaje|alerta de salud|nota de cocina] = aviso de pago
+s ¿Qué tan importante es? [poco|algo|muy] = algo
+
+@mix hey, la photo book finally arrived, pero the cover is wrong, the name is misspelled, can you send them un mensaje para fix it?
+n The sender wants the cover fixed. = 1
+n The photo book arrived with the right name. = 0
+x Extract the product. = photo book
+x Extract the problem. = the name is misspelled
+c What kind of message is this? [complaint|bank alert|recipe|job offer] = complaint
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@en my sister says the recital is on the 14th, but the school email says the 15th. Which one is correct? Can you check?
+n The sender wants the recital date checked. = 1
+n The recital is on the 14th according to the school email. = 0
+x Extract the event. = recital
+x Extract the first date. = the 14th
+c What kind of request is this? [verify a date|send money|book a flight|buy a gift] = verify a date
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@es Le escribo porque la factura del gas llego con un cobro de 220 mil que no corresponde, por favor revisar el consumo del mes de octubre
+n El remitente reclama un cobro del gas. = 1
+n La factura del gas llegó sin cobros extra. = 0
+x Extract the amount. = 220 mil
+x Extrae el mes del consumo. = octubre
+c ¿Qué tipo de mensaje es? [reclamo de factura|oferta de empleo|alerta de salud|receta] = reclamo de factura
+s ¿Qué tan molesto está? [nada|algo|muy] = algo
+
+@mix sorry I'm late, pero the bus stopped on the Autopista, can you tell Laura que empiece la reunion sin mi? I'll be there in 20 minutes
+n The sender will arrive in 20 minutes. = 1
+n The sender is already at the meeting. = 0
+x Extract the person. = Laura
+x Extrae el tiempo de llegada. = 20 minutes
+c Which app should handle this? [messages|music|maps|photos] = messages
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Que bueno que hayas llamado, mira, la señora del apartamento quiere que firmemos el lunes, pero yo quiero leer el contrato con calma antes
+n El mensaje dice que la señora quiere firmar el lunes. = 1
+n La persona ya firmó el contrato. = 0
+x Extract the day. = lunes
+x Extrae qué quiere hacer antes. = leer el contrato con calma
+c ¿De qué tema es? [vivienda|deportes|cocina|música] = vivienda
+s ¿Qué tan cauteloso es? [nada|algo|muy] = muy
+
+@mix ok so I'm kinda sick of the traffic on the Calle 26, can you find me a route avoiding it? Estoy saliendo a las 6 de la tarde
+n The sender wants an alternate route. = 1
+n The sender leaves at 7 pm. = 0
+x Extract the street. = Calle 26
+x Extrae la hora de salida. = a las 6 de la tarde
+c Which app should handle this? [maps|music|photos|banking] = maps
+s How annoyed is the sender at the traffic? [not annoyed|a bit annoyed|very annoyed] = very annoyed
+
+@es Mi hija dice que quiere ser veterinaria, toca buscarle un curso de vacaciones, que sea en Bogota y que no sea muy caro
+n El mensaje pide buscar un curso de vacaciones. = 1
+n La hija quiere estudiar medicina. = 0
+x Extract the career. = veterinaria
+x Extrae la ciudad. = Bogota
+c ¿Qué tipo de mensaje es? [pedido de búsqueda|alerta bancaria|cita médica|oferta de viaje] = pedido de búsqueda
+s ¿Qué tan urgente es? [nada|algo|muy] = nada
+
+@mix hey, my boss sent me un feedback on the report, pero he wants it in English, can you translate the key points y make a short version?
+n The sender wants a short English version. = 1
+n The boss wants the report in Spanish. = 0
+x Extract the task. = translate the key points
+x Extract the language. = English
+c What kind of task is this? [translation|bank transfer|recipe|flight change] = translation
+s How urgent is the task? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Acabo de ver el noticiero, dicen que va a llover fuerte toda la semana en Bogota, toca cancelar el asado del jueves en la terraza
+n La persona debe cancelar el asado del jueves. = 1
+n Va a llover fuerte solo el viernes. = 0
+x Extract the city. = Bogota
+x Extrae el evento que se cancela. = asado del jueves
+c ¿De qué tema es? [clima|cocina|finanzas|salud] = clima
+s ¿Qué tan urgente es? [nada|algo|muy] = algo
+
+@mix guess what, I got la beca for the master! starting in August, pero I'm so happy, can you help me plan la mudanza a Canada?
+n The sender got a scholarship. = 1
+n The master's starts in January. = 0
+x Extract the destination. = Canada
+x Extract the start month. = August
+c What kind of message is this? [good news|bank alert|job offer|recipe] = good news
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@en I think I left my umbrella at the restaurant last night, can you send them a message to check? It was the blue one
+n The sender wants a message sent to the restaurant. = 1
+n The umbrella is at home. = 0
+x Extract the item. = umbrella
+x Extract the color. = blue
+c Which app should handle this? [messages|music|maps|photos] = messages
+s How sure is the sender about the umbrella? [not sure|somewhat sure|very sure] = somewhat sure
+
+@mix oye the kids want pizza para la cena, pero I already bought pollo, so can you find a place que entregue hasta las 8?
+n The sender wants a delivery place found. = 1
+n The sender already bought pizza. = 0
+x Extract the food. = pizza
+x Extract the time limit. = hasta las 8
+c Which app should handle this? [food delivery|music|photos|banking] = food delivery
+s How urgent is the dinner plan? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Mi tia Lupe llamo para decir que el bano del salon de la iglesia esta inundado, toca avisar al padre y pedir que llamen al plomero
+n El mensaje dice que el baño de la iglesia está inundado. = 1
+n El baño de la iglesia está en perfecto estado. = 0
+x Extract the place. = bano del salon de la iglesia
+x Extrae a quién avisar. = padre
+c ¿Qué tipo de mensaje es? [aviso urgente|oferta de viaje|nota de cocina|promoción] = aviso urgente
+s ¿Qué tan urgente es? [nada|algo|muy] = muy
+
+@mix I need to decide: the cheap phone plan or the one with more data? pero I use the phone a lot, so what should I do? can you compare?
+n The sender wants a comparison of phone plans. = 1
+n The sender rarely uses the phone. = 0
+x Extract the first option. = the cheap phone plan
+x Extract the second option. = more data
+c What is the topic? [phone plan|recipes|sports|bank loan] = phone plan
+s How torn is the sender? [a little|somewhat|very] = somewhat
+
+@es Ya tengo lista la presentacion del proyecto, la voy a mandar por correo al cliente el jueves a primera hora, por favor recuerdame revisar las cifras
+n El mensaje pide recordar revisar las cifras. = 1
+n La presentación ya fue enviada al cliente. = 0
+x Extract the item. = presentacion del proyecto
+x Extrae el día del envío. = jueves
+c ¿Qué app debe manejar esto? [recordatorios|música|mapas|fotos] = recordatorios
+s ¿Qué tan urgente es? [nada|algo|muy] = algo
+
+@en my grandma wants a visit this weekend, but I already told her I'd come next month. Can you help me write a nice message to explain?
+n The sender wants a message written to the grandma. = 1
+n The sender promised to visit this weekend. = 0
+x Extract the person. = grandma
+x Extract the timing. = this weekend
+c What kind of message is this? [family message|bank alert|job offer|recipe] = family message
+s How guilty is the sender? [not guilty|a bit guilty|very guilty] = a bit guilty
+
+@mix ok so the restaurant reservation is at 8, pero the table for 6 was cancelled, can you rebook it for 4 people?
+n The sender wants the reservation changed to 4 people. = 1
+n The table for 6 is still reserved. = 0
+x Extract the time. = 8
+x Extract the group size. = 4 people
+c Which app should handle this? [maps|music|photos|banking] = maps
+s How urgent is the change? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Senora Gloria, le escribo para decirle que el arriendo de enero sube, nos hace falta mas plata, si podemos hablarlo esta semana es mejor
+n El mensaje avisa de un aumento del arriendo. = 1
+n La señora Gloria bajará el arriendo de enero. = 0
+x Extract the month. = enero
+x Extrae cuándo quieren hablar. = esta semana
+c ¿Qué tipo de mensaje es? [aviso de arriendo|oferta de viaje|alerta de salud|nota de trabajo] = aviso de arriendo
+s ¿Qué tan preocupado está? [nada|algo|muy] = algo
+
+@mix hey tengo una pregunta, the new coworker es muy simpatica, pero I think she's a bit intense, is it normal? I don't know if I should say something
+n The sender wants advice about a coworker. = 1
+n The new coworker is not nice. = 0
+x Extract the person. = the new coworker
+x Extrae la duda principal. = is it normal
+c What is the topic? [work relations|cooking|sports|travel] = work relations
+s How unsure is the sender? [not unsure|a bit unsure|very unsure] = a bit unsure
+
+@es Mija, la boda de tu prima es en diciembre, el 18, en Villa de Leyva, toca comprar regalo y reservar el hotel antes de que se llene
+n El mensaje pide comprar regalo y reservar hotel. = 1
+n La boda es en enero. = 0
+x Extract the date. = el 18
+x Extrae el lugar. = Villa de Leyva
+c ¿Qué tipo de mensaje es? [plan familiar|factura|alerta de seguridad|oferta de empleo] = plan familiar
+s ¿Qué tan urgente es? [nada|algo|muy] = algo
+
+@mix bro the car insurance renewal is due next week, pero the price went up, can you check if I can switch to another company?
+n The sender wants insurance alternatives checked. = 1
+n The insurance price went down. = 0
+x Extract the item. = car insurance
+x Extract the change. = the price went up
+c What kind of message is this? [insurance question|recipe|travel plan|sports score] = insurance question
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@es Oye, la mama de Santiago llamo preguntando si podemos llevarlo al cumpleanos del sabado, yo le dije que si, pero me toca confirmar con la familia
+n El mensaje pregunta si se puede llevar a Santiago. = 1
+n La persona ya confirmó con la familia. = 0
+x Extract the child. = Santiago
+x Extrae el evento. = cumpleanos del sabado
+c ¿Qué app debe manejar esto? [mensajes|música|mapas|fotos] = mensajes
+s ¿Qué tan urgente es? [nada|algo|muy] = algo
+
+@mix hey, my phone is slow again, I think the update broke something, pero I don't want to lose my photos, can you tell me the safe way to fix it?
+n The sender wants a safe fix for the phone. = 1
+n The sender wants to delete all photos. = 0
+x Extract the device. = phone
+x Extract the concern. = lose my photos
+c Which app should handle this? [settings|music|maps|banking] = settings
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Ojo, la tarjeta de credito la tengo anotada en el cuaderno de la cocina, no se me vaya a olvidar cambiarla el mes que viene
+n El mensaje es una nota para guardar. = 1
+n La clave de la tarjeta está guardada en el celular. = 0
+x Extract the card. = tarjeta de credito
+x Extrae cuándo cambiarla. = el mes que viene
+c ¿Qué app debe manejar esto? [notas|música|mapas|fotos] = notas
+s ¿Qué tan importante es? [poco|algo|muy] = muy
