@@ -72,4 +72,9 @@ def score(preds):
         for k in (typ, f"{typ}/{it['lang']}"):
             hit[k] += ok
             tot[k] += 1
+        if typ == "score":  # ordinal: also count answers one level off
+            ap = max(range(len(p)), key=p.__getitem__)
+            at = max(range(len(t)), key=t.__getitem__)
+            hit["score±1"] += abs(ap - at) <= 1
+            tot["score±1"] += 1
     return {k: round(100 * hit[k] / tot[k], 1) for k in sorted(tot)} | {"n": dict(tot)}
