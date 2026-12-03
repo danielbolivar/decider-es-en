@@ -39,6 +39,7 @@ Questions and options can be in either language, independent of the message's la
 - Block attention: message tokens see only the message; each question block sees itself and the message.
 - Heads: linear yes/no; option scoring for choice and score; null + start/end pointer for spans.
 - 29.6M parameters. Weights shipped as int8 with per-row scales (30 MB) and as float32 (118 MB).
+- Speed: NumPy engine, int8, laptop CPU (Ryzen 7 4800HS): median about 0.3 s per message with 4 questions, about 90 ms per question.
 - Trained 6,000 steps on one GTX 1650 in float32 (about 3 hours).
 
 ## Training data
