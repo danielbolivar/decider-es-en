@@ -1,0 +1,247 @@
+@en Client still hasn't paid invoice #0388 from October. 45 days past due. Should I send a final notice or a late fee?
+n The sender's client is 45 days late. = 1
+n The client paid invoice #0388 in October. = 0
+x Extract the invoice number. = #0388
+x Extract the month of the invoice. = October
+c What is the sender asking? [whether to send a final notice|where to eat|how to fix a car|which dog to adopt] = whether to send a final notice
+s How urgent is the collection? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola, le escribo para confirmar la transferencia internacional de 2.500 dólares. El banco pide que confirme el código de 6 dígitos que le llegó al celular.
+n El mensaje pide un código de seis dígitos. = 1
+n El mensaje viene del canal oficial del banco. = 0
+x Extrae el monto de la transferencia. = 2.500 dólares
+x Extrae el nombre del banco. = -
+c ¿Qué tipo de mensaje es? [posible estafa|recordatorio de pago|oferta de trabajo|alerta de clima] = posible estafa
+s ¿Qué tan sospechoso es? [nada|algo|mucho] = mucho
+
+@mix el Airbnb me pagó 480 dólares por el fin de semana, pero the platform took 15% and ahora I don't know si tengo que declararlo
+n The sender earned money from an Airbnb rental. = 1
+n The platform took 5% of the payment. = 0
+x Extract the earnings. = 480 dólares
+x Extrae el porcentaje cobrado. = 15%
+c What is the sender unsure about? [whether to report the income|where to park|how to cook fish|which game to play] = whether to report the income
+s How unsure is the sender? [not unsure|a bit unsure|very unsure] = a bit unsure
+
+@es Te cuento que la cuenta de nómina ya tiene el pago de vacaciones. Pero ojo, el banco cobró 30 mil de comisión por la transferencia.
+n La cuenta de nómina recibió el pago de vacaciones. = 1
+n El banco no cobró comisión por la transferencia. = 0
+x Extrae la comisión cobrada. = 30 mil
+x Extrae qué se pagó. = el pago de vacaciones
+c ¿De qué trata el mensaje? [pago de nómina|receta de postre|reserva de cine|consejo de viaje] = pago de nómina
+s ¿Qué tan sorprendido está? [nada|algo|mucho] = algo
+
+@en Got $50 in rewards from the bank's new checking promo, but I think I have to keep $1,500 in the account for 3 months first. Wait, is that right?
+n The sender got a rewards bonus. = 1
+n The sender must keep $1,500 for 6 months. = 0
+x Extract the reward amount. = $50
+x Extract the balance requirement. = $1,500
+c What is the question? [whether the requirement is right|how to braid hair|where to surf|what to cook] = whether the requirement is right
+s How unsure is the sender? [not unsure|a bit unsure|very unsure] = a bit unsure
+
+@mix cuando cumpla 25 me dan el dinero del fideicomiso, pero my mom says I should wait till 30, qué opinas?
+n The sender's trust fund is paid out at 25. = 1
+n The sender's mom wants them to receive money at 25. = 0
+x Extract the age. = 25
+x Extrae qué dice la mamá. = wait till 30
+c What is the sender asking? [whether to take the money at 25 or wait|where to buy milk|how to cook soup|which movie to see] = whether to take the money at 25 or wait
+s How torn is the sender? [sure|a bit torn|very torn] = a bit torn
+
+@es Estimada señora, su póliza de hogar vence el 15 de enero. Renueve antes de esa fecha para mantener la cobertura del apartamento.
+n La póliza de hogar vence en enero. = 1
+n La póliza ya fue renovada. = 0
+x Extrae la fecha de vencimiento. = 15 de enero
+x Extrae el nombre de la aseguradora. = -
+c ¿Qué debe hacer la señora? [renovar la póliza|vender el apartamento|comprar un carro|cambiar de ciudad] = renovar la póliza
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en The DJ at the wedding is asking for a 40% deposit, and we already spent $6k on venue. Should we push back or pay?
+n The sender's wedding budget is at $6,000 for venue. = 1
+n The DJ has been paid in full. = 0
+x Extract the deposit percent. = 40%
+x Extract the amount spent on venue. = $6k
+c What is the sender deciding? [whether to pay the deposit|where to buy shoes|what to name a puppy|how to dance] = whether to pay the deposit
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@mix ayer me llegó un depósito de 12 mil de un cliente, pero el banco dice que es "pendiente", can you check if it's legit?
+n The sender received a deposit from a client. = 1
+n The bank confirmed the deposit as complete. = 0
+x Extract the deposit amount. = 12 mil
+x Extrae el banco que emitió el aviso. = -
+c What is the sender asking? [whether a deposit is legit|where to buy a tent|how to paint a room|which dog to walk] = whether a deposit is legit
+s How unsure is the sender? [not unsure|a bit unsure|very unsure] = a bit unsure
+
+@es Ya cumplí el primer año del crédito del carro, pagué todas las cuotas a tiempo. Ahora quiero saber si me dan un descuento en el seguro.
+n La persona pagó a tiempo el primer año del carro. = 1
+n La persona no ha pagado ninguna cuota del carro. = 0
+x Extrae el tiempo cumplido. = el primer año
+x Extrae qué quiere la persona. = un descuento en el seguro
+c ¿Qué quiere saber la persona? [si le dan descuento en el seguro|cómo hacer pasteles|dónde ver fútbol|cuándo llueve] = si le dan descuento en el seguro
+s ¿Qué tan orgullosa está? [nada orgullosa|algo orgullosa|muy orgullosa] = muy orgullosa
+
+@mix tengo que pagar la cuota del colegio, but I'm short 200 mil, can you give me a few days?
+n The sender is short on school money. = 1
+n The sender has paid the school in full. = 0
+x Extract the amount short. = 200 mil
+x Extrae qué se debe pagar. = la cuota del colegio
+c What is the sender asking for? [more time to pay|a new school|a free lunch|a holiday] = more time to pay
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@en Our landlord's raising rent 12% starting March. We have 60 days' notice. Is that legal in our city or should we push back?
+n The landlord is raising the rent. = 1
+n The rent increase starts in April. = 0
+x Extract the increase. = 12%
+x Extract the notice period. = 60 days
+c What is the sender asking? [whether the rent increase is legal|how to bake a cake|where to buy a bike|what to name a plant] = whether the rent increase is legal
+s How upset is the sender? [calm|a bit upset|very upset] = very upset
+
+@es Mi hija tiene 9 años y quiere su propia alcancía. ¿Cuánto le conviene guardar al mes para empezar?
+n La hija del remitente tiene nueve años. = 1
+n La niña quiere una tarjeta de crédito. = 0
+x Extrae la edad de la hija. = 9 años
+x Extrae el objeto que quiere. = alcancía
+c ¿Qué quiere saber la persona? [cuánto guardar al mes|cómo hacer tortas|qué regalar|cuándo llueve] = cuánto guardar al mes
+s ¿Qué tan emocionado está el remitente? [nada|algo|mucho] = algo
+
+@es Hola, la propina fue de $25 en una cuenta de $110, pero la app agregó automáticamente el 20% al total. ¿Quién pone la propina?
+n El remitente está confundido por la propina. = 1
+n A la persona no le cobraron propina. = 0
+x Extrae la propina. = $25
+x Extrae el total de la cuenta. = $110
+c ¿Quién pone la propina? [quién pone la propina|dónde estacionar|cómo doblar una toalla|qué hora es] = quién pone la propina
+s ¿Qué tan confundido está? [nada confundido|algo confundido|muy confundido] = algo confundido
+
+@mix el banco me cobró 25 dólares por la transferencia internacional a mi primo en Honduras, tipo 3% más, I can't believe it
+n The sender paid a fee for a transfer to Honduras. = 1
+n The sender sent the transfer to Colombia. = 0
+x Extract the fee. = 25 dólares
+x Extrae el país de destino. = Honduras
+c What is the sender's reaction? [frustrated|grateful|bored|excited] = frustrated
+s How upset is the sender? [calm|a bit upset|very upset] = very upset
+
+@es Hola, soy la contadora de la empresa. Le confirmo que la nómina de diciembre fue pagada el día 30 y el comprobante está adjunto.
+n La nómina de diciembre fue pagada. = 1
+n La contadora no ha enviado el comprobante. = 0
+x Extrae la fecha de pago. = el día 30
+x Extrae el nombre de la empresa. = -
+c ¿Qué tipo de mensaje es? [confirmación de pago|oferta de empleo|alerta de robo|recordatorio médico] = confirmación de pago
+s ¿Qué tan formal es el tono? [informal|neutral|formal] = formal
+
+@en Just paid off my student loans! Took 11 years. Calling my mom first, then I'm buying the best steak in town.
+n The sender paid off their student loans. = 1
+n The sender took 5 years to pay off loans. = 0
+x Extract the years. = 11 years
+x Extract who they're calling. = my mom
+c What is the main news? [student loans paid off|a new job|a car crash|a dog adoption] = student loans paid off
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@mix pagué la deuda de la tarjeta, sí, por fin, pero the interest I paid this year fue como 2 millones, ¿es normal?
+n The sender paid off a card debt. = 1
+n The sender paid no interest this year. = 0
+x Extract the interest amount. = 2 millones
+x Extrae qué se pagó. = la deuda de la tarjeta
+c What is the sender asking? [whether interest this high is normal|where to fly|how to fix a sink|what movie to see] = whether interest this high is normal
+s How relieved is the sender? [not relieved|a bit relieved|very relieved] = very relieved
+
+@es Revisamos su solicitud de devolución de impuestos y le informamos que el valor a favor es de $620.000. El dinero se consignará en 15 días.
+n La devolución de impuestos es a favor del cliente. = 1
+n El cliente debe pagar impuestos adicionales. = 0
+x Extrae el valor a favor. = $620.000
+x Extrae el banco. = -
+c ¿De qué trata el mensaje? [devolución de impuestos|oferta de viaje|alerta médica|receta] = devolución de impuestos
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@en Lottery ticket time! Won $20 on a scratch card. Can I still cash it at the grocery store or do I need to drive to the state office?
+n The sender won a small prize. = 1
+n The sender won a jackpot. = 0
+x Extract the prize. = $20
+x Extract the place to cash. = the grocery store
+c What is the sender asking about? [where to cash a prize|how to bake bread|which bus to take|who to marry] = where to cash a prize
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@mix oye, el banco congeló mi cuenta por "actividad inusual", y I can't ni ver el saldo, can you help?
+n The bank froze the sender's account. = 1
+n The sender can see the balance easily. = 0
+x Extract the reason. = actividad inusual
+x Extrae qué no puede ver. = el saldo
+c What does the sender need? [help with a frozen account|a new recipe|a bike repair|a haircut] = help with a frozen account
+s How upset is the sender? [calm|a bit upset|very upset] = very upset
+
+@mix Ugh, mi cel se mojó and the bank app won't load. Necesito pagar la luz antes de 5pm o hay late fee.
+n The sender's bank app is not working. = 1
+n The sender already paid the electric bill. = 0
+x Extract the deadline. = 5pm
+x Extrae el servicio que vence. = la luz
+c What is the sender trying to do? [pay a bill|buy a phone|cancel a card|book a flight] = pay a bill
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Me dijeron en la oficina que el crédito de vehículo quedó aprobado, pero me piden un codeudor con ingresos de 4 millones.
+n La persona necesita un codeudor para el crédito. = 1
+n La persona ya tiene el crédito desembolsado. = 0
+x Extrae el tipo de crédito. = vehículo
+x Extrae el ingreso requerido. = 4 millones
+c ¿De qué trata el mensaje? [crédito de vehículo|oferta de viaje|receta|chiste] = crédito de vehículo
+s ¿Qué tan frustrado está? [nada|algo|mucho] = algo
+
+@mix hola doña Rosa, le recuerdo que el pago de la mensualidad venció, pero can you pay it online? Gracias
+n The monthly payment is overdue. = 1
+n The payment was made in person. = 0
+x Extract the overdue item. = la mensualidad
+x Extrae a quién se le recuerda. = doña Rosa
+c What does the sender want? [an online payment|a visit|a phone call|a letter] = an online payment
+s How polite is the message? [blunt|neutral|polite] = polite
+
+@es Acabo de vender mi moto por 5 millones. Ya casi no tengo deudas, solo falta el seguro. ¿Qué hago con el dinero?
+n La persona vendió su moto. = 1
+n La persona todavía tiene muchas deudas. = 0
+x Extrae el precio de venta. = 5 millones
+x Extrae qué queda pendiente. = el seguro
+c ¿Qué quiere saber? [qué hacer con el dinero|cómo pintar la casa|cuándo es el partido|dónde viajar] = qué hacer con el dinero
+s ¿Qué tan contento está? [nada contento|algo contento|muy contento] = algo contento
+
+@en The landlord says the water heater repair will be $340, split between us and him 50/50. Are we on the hook for the other half?
+n The landlord proposed a 50/50 split for a repair. = 1
+n The sender owes the full $340. = 0
+x Extract the repair cost. = $340
+x Extract the split percent. = 50/50
+c What is the sender asking? [whether they must pay half|where to get a haircut|how to ride a bike|which team to root for] = whether they must pay half
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix mi novio dice que deberíamos juntar todo el dinero en una cuenta conjunta, but I like tener mi propia plata, am I being unreasonable?
+n The sender's partner wants a joint account. = 1
+n The sender already has a joint account. = 0
+x Extract the account type. = cuenta conjunta
+x Extrae lo que quiere mantener. = mi propia plata
+c What is the sender asking? [whether keeping separate money is unreasonable|where to buy a ring|how to clean a closet|what to name a boat] = whether keeping separate money is unreasonable
+s How firm is the sender about keeping separate money? [unsure|a bit firm|very firm] = a bit firm
+
+@en Trying to pay the mortgage but the portal says my account is locked after a password reset. Customer service opens at 9am. Ugh.
+n The sender cannot pay the mortgage online. = 1
+n The sender's account is open and working. = 0
+x Extract the problem. = account is locked
+x Extract the opening time. = 9am
+c What is the sender trying to do? [pay the mortgage|buy a car|sell a bike|cancel gym] = pay the mortgage
+s How frustrated is the sender? [calm|annoyed|furious] = annoyed
+
+@es Me llegó un aviso del banco: hay una solicitud de cambio de correo electrónico en su cuenta. Si no fue usted, comuníquese ya.
+n El mensaje avisa de un cambio de correo. = 1
+n El aviso confirma que la cuenta no fue tocada. = 0
+x Extrae qué cambió. = correo electrónico
+x Extrae qué debe hacer el cliente. = comuníquese ya
+c ¿Qué tipo de mensaje es? [alerta de seguridad|oferta de viaje|receta|chiste] = alerta de seguridad
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = muy urgente
+
+@en I got a code by text but I didn't request it. Someone is trying to log in to my brokerage account.
+n The sender got an unrequested login code. = 1
+n The sender requested the code themselves. = 0
+x Extract the account type. = brokerage account
+x Extract the code source. = text
+c What is the sender worried about? [someone logging into their account|a broken fridge|a late train|a lost dog] = someone logging into their account
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix no, I no le presto a mi cuñado, the last time se olvidó de pagarme, aunque me lo pidió por su cumple, what should I say?
+n The sender refuses to lend money to their brother-in-law. = 1
+n The brother-in-law already repaid the sender. = 0
+x Extract the relation. = cuñado
+x Extrae el motivo de la petición. = su cumple
+c What is the sender asking? [what to say to refuse|where to buy a cake|how to wrap a gift|which song to sing] = what to say to refuse
+s How firm is the sender's no? [unsure|firm|very firm] = firm

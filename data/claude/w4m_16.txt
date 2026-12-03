@@ -1,0 +1,253 @@
+@es Don Pancho, ¿cuánto nos cobra por pintar la sala y el pasillo? Tenemos que tenerlo listo para la visita de mi suegra el 24.
+n The sender asks for a painting quote. = 1
+n The sender's mother-in-law visits on the 25th. = 0
+x Extract the rooms. = sala y el pasillo
+x Extract the date. = el 24
+x Extract the person. = suegra
+c What is the sender asking for? [a painting quote|a loan|a recipe|a flight] = a painting quote
+
+@mix Hi tía, I'm sending the recipe de los tamales pisques. Pero ojo, the masa needs más manteca, so no se te vaya a secar.
+n The sender is sending a recipe. = 1
+n The sender says the dough needs less lard. = 0
+x Extract the dish. = tamales pisques
+x Extract the ingredient. = manteca
+x Extract the warning. = no se te vaya a secar
+c What is the message about? [a recipe|a bank alert|a job offer|a sports result] = a recipe
+
+@es Atención, vecinos. Se va la luz desde las 2 hasta las 6 de la tarde por un mantenimiento. Tengan lista la lámpara de gas.
+n The power will be off in the afternoon. = 1
+n The power stays on all day. = 0
+x Extract the reason. = mantenimiento
+x Extract the start time. = las 2
+x Extract the item. = lámpara de gas
+c What kind of message is this? [a utility notice|a sports game|a birthday card|a recipe] = a utility notice
+
+@en Hey, Carlos here. My car broke down on the way to Quetzaltenango. Could you bring jumper cables and pick me up at the gas station by the bridge?
+n The sender's car broke down. = 1
+n The sender is at home now. = 0
+x Extract the sender's name. = Carlos
+x Extract the city. = Quetzaltenango
+x Extract the item. = jumper cables
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c What is the sender asking for? [a ride and tools|a loan|a recipe|a flight] = a ride and tools
+
+@es Oye, el mensaje del banco que te llegó es una estafa. Te piden tu PIN por WhatsApp. Ni lo abras, bórralo y avísale a tu mamá.
+n The message from the bank is a scam. = 1
+n The bank asked for the PIN by email. = 0
+x Extract the channel. = WhatsApp
+x Extract the item requested. = PIN
+x Extract the action. = bórralo
+s How dangerous is it? [harmless|somewhat risky|very risky] = very risky
+c What should the reader do? [delete it|reply with the PIN|call the number|forward it] = delete it
+
+@es Hermano, ya quedó el depósito de la casa en la playa. Son 300 dólares por la semana y la llave la recoges el viernes en la tienda de la esquina.
+n The beach house deposit is paid. = 1
+n The key is picked up on Monday. = 0
+x Extract the amount. = 300 dólares
+x Extract the day. = viernes
+x Extract the place. = tienda de la esquina
+c What is the message about? [a rental booking|a school test|a job offer|a sports game] = a rental booking
+
+@es Chicos, quien pueda llevar la bocina para la fiesta del sábado en la cuadra, por favor avise. Y también hace falta una mesa plegable.
+n The sender needs a speaker. = 1
+n The party is on Sunday. = 0
+x Extract the item. = bocina
+x Extract the day. = sábado
+x Extract the second item. = mesa plegable
+c What kind of message is this? [a party logistics request|a bank alert|a recipe|a medical test] = a party logistics request
+
+@es Doña, sí, ya le planché las camisas del señor. Las tiene en el ropero, la bolsa azul. Y le dejé la cuenta en el cajón de la cocina.
+n The sender ironed the shirts. = 1
+n The shirts are still dirty. = 0
+x Extract the clothing. = camisas
+x Extract the place. = ropero
+x Extract the bill location. = cajón de la cocina
+c What kind of message is this? [a household update|a bank statement|a sports result|a job offer] = a household update
+
+@es El curso de primeros auxilios es el 9 y 10 de diciembre en el cuartel de bomberos. Son gratis, pero necesitan inscribirse antes del martes.
+n The first aid course is free. = 1
+n The course costs 500 lempiras. = 0
+x Extract the course. = primeros auxilios
+x Extract the dates. = 9 y 10 de diciembre
+x Extract the deadline. = antes del martes
+s How important is this to the reader? [low|medium|high] = medium
+c What kind of message is this? [a course announcement|a bank alert|a sales pitch|a recipe] = a course announcement
+
+@en Final notice: your car registration is due Dec 15. Late fees start on the 16th. You can renew online or at the municipal office downtown.
+n The car registration is due December 15. = 1
+n The late fees start on the 15th. = 0
+x Extract the document. = car registration
+x Extract the date. = Dec 15
+x Extract the place. = municipal office
+s How urgent is the notice? [not urgent|somewhat urgent|very urgent] = very urgent
+c What kind of message is this? [a government reminder|a sports result|a birthday card|a recipe] = a government reminder
+
+@mix Mi amor, I'm at the súper con la lista. ¿Me recuerdas si we need más arroz o ya lo compraste tú? I have leche.
+n The sender is at the supermarket. = 1
+n The sender has no milk. = 0
+x Extract the place. = súper
+x Extract the item. = arroz
+x Extract the item they have. = leche
+c What is the sender asking? [whether rice is needed|a loan|a recipe|a flight] = whether rice is needed
+
+@es Amigo, la camioneta de tu tío ya la acabé de lavar. Quedó brillante. Mañana la llevo a la feria de Chiquimula para que la vean.
+n The sender washed the truck. = 1
+n The truck is still dirty. = 0
+x Extract the vehicle. = camioneta
+x Extract the place. = feria de Chiquimula
+x Extract the time. = Mañana
+c What kind of message is this? [a family vehicle update|a bank alert|a recipe|a sports score] = a family vehicle update
+
+@es Señora, con gusto le aviso que la beca de su hija fue renovada para el siguiente año. Necesitamos su firma en el formulario antes del 30.
+n The scholarship was renewed. = 1
+n The scholarship was canceled. = 0
+x Extract the person. = hija
+x Extract the document. = formulario
+x Extract the deadline. = antes del 30
+c What kind of message is this? [a scholarship notice|a sales offer|a holiday card|a sports game] = a scholarship notice
+
+@es Tía, ¿cómo le fue en la cita con el cardiólogo? Yo me quedé preocupado. Me llama cuando salga, aunque sea tarde.
+n The sender is worried about the aunt. = 1
+n The aunt has no appointment today. = 0
+x Extract the person. = Tía
+x Extract the doctor type. = cardiólogo
+x Extract the request. = Me llama cuando salga
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+c What is the sender asking for? [a call after the visit|a loan|a recipe|a ride] = a call after the visit
+
+@es Mamá, el pastel de tu cumpleaños lo pedí con la Doña Elsa. Queda para el domingo a las 4 en su casa. ¿Te parece bien? Ya le di el anticipo.
+n The sender ordered a cake. = 1
+n The cake is ordered from a bakery in town. = 0
+x Extract the item. = pastel
+x Extract the day. = domingo
+x Extract the place. = su casa
+c What kind of message is this? [a birthday plan|a bank alert|a sports result|a job offer] = a birthday plan
+
+@mix I'm sorry, the flight got cancelled and no hay vuelos hasta el jueves. ¿Me puedes ayudar a buscar otro hotel? I'll pay you back.
+n The flight was canceled. = 1
+n The sender already booked a hotel. = 0
+x Extract the day. = jueves
+x Extract the request. = buscar otro hotel
+x Extract the payback. = pay you back
+c What is the sender asking for? [help finding a hotel|a flight refund|a loan|a recipe] = help finding a hotel
+
+@es La iglesia pide voluntarios para la colecta de Navidad. Son tres horas el sábado de 8 a 11. Llame a la hermana Rosa al 3300-4455.
+n The church needs volunteers. = 1
+n The collection is in January. = 0
+x Extract the event. = colecta de Navidad
+x Extract the duration. = tres horas
+x Extract the phone number. = 3300-4455
+c What kind of message is this? [a volunteer call|a bank alert|a sports result|a recipe] = a volunteer call
+
+@es Acá en el taller ya cambiamos el aceite y el filtro. La cuenta quedó en 450 quetzales. Usted puede pasar cuando guste, ya está listo.
+n The oil and filter were changed. = 1
+n The car is not ready. = 0
+x Extract the service. = cambiamos el aceite
+x Extract the amount. = 450 quetzales
+x Extract the second part. = filtro
+c What kind of message is this? [a car service update|a sports score|a recipe|a bank code] = a car service update
+
+@es Juan, ¿trajiste el cargador del proyector? Lo necesitamos para la capacitación de las diez. Si no lo tenés, avisame y busco uno en la oficina.
+n The sender needs a projector charger. = 1
+n The training is at noon. = 0
+x Extract the item. = cargador del proyector
+x Extract the time. = las diez
+x Extract the place. = oficina
+c What is the sender asking? [if Juan brought the charger|a loan|a recipe|a flight] = if Juan brought the charger
+
+@es Hola señora Irma, le confirmo que la cena del grupo de jubilados será el jueves a las 6 pm en el salón del parque. Traiga su bizcocho favorito.
+n The retirees' dinner is on Thursday. = 1
+n The dinner is at 6 am. = 0
+x Extract the group. = jubilados
+x Extract the day. = jueves
+x Extract the item. = bizcocho favorito
+c What kind of message is this? [an event confirmation|a bank statement|a job offer|a recipe] = an event confirmation
+
+@es Estimado cliente, su paquete con el número 88210 será entregado mañana entre 9 y 12. Si no está en casa, déjenos una nota en la puerta.
+n The package arrives tomorrow. = 1
+n The package was delivered yesterday. = 0
+x Extract the tracking number. = 88210
+x Extract the window. = entre 9 y 12
+x Extract the instruction. = déjenos una nota
+c What kind of message is this? [a delivery notice|a school grade|a sports game|a recipe] = a delivery notice
+
+@mix Pues ya te conté, the jefa quiere que trabajemos el domingo. I already told her que no, pero si insiste I'm gonna have to talk to her.
+n The sender refused to work Sunday. = 1
+n The boss has agreed to a day off. = 0
+x Extract the day. = domingo
+x Extract the person. = jefa
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = a bit frustrated
+c What is the message about? [a work schedule issue|a bank loan|a recipe|a sports result] = a work schedule issue
+
+@es Ojo, el agua de la alcaldía de Ahuachapán dice que el tanque está lleno y podemos bañarnos sin problema. Ya se restableció el servicio.
+n The water service was restored. = 1
+n The tank is empty. = 0
+x Extract the city. = Ahuachapán
+x Extract the utility. = agua
+x Extract the status. = restableció
+c What kind of message is this? [a service update|a sales pitch|a recipe|a sports score] = a service update
+
+@mix Mamá, I got a call from the store, dicen que mi uniforme ya llegó pero tengo que pagar 150 pesos. ¿Te lo pago con el dinero del mes?
+n The sender's uniform has arrived. = 1
+n The sender does not need to pay. = 0
+x Extract the item. = uniforme
+x Extract the amount. = 150 pesos
+x Extract the funding source. = dinero del mes
+c What is the sender asking? [whether the parent will pay|whether to cancel the order|a loan from a bank|a recipe] = whether the parent will pay
+
+@es Mijo, ya hablé con la maestra de matemáticas. Dice que puedes recuperar la nota con un examen en la semana del 15. Estudia el lunes y el martes.
+n The math teacher offered a retake. = 1
+n The child should study on Wednesday. = 0
+x Extract the subject. = matemáticas
+x Extract the test. = examen
+x Extract the time. = la semana del 15
+c What is the message about? [a school update|a sales pitch|a birthday card|a recipe] = a school update
+
+@es Vea, don Julián, ya le cerramos la cuenta del camión. Los pagos quedaron saldados. Gracias por su confianza, le mandamos el recibo al correo.
+n The truck account is closed. = 1
+n The sender still owes payments. = 0
+x Extract the vehicle. = camión
+x Extract the delivery channel. = correo
+x Extract the person. = don Julián
+c What kind of message is this? [a billing closure notice|a sports result|a recipe|a travel ad] = a billing closure notice
+
+@es Que bonita la foto de los niños en la playa, se ve que la pasaron de lo mejor. Mándame más fotos de la piñata cuando puedas.
+n The sender liked the beach photo. = 1
+n The children were at the mountain. = 0
+x Extract the place. = playa
+x Extract the item. = piñata
+x Extract the people. = niños
+s How positive is the tone? [negative|neutral|positive] = positive
+c What does the sender ask for? [more photos|a loan|a ride|a recipe] = more photos
+
+@mix Estoy en la parada del bus de la ruta 8, ¿ya pasó the one que va para la Terminal? I've been waiting media hora bajo el sol.
+n The sender waited for half an hour. = 1
+n The sender is in a taxi. = 0
+x Extract the route. = ruta 8
+x Extract the destination. = Terminal
+x Extract the duration. = media hora
+c What is the sender asking? [if the bus has passed|a refund|a loan|a recipe] = if the bus has passed
+
+@es Estimados, por la temporada de lluvias, el mercado municipal cerrará los domingos hasta nuevo aviso. Abrirá normal de lunes a sábado.
+n The municipal market is closed on Sundays. = 1
+n The market is open on Sundays. = 0
+x Extract the place. = mercado municipal
+x Extract the reason. = temporada de lluvias
+x Extract the days. = de lunes a sábado
+c What kind of message is this? [a market schedule notice|a bank code|a sports result|a job offer] = a market schedule notice
+
+@es Mijo, pasé por la casa de la abuela y ya está arreglado el techo. Los albañiles se fueron, pero dejaron las escaleras en el patio. Ojo con eso.
+n The grandmother's roof is repaired. = 1
+n The stairs were taken away. = 0
+x Extract the relative. = abuela
+x Extract the repair. = techo
+x Extract the item left. = escaleras
+c What kind of message is this? [a home repair update|a bank alert|a recipe|a sports score] = a home repair update
+
+@en Hi, is the bike I saw in the ad still available? I have 300 lempiras and can pick it up today afternoon. Thanks.
+n The sender asks if the bike is still available. = 1
+n The sender can only pay 500 lempiras. = 0
+x Extract the item. = bike
+x Extract the price. = 300 lempiras
+x Extract the time. = today afternoon
+c What does the sender ask? [if the bike is still for sale|a loan|a recipe|a flight] = if the bike is still for sale

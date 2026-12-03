@@ -1,0 +1,210 @@
+@en Got pulled over for a broken taillight. The officer was chill and gave me a warning, but I have to fix it within 14 days.
+n The sender got a warning. = 1
+n The sender received a ticket. = 0
+x Extract the broken part. = taillight
+x Extract the time limit. = 14 days
+x Extract the officer's badge number. = -
+c What is the message about? [a traffic stop|a bank loan|a recipe|a wedding] = a traffic stop
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@es Señor Pérez, la camioneta quedó en el taller con la transmisión afuera. El repuesto llega el viernes. Le avisamos cuando esté lista.
+n La camioneta está en el taller. = 1
+n La camioneta ya está lista para recoger. = 0
+x Extrae la pieza afectada. = transmisión
+x Extrae el día de llegada del repuesto. = viernes
+c ¿Qué tipo de mensaje es? [actualización de taller|oferta|receta|alerta de tránsito] = actualización de taller
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix ok so the Lyft driver es un señor mayor, he took the long way y me cobró $30 de más. Qué rabia, I'm reporting it
+n The driver took the long way. = 1
+n The sender is not going to report it. = 0
+x Extract the company. = Lyft
+x Extrae cuánto cobró de más. = $30
+c What is the complaint about? [overcharging|a broken seat|a noisy engine|cold food] = overcharging
+s How angry is the sender? [not angry|a bit angry|very angry] = very angry
+
+@en Thanks for riding! Your scooter trip took 18 minutes and cost $4.10. Ride again soon and earn credits for every trip.
+n The scooter trip took 18 minutes. = 1
+n The scooter trip cost more than $5. = 0
+x Extract the trip length. = 18 minutes
+x Extract the price. = $4.10
+x Extract the reward. = credits
+c What kind of message is this? [ride receipt|dentist reminder|a flight|a recipe] = ride receipt
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es Ya le mandé el dinero para la reparación del carro. ¿Me confirma que le llegó? Es el mismo monto de la cotización, $760.000.
+n La persona mandó el dinero. = 1
+n El monto es distinto a la cotización. = 0
+x Extrae el monto. = $760.000
+x Extrae lo que pide confirmar. = que le llegó
+c ¿Qué quiere la persona? [una confirmación de pago|un préstamo|una receta|un pasaje] = una confirmación de pago
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix the fuel light is on, I think we can make it a la estación, pero if not, llamo a alguien pa' que nos traiga gasolina
+n The fuel light is on. = 1
+n The car has plenty of fuel. = 0
+x Extract the warning. = fuel light
+x Extrae el lugar al que van. = la estación
+c What is the sender worried about? [running out of fuel|losing a bag|missing a train|a late bill] = running out of fuel
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Your appointment for the emissions test has been moved to next Tuesday at 1:15pm. Bring the registration and proof of insurance.
+n The emissions test moved to Tuesday. = 1
+n The emissions test is today. = 0
+x Extract the new day. = Tuesday
+x Extract the time. = 1:15pm
+x Extract the documents to bring. = registration and proof of insurance
+c Which category fits best? [car inspection|grocery|music|sports] = car inspection
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Pa' ir al mercado en carro necesito que alguien me acompañe. La ciclorruta está cerrada por las obras y no quiero cargar las bolsas en bici.
+n La persona quiere compañía para ir al mercado. = 1
+n La ciclorruta está abierta. = 0
+x Extrae el lugar al que va. = mercado
+x Extrae por qué no quiere ir en bici. = La ciclorruta está cerrada
+c ¿Qué pide la persona? [compañía en el carro|un préstamo|una receta|un pasaje] = compañía en el carro
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@mix I just got off the bus, pero the stop was wrong, so I'm en la otra calle. ¿Me puedes decir cómo volver a la 45?
+n The sender got off at the wrong stop. = 1
+n The sender is on the 45 street. = 0
+x Extract the bus stop. = wrong
+x Extrae la calle a la que quiere ir. = la 45
+c What is the sender asking? [directions back|a loan|a recipe|a refund] = directions back
+s How lost is the sender? [not lost|a bit lost|very lost] = a bit lost
+
+@en Hey, I'm outside the hospital. Are you still coming to pick me up? I'm wearing the red jacket so you can find me.
+n The sender is outside the hospital. = 1
+n The sender is wearing a blue jacket. = 0
+x Extract the place. = hospital
+x Extract the clothing item. = red jacket
+x Extract the time. = -
+c What is the message asking? [whether a pickup is still on|where to eat|how to pay rent|when to fly] = whether a pickup is still on
+s How anxious is the sender? [not anxious|a bit anxious|very anxious] = a bit anxious
+
+@es Acá le dejo el recibo del taller. El cambio de frenos quedó en $420.000 y la garantía es de seis meses.
+n El cambio de frenos costó $420.000. = 1
+n La garantía es de un año. = 0
+x Extrae el costo. = $420.000
+x Extrae el tiempo de garantía. = seis meses
+x Extrae el nombre del taller. = -
+c ¿Qué tipo de mensaje es? [recibo de taller|oferta de viaje|receta|boletín escolar] = recibo de taller
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@mix oye, we need to leave by 7 pa' no perder el vuelo, the car is in the garage y las maletas ya están en el carro
+n The group must leave by 7. = 1
+n The luggage is still in the house. = 0
+x Extract the time. = 7
+x Extrae dónde está el carro. = garage
+c What is the group planning? [leaving for a flight|cooking dinner|buying a house|painting a wall] = leaving for a flight
+s How rushed are they? [not rushed|a bit rushed|very rushed] = a bit rushed
+
+@en Traffic on the Westside Highway is backed up for 3 miles near the bridge. Crash cleared in 25 min. Consider a different route.
+n There is a crash on the Westside Highway. = 1
+n The crash is still blocking the road. = 0
+x Extract the highway. = Westside Highway
+x Extract the length of the backup. = 3 miles
+x Extract the time until cleared. = 25 min
+c What is the message about? [traffic delay|a payment|a recipe|a sports score] = traffic delay
+s How serious is the delay? [minor|moderate|serious] = moderate
+
+@es Sobrino, el carro de tu tía no arranca. Ya le llamé al grúa, pero dice que llega a las 4. Dile que no se preocupe.
+n La tía necesita una grúa. = 1
+n La grúa llega a las 2. = 0
+x Extrae la hora de llegada. = 4
+x Extrae a quién le hablan. = Sobrino
+c ¿Qué quiere la persona? [que avisen a la tía|comprar un carro|viajar|cocinar] = que avisen a la tía
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix ok the scooter got towed, pero the sign said no parking after 6, I'll go pay the fee tomorrow, so no te preocupes
+n The scooter was towed. = 1
+n The sign allowed parking after 6. = 0
+x Extract the vehicle. = scooter
+x Extrae cuándo pagarán. = tomorrow
+c What is the sender planning? [paying a fee tomorrow|buying a car|booking a hotel|cooking dinner] = paying a fee tomorrow
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Your order has been delivered by car to the curb. Please check the bags and rate the driver. Thank you for ordering with us!
+n The order was delivered by car. = 1
+n The order is still on its way. = 0
+x Extract the delivery method. = car
+x Extract the action asked. = rate the driver
+x Extract the order status. = delivered
+c What kind of message is this? [delivery confirmation|bank alert|a school notice|a wedding invite] = delivery confirmation
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es Bueno, ya estoy en el aeropuerto. El vuelo se atrasó media hora. Pídeme el Uber cuando llegues, pero que sea uno de la aerolínea, no el de siempre.
+n El remitente ya está en el aeropuerto. = 1
+n El vuelo salió a tiempo. = 0
+x Extrae el tiempo de atraso. = media hora
+x Extrae el servicio pedido. = Uber
+c ¿Qué quiere la persona? [que le pidan un Uber|una pizza|un préstamo|un pasaje de bus] = que le pidan un Uber
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix ey, I think the pothole en la 13 rompió la llanta, the car is pulling to the left, can you check it mañana?
+n The sender's tire was broken by a pothole. = 1
+n The car is pulling to the right. = 0
+x Extract the damaged part. = llanta
+x Extrae la calle. = la 13
+x Extract the symptom. = pulling to the left
+c What does the sender want? [someone to check the car|a new bike|a bank loan|a recipe] = someone to check the car
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en The parking meter on 5th charges $2 per hour now. Pay with the app or card. Free parking on Sundays after 6pm.
+n The meter costs $2 an hour. = 1
+n Parking is free every day after 6pm. = 0
+x Extract the price per hour. = $2
+x Extract the street. = 5th
+x Extract the free time. = Sundays after 6pm
+c What kind of notice is this? [parking rates|food menu|a bank statement|music news] = parking rates
+s How important is this to a driver? [not important|somewhat important|very important] = somewhat important
+
+@es Voy a llegar tarde al bus porque se me dañó la moto. Dile a la profe que llego en la tarde.
+n La persona llegará tarde al bus. = 1
+n La persona tiene la moto funcionando. = 0
+x Extrae el medio que se dañó. = moto
+x Extrae a quién le avisa. = profe
+c ¿Qué tipo de mensaje es? [aviso de retraso|oferta de trabajo|receta|factura] = aviso de retraso
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Manuel, I'm at the gas station pero the pump is broken. El otro pump está en fila y me toca esperar 20 min
+n The sender is at a gas station. = 1
+n The sender is driving away from the station. = 0
+x Extract the broken item. = pump
+x Extrae cuánto debe esperar. = 20 min
+c What is the sender asking? [to wait|to get a loan|to order food|to sell the car] = to wait
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@en Reminder that the car insurance premium is due on the 15th. Set up autopay to avoid a late fee of $25.
+n The insurance premium is due on the 15th. = 1
+n The late fee is $50. = 0
+x Extract the due date. = 15th
+x Extract the late fee. = $25
+x Extract the payment setup. = autopay
+c What is the message about? [insurance payment|a dentist visit|a recipe|a sports event] = insurance payment
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Quedamos en el parqueadero del centro a las 9 pm. Si llegas antes, avísame por WhatsApp para bajar. Gracias por lo de la otra vez.
+n La persona quedó de verse en un parqueadero. = 1
+n La cita es a las 7 pm. = 0
+x Extrae la hora. = 9 pm
+x Extrae el lugar. = parqueadero del centro
+c ¿Qué pide la persona? [que le avisen si llegan antes|un préstamo|una receta|un vuelo] = que le avisen si llegan antes
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@mix ¿Ya llegó el técnico a revisar la moto? Porque the note says he'll come at 3, pero ya son las 4
+n The technician was expected at 3. = 1
+n The technician arrived before 3. = 0
+x Extrae el vehículo. = moto
+x Extrae la hora prometida. = 3
+c What is the sender asking? [whether the technician arrived|what to eat|when to sleep|how to fix a bank card] = whether the technician arrived
+s How impatient is the sender? [not impatient|a bit impatient|very impatient] = a bit impatient
+
+@en Thanks for the lift this morning. Next time let me know if you're leaving early, I was stuck at the bus stop for 30 minutes.
+n The sender was left at the bus stop. = 1
+n The sender got a ride without waiting. = 0
+x Extract the time they waited. = 30 minutes
+x Extract the location. = bus stop
+x Extract the issue. = leaving early
+c What is the message about? [a missed ride|a loan|a dinner|a sports game] = a missed ride
+s How upset is the sender? [not upset|a bit upset|very upset] = a bit upset

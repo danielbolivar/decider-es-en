@@ -1,0 +1,247 @@
+@en Okay team, I'm pulling the plug on Friday's retro. We'll do it async in the doc instead. Drop your notes there by Thursday EOD.
+n The retro will be held in person on Friday. = 0
+n The retro will be async in the doc. = 1
+x Extract the name of the note taker. = -
+x Extract the deadline for notes. = Thursday EOD
+c What is the change? [retro moved to async|a new hire|a lunch order|a flight delay] = retro moved to async
+s How firm is the decision? [tentative|firm|final] = firm
+
+@es Señora Rojas, le envío la propuesta revisada. Los precios se ajustaron por el aumento del dólar. Quedo atento a sus comentarios.
+n La propuesta tiene precios ajustados. = 1
+n La propuesta no cambió sus precios. = 0
+x Extrae el motivo del ajuste de precios. = el aumento del dólar
+x Extrae el nombre de la persona que recibe la propuesta. = Señora Rojas
+c ¿Qué tipo de documento es? [propuesta comercial|receta|boleto de tren|recibo de luz] = propuesta comercial
+s ¿Qué tan formal es el tono? [informal|neutral|formal] = formal
+
+@mix ya basta de tanto status update!! Los updates los quiero en un solo doc, not in slack every hour, I'm done. Gracias.
+n The sender wants updates in one doc. = 1
+n The sender wants more Slack updates every hour. = 0
+x Extract where the updates should go. = un solo doc
+x Extract the frequency they dislike. = every hour
+c What is the sender asking for? [updates in one document|a dinner plan|a car loan|a gym pass] = updates in one document
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = very annoyed
+
+@en Dinner reservation for the team is at 7:30 Saturday at Lupe's. Plus-ones welcome, just tell me by Wednesday so I can give the count.
+n The team dinner is on Saturday. = 1
+n The dinner is at 8 on Sunday. = 0
+x Extract the dress code. = -
+x Extract the time. = 7:30
+c What kind of message is this? [a team dinner invite|a bank alert|a flight change|a parking ticket] = a team dinner invite
+s How flexible is the invite? [strict|flexible|very flexible] = flexible
+
+@es Hola, el cliente de Querétaro pidió que el envío sea antes del jueves. ¿Puedes revisar si el almacén lo alcanza a preparar?
+n El cliente pidió el envío antes del jueves. = 1
+n El cliente de Querétaro canceló el pedido. = 0
+x Extrae la ciudad del cliente. = Querétaro
+x Extrae qué debe revisar la persona. = si el almacén lo alcanza a preparar
+c ¿Qué pide la persona? [revisar un envío|cancelar una suscripción|pagar un seguro|comprar un auto] = revisar un envío
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@mix my kid's school called, no fue nada grave, pero I need to leave at 2 today. Can you cover my standup notes?
+n The sender needs to leave early today. = 1
+n The sender's child is seriously injured. = 0
+x Extract the time they leave. = 2
+x Extract what they need covered. = standup notes
+c What is the sender asking for? [cover standup notes|a flight change|a loan|a gym pass] = cover standup notes
+s How serious is the situation? [minor|moderate|serious] = minor
+
+@en Please update your OKR progress in the tracker before the Monday review. Blank cells will be marked as off-track by default.
+n Blank cells will be marked as off-track. = 1
+n The Monday review is cancelled. = 0
+x Extract the tool. = tracker
+x Extract the review day. = Monday
+c What is the instruction? [update OKR progress|book a flight|pay a bill|buy a lamp] = update OKR progress
+s How urgent is the instruction? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Acabo de ver el reporte. Muy buen trabajo, Nico. Solo cambiaría el título del gráfico cuatro. Por lo demás, perfecto.
+n La persona felicita a Nico por el reporte. = 1
+n La persona quiere cambiar todo el reporte. = 0
+x Extrae el nombre de la persona felicitada. = Nico
+x Extrae qué parte quiere cambiar. = el título del gráfico
+c ¿Qué tipo de mensaje es? [retroalimentación|alerta bancaria|anuncio de viaje|cupón] = retroalimentación
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@mix the Lima team wants the Q4 slides by Thursday, pero honestly no tengo el draft todavía. Let me see if Ray can help.
+n The Lima team wants the Q4 slides by Thursday. = 1
+n The sender already has a draft ready. = 0
+x Extract the team. = Lima team
+x Extract the person who may help. = Ray
+c What is the sender worried about? [missing a draft|a lost passport|a noisy neighbor|a flat tire] = missing a draft
+s How rushed does the sender feel? [not rushed|a bit rushed|very rushed] = a bit rushed
+
+@en Mentorship program signups close Monday. If you want a mentor or want to mentor someone, fill out the short form in the wiki.
+n Mentorship signups close on Monday. = 1
+n The mentorship program is closed. = 0
+x Extract the name of the form's owner. = -
+x Extract where the form is. = wiki
+c What is the message about? [a mentorship program|a parking pass|a dentist offer|a sales bonus] = a mentorship program
+s How pressing is the deadline? [not pressing|somewhat pressing|very pressing] = somewhat pressing
+
+@es ¿Sabes si ya se aprobó el presupuesto de marketing? Necesito saber si puedo contratar a la freelancer desde enero.
+n La persona quiere saber si se aprobó el presupuesto. = 1
+n La persona ya contrató a la freelancer. = 0
+x Extrae el área del presupuesto. = marketing
+x Extrae el mes en que quiere contratar. = enero
+c ¿Qué pregunta la persona? [si el presupuesto está aprobado|cuánto cuesta un vuelo|dónde comprar café|qué hora es] = si el presupuesto está aprobado
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@mix hey, el Chrome extension que usamos for the QA tests se rompió. ¿Alguien sabe cuál es the version que estaba funcionando?
+n The Chrome extension broke. = 1
+n The sender knows the working version. = 0
+x Extract the tool that broke. = Chrome extension
+x Extract what the sender needs to know. = que estaba funcionando
+c What is the sender asking for? [the working version number|a train ticket|a book recommendation|a laptop sleeve] = the working version number
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en That was a great pitch today, seriously. The investor asked three follow-up questions, which is a really good sign. Coffee tomorrow to debrief?
+n The investor asked follow-up questions. = 1
+n The pitch went badly today. = 0
+x Extract the number of follow-up questions. = three
+x Extract the proposed activity for tomorrow. = Coffee
+c What is the message about? [a successful pitch|a broken printer|a parking ticket|a cooking class] = a successful pitch
+s How positive is the sender? [negative|neutral|positive] = positive
+
+@es Hola, te paso el enlace del formulario de horarios. Por favor llénalo antes del martes para armar el rol de guardias de diciembre.
+n El formulario de horarios tiene que llenarse antes del martes. = 1
+n El rol de guardias de diciembre ya está listo. = 0
+x Extrae el número de empleados que faltan. = -
+x Extrae el mes del rol. = diciembre
+c ¿Qué tipo de mensaje es? [pedido de formulario|oferta de viaje|alerta de seguridad|cupón] = pedido de formulario
+s ¿Qué tan formal es? [informal|neutral|formal] = neutral
+
+@mix hey team, the on-call handoff is at 6pm. Pls leave notes en el doc, and Carmen will be the point of contact tonight.
+n The on-call handoff is at 6pm. = 1
+n Carmen is not on call tonight. = 0
+x Extract the time of the handoff. = 6pm
+x Extract who is the contact tonight. = Carmen
+c What should the team do? [leave handoff notes|book a train|renew a passport|buy groceries] = leave handoff notes
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Heads up that my last day is the 12th. I've put the handover doc in Notion and I'm happy to answer questions until then.
+n The sender's last day is the 12th. = 1
+n The sender is staying past the 20th. = 0
+x Extract the day of departure. = the 12th
+x Extract where the handover doc is. = Notion
+c What is the announcement? [a departure notice|a new hire|a vacation request|a wedding] = a departure notice
+s How formal is the tone? [casual|neutral|formal] = neutral
+
+@mix sorry tardé, el stakeholder call se alargó, but I'm free now, si quieres we can do the review en 10 minutos.
+n The sender is free now. = 1
+n The stakeholder call ended early. = 0
+x Extract the length of the call. = -
+x Extract the time frame for the review. = 10 minutos
+c What is the sender doing? [offering a quick review|cancelling a lunch|buying a ticket|selling a bike] = offering a quick review
+s How late is the sender? [on time|a bit late|very late] = a bit late
+
+@en Weekly digest: 3 PRs merged, 2 incidents resolved, and the on-call rotation is updated for January. No action needed from you.
+n The digest says no action is needed. = 1
+n The digest reports five incidents resolved. = 0
+x Extract the release tag. = -
+x Extract the month of the rotation update. = January
+c What kind of message is this? [weekly summary|a bank alert|a lunch menu|a concert ticket] = weekly summary
+s How much action does it need? [none|some|a lot] = none
+
+@es Oye, perdón, ayer se me olvidó mandarte los números de ventas. Te los dejo aquí en el correo, mil disculpas.
+n La persona mandó los números de ventas ayer. = 0
+n La persona pide disculpas por olvidar los números. = 1
+x Extrae cuándo se los dejó. = aquí en el correo
+x Extrae qué datos se olvidó mandar. = los números de ventas
+c ¿Qué tipo de mensaje es? [disculpa por un olvido|oferta de empleo|alerta bancaria|receta] = disculpa por un olvido
+s ¿Qué tan apenado suena el remitente? [nada|algo|muy] = muy
+
+@en Anyone have the link to last quarter's dashboards? The one with the churn breakdown. I need it for a board prep call at 11.
+n The sender needs the dashboard link for a board prep call. = 1
+n The sender already has the churn dashboard link. = 0
+x Extract the time of the call. = 11
+x Extract the metric in the dashboard. = churn
+c What is the sender asking for? [a dashboard link|a train schedule|a gym card|a recipe] = a dashboard link
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix the new hire starts Monday pero no tiene laptop todavía. Can someone check if IT ya lo pidió?
+n The new hire starts on Monday. = 1
+n The new hire already has a laptop. = 0
+x Extract the new hire's start time. = -
+x Extract the department to check. = IT
+c What is the sender worried about? [a new hire without equipment|a broken fridge|a missed flight|a lost parking spot] = a new hire without equipment
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Reminder: the holiday party deposit is due Friday. Send the venue your head count by Wednesday so they can finalize the menu.
+n The holiday party deposit is due Friday. = 1
+n The venue needs the head count by Friday. = 0
+x Extract the day the head count is due. = Wednesday
+x Extract what is due Friday. = holiday party deposit
+c What kind of message is this? [a payment reminder|a parking notice|a job offer|a recipe] = a payment reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ya conseguí los permisos del edificio. Mañana empiezan las obras, así que no podremos usar el piso 2 por dos semanas.
+n Las obras empiezan mañana. = 1
+n El piso 2 seguirá disponible. = 0
+x Extrae cuántas semanas no estará disponible el piso 2. = dos
+x Extrae el piso afectado. = piso 2
+c ¿Qué tipo de mensaje es? [aviso de obras|oferta de crédito|cupón|receta] = aviso de obras
+s ¿Qué tan molesto suena? [nada|algo|muy] = algo
+
+@mix I think the vendor se va a retrasar otra semana. ¿Podemos avisar al cliente con tiempo? No quiero sorpresas.
+n The vendor will be delayed another week. = 1
+n The client has already been told. = 0
+x Extract the courier's name. = -
+x Extract who should be notified. = cliente
+c What is the sender asking for? [warn the client early|a flight upgrade|a discount|a repaired bike] = warn the client early
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Hey, sorry for the silence. My phone broke and I'm borrowing a laptop. Will reply to your messages tonight, promise.
+n The sender's phone is broken. = 1
+n The sender is answering messages right now. = 0
+x Extract the device that broke. = phone
+x Extract when the sender will reply. = tonight
+c Why is the sender slow to respond? [a broken phone|a holiday|a court date|a flight] = a broken phone
+s How apologetic is the sender? [not at all|a little|very] = a little
+
+@es Hay un error en la factura de agosto: nos cobraron dos veces la licencia. Por favor revísenlo y mándenme nota de crédito.
+n La factura de agosto tiene un cobro duplicado. = 1
+n La factura de agosto está correcta. = 0
+x Extrae el mes de la factura. = agosto
+x Extrae qué se cobró dos veces. = la licencia
+c ¿Qué pide la persona? [revisar un cobro y emitir una nota de crédito|comprar un regalo|reservar una mesa|cambiar la clave] = revisar un cobro y emitir una nota de crédito
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@mix ok so the shipping label has the wrong address, pero the courier pickup is at 4. Corrige el address y avísame.
+n The shipping label has the wrong address. = 1
+n The courier pickup is at 5. = 0
+x Extract the tracking code. = -
+x Extract what needs fixing. = address
+c What should the reader do? [fix the address|book a flight|pay a fine|order a pizza] = fix the address
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Could you put me on the list for the Monday call? I'd like to hear the roadmap updates, even if I'm just listening.
+n The sender wants to join the Monday call. = 1
+n The sender is already removed from the call list. = 0
+x Extract the day of the call. = Monday
+x Extract what they want to hear. = roadmap updates
+c What is the request? [join a call|cancel a meeting|buy a plane seat|renew a car] = join a call
+s How eager is the sender? [not eager|somewhat eager|very eager] = somewhat eager
+
+@es Les aviso que el correo de la campaña salió con el enlace roto. Ya lo corregimos, pero si alguien lo abrió, por favor avisen.
+n El enlace del correo de la campaña estaba roto. = 1
+n El correo de la campaña no tenía errores. = 0
+x Extrae qué estaba mal en el correo. = el enlace roto
+x Extrae quién debe avisar si lo abrió. = -
+c ¿Qué tipo de mensaje es? [aviso de error|oferta de viaje|receta de cocina|alerta de seguridad] = aviso de error
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@mix ya quedó lo del onboarding, the first cohort is in. Mañana les mandamos la bienvenida y el link del kickoff.
+n The first onboarding cohort is in. = 1
+n The welcome emails were sent yesterday. = 0
+x Extract the name of the kickoff host. = -
+x Extract the cohort. = first cohort
+c What is the message about? [an onboarding update|a dentist visit|a lottery win|a lost phone] = an onboarding update
+s How positive is the update? [neutral|positive|very positive] = positive
+
+@en Ticket #4821 is resolved on our end. Please confirm the customer can log in again before we close it out tomorrow.
+n Ticket 4821 is resolved on the company side. = 1
+n Ticket 4821 was closed yesterday. = 0
+x Extract the customer's email address. = -
+x Extract the action needed. = confirm the customer can log in again
+c What is this message about? [a support ticket|a dinner reservation|a parking fine|a lost pet] = a support ticket
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent

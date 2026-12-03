@@ -1,0 +1,228 @@
+@mix ya tengo los boletos del bus pa' Villavicencio, the trip is Saturday at 5 am, so ¿quién lleva la comida?
+n The sender already bought bus tickets. = 1
+n The trip is on Sunday. = 0
+x Extract the destination. = Villavicencio
+x Extract the time. = 5 am
+x Extract the task. = lleva la comida
+c What is the main intent? [question|request|information|complaint] = information
+
+@es Mami, ya llegué a Bogotá. El vuelo salió puntual y el aeropuerto está lleno. Te aviso cuando llegue a la casa.
+n The sender has arrived in Bogotá. = 1
+n The flight was delayed. = 0
+x Extrae la ciudad. = Bogotá
+x Extrae la condición del vuelo. = salió puntual
+c ¿Cuál es la intención principal? [aviso|pregunta|pedido|queja] = aviso
+
+@mix bro me siento fatal, I drank too much anoche, la cabeza me va a explotar. so ¿me das un Advil?
+n The sender drank too much last night. = 1
+n The sender feels great today. = 0
+x Extract the symptom. = la cabeza me va a explotar
+x Extract the medicine. = Advil
+x Extract the time. = anoche
+c What is the main intent? [question|request|complaint|greeting] = request
+
+@en Thank you Dr. Patel, the stitches look good. I'll keep the bandage on until Monday
+n The sender is thanking a doctor. = 1
+n The stitches look infected. = 0
+x Extract the doctor's name. = Dr. Patel
+x Extract the object of the thanks. = stitches
+x Extract how long the bandage stays. = until Monday
+c What is the main intent? [thanks|question|complaint|request] = thanks
+
+@mix ¿cuántos días de vacaciones tengo? I think it's 15 but la HR dijo que solo 10, which one is right?
+n The sender asks about vacation days. = 1
+n The sender has 20 vacation days. = 0
+x Extract the number they mention. = 15
+x Extract the other number. = 10
+c What is the main intent? [question|request|complaint|greeting] = question
+
+@es Tía, el perro se escapó por la reja del patio y lo estamos buscando por el barrio. Si lo ves avísanos.
+n The sender reports a lost dog. = 1
+n The dog is at home. = 0
+x Extrae el animal. = perro
+x Extrae dónde se escapó. = reja del patio
+s How worried is the sender? [calm|a bit worried|very worried] = very worried
+c ¿Cuál es la intención principal? [pregunta|pedido|aviso|queja] = aviso
+
+@mix hey, sorry for the late reply!! I was en una reunión toda la mañana, ahora sí te respondo
+n The sender apologizes for a late reply. = 1
+n The sender was free all morning. = 0
+x Extract the apology. = sorry for the late reply
+x Extract the reason. = reunión
+c What is the main intent? [information|request|complaint|greeting] = information
+
+@en Hi! I'm organizing the book club and wanted to ask if you can host in March? Let me know ✨
+n The sender asks someone to host. = 1
+n The sender is giving the club a new name. = 0
+x Extract the event. = book club
+x Extract the month. = March
+c What is the main intent? [question|request|complaint|greeting] = request
+
+@mix ay no, no me digas que el tren se canceló otra vez, mi jefe is going to kill me, ¿qué hago?
+n The sender fears their boss will be angry. = 1
+n The sender says the train is running normally. = 0
+x Extract the transport. = tren
+x Extract the authority figure. = mi jefe
+c What is the main intent? [question|request|complaint|greeting] = question
+
+@es Qué emoción! Me aceptaron en la maestría de Medellín. Empiezo en febrero, ya quiero que llegue.
+n The sender was accepted into a master's program. = 1
+n The sender did not apply to any program. = 0
+x Extrae el título del programa. = maestría
+x Extrae la ciudad. = Medellín
+x Extrae el mes de inicio. = febrero
+s How excited is the sender? [neutral|excited|very excited] = very excited
+c ¿Cuál es la intención principal? [saludo|aviso|pedido|pregunta] = aviso
+
+@mix bro, dude, sorry, the wifi on the bus is down again, I'm stuck con el laptop sin señal
+n The sender is having wifi problems on a bus. = 1
+n The sender is at home with fast internet. = 0
+x Extract the service. = wifi
+x Extract the place. = bus
+c What is the main intent? [information|request|complaint|question] = complaint
+
+@en Can you check the bathroom faucet? It has been dripping since last night and the water bill went up
+n The sender asks someone to check a faucet. = 1
+n The sender says the faucet has been fixed. = 0
+x Extract the object. = bathroom faucet
+x Extract the problem. = dripping
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+c What is the main intent? [question|request|complaint|greeting] = request
+
+@mix hola vecina, ¿tiene un poco de azúcar? so I'm making a cake y se me acabó, prometo devolverlo
+n The sender asks for sugar. = 1
+n The sender is baking bread. = 0
+x Extract the item. = azúcar
+x Extract the baking item. = cake
+c What is the main intent? [question|request|complaint|thanks] = request
+
+@es Hola, quería reportar que el semáforo de la carrera 7 con calle 26 no funciona desde anoche.
+n The sender reports a broken traffic light. = 1
+n The traffic light has been working since yesterday. = 0
+x Extrae el lugar. = carrera 7 con calle 26
+x Extrae el tiempo del daño. = desde anoche
+c ¿Cuál es la intención principal? [pregunta|pedido|queja|aviso] = queja
+
+@mix y'all, the Netflix price went up again, so I'm cancelando la suscripción, no más
+n The sender is canceling a subscription. = 1
+n The sender is raising the Netflix plan. = 0
+x Extract the service. = Netflix
+x Extract the action. = cancelando la suscripción
+s How firm is the decision? [not sure|fairly firm|firm] = firm
+c What is the main intent? [question|request|complaint|information] = complaint
+
+@en Happy anniversary to my favorite couple! Hope you have a wonderful dinner tonight
+n The sender wishes a couple happy anniversary. = 1
+n The sender is inviting the couple to a lunch. = 0
+x Extract the occasion. = anniversary
+x Extract the time of dinner. = tonight
+c What is the main intent? [greeting|question|request|complaint] = greeting
+
+@es Estimados, por favor envíen la factura de compra a este correo antes del 15 para incluirla en la declaración.
+n The sender asks for a purchase invoice. = 1
+n The sender already sent the invoice. = 0
+x Extrae el documento. = factura de compra
+x Extrae la fecha. = antes del 15
+c ¿Cuál es la intención principal? [pregunta|pedido|queja|saludo] = pedido
+
+@mix ufff acabo de ver a mi ex en el súper, y la verdad I hope she didn't see me, pa' qué
+n The sender saw an ex at the supermarket. = 1
+n The sender is still in a relationship with the ex. = 0
+x Extract the place. = súper
+x Extract the feeling. = I hope she didn't see me
+c What is the main intent? [information|request|complaint|greeting] = information
+
+@en The doctor's office called to move my checkup to Thursday. Can you drive me?
+n The sender's checkup was moved to Thursday. = 1
+n The sender is canceling the checkup. = 0
+x Extract the appointment. = checkup
+x Extract the day. = Thursday
+c What is the main intent? [question|request|complaint|greeting] = request
+
+@mix oye, ¿sabes si la Ley de Tránsito cambió? because I got una multa por cruzar en rojo, and the policía said I owe it
+n The sender got a traffic fine. = 1
+n The sender is asking about a parking fine. = 0
+x Extract the law. = Ley de Tránsito
+x Extract the fine. = multa
+c What is the main intent? [question|request|complaint|greeting] = question
+
+@es Oiga, me puede confirmar si el paquete con guía 556 llegó a la sucursal de Pereira? Llevo esperando hace días.
+n The sender asks about a package. = 1
+n The sender says they already picked up the package. = 0
+x Extrae el número de guía. = 556
+x Extrae la sucursal. = Pereira
+x Extrae el tiempo de espera. = hace días
+c ¿Cuál es la intención principal? [pregunta|pedido|queja|saludo] = pregunta
+
+@mix sorry, I still didn't read the email, pero lo leo hoy, I promise!!
+n The sender promises to read an email today. = 1
+n The sender has already read the email. = 0
+x Extract the item. = email
+x Extract the time. = hoy
+c What is the main intent? [information|request|complaint|greeting] = information
+
+@en Tomorrow's the big day! Wish me luck, I'll call you as soon as I hear back from the bank
+n The sender is waiting for a bank response. = 1
+n The sender already got the bank result. = 0
+x Extract the event. = big day
+x Extract the company. = bank
+c What is the main intent? [greeting|request|information|complaint] = request
+
+@mix tengo que pedir el permiso de trabajo, you know, the form is so confusing, can u help
+n The sender needs help with a work permit form. = 1
+n The sender's permit was approved. = 0
+x Extract the document. = permiso de trabajo
+x Extract the complaint about the form. = confusing
+c What is the main intent? [question|request|complaint|greeting] = request
+
+@es Mi suegra llega el domingo y se queda una semana. ¿Me ayudan a organizar el cuarto de visitas?
+n The sender's mother-in-law arrives Sunday. = 1
+n The mother-in-law is staying two weeks. = 0
+x Extrae quién llega. = Mi suegra
+x Extrae cuánto tiempo se queda. = una semana
+x Extrae el cuarto. = cuarto de visitas
+c ¿Cuál es la intención principal? [pregunta|pedido|aviso|queja] = pedido
+
+@en Thanks a lot for hosting last night! The food was great and the kids had a blast
+n The sender is thanking someone for hosting. = 1
+n The kids did not enjoy the party. = 0
+x Extract the event. = hosting
+x Extract what was great. = food
+x Extract who had fun. = kids
+c What is the main intent? [question|request|complaint|thanks] = thanks
+
+@mix ¿es normal que el carro haga ruido cuando frena? I think the pastilla is gastada, ¿qué opinas?
+n The sender asks about a car noise. = 1
+n The sender says the brakes are new. = 0
+x Extract the vehicle. = carro
+x Extract the part. = pastilla
+c What is the main intent? [question|request|complaint|greeting] = question
+
+@es Doctora, ya me tomé las pastillas de la tensión como me dijo, pero me siento mareado. ¿Es normal?
+n The sender took the blood pressure pills. = 1
+n The sender refuses to take the pills. = 0
+x Extrae el medicamento. = pastillas de la tensión
+x Extrae el síntoma. = mareado
+s How worried is the sender? [calm|a bit worried|very worried] = a bit worried
+c ¿Cuál es la intención principal? [pregunta|pedido|queja|agradecimiento] = pregunta
+
+@mix i'm so happy por el premio!!! gracias a todos los que votaron, you guys are the best
+n The sender won an award. = 1
+n The sender lost the vote. = 0
+x Extract the achievement. = premio
+x Extract who is thanked. = todos los que votaron
+c What is the main intent? [complaint|thanks|request|question] = thanks
+
+@en Heads up, the parking garage on 4th will be closed this weekend for repairs. Use the lot on Main
+n The garage will be closed this weekend. = 1
+n The lot on Main is closed. = 0
+x Extract the place closed. = parking garage
+x Extract the alternative. = lot on Main
+c What is the main intent? [information|request|complaint|greeting] = information
+
+@mix pa' la fiesta del viernes, bring ice y vasos, porfa, the party starts at 8 y I don't want nada to be missing
+n The sender asks someone to bring ice and cups. = 1
+n The party starts at 9. = 0
+x Extract the items. = ice
+x Extract the start time. = 8
+c What is the main intent? [question|request|complaint|greeting] = request

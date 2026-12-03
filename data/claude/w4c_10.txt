@@ -1,0 +1,247 @@
+@en hey so the crypto I bought last year is up 3x but I'm scared to sell. Should I take profits or hold for another year?
+n The sender's crypto is worth more than when bought. = 1
+n The sender sold the crypto already. = 0
+x Extract the gain. = 3x
+x Extract the holding period. = another year
+c What is the sender asking? [whether to sell or hold|where to buy a couch|how to dye hair|what to name a boat] = whether to sell or hold
+s How nervous is the sender? [calm|a bit nervous|very nervous] = very nervous
+
+@es Doctora, me cobraron 420 mil por la consulta y el seguro dice que cubre el 80%. ¿Por qué me cobraron el total?
+n El cobro de la consulta fue por el total. = 1
+n El seguro cubre el 100% de la consulta. = 0
+x Extrae el valor de la consulta. = 420 mil
+x Extrae el porcentaje cubierto por el seguro. = 80%
+c ¿Qué quiere saber la persona? [por qué le cobraron el total|cómo hacer pan|dónde comprar flores|qué comer] = por qué le cobraron el total
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix ojo, I got a notification that my payment to the insurer se rechazó, can u check the reason? es la tarjeta vieja
+n The sender's insurance payment was rejected. = 1
+n The sender's card is new. = 0
+x Extract the payment status. = se rechazó
+x Extrae qué tarjeta usó. = la tarjeta vieja
+c What does the sender want? [a reason for rejection|a new house|a trip|a bike] = a reason for rejection
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Hola, la cuota de la moto aparece en mora por 2 días. Le pido el favor de pagar hoy para no generar intereses.
+n La cuota de la moto está en mora. = 1
+n La cuota de la moto está al día. = 0
+x Extrae cuántos días lleva en mora. = 2 días
+x Extrae la fecha límite. = hoy
+c ¿Qué tipo de mensaje es? [aviso de cobro|oferta de viaje|receta|invitación] = aviso de cobro
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Got a job offer with a signing bonus of $5k but it has a 2-year clawback. Anyone know how these usually work?
+n The sender got a job offer. = 1
+n The sender's bonus has no clawback. = 0
+x Extract the bonus. = $5k
+x Extract the clawback period. = 2-year
+c What is the sender asking? [how clawbacks usually work|where to buy milk|how to plant seeds|what to name a truck] = how clawbacks usually work
+s How important is the question? [minor|moderate|major] = major
+
+@mix ayer la tienda me cobró dos veces por la misma compra, but I checked and the receipt shows only one, ¿me pueden devolver la diferencia?
+n The store charged the sender twice. = 1
+n The receipt shows two charges. = 0
+x Extract how many times. = dos veces
+x Extrae lo que dice la factura. = the receipt shows only one
+c What is the sender asking for? [a refund of the difference|a new store|a bigger bag|a fruit basket] = a refund of the difference
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@es Estimada clienta, su solicitud de cambio de tarjeta fue recibida. La nueva tarjeta llegará a su dirección en 5 a 7 días.
+n La clienta pidió cambiar de tarjeta. = 1
+n La nueva tarjeta llegará en un mes. = 0
+x Extrae el tiempo de llegada. = 5 a 7 días
+x Extrae la dirección. = -
+c ¿Qué tipo de mensaje es? [confirmación de solicitud|oferta de viaje|alerta de robo|receta] = confirmación de solicitud
+s ¿Qué tan formal es el tono? [informal|neutral|formal] = formal
+
+@mix mami, ya me depositaron el sueldo, pero I think the bank says the transfer is pending. ¿Lo reviso mañana o hoy?
+n The sender's salary was deposited. = 1
+n The bank says the transfer completed. = 0
+x Extract the option day. = mañana
+x Extrae qué dice el banco. = the transfer is pending
+c What is the sender asking? [when to check the transfer|how to bake a cake|where to fly|what to wear] = when to check the transfer
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Recuerde que su cuota del crédito de consumo se debita automáticamente el día 5. Mantenga saldo suficiente en la cuenta.
+n La cuota se debita el día 5. = 1
+n La cuota se debita el día 15. = 0
+x Extrae el día del débito. = el día 5
+x Extrae qué debe mantener. = saldo suficiente
+c ¿De qué trata el mensaje? [recordatorio de débito|oferta de viaje|receta|chiste] = recordatorio de débito
+s ¿Qué tan importante es? [poco importante|importante|muy importante] = importante
+
+@en Ok I'll admit it: I used my credit card for the wedding gift and now I'm stressing about the 24% APR. Help me make a plan?
+n The sender used a credit card for a gift. = 1
+n The sender's APR is 12%. = 0
+x Extract the interest rate. = 24%
+x Extract the purchase. = the wedding gift
+c What does the sender want? [a repayment plan|a new card|a vacation|a haircut] = a repayment plan
+s How stressed is the sender? [calm|a bit stressed|very stressed] = very stressed
+
+@mix bro la app de inversiones bloqueó mi cuenta por un "error de verificación", and the support chat dice que mande una selfie, is this safe?
+n The investment app blocked the sender's account. = 1
+n The support chat asked for a password. = 0
+x Extract the reason. = error de verificación
+x Extrae qué piden enviar. = una selfie
+c What is the sender asking? [whether the selfie request is safe|where to buy bread|how to fix a tire|which game to play] = whether the selfie request is safe
+s How suspicious is the request? [not suspicious|a bit suspicious|very suspicious] = a bit suspicious
+
+@es Hola, el señor Gómez me pidió que le cobre la factura de la reparación del techo. ¿Cuánto le cobro? Ya le hice el trabajo.
+n La persona ya hizo el trabajo de techo. = 1
+n La persona no ha hecho ningún trabajo. = 0
+x Extrae quién pidió el cobro. = el señor Gómez
+x Extrae qué se repara. = techo
+c ¿Qué quiere saber la persona? [cuánto cobrar|cómo cocinar|dónde comprar flores|qué ver en TV] = cuánto cobrar
+s ¿Qué tan segura está? [nada segura|algo segura|muy segura] = algo segura
+
+@en Statement closed. Charges: $1,023.45. Pay by Feb 3 (min $35). Details in the app.
+n The minimum payment is $35. = 1
+n The total charges are under $1,000. = 0
+x Extract the total charges. = $1,023.45
+x Extract the due date. = Feb 3
+c What is this message about? [a card statement|a concert|a fitness class|a travel deal] = a card statement
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix el seguro de vida que my dad tenía ya se pagó, I think, pero the notary paperwork still falta
+n The father's life insurance has been paid. = 1
+n The notary paperwork is finished. = 0
+x Extract the insurance type. = seguro de vida
+x Extrae qué falta. = the notary paperwork
+c What is the sender asking? [whether the life insurance is fully paid|where to buy a gift|how to cook beans|which dog to walk] = whether the life insurance is fully paid
+s How unsure is the sender? [not unsure|a bit unsure|very unsure] = a bit unsure
+
+@es ¿Cuánto me sale si pido un crédito de 15 millones a 5 años? Nos dijeron que la cuota es alrededor de 320 mil, ¿es así?
+n La persona pregunta por un crédito de 15 millones. = 1
+n La cuota del crédito es de 500 mil. = 0
+x Extrae el monto del crédito. = 15 millones
+x Extrae el plazo. = 5 años
+c ¿Qué quiere confirmar la persona? [si la cuota es alrededor de 320 mil|cuánto mide un sofá|dónde está el banco|qué tiempo hará] = si la cuota es alrededor de 320 mil
+s ¿Qué tan seguro está? [nada seguro|algo seguro|muy seguro] = algo seguro
+
+@en just paid the Visa in full for the first time ever!! 🎉 Celebrating with tacos tonight. Credit score, here I come
+n The sender paid the Visa in full. = 1
+n The sender still owes money on the Visa. = 0
+x Extract the card. = Visa
+x Extract the food. = tacos
+c What is the main news? [paid off a card|lost a wallet|got a new car|moved apartments] = paid off a card
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@mix ya sé que es caro, pero the car insurance del nuevo carro es 1.5 millones al año, and I no tengo esa plata ahora mismo
+n The sender's car insurance costs 1.5 million a year. = 1
+n The sender has the money for insurance now. = 0
+x Extract the insurance cost. = 1.5 millones
+x Extrae qué tiene que pagar. = car insurance
+c What is the sender explaining? [why they can't afford insurance|how to drive fast|where to find a parking spot|which color to paint the car] = why they can't afford insurance
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@es Le recordamos que el seguro de su casa se renueva el 22 de octubre. Puede hacerlo en línea o en cualquier oficina.
+n El seguro de la casa se renueva en octubre. = 1
+n El seguro de la casa ya se renovó. = 0
+x Extrae la fecha de renovación. = 22 de octubre
+x Extrae las opciones de renovación. = en línea o en cualquier oficina
+c ¿Qué tipo de mensaje es? [recordatorio de renovación|oferta de viaje|receta|alerta de virus] = recordatorio de renovación
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Got the letter about my student loan forgiveness application. They want my tax return from 2024 by Friday.
+n The sender applied for loan forgiveness. = 1
+n The sender's tax return is from 2025. = 0
+x Extract the document needed. = tax return
+x Extract the deadline. = Friday
+c What is the letter asking for? [a tax return|a vacation plan|a gym card|a pet passport] = a tax return
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix I need dime si me conviene pasar el saldo a la otra tarjeta, the other one tiene 0% por 6 meses but the fee es 3%
+n The other card has a 0% offer for six months. = 1
+n The transfer fee is 5%. = 0
+x Extract the promotional period. = 6 meses
+x Extrae el porcentaje de la comisión. = 3%
+c What is the sender asking? [whether a balance transfer is worth it|where to buy a suit|how to make a cake|what to wear] = whether a balance transfer is worth it
+s How sure is the sender? [not sure|a bit sure|very sure] = a bit sure
+
+@mix the bank's savings bonus de $200 requires a direct deposit this month, or can I open it ya?
+n The sender wants to know about a savings bonus. = 1
+n The bonus needs no direct deposit. = 0
+x Extract the bonus amount. = $200
+x Extract the requirement. = a direct deposit
+c What is the sender asking? [whether a bonus needs a direct deposit|how to cook eggs|where to buy coffee|what to watch] = whether a bonus needs a direct deposit
+s How interested is the sender? [not interested|a bit interested|very interested] = very interested
+
+@es Señora Patricia, su pago por $1.520.000 fue recibido. Gracias por mantenerse al día con su hipoteca.
+n Patricia pagó su hipoteca. = 1
+n El pago recibido es de $152.000. = 0
+x Extrae el monto recibido. = $1.520.000
+x Extrae el tipo de deuda. = hipoteca
+c ¿Qué tipo de mensaje es? [confirmación de pago|oferta de viaje|alerta de robo|receta] = confirmación de pago
+s ¿Qué tan cálido es el tono? [frío|neutral|cálido] = cálido
+
+@mix bro the payment app me cobró 2 veces el mismo pedido, creo que fue un error, can you help me file a claim?
+n The sender was charged twice for the same order. = 1
+n The sender already filed a claim. = 0
+x Extract the number of charges. = 2 veces
+x Extrae qué quiere hacer. = file a claim
+c What is the sender asking for? [help filing a claim|a new phone|a bigger order|a lower price] = help filing a claim
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@es ¿Cuánto tiempo tarda en llegar una transferencia desde Estados Unidos a una cuenta en Colombia? Mi mamá necesita la plata para el lunes.
+n La persona espera una transferencia desde Estados Unidos. = 1
+n La transferencia ya llegó a Colombia. = 0
+x Extrae el país de origen. = Estados Unidos
+x Extrae el día que necesita la plata. = lunes
+c ¿Qué quiere saber la persona? [cuánto tarda una transferencia|cómo sembrar tomate|dónde está la playa|qué vestido usar] = cuánto tarda una transferencia
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = muy urgente
+
+@en Yeah the pay stub says I was taxed 22% federal, 5% state, and 6.2% social security. Is that the normal amount?
+n The pay stub shows a state tax. = 1
+n The sender pays no social security tax. = 0
+x Extract the federal tax rate. = 22%
+x Extract the social security rate. = 6.2%
+c What is the sender asking? [whether the tax amount is normal|how to cook steak|where to buy paint|what to name a cat] = whether the tax amount is normal
+s How unsure is the sender? [not unsure|a bit unsure|very unsure] = a bit unsure
+
+@mix oye, mi papá quiere que le ayude con el pago del seguro del carro, pero I have my own bills, what do I say?
+n The sender's father asked for help paying car insurance. = 1
+n The sender has no bills of their own. = 0
+x Extract the bill type. = seguro del carro
+x Extrae quién lo pidió. = mi papá
+c What does the sender want to know? [what to say|where to fill up|how to bake bread|what to wear] = what to say
+s How torn is the sender? [not torn|a bit torn|very torn] = a bit torn
+
+@en Ok the vendor sent an invoice for $2,780 but the work was only 60% done. Should I pay now or withhold until they finish?
+n The sender received an invoice. = 1
+n The work is fully done. = 0
+x Extract the invoice amount. = $2,780
+x Extract the percent done. = 60%
+c What is the sender deciding? [whether to pay now or withhold|where to buy gas|what to name a plant|how to fold a shirt] = whether to pay now or withhold
+s How unsure is the sender? [not unsure|a bit unsure|very unsure] = a bit unsure
+
+@es Su tarjeta de crédito tiene una cuota de manejo de $40.000 que se cobra cada mes. Si quiere eliminarla, llame a nuestro servicio al cliente.
+n La tarjeta de crédito cobra una cuota mensual. = 1
+n La cuota de manejo se cobra una sola vez. = 0
+x Extrae el monto de la cuota. = $40.000
+x Extrae qué debe hacer para eliminarla. = llame a nuestro servicio al cliente
+c ¿Qué tipo de mensaje es? [aviso de cobro|oferta de viaje|receta|alerta de virus] = aviso de cobro
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = neutral
+
+@en Bank fraud team here. We noticed a login from an unknown device. Reply with your username so we can secure your account.
+n The message asks for a username. = 1
+n The bank fraud team confirmed a safe login. = 0
+x Extract the device. = unknown device
+x Extract the requested item. = username
+c What is the message? [a phishing attempt|a birthday card|a shop receipt|a school notice] = a phishing attempt
+s How risky is this message? [harmless|somewhat risky|very risky] = very risky
+
+@mix Ayer el cajero me dio 20 mil de más, pero I'm not going to devolverlo, is that wrong? Mi amigo dice que sí
+n The sender got 20 mil extra from an ATM. = 1
+n The sender's friend thinks it is fine to keep the money. = 0
+x Extract the amount. = 20 mil
+x Extrae qué dice el amigo. = que sí
+c What is the sender asking? [whether it's wrong to keep the money|how to cook beans|where to park|which hat to buy] = whether it's wrong to keep the money
+s How unsure is the sender? [not unsure|a bit unsure|very unsure] = a bit unsure
+
+@es Estimado cliente: la prima de su plan de salud sube $42 al mes desde el 1 de enero. Revise las nuevas opciones en el portal.
+n La prima del plan de salud va a subir. = 1
+n La prima va a bajar. = 0
+x Extrae el aumento. = $42
+x Extrae la fecha de inicio. = 1 de enero
+c ¿De qué trata el mensaje? [aumento de prima|una fiesta|oferta de empleo|venta] = aumento de prima
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente

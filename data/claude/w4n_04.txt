@@ -1,0 +1,247 @@
+@es Compa, ¿me prestas la plancha para la fiesta del viernes? Te la devuelvo el sábado sin falta, te lo juro
+n The sender wants to borrow an iron. = 1
+n The sender will return the item on Monday. = 0
+x Extract the item. = la plancha
+x Extrae cuándo la devolverá. = el sábado
+c What is the request about? [borrowing an item|buying a ticket|paying rent|booking a taxi] = borrowing an item
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@es Buenas, le confirmo que su pedido de 4 cajas de vino tinto llegó hoy al local de Chamberí. Puede pasar a retirarlo hasta el viernes.
+n The order arrived at the shop. = 1
+n The order contains white wine. = 0
+x Extract the quantity. = 4 cajas
+x Extrae el lugar de retiro. = local de Chamberí
+c What kind of message is this? [order update|job offer|a complaint|a bank alert] = order update
+s How formal is the message? [informal|neutral|formal] = formal
+
+@en Hey, the landlord says the boiler will be fixed on Thursday between 9 and 12. Someone needs to be home
+n The sender reports a repair appointment. = 1
+n The boiler was already fixed. = 0
+x Extract the day. = Thursday
+x Extract the repair item. = boiler
+c What should the reader do? [be home for the repair|pay the rent|call the bank|book a flight] = be home for the repair
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Oye, ¿tienes el número de la abogada que nos recomendó tu hermano? Necesitamos resolver lo del divorcio antes de fin de año
+n The sender asks for a lawyer's number. = 1
+n The sender wants a dentist's number. = 0
+x Extract the professional. = abogada
+x Extrae el plazo. = antes de fin de año
+c What is the sender asking for? [a contact number|a loan|a recipe|a parking permit] = a contact number
+s How stressful is the situation? [not stressful|somewhat stressful|very stressful] = very stressful
+
+@es Me acaba de llamar mi vieja, dice que mi abuelo se cayó en el baño y lo llevaron a urgencias. Estoy saliendo para allá
+n The sender is heading to the hospital. = 1
+n The grandfather is at home. = 0
+x Extract the person. = mi abuelo
+x Extrae dónde se cayó. = en el baño
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+c What is the sender doing? [going to the hospital|cooking dinner|changing jobs|traveling abroad] = going to the hospital
+
+@es ¿Me pasás el link para pagar la cuota de la universidad? Me dijeron que se vence hoy y no lo encuentro en el sitio
+n The sender needs a payment link. = 1
+n The payment is due next month. = 0
+x Extract the item. = link para pagar la cuota
+x Extract the bank. = -
+c What kind of message is this? [payment request|party invite|weather update|job offer] = payment request
+s How urgent is the payment? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Ok bro, I'll be there at 8 pero no puedo quedarme mucho porque mañana tengo el examen de biología. Trae las cervezas
+n The sender will arrive at 8. = 1
+n The sender has a biology exam today. = 0
+x Extract the time. = 8
+x Extrae qué debe traer el otro. = las cervezas
+c What is the sender's main plan? [go out briefly|study all night|sleep early|travel abroad] = go out briefly
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@es Estimado vecino, le informamos que el corte de agua de mañana se mantendrá hasta las 18 horas. Disculpe las molestias.
+n The message warns of a water cut. = 1
+n The water cut ends at noon. = 0
+x Extract the end time. = 18 horas
+x Extrae quién escribe. = -
+c Who most likely wrote this? [a building administrator|a student|a chef|a bank teller] = a building administrator
+s How polite is the tone? [rude|neutral|polite] = polite
+
+@es Llegué a Montevideo y el hostal no tiene wifi. ¿Me pasas la clave de la red de la oficina? Es urgente, tengo una entrega mañana
+n The sender needs a wifi password. = 1
+n The sender is in Buenos Aires. = 0
+x Extract the city. = Montevideo
+x Extrae el motivo de la urgencia. = tengo una entrega mañana
+c What does the sender need? [internet access|a hotel booking|a bus ticket|a visa] = internet access
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Acabo de salir del médico y me dijo que la rodilla está peor, que hay que hacer resonancia. Te cuento mañana con calma
+n The sender had a medical appointment. = 1
+n The doctor said the knee is better. = 0
+x Extract the body part. = rodilla
+x Extrae la prueba que pidió el médico. = resonancia
+c What kind of message is this? [medical update|travel plan|job offer|a bank alert] = medical update
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Don't forget to bring your passport and the yellow vaccine card to the clinic. The nurse will check them at the door
+n The sender reminds the reader to bring documents. = 1
+n The clinic doesn't need any documents. = 0
+x Extract the documents. = passport and the yellow vaccine card
+x Extract the clinic's name. = -
+c Which app should handle this? [reminders|music|weather|banking] = reminders
+s How important is this reminder? [not important|somewhat important|very important] = very important
+
+@es Hola, quería saber si siguen teniendo el departamento de dos ambientes disponible para noviembre. Lo vi en la página
+n The sender asks about an apartment. = 1
+n The sender is selling an apartment. = 0
+x Extract the apartment type. = dos ambientes
+x Extrae el mes. = noviembre
+c What is the message about? [rental interest|a car sale|a restaurant review|a loan offer] = rental interest
+s How polite is the message? [rude|neutral|polite] = polite
+
+@es Oye, gracias por la cena de anoche, la carbonada estuvo espectacular. Mañana te devuelvo la fuente y el mantel
+n The sender thanks someone for dinner. = 1
+n The sender will keep the tablecloth forever. = 0
+x Extract the dish. = carbonada
+x Extrae qué devolverá el lector. = -
+c What kind of message is this? [a thank you|a bill|a job offer|a fine] = a thank you
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@mix Ya sé que llegué tarde, I'm so sorry, el tráfico en la Ruta 5 was horrible and the road was closed. Ya estoy aquí, no empiecen sin mí
+n The sender apologizes for being late. = 1
+n The sender arrived early. = 0
+x Extract the road. = Ruta 5
+x Extrae el motivo del retraso. = el tráfico
+c What is the sender asking the group to do? [wait for them|leave now|cancel the event|send money] = wait for them
+s How apologetic is the sender? [not sorry|a bit sorry|very sorry] = a bit sorry
+
+@es Buenas, escribo por la oferta de trabajo como técnico de redes. ¿Podrían darme más detalles del horario y el sueldo?
+n The sender is applying for a job. = 1
+n The sender is offering a job. = 0
+x Extract the job. = técnico de redes
+x Extrae el salario que menciona. = -
+c What is the message about? [a job application|a phone upgrade|a bank loan|a gym membership] = a job application
+s How formal is the message? [informal|neutral|formal] = formal
+
+@es Nos vemos en la plaza a las 17:30. Traigan algo para tomar que el calor está brutal, y si pueden, el parasol de la playa
+n The sender is setting a meeting place. = 1
+n The meeting is at 19:30. = 0
+x Extract the time. = 17:30
+x Extrae qué deben traer. = algo para tomar
+c What kind of message is this? [meetup plan|bank statement|job rejection|hospital result] = meetup plan
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@mix Hermana, me llegó el aviso del banco, I think the transfer of 300 euros didn't go through. ¿Tú lo hiciste? Llámame cuando puedas
+n The sender received a bank notice. = 1
+n The transfer went through successfully. = 0
+x Extract the amount. = 300 euros
+x Extract the sender. = -
+c Who should the reader call? [the sender|the bank manager|the landlord|the plumber] = the sender
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Nena, ya tengo las entradas para el concierto del 14 de febrero. Son en el palco, y yo invito la cena antes. Confirma que vas
+n The sender bought concert tickets. = 1
+n The concert is in March. = 0
+x Extract the date. = 14 de febrero
+x Extrae el tipo de asiento. = palco
+c What does the sender want the reader to confirm? [attendance|a payment|a phone number|a delivery date] = attendance
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@es Señora Pérez, le recordamos que su hijo tiene consulta con el psicólogo el martes 2 a las 10:15. Traer la libreta de vacunas.
+n The message is a medical appointment reminder. = 1
+n The appointment is on Wednesday. = 0
+x Extract the time. = 10:15
+x Extrae el objeto que debe traer. = la libreta de vacunas
+c Which app should handle this? [calendar|music|banking|maps] = calendar
+s How formal is the tone? [informal|neutral|formal] = formal
+
+@es Oye, ¿qué pasó con la reserva del restaurante del sábado? Me dijeron que cancelaron por reformas y no me avisaron nada
+n The sender is complaining about a cancelled reservation. = 1
+n The restaurant confirmed the Saturday booking. = 0
+x Extract the day. = sábado
+x Extrae el motivo de la cancelación. = reformas
+c What is the message about? [a cancelled booking|a new job|a school fee|a gym class] = a cancelled booking
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = very annoyed
+
+@es Chamo, qué bueno que ya estás mejor. Descansa esta semana, y cuando puedas pásate a tomar un té y cuéntame todo.
+n The sender is glad that someone is feeling better. = 1
+n The sender is sick and needs rest. = 0
+x Extract the time frame. = esta semana
+x Extrae qué quiere escuchar. = todo
+c What kind of message is this? [get-well wishes|a bill|a sales pitch|a game invite] = get-well wishes
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@es Te mando el video de las vacaciones en Mallorca, la playa de Cala Millor es preciosa. El viernes ya nos reunimos para verlo
+n The sender sends a holiday video. = 1
+n The holidays were in Ibiza. = 0
+x Extract the place. = Cala Millor
+x Extrae cuándo se reunirán. = El viernes
+c What is the topic? [holiday memories|car repair|tax forms|job interview] = holiday memories
+s How cheerful is the tone? [not cheerful|a bit cheerful|very cheerful] = very cheerful
+
+@mix Dame un par de horas para terminar el deck, pero I need the financials de la empresa antes, si no no puedo cerrar nada
+n The sender needs financial data. = 1
+n The deck is already finished. = 0
+x Extract the document. = deck
+x Extract the file type. = financials
+c What does the sender need first? [the financials|a coffee|a new laptop|a flight ticket] = the financials
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Pedro, el seguro del coche vence el 31 de enero. Renuévalo por la web o llama al número del folleto, es más rápido.
+n The insurance expires on January 31. = 1
+n The car insurance expires in December. = 0
+x Extract the item. = seguro del coche
+x Extrae el canal de renovación. = la web
+c What is the message about? [insurance renewal|a travel plan|a job offer|a cooking class] = insurance renewal
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ayer cené sola en el Hotel Rocas y me atendieron re bien. Te recomiendo el pescado, pero el postre no tanto.
+n The sender recommends a restaurant. = 1
+n The sender had a bad service. = 0
+x Extract the place. = Hotel Rocas
+x Extrae lo que recomienda. = el pescado
+c What kind of message is this? [a restaurant review|a bank statement|a job offer|a delivery notice] = a restaurant review
+s How positive is the review? [negative|neutral|positive] = positive
+
+@es Ojo, el correo que dice que ganaste un iPhone es falso. Pide tus datos bancarios, no les respondas. Bórralo.
+n This message is a scam. = 1
+n The message is a real prize notice. = 0
+x Extract the product. = iPhone
+x Extrae la acción que pide el mensaje. = Bórralo
+c What should the reader do? [delete it|reply with bank data|forward it to the boss|click a link] = delete it
+s How dangerous is it? [harmless|somewhat risky|very risky] = very risky
+
+@es Tía, ¿te acordás si dejamos el sofá en la casa de tu mamá o lo llevamos al depósito? Necesito saber para el martes
+n The sender asks about the location of a sofa. = 1
+n The sofa is definitely at the storage unit. = 0
+x Extract the item. = sofá
+x Extrae el día límite. = martes
+c What is the sender asking for? [a location detail|a recipe|a flight number|a loan rate] = a location detail
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@es Eres un máquina, no sé cómo lo haces, pero el informe quedó perfecto. Dile al equipo que ya lo tenemos, a las 11 empezamos.
+n The sender praises the report. = 1
+n The sender says the report is bad. = 0
+x Extract the time. = a las 11
+x Extrae qué quedó perfecto. = el informe
+c What is the sender's tone? [praise|complaint|threat|invoice] = praise
+s How enthusiastic is the sender? [not enthusiastic|a bit enthusiastic|very enthusiastic] = very enthusiastic
+
+@mix Mamá, ya salí de la oficina, llego a casa en unos 40 minutos. ¿Compraste el pan para la cena o lo hago yo?, I hope it's okay for you
+n The sender is on the way home. = 1
+n The sender is still at the office with no plans to leave. = 0
+x Extract the time. = en unos 40 minutos
+x Extrae qué debe comprar. = el pan
+c What kind of message is this? [family update|job offer|bank alert|store promo] = family update
+s How relaxed is the tone? [stressed|neutral|relaxed] = neutral
+
+@en I loved your logo proposal, but the blue version with bigger text is better. Send me the final file before Monday
+n The sender likes a proposal. = 1
+n The sender rejected the logo idea entirely. = 0
+x Extract the item. = logo
+x Extract the file deadline. = before Monday
+c What is the feedback about? [a design proposal|a bank loan|a flight|a recipe] = a design proposal
+s How enthusiastic is the feedback? [not enthusiastic|a bit enthusiastic|very enthusiastic] = very enthusiastic
+
+@en Please send me the signed lease by tomorrow. The landlord needs it before the Friday walkthrough
+n The landlord needs a signed lease. = 1
+n The walkthrough is on Monday. = 0
+x Extract the deadline. = by tomorrow
+x Extract the event. = the Friday walkthrough
+c Which app should handle this? [email|music|maps|weather] = email
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent

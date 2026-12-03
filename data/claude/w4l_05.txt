@@ -1,0 +1,268 @@
+@mix Ay no, el partido se canceló por la lluvia, so no vamos a ver a los Cachorros, pero I'll watch it at home
+n The match was cancelled because of rain. = 1
+n The sender will watch the match at home. = 1
+n The sender is going to the stadium. = 0
+x Extract the cause. = la lluvia
+x Extrae el equipo que menciona. = los Cachorros
+c What is the sender's plan? [watch at home|go to the stadium|sell tickets|book a flight] = watch at home
+s How disappointed is the sender? [a little|somewhat|very] = a little
+
+@en I'd call you back if I had any battery left, but my phone is at 2% and I'm literally talking to you through a dying cable.
+n The sender is able to call right now. = 0
+n The sender's phone is almost dead. = 1
+n The sender would call back if they had battery. = 1
+x Extract the battery level. = 2%
+x Extract the name of the person calling. = -
+c What is the sender's situation? [phone almost dead|phone brand new|phone lost|phone stolen] = phone almost dead
+
+@es Me dijeron que si pago antes del viernes no me cobran el recargo, pero no sé si eso aplica para la factura de agosto.
+n The sender was told paying before Friday avoids a surcharge. = 1
+n The sender knows the rule applies to the August bill. = 0
+n The sender is asking about the August bill. = 1
+x Extract the deadline. = antes del viernes
+x Extrae el tipo de cargo. = recargo
+c What is the sender asking about? [whether the surcharge applies|the flight|a haircut|a visa] = whether the surcharge applies
+s How sure is the sender? [unsure|fairly sure|sure] = unsure
+
+@mix Si fuera tú, I wouldn't sign that contract sin leerlo bien, the clause about the penalties is weird
+n The sender advises against signing without reading. = 1
+n The sender already signed the contract. = 0
+n The penalty clause seems strange to the sender. = 1
+x Extract the document. = contract
+x Extrae la parte que parece rara. = the clause about the penalties
+c What kind of message is this? [advice|sales pitch|receipt|greeting] = advice
+s How strong is the warning? [mild|moderate|strong] = moderate
+
+@es Dice mi mamá que si no vamos a la misa del domingo nos castiga, pero ya no tenemos cinco años, o sí?
+n The mom threatened punishment if they skip Sunday mass. = 1
+n The sender is a child. = 0
+n The sender is teasing about being grown up. = 0.7
+x Extract the day of mass. = domingo
+x Extrae quién amenaza con castigar. = mi mamá
+c What is the sender talking about? [a punishment threat|a bank loan|a flight|a recipe] = a punishment threat
+s How playful is the tone? [serious|neutral|playful] = playful
+
+@en I know you said you'd come, but I'm going to assume you won't until I see you walk in the door, no offense.
+n The sender expects the person not to come. = 1
+n The person said they would come. = 1
+n The sender is offended by the person. = 0
+x Extract what the sender needs to see. = you walk in the door
+x Extrae el lugar de la cita. = -
+c What is the sender's attitude? [skeptical but polite|furious|excited|grateful] = skeptical but polite
+s How firm is the assumption? [loose|moderate|firm] = moderate
+
+@mix Quiero ir al concierto, pero si no me dan el día libre, I'm not going to risk my job, así que lo dejo
+n The sender wants to attend the concert. = 1
+n The sender will risk their job to go. = 0
+n The sender will skip the concert if the day off is denied. = 1
+x Extract the event. = concierto
+x Extrae la condición. = si no me dan el día libre
+c What is the sender's decision? [skip the concert|attend anyway|buy merch|quit the job] = skip the concert
+s How firm is the sender? [tentative|conditional|firm] = conditional
+
+@es Sí, nos vemos mañana, pero no me pidas que llegue temprano, que los lunes soy un desastre
+n The sender agrees to meet tomorrow. = 1
+n The sender promises to arrive early. = 0
+n The sender struggles on Mondays. = 1
+x Extract the day they meet. = mañana
+x Extrae qué no quiere que le pidan. = que llegue temprano
+c What is the sender's answer? [yes but not early|no|yes and early|maybe later] = yes but not early
+s How eager is the sender? [reluctant|neutral|eager] = neutral
+
+@en Did you actually say you'd cover the rent this month? Because I definitely don't remember that.
+n The sender remembers the rent promise. = 0
+n The other person might have promised to pay rent. = 1
+n The sender is questioning the promise. = 1
+x Extract the bill. = rent
+x Extract the month. = this month
+c What is the sender doing? [questioning a promise|paying rent|moving out|cancelling a lease] = questioning a promise
+s How sure is the sender about the promise? [doubtful|unsure|certain] = doubtful
+
+@mix No te preocupes, the meeting is still at 10, pero si llueve vamos en metro, so bring an umbrella
+n The meeting is still at 10. = 1
+n The group will take the metro if it rains. = 1
+n The sender is cancelling the meeting. = 0
+x Extract the time. = 10
+x Extrae el medio de transporte alternativo. = metro
+c What is the advice? [bring an umbrella|cancel the meeting|buy a ticket|sleep in] = bring an umbrella
+s How worried is the sender? [not worried|a little|very] = not worried
+
+@es Te cuento que el vecino dice que el ascensor ya quedó arreglado, pero yo lo veo igual de malo, así que no sé
+n The neighbor says the elevator is fixed. = 1
+n The sender sees the elevator as still broken. = 1
+n The sender is sure the elevator is working. = 0
+x Extract who said it's fixed. = el vecino
+x Extrae el objeto que está en duda. = ascensor
+c What is the sender's doubt about? [the elevator repair|the parking|the water bill|the mail] = the elevator repair
+s How convinced is the sender? [not convinced|unsure|convinced] = not convinced
+
+@en My mom asked if I'd still come to Thanksgiving if she bought the cranberry sauce. Obviously I'd come anyway.
+n The sender would come to Thanksgiving regardless. = 1
+n The mom has already bought the cranberry sauce. = 0
+n The sender is talking about a family dinner. = 1
+x Extract the food. = cranberry sauce
+x Extrae el nombre de la madre. = -
+c What is the topic? [family dinner|car repair|bank fees|flight change] = family dinner
+
+@mix bro la fiesta de ayer fue increíble, pero I'm not gonna lie, I don't remember nada después de las 2
+n The party was yesterday. = 1
+n The sender remembers everything after 2. = 0
+n The sender had a good time. = 1
+x Extract the time they stop remembering. = las 2
+x Extrae el lugar de la fiesta. = -
+c What is the sender's mood? [happy and foggy|furious|bored|worried] = happy and foggy
+
+@es No hay manera de que vaya a esa reunión, pero si me mandan la presentación, la reviso desde la casa.
+n The sender will not attend the meeting. = 1
+n The sender will review the presentation from home if sent. = 1
+n The sender has already seen the presentation. = 0
+x Extract the file. = la presentación
+x Extrae el lugar desde donde la revisará. = la casa
+c What does the sender offer? [review the file from home|attend the meeting|cancel the event|pay for lunch] = review the file from home
+s How firm is the refusal? [maybe|mostly firm|very firm] = very firm
+
+@en Sorry, I can't make the call at 4 because my kid's recital is at 4. Can we do 5 instead?
+n The sender cannot make the 4pm call. = 1
+n The kid's recital is at 4. = 1
+n The sender agrees to the 4pm call. = 0
+x Extract the time they want instead. = 5
+x Extract the event. = recital
+c What is the sender asking for? [a time change|a refund|a ride|a loan] = a time change
+s How sorry is the sender? [not sorry|somewhat sorry|very sorry] = somewhat sorry
+
+@mix Dice la profe que el examen es el jueves, pero I think es el martes, can you check the syllabus?
+n The teacher says the exam is on Thursday. = 1
+n The sender thinks the exam is on Tuesday. = 1
+n The sender has checked the syllabus. = 0
+x Extract the day the teacher gives. = jueves
+x Extrae el documento que debe revisar. = syllabus
+c What is the sender unsure about? [the exam day|the grade|the uniform|the parking] = the exam day
+s How sure is the sender about Tuesday? [unsure|somewhat sure|sure] = somewhat sure
+
+@en Sure, you can borrow my car. Just don't do the thing you did last time with the gas light.
+n The sender allows the car to be borrowed. = 1
+n The other person ignored the gas light last time. = 0.8
+n The sender is refusing to lend the car. = 0
+x Extract the item. = my car
+x Extrae la advertencia. = don't do the thing you did last time
+c What is the sender's stance? [allowing with a warning|refusing|selling|renting out] = allowing with a warning
+s How strict is the warning? [light|firm|strict] = firm
+
+@es Si me hubieras dicho antes, no me hubiera comprado los zapatos, pero ya ni modo, ahí los tengo.
+n The sender bought the shoes. = 1
+n The other person told the sender in advance. = 0
+n The sender regrets buying the shoes. = 1
+x Extract the item bought. = los zapatos
+x Extrae la expresión de resignación. = ya ni modo
+c What is the sender's feeling? [resigned regret|joy|anger|boredom] = resigned regret
+s How strong is the regret? [mild|moderate|strong] = mild
+
+@mix Ya le dije que sí a Lucía, but if the flight is delayed, I'm not sure I'll be there on time, así que avísame
+n The sender already agreed to Lucía's plan. = 1
+n The sender is sure they'll arrive on time. = 0
+n The sender asks the reader to send an update. = 1
+x Extract the person. = Lucía
+x Extract the condition. = if the flight is delayed
+c What is the sender asking for? [an update|a refund|a flight|a loan] = an update
+
+@en No offense, but I already told my sister I'd help her move and she'd better not flake, like last time.
+n The sender promised to help the sister move. = 1
+n The sister flaked last time. = 1
+n The sender is offended. = 0
+x Extract the task. = help her move
+x Extrae la hora de la mudanza. = -
+c What is the sender's concern? [the sister flaking|the rent|the weather|the menu] = the sister flaking
+s How firm is the warning? [light|moderate|firm] = moderate
+
+@es Si me llama el jefe otra vez para lo del domingo, le digo que ya tengo planes, aunque no tenga nada
+n The sender will say they have plans if the boss calls. = 1
+n The sender actually has plans on Sunday. = 0
+n The sender admits they have nothing planned. = 1
+x Extract the event. = domingo
+x Extrae quién llama. = el jefe
+c What is the sender's plan? [make an excuse|accept Sunday|quit the job|ask for a raise] = make an excuse
+
+@mix ¿Y si mañana no llueve? Then we can do the picnic, pero si llueve, we'll do the cena at home
+n The picnic depends on the weather. = 1
+n The sender is asking what happens if it doesn't rain tomorrow. = 1
+n The dinner is at a restaurant if it rains. = 0
+x Extract the activity. = picnic
+x Extract the condition for the home dinner. = si llueve
+c What does the sender propose? [a weather-dependent plan|a restaurant dinner|a long trip|a new job] = a weather-dependent plan
+
+@en Ugh I'm telling you, the pharmacy said the prescription's ready, but the line is forty people deep.
+n The pharmacy said the prescription is ready. = 1
+n The sender says the line is short. = 0
+n The sender is annoyed about the wait. = 1
+x Extract the item. = prescription
+x Extrae cuántas personas hay en la fila. = forty
+c What is the sender's mood? [annoyed|delighted|sleepy|grateful] = annoyed
+s How long is the wait? [short|long|very long] = long
+
+@es Mi novio dice que me va a llevar a la playa, pero siempre dice lo mismo y nunca cumple
+n The boyfriend says he'll take the sender to the beach. = 1
+n The boyfriend always keeps his promises. = 0
+n The sender doubts the trip will happen. = 1
+x Extract the place. = la playa
+x Extrae quién lo promete. = Mi novio
+c What is the sender's attitude? [doubtful|delighted|furious|relieved] = doubtful
+
+@mix Ayer pensé en ir, pero honestly, I don't think I'd have fun sin mis amigos, so no fui
+n The sender went yesterday. = 0
+n The sender thought about going. = 1
+n The sender expects to have fun without friends. = 0
+x Extract the day. = Ayer
+x Extrae sin quién no se divertiría. = mis amigos
+c What is the sender's decision? [did not go|went out|booked a ticket|cancelled a trip] = did not go
+
+@en Hey I'm sorry about last night. I'd have called if my battery hadn't died, promise.
+n The sender apologizes for last night. = 1
+n The sender's battery died. = 1
+n The sender deliberately ignored the call. = 0
+x Extract the thing that died. = my battery
+x Extrae la hora de la llamada. = -
+c What is the sender's purpose? [apologize|cancel a plan|request money|share a photo] = apologize
+s How sincere does the apology sound? [unclear|sincere|very sincere] = sincere
+
+@es Claro que te acompaño al médico, pero si me llaman del trabajo en la mitad, ya sabes, me tengo que ir.
+n The sender will accompany the person to the doctor. = 1
+n The sender might have to leave if called from work. = 1
+n The sender refuses to go to the doctor with the person. = 0
+x Extract the place. = médico
+x Extrae quién podría llamarlo. = del trabajo
+c What is the sender's commitment? [accompany them|refuse|lend money|cancel the doctor] = accompany them
+s How likely is it that they leave? [unlikely|possible|likely] = possible
+
+@en The gym is open tomorrow, but I'd bet nobody's going, because the whole city's gonna be at the game.
+n The gym is open tomorrow. = 1
+n The sender thinks many people will attend the game. = 1
+n The sender is sure the gym will be busy. = 0
+x Extract the place. = gym
+x Extract the event. = game
+c What does the sender think will happen? [the gym will be empty|the gym will be packed|the game is cancelled|the gym is closed] = the gym will be empty
+s How confident is the bet? [unsure|fairly sure|very sure] = fairly sure
+
+@mix Mañana no hay clase porque el profe está enfermo, aunque the school said nothing so I'm kinda confused
+n There is no class tomorrow because the teacher is sick. = 1
+n The school announced the cancellation. = 0
+n The sender is confused. = 1
+x Extract the reason. = el profe está enfermo
+x Extrae el día sin clase. = Mañana
+c What is the sender's feeling? [confused|excited|angry|sleepy] = confused
+
+@es Dicen que el cine no tiene aire, pero yo fui el sábado y estaba helado. Viste, Ana? Mentira.
+n The sender says the cinema has no air conditioning. = 0
+n The sender went to the cinema on Saturday. = 1
+n The sender says the claim is false. = 1
+x Extract the day. = el sábado
+x Extrae quién lo dice. = Dicen
+c What is the sender correcting? [the cinema claim|the film title|the ticket price|the time] = the cinema claim
+s How sure is the sender? [unsure|fairly sure|very sure] = very sure
+
+@mix Pa' que sepas, the rent is due el 5, pero if you pay on the 3rd, no te cobran el late fee
+n The rent is due on the 5th. = 1
+n Paying on the 3rd avoids the late fee. = 1
+n The sender says the late fee always applies. = 0
+x Extract the due date. = el 5
+x Extrae el cargo que se evita. = late fee
+c What is the message about? [rent payment|a ride|a dinner|a haircut] = rent payment

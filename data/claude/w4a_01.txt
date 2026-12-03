@@ -1,0 +1,243 @@
+@mix hey, the standup se movió a las 10:30 mañana pero I can't make it, ¿alguien me pasa sus notas?
+n The sender will attend the standup. = 0
+n The sender asks someone to share notes. = 1
+x Extract the room number for the meeting. = -
+x Extrae el nombre de la persona que debe avisar. = -
+c Which app should handle this? [calendar|reminders|music|notes] = calendar
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Hi team, quick reminder that the Q3 budget review is due Friday EOD. Please upload your sheets to the shared drive so Priya can consolidate them.
+n The Q3 budget review is due on Friday. = 1
+n The sender wants the sheets sent by email. = 0
+x Extract the deadline. = Friday EOD
+x Extract the person who will consolidate the sheets. = Priya
+c What kind of message is this? [work reminder|personal chat|bank alert|promotion] = work reminder
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Jefe, ya subí el informe de ventas al Drive. Si necesita algo más me avisa, estoy en la oficina hasta las 6.
+n El mensaje es un reporte de ventas ya entregado. = 1
+n La persona pide que le envíen el informe por correo. = 0
+x Extrae la hora hasta la que estará en la oficina. = las 6
+x Extrae el nombre de la plataforma donde está el archivo. = Drive
+c ¿A quién va dirigido el mensaje? [jefe|cliente|banco|profesor] = jefe
+
+@en Can we push our 1:1 to Thursday? I have a doctor's appointment Wednesday afternoon and I'd rather not reschedule twice lol
+n The sender wants to move the 1:1 to Thursday. = 1
+n The sender is cancelling the 1:1 altogether. = 0
+x Extract the day they want to move the meeting to. = Thursday
+x Extract the name of the doctor. = -
+c What does the sender need? [reschedule a meeting|approve an expense|submit a timesheet|book travel] = reschedule a meeting
+s How polite is the message? [blunt|neutral|very polite] = neutral
+
+@mix ya merged el PR del login, pero the CI is red again en el step de e2e, can u take a look antes del deploy de mañana?
+n The sender has already merged the login PR. = 1
+n The CI pipeline is passing. = 0
+x Extract the step that fails. = e2e
+x Extrae el nombre del ambiente que se va a desplegar. = -
+c Which team should handle this? [engineering|sales|HR|legal] = engineering
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Slack: @maya the client wants the proposal by 5pm today, can you draft the pricing section? I'll do the intro
+n The sender asks Maya to draft the pricing section. = 1
+n The sender will write the pricing section. = 0
+x Extract the deadline. = 5pm today
+x Extract who the client is. = -
+c What is the main request? [draft a section|book a room|pay an invoice|cancel a call] = draft a section
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Me acaban de avisar que el viernes vence el plazo para subir las evaluaciones de desempeño. No se les olvide, porfa.
+n El mensaje avisa de una fecha límite. = 1
+n El plazo vence el lunes. = 0
+x Extrae el día del plazo. = viernes
+x Extrae la plataforma donde se suben. = -
+c ¿Qué tipo de mensaje es? [recordatorio laboral|oferta de trabajo|factura|chiste] = recordatorio laboral
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Honestly the all-hands could've been an email. 47 slides and zero decisions. Anyone else's Zoom crashing too?
+n The sender thinks the all-hands should have been an email. = 1
+n The sender made a decision at the all-hands. = 0
+x Extract the number of slides. = 47
+x Extract the person who is hosting the call. = -
+c What is the sender's tone? [complaining|excited|neutral] = complaining
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix buenos días team!! mañana no habrá daily porque we're doing the offsite prep, pero el retro sí sigue a las 3
+n The daily standup is cancelled tomorrow. = 1
+n The retro is cancelled too. = 0
+x Extract the time of the retro. = 3
+x Extrae el motivo de la cancelación. = offsite prep
+c What kind of message is this? [schedule change|bonus news|vacation request|job offer] = schedule change
+s How important is the change? [not important|somewhat important|very important] = somewhat important
+
+@en Reminder: your timesheet for last week is still missing. Please submit by end of day Monday to avoid payroll delays.
+n The timesheet for last week has not been submitted. = 1
+n Payroll has already been processed. = 0
+x Extract the day the timesheet is due. = Monday
+x Extract the name of the employee. = -
+c Which app should handle this? [calendar|timesheets|music|maps] = timesheets
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola Carmen, ¿tienes tiempo mañana para revisar juntas la propuesta del cliente de Medellín? Yo puedo desde las 9.
+n La persona pide una reunión para revisar una propuesta. = 1
+n La propuesta es para un cliente de Bogotá. = 0
+x Extrae la ciudad del cliente. = Medellín
+x Extrae la hora que propone. = las 9
+c ¿Qué quiere la persona? [revisar una propuesta|comprar un vuelo|pagar una multa|cancelar un plan] = revisar una propuesta
+
+@en Heads up, the vendor invoice for the office move is $4,250 and was due last week. Finance needs approval before they can pay it.
+n The invoice is overdue. = 1
+n The invoice was already approved. = 0
+x Extract the amount. = $4,250
+x Extract the invoice number. = -
+c Who needs to act? [finance|the sender's mom|the bank|the client] = finance
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix boss dice que el Q4 plan va a cambiar otra vez, so don't put anything on the calendar until he confirms
+n The sender says the Q4 plan may change again. = 1
+n The sender asks to add items to the calendar. = 0
+x Extract the quarter. = Q4
+x Extrae quién dijo que el plan cambiará. = boss
+c What should the reader do? [wait before scheduling|book a flight|send a bonus|reply in Spanish] = wait before scheduling
+s How stable is the plan? [very unstable|somewhat unstable|stable] = somewhat unstable
+
+@en lol my camera died mid-call again, the team probably thinks I left. Can someone forward me the action items?
+n The sender's camera stopped working during a call. = 1
+n The sender chose to leave the call. = 0
+x Extract what the sender wants. = the action items
+x Extract the name of the IT technician. = -
+c What is the sender asking for? [meeting notes|a salary raise|a parking pass|a laptop] = meeting notes
+s How embarrassed is the sender? [not at all|a little|quite a bit] = a little
+
+@es No puedo creer que me hayan pasado al equipo de soporte sin avisarme. Ya hablé con RR. HH. y dicen que es normal, ¿tú sabías?
+n La persona fue cambiada de equipo sin aviso. = 1
+n La persona ya habló con el cliente. = 0
+x Extrae el equipo nuevo. = soporte
+x Extrae el área con la que habló la persona. = RR. HH.
+c ¿Qué quiere saber el remitente? [si era normal|el saldo de su cuenta|la receta del pastel|el clima] = si era normal
+s ¿Qué tan molesto está? [nada|algo|muy] = algo
+
+@en Hey can you cover my on-call shift this Saturday? I'll owe you one, promise. Pager goes off at 9am
+n The sender asks someone to cover a shift. = 1
+n The sender offers to cover someone else's shift. = 0
+x Extract the day of the shift. = Saturday
+x Extract the time the pager goes off. = 9am
+c What kind of request is this? [shift swap|expense claim|time off approval|laptop repair] = shift swap
+n The sender offers a favor in return. = 1
+
+@mix ok so el sprint review es el jueves, pero the stakeholders want la demo first, can you prep 3 slides?
+n The sprint review is on Thursday. = 1
+n The stakeholders asked for the demo at the end. = 0
+x Extract the file format of the slides. = -
+x Extract the day of the sprint review. = jueves
+c Which app should handle this? [tasks|music|maps|weather] = tasks
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Ask me again next week about the promotion talk, I don't want to bring it up while we're still in the audit. Thanks for understanding 🙏
+n The sender wants to discuss a promotion now. = 0
+n The sender wants to delay the talk. = 1
+x Extract the topic to discuss later. = promotion talk
+x Extract the reason for waiting. = the audit
+c What is the main request? [postpone a talk|approve a budget|book travel|order lunch] = postpone a talk
+s How formal is the message? [informal|neutral|formal] = neutral
+
+@es Oye, el reporte de bugs de la semana lo mandé al canal de QA. Si alguien quiere ver los números, ahí está.
+n La persona compartió el reporte en el canal de QA. = 1
+n La persona pide que alguien le envíe el reporte por correo. = 0
+x Extrae el canal donde se compartió. = canal de QA
+x Extrae la fecha del reporte. = -
+c ¿Qué tipo de mensaje es? [actualización de trabajo|oferta de empleo|publicidad|saludo personal] = actualización de trabajo
+s ¿Qué tan importante es? [poco importante|algo importante|muy importante] = poco importante
+
+@en Can't join the 3pm sync, my kid is sick so I'm working from home with my phone on mute. Send me the recording pls
+n The sender will not join the 3pm sync. = 1
+n The sender is in the office today. = 0
+x Extract the meeting time. = 3pm
+x Extract what the sender wants. = the recording
+c What is the reason for missing the meeting? [a sick child|a flight|a court date|a wedding] = a sick child
+
+@mix mi jefe me pidió que cierre el contrato de Acme antes del 15 but I don't have legal's ok yet
+n The sender must close the Acme contract before the 15th. = 1
+n The sender already has legal approval. = 0
+x Extract the client name. = Acme
+x Extrae quién dio el visto bueno. = -
+c What is the sender worried about? [missing approval|lost luggage|a flat tire|a rent increase] = missing approval
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@mix bro la reunión con el cliente de Chile se canceló, so we have the whole afternoon libre, ¿qué hacemos?
+n The client meeting in Chile was cancelled. = 1
+n The sender wants to schedule another client meeting. = 0
+x Extract the client's contact phone number. = -
+x Extract the time of day they now have free. = afternoon
+c What is the sender asking for? [ideas for the free time|a tax form|a parking spot|a bank code] = ideas for the free time
+s How relaxed is the tone? [stressed|neutral|relaxed] = relaxed
+
+@en Quarterly OKRs are locked. If your team's targets changed, update the tracker by Monday 9am or they roll over to Q1.
+n The OKR targets are locked. = 1
+n Targets that changed must be updated by Tuesday. = 0
+x Extract the deadline to update the tracker. = Monday 9am
+x Extract the quarter the targets may roll into. = Q1
+c What is the main action requested? [update the tracker|book a room|sign a lease|file taxes] = update the tracker
+s How strict is the deadline? [flexible|firm|non-negotiable] = firm
+
+@es Ya estoy en el aeropuerto, el vuelo a Monterrey sale a las 6:40. Si el informe no está listo para la junta de mañana, mándame los números por WhatsApp.
+n La persona viajará a Monterrey. = 1
+n La persona ya está en la oficina. = 0
+x Extrae el número de vuelo. = -
+x Extrae el canal donde pide los números. = WhatsApp
+c ¿Qué tipo de mensaje es? [aviso de viaje|oferta de trabajo|cupón|alerta bancaria] = aviso de viaje
+s ¿Qué tan urgente es enviar los números? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Team, the holiday party is moved to the 14th at the rooftop bar. RSVP in the thread by Friday so we can book the headcount.
+n The holiday party is on the 14th. = 1
+n The party is held at the office. = 0
+x Extract the venue. = rooftop bar
+x Extract where to RSVP. = in the thread
+c What is the message mainly about? [a team event|a tax deadline|a flight delay|a doctor visit] = a team event
+s How important is it to respond? [optional|needed soon|urgent] = needed soon
+
+@mix ya terminé la presentación del Q3 pero the dashboards are still broken, can u ver con Diego antes de mañana?
+n The Q3 presentation is finished. = 1
+n The dashboards are working correctly. = 0
+x Extract the name of the project manager. = -
+x Extract the time frame for the check. = antes de mañana
+c Which team should fix this? [data|legal|catering|HR] = data
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en I'm off-grid next week, so please route anything urgent to Raj. Thanks!
+n The sender wants urgent matters sent to Raj. = 1
+n The sender will be in the office next week. = 0
+x Extract the person to contact. = Raj
+x Extract the time they'll be away. = next week
+c Who should handle urgent items? [Raj|the client|the bank|a teacher] = Raj
+s How formal is the message? [informal|neutral|formal] = neutral
+
+@mix Hey, lo del onboarding de los nuevos quedó para el lunes, but I need a list of the laptops first. ¿Me lo mandas hoy?
+n The onboarding is scheduled for Monday. = 1
+n The sender already has the laptop list. = 0
+x Extract what the sender needs. = a list of the laptops
+x Extract the day they want it. = hoy
+c What type of request is this? [equipment list|travel booking|payment reminder|birthday wish] = equipment list
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix tranqui, the deadline moved to the 20th, so no hay prisa. Pero dile a Marco que ya reviewed the contract
+n The deadline is now the 20th. = 1
+n The contract still needs to be reviewed. = 0
+x Extract the name of the signing vendor. = -
+x Extract the name of the person to tell. = Marco
+c What is the sender's tone? [relaxed|angry|panicked] = relaxed
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix I was thinking, ¿podemos hacer el 1:1 en la tarde? Mi hijo tiene el dentista en la mañana, so I'm free after 2.
+n The sender wants the 1:1 in the afternoon. = 1
+n The sender is free before noon. = 0
+x Extract the time after which they are free. = 2
+x Extract the reason they can't meet in the morning. = el dentista
+c What is the request? [move a meeting|buy groceries|renew a passport|order a cake] = move a meeting
+s How flexible is the sender? [not flexible|somewhat flexible|very flexible] = somewhat flexible
+
+@mix no te preocupes por el feedback de hoy, I think the manager was just tired. Mañana te mando el doc con los cambios.
+n The sender will send a document tomorrow. = 1
+n The manager is upset about the feedback. = 0
+x Extract the document's file size. = -
+x Extrae a quién se le dice que no se preocupe. = -
+c What is the sender trying to do? [reassure someone|cancel a flight|pay a bill|sell a car] = reassure someone

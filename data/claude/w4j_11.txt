@@ -1,0 +1,278 @@
+@mix bro el partido de la liga es el jueves a las 8 pm en el estadio chico, pero the tickets are for el viernes, so something's wrong, check el correo
+n The match is on Thursday. = 1
+n The tickets are for Thursday. = 0
+x Extract the team name. = -
+x Extract the stadium. = el estadio chico
+x Extrae en qué correo revisar. = el correo
+c What is the problem? [wrong ticket date|flat tire|lost phone|empty fridge] = wrong ticket date
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@en Hi, I'm checking in on the job offer. You said you'd respond by the 15th. Is it still on track for the 15th or should I wait longer?
+n The sender is asking about a job offer. = 1
+n The sender has already accepted the offer. = 0
+x Extract the company name. = -
+x Extract the document or offer being discussed. = job offer
+x Extract the person being asked. = You
+c What is the message asking for? [an update on a decision|a refund|a gym pass|a flight] = an update on a decision
+s How patient is the sender? [very patient|somewhat patient|impatient] = somewhat patient
+
+@es Cuando salga del colegio la niña me avisa, que la paso a recoger a las 2:15 en la esquina de la biblioteca. No se vaya sola, por favor.
+n La niña irá sola a la biblioteca. = 0
+n El remitente recogerá a la niña a las 2:15. = 1
+x Extrae el nombre de la niña. = -
+x Extrae el lugar de recogida. = la esquina de la biblioteca
+x Extrae lo que no debe hacer la niña. = No se vaya sola
+c ¿Qué tipo de mensaje es? [aviso de recogida|oferta de crédito|alerta de robo|mensaje de trabajo] = aviso de recogida
+s ¿Qué tan cuidadosa es la instrucción? [poco|algo|muy] = muy
+
+@mix oigan, la asamblea del condominio es el 4 de febrero a las 7 pm, pero the room is still TBD, so pregunten en la portería
+n The condominium assembly is on February 4. = 1
+n The room for the assembly is already confirmed. = 0
+x Extract the assembly date. = 4 de febrero
+x Extract the time. = 7 pm
+x Extrae dónde preguntar. = la portería
+c What kind of meeting is this? [a building meeting|a wedding|a sports match|a trip] = a building meeting
+s How certain is the room? [certain|somewhat certain|not certain] = not certain
+
+@en Your tax appointment is Monday, 10:45, in the Oak Street office. Please bring last year's return and your W-2s.
+n The tax appointment is on Monday. = 1
+n The tax appointment is at the Elm Street office. = 0
+x Extract the accountant's name. = -
+x Extract the appointment time. = 10:45
+x Extract the office street. = Oak Street
+c What kind of message is this? [an appointment confirmation|a grocery coupon|a parking alert|a sports update] = an appointment confirmation
+s How important is it to bring the documents? [optional|important|required] = required
+
+@mix nos vemos el jueves para el almuerzo, pero si llueve we'll reschedule for the Friday, a la misma hora, ok?
+n The lunch is planned for Thursday. = 1
+n The lunch is planned for Monday. = 0
+x Extract the restaurant name. = -
+x Extract the backup day. = the Friday
+x Extract the time. = a la misma hora
+c What is the sender proposing? [a lunch plan|a bank transfer|a car wash|a film screening] = a lunch plan
+s How firm is the plan? [firm|somewhat firm|very loose] = somewhat firm
+
+@es Buenos días. Le informamos que su trámite de renovación del pasaporte quedó agendado para el martes 14 de abril a las 8:30 de la mañana.
+n El trámite es de renovación de pasaporte. = 1
+n El trámite quedó para el 14 de mayo. = 0
+x Extrae el número de radicado. = -
+x Extrae el día del trámite. = martes 14 de abril
+x Extrae la hora. = 8:30 de la mañana
+c ¿Qué tipo de mensaje es? [confirmación de trámite|oferta de tarjeta|alerta de fraude|saludo de cumpleaños] = confirmación de trámite
+s ¿Qué tan formal es el aviso? [informal|neutral|formal] = formal
+
+@mix ya tengo el vuelo a Barranquilla, sale el lunes a las 6:40 am, pero the hotel check-in is after 2 so I'll be waiting, pero no me importa
+n The sender has a flight to Barranquilla. = 1
+n The sender's flight leaves on Sunday. = 0
+x Extract the destination. = Barranquilla
+x Extract the departure time. = 6:40 am
+x Extract the check-in time. = after 2
+c What is the sender's main topic? [a trip|a loan|a recipe|a gym] = a trip
+s How relaxed does the sender sound? [stressed|neutral|relaxed] = relaxed
+
+@en Lisa can you ask Dave if the kickoff is still at 9 on Tuesday? I heard it might move to Wednesday afternoon
+n The sender is asking about a kickoff. = 1
+n The kickoff is definitely at 9 on Tuesday. = 0
+x Extract the meeting room. = -
+x Extract the first time mentioned. = 9
+x Extract the possible new day. = Wednesday
+c Who is the sender addressing? [Lisa|Dave|the bank|the vet] = Lisa
+s How sure is the sender? [sure|somewhat sure|not sure] = not sure
+
+@es Maestro, el examen de física se pasa para el próximo viernes porque hubo problemas con el salón. Le escribo para confirmarlo.
+n El examen de física se pasa a otro día. = 1
+n El examen de física es hoy. = 0
+x Extrae el nombre del maestro. = -
+x Extrae el día nuevo. = próximo viernes
+x Extrae el motivo. = problemas con el salón
+c ¿Qué tipo de mensaje es? [cambio de examen|oferta de viaje|alerta de salud|factura de luz] = cambio de examen
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+
+@mix te paso la dirección del bar: calle 72 con 11, the reservation is at 9:30 pm, so no llegues antes de las 9:20 o no hay mesa
+n The reservation is at 9:30 pm. = 1
+n The bar is on calle 72 with carrera 7. = 0
+x Extract the bar name. = -
+x Extract the reservation time. = 9:30 pm
+x Extract the earliest arrival. = 9:20
+c What is the message mainly about? [a reservation|a car loan|a school test|a medicine refill] = a reservation
+s How strict is the arrival advice? [flexible|a bit strict|very strict] = very strict
+
+@en Please be on time for the 8:00 check-in tomorrow, the bus leaves the campus at 7:30 sharp. No one will be waiting.
+n The bus leaves at 7:30. = 1
+n Check-in is at 9:00 tomorrow. = 0
+x Extract the check-in time. = 8:00
+x Extract the departure time. = 7:30
+x Extract the day. = tomorrow
+c What is the message reminding about? [a schedule|a sale|a flight refund|a book club] = a schedule
+s How strict is the reminder? [polite|firm|very strict] = very strict
+
+@mix pa' el 31 de diciembre, la cena es a las 9 pm en casa de Luis, pero mi suegra quiere que sea a las 8, so we'll see
+n The dinner is on New Year's Eve. = 1
+n The dinner is at 8 pm for sure. = 0
+x Extract the menu. = -
+x Extract the dinner time. = a las 9 pm
+x Extract who wants a different time. = mi suegra
+c What is the message about? [a holiday dinner|a bank fee|a sports match|a car repair] = a holiday dinner
+s How settled is the time? [settled|partly settled|not settled] = not settled
+
+@es Hola Juan, paso por tu oficina a las 5 pero si estás en reunión espero en recepción. Traigo las llaves del carro.
+n El remitente llevará las llaves del carro. = 1
+n El remitente irá a la oficina a las 7. = 0
+x Extrae el nombre de la oficina. = -
+x Extrae qué lleva. = las llaves del carro
+x Extrae dónde espera si hay reunión. = recepción
+c ¿Qué quiere la persona? [pasar a entregar algo|cancelar un viaje|pagar una deuda|comprar una casa] = pasar a entregar algo
+s ¿Qué tan amable es el tono? [seco|neutral|muy amable] = muy amable
+
+@mix me llegó el aviso de que la factura vence el 15, pero ya la pagué el 10, so no hay problema, I just need the receipt
+n The bill was paid on the 10th. = 1
+n The bill is still unpaid. = 0
+x Extract the bank name. = -
+x Extract the payment date. = el 10
+x Extract what the sender needs. = the receipt
+c What is the sender worried about? [a late fee|a flight|a wedding|a concert] = a late fee
+s How calm is the sender? [anxious|neutral|calm] = calm
+
+@en Hi there, the trainer changed our class to 4:15 on Thursdays. Let me know if you can make it, it's only 20 minutes.
+n The trainer changed the class time. = 1
+n The class is on Tuesdays. = 0
+x Extract the new time. = 4:15
+x Extract the class day. = Thursdays
+x Extract how long the class is. = 20 minutes
+c What is the message about? [a schedule change|a bank loan|a grocery list|a dentist visit] = a schedule change
+s How casual is the message? [formal|neutral|casual] = casual
+
+@mix ese viernes no puedo, mi jefe me necesita hasta las 8 pm, but el sábado sí estoy libre desde las 10 am, so vamos a comer entonces
+n The sender can't do Friday. = 1
+n The sender is free on Saturday from 1 pm. = 0
+x Extract the restaurant name. = -
+x Extract the time they are needed until. = las 8 pm
+x Extract the day they are free. = sábado
+c What is the message about? [rescheduling a meal|a car sale|a flight|a bank loan] = rescheduling a meal
+s How relaxed is the offer? [unsure|neutral|relaxed] = relaxed
+
+@es Tengo los resultados de la ecografía. Llame para pedir la cita de control, la señora de la recepción dice que el 22 a las 2 de la tarde.
+n La persona tiene un control el 22. = 1
+n La persona recibió resultados de un examen de sangre. = 0
+x Extrae el nombre de la clínica. = -
+x Extrae la fecha del control. = el 22
+x Extrae la hora del control. = 2 de la tarde
+c ¿Qué tipo de mensaje es? [aviso médico|oferta de crédito|alerta de robo|pregunta de tarea] = aviso médico
+s ¿Qué tan preocupado está el remitente? [nada|algo|muy] = algo
+
+@mix ojo: el cargo de la tarjeta sale el 2 de cada mes, pero hoy tenemos que pagar el mínimo, so you won't get a fee, bro
+n The card charge happens monthly. = 1
+n The card charge happens on the 5th of each month. = 0
+x Extract the card issuer. = -
+x Extract the payment amount. = el mínimo
+x Extract the fee situation. = you won't get a fee
+c What is the message about? [a card payment|a flight|a doctor visit|a haircut] = a card payment
+s How worried is the sender? [calm|a bit worried|very worried] = a bit worried
+
+@en Just dropped the car at the shop. They said it'll be ready Thursday after 3. I'll get a ride home from you then?
+n The car is ready on Thursday. = 1
+n The car will be ready on Monday. = 0
+x Extract the ready day. = Thursday
+x Extract the time. = after 3
+x Extract the ask. = a ride home
+c What does the sender want? [a ride home|a car loan|a new tire|a parking pass] = a ride home
+s How firm is the sender about the plan? [firm|somewhat firm|open] = somewhat firm
+
+@es Hijo, el domingo a las 12 es el almuerzo con los primos. Lleva la torta de chocolate que hiciste ayer y llega a tiempo, por favor.
+n El almuerzo es el domingo. = 1
+n El almuerzo es el sábado. = 0
+x Extrae el nombre del primo. = -
+x Extrae qué debe llevar. = la torta de chocolate
+x Extrae a quién se le habla. = Hijo
+c ¿Qué tipo de mensaje es? [plan familiar|alerta de seguridad|oferta de viaje|aviso de impuestos] = plan familiar
+s ¿Qué tan importante es la puntualidad? [poco|algo|muy] = muy
+
+@mix the ceremony was pushed to 3 pm, pero la gente ya está llegando a las 2, so tell them to wait a bit, ok?
+n The ceremony starts at 3 pm. = 1
+n People are arriving at 2 pm. = 1
+x Extract the venue. = -
+x Extract the time people arrive. = a las 2
+x Extract what to tell the guests. = to wait a bit
+c What is the message about? [a ceremony delay|a bank bill|a flight change|a gym class] = a ceremony delay
+s How tense is the message? [calm|a little tense|very tense] = a little tense
+
+@en Hey, is the Saturday workshop still happening? I'm not sure if the room was moved to the 3rd floor. Let me know.
+n The sender is asking about a workshop. = 1
+n The sender is sure about the room. = 0
+x Extract the workshop topic. = -
+x Extract the floor. = 3rd
+x Extract what the sender wants to know. = is the Saturday workshop still happening
+c What is the sender asking? [a schedule update|a loan|a recipe|a sale] = a schedule update
+s How uncertain is the sender? [very unsure|somewhat unsure|sure] = somewhat unsure
+
+@mix aló, sí, la reunión es mañana a las 2 pm, but la sala cambió to the third room on the left, so no te pierdas
+n The meeting is tomorrow. = 1
+n The meeting is in the first room on the left. = 0
+x Extract the meeting day. = mañana
+x Extract the meeting time. = a las 2 pm
+x Extract the new room. = the third room on the left
+c What is the message about? [a meeting|a flight|a sale|a concert] = a meeting
+s How relaxed is the reminder? [urgent|neutral|relaxed] = neutral
+
+@es Señores, la misa de difuntos de este jueves se hará a las 7 de la noche en la capilla de la calle 10, no en la parroquia.
+n La misa será el jueves. = 1
+n La misa será en la parroquia. = 0
+x Extrae el nombre del sacerdote. = -
+x Extrae la hora. = 7 de la noche
+x Extrae el lugar. = la capilla de la calle 10
+c ¿Qué tipo de mensaje es? [aviso religioso|oferta de crédito|alerta bancaria|invitación de viaje] = aviso religioso
+s ¿Qué tan formal es el mensaje? [informal|neutral|formal] = formal
+
+@mix hola mi amor, ya pedí el taxi para las 6:30 pa' la cita, but you can come a las 6:45, así que avísame si te sirve
+n The taxi was ordered for 6:30. = 1
+n The taxi was ordered for 7 pm. = 0
+x Extract the taxi company. = -
+x Extract the other arrival time. = 6:45
+x Extrae la cita. = la cita
+c What is the sender doing? [ordering a taxi|buying groceries|paying a fine|booking a flight] = ordering a taxi
+s How flexible is the sender? [rigid|a little flexible|very flexible] = a little flexible
+
+@en The baby shower is Sunday the 16th, 1-4pm, at Kayla's. Bring a book instead of a card if you like.
+n The baby shower is on the 16th. = 1
+n The baby shower is at 4 pm. = 0
+x Extract the gift registry. = -
+x Extract the time window. = 1-4pm
+x Extract the host. = Kayla
+c What kind of event is this? [a baby shower|a bank meeting|a car show|a court date] = a baby shower
+s How optional is the gift? [required|suggested|optional] = suggested
+
+@mix pasamos por el nuevo mercado a las 11 am, hay que comprar la carne antes de las 12 porque cierran, so no se olviden la bolsa
+n The shop closes at 12. = 1
+n The shopping trip is at 2 pm. = 0
+x Extract the time they pass by the market. = 11 am
+x Extract the closing time. = 12
+x Extract what not to forget. = la bolsa
+c What is the message about? [a grocery run|a school test|a flight|a loan] = a grocery run
+s How urgent is the shopping? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Recuerde que la cita con el ortodoncista se reprogramó para el martes 3 a las 4 de la tarde. Traiga la historia clínica.
+n La cita con el ortodoncista se reprogramó. = 1
+n La cita es el martes 13. = 0
+x Extrae el nombre del consultorio. = -
+x Extrae el día. = martes 3
+x Extrae el documento que debe traer. = la historia clínica
+c ¿Qué tipo de mensaje es? [recordatorio de cita|oferta de viaje|alerta de robo|factura de agua] = recordatorio de cita
+s ¿Qué tan importante es traer el documento? [poco|algo|muy] = muy
+
+@en Long day, so I'm out the door by 5:15 and I'll head straight to the gym. Don't wait up for dinner, I'll eat later.
+n The sender leaves at 5:15. = 1
+n The sender will eat dinner at 5:15. = 0
+x Extract the gym name. = -
+x Extract the place the sender goes. = the gym
+x Extract the dinner plan. = eat later
+c What is the sender telling the reader? [they'll be late for dinner|they're cancelling dinner|they're cooking|they're at the bank] = they'll be late for dinner
+s How tired does the sender sound? [energetic|neutral|exhausted] = neutral
+
+@mix ya quedó el viaje a Cartagena para el 20, we leave at 6 am, pero el hotel dice que el check-in es a las 3 pm, so we'll wait in la playa
+n The trip to Cartagena is set for the 20th. = 1
+n The hotel check-in is at 6 am. = 0
+x Extract the hotel name. = -
+x Extract the departure time. = 6 am
+x Extract the check-in time. = a las 3 pm
+c What is the message about? [a trip plan|a dentist bill|a school notice|a sports game] = a trip plan
+s How relaxed is the plan? [stressful|neutral|relaxed] = relaxed

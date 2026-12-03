@@ -1,0 +1,255 @@
+@mix bro, the Rappi order llegó con 2 de 3 productos, falta la gaseosa de 1.5 litros, la factura dice $68.000 pero yo pagué 62 mil, can u check the refund?
+n The sender received only part of the order. = 1
+n The sender paid 68 mil. = 0
+x Extract the missing item. = gaseosa de 1.5 litros
+x Extract the amount they paid. = 62 mil
+c What does the sender want? [a refund|a new card|a recipe|a haircut] = a refund
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@en Your appointment with Dr. Kim is confirmed for Wed Dec 10 at 2:40 PM, Suite 4B, 880 Lake Dr. Bring a photo ID and your insurance card.
+n The appointment is on Wednesday. = 1
+n The appointment is in Suite 8B. = 0
+x Extract the suite. = 4B
+x Extract the street address. = 880 Lake Dr
+c What should the patient bring? [a photo ID|a bike|a suitcase|a cake] = a photo ID
+x Extract the doctor's first name. = -
+
+@es Hola Mario, mañana te devuelvo los $150.000 que me prestaste. Te los dejo en el bolsillo de tu chaqueta el martes a las 3. Gracias por todo.
+n El remitente va a devolver dinero. = 1
+n El préstamo fue de 15.000 pesos. = 0
+x Extrae la cantidad prestada. = $150.000
+x Extrae el día de la devolución. = martes
+c ¿Qué tipo de mensaje es? [aviso de pago|oferta de empleo|alerta de robo|receta] = aviso de pago
+s ¿Qué tan agradecido suena? [poco|algo|mucho] = mucho
+
+@mix ey, la factura del gas es 52.300 pesos, the meter reading was 1.840, pero el mes pasado era 1.610, so el consumo subió, pls check the math
+n The gas usage went up. = 1
+n The gas bill is 25.300 pesos. = 0
+x Extract the current meter reading. = 1.840
+x Extract the previous reading. = 1.610
+c What is the sender asking someone to check? [the gas math|a flight|a song|a recipe] = the gas math
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@es Te escribo para avisarte que la clase de piano se mueve al viernes 12, a las 4:30 pm. El valor sigue igual: 80.000 pesos por mes.
+n La clase de piano cambió de día. = 1
+n La clase cuesta 180.000 pesos al mes. = 0
+x Extrae el nuevo día de la clase. = viernes 12
+x Extrae la hora de la clase. = 4:30 pm
+c ¿Qué tipo de mensaje es? [aviso de cambio|oferta de viaje|alerta de salud|factura de agua] = aviso de cambio
+s ¿Qué tan urgente es? [nada|algo|muy urgente] = algo
+
+@en Hey, the team lunch is $18 a head. 7 of us so far. Venmo me your share by Thu, and I'll pay the tip. Thanks!
+n The lunch costs $18 per person. = 1
+n The team lunch has 12 people. = 0
+x Extract the number of people. = 7
+x Extract the payment deadline. = Thu
+c What is the sender asking for? [a payment|a ride|a movie|a haircut] = a payment
+x Extract the tip method. = -
+
+@mix bueno, el vuelo a Cancún costó 620 dólares ida y vuelta, the hotel es 140 la noche, 4 noches, so el total es 1.180, is that ok for you?
+n The total trip cost is 1,180 dollars. = 1
+n The hotel is 240 dollars per night. = 0
+x Extract the flight price. = 620 dólares
+x Extract the number of nights. = 4
+c What is the sender asking the other person? [if the budget is ok|how to cook rice|where a bus stops|what a flight number is] = if the budget is ok
+s How excited is the sender about the trip? [not excited|a bit excited|very excited] = very excited
+
+@es Nos llegó el aviso del predial: $1.340.000 para este año. Plazo hasta el 30 de abril, o pagas con descuento antes del 31 de enero.
+n El predial vence el 30 de abril. = 1
+n El predial vence en enero. = 0
+x Extrae el valor del predial. = $1.340.000
+x Extrae el plazo con descuento. = 31 de enero
+c ¿Qué tipo de mensaje es? [aviso de impuesto|oferta de trabajo|alerta de robo|receta] = aviso de impuesto
+x Extrae el número de matrícula. = -
+
+@mix oye, el taller dice que el carro necesita 3 cambios: frenos, aceite y the battery, total 720 mil, pero I can wait for el lunes, dime si es urgente
+n The car needs three repairs. = 1
+n The total is 720 dollars. = 0
+x Extract the total cost. = 720 mil
+x Extract the day to wait until. = lunes
+c What is the sender asking about? [car repairs|a dinner|a school test|a concert] = car repairs
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Reminder: the Q3 report is due Friday 5 PM. Send the final PDF to finance@acme.io, and cc me. Slides can come later.
+n The report is due this week. = 1
+n The report is due in March. = 0
+x Extract the email address. = finance@acme.io
+x Extract the file format. = PDF
+c What kind of message is this? [work reminder|a bank alert|a dinner invite|a sale] = work reminder
+x Extract the report's page count. = -
+
+@mix ya, pagué el seguro: 4 cuotas de 98.000 pesos, the first one debited on Dec 1, pero la póliza dice 3 cuotas, can u email me the statement?
+n The sender paid an insurance premium. = 1
+n The insurance has 3 installments of 98.000 pesos. = 0
+x Extract the installment amount. = 98.000 pesos
+x Extract the date of the first debit. = Dec 1
+c What does the sender want? [a statement|a new car|a plane seat|a movie ticket] = a statement
+s How concerned is the sender? [not concerned|a bit concerned|very concerned] = a bit concerned
+
+@es Hola, Ricardo. Tu saldo en la cuenta de ahorros es $87.300 con corte al 30 de noviembre. Para consultar más detalles escribe al 6015553382.
+n El mensaje informa un saldo bancario. = 1
+n El saldo es de 873.000 pesos. = 0
+x Extrae el saldo de la cuenta. = $87.300
+x Extrae el número de atención. = 6015553382
+c ¿Qué tipo de mensaje es? [aviso bancario|oferta de viaje|alerta de salud|receta] = aviso bancario
+s ¿Qué tan importante es? [poco|algo|muy importante] = algo
+
+@mix mañana te llevo los 6 tamales y 2 botellas de aguapanela, the sobrina will be there, pero no te preocupes si llego tarde, I'll call you from el taxi
+n The sender will bring food tomorrow. = 1
+n The sender will bring 12 tamales. = 0
+x Extract the number of tamales. = 6
+x Extract the number of bottles. = 2
+c What is the sender planning? [bringing food|a flight|a bank loan|a sale] = bringing food
+s How sure is the sender about the time? [sure|a bit unsure|very unsure] = a bit unsure
+
+@en Your Spotify family plan now costs $17.99/mo. 6 members, renewal on Feb 3. Remove a member in your account settings.
+n The family plan has six members. = 1
+n The plan costs $13.99 per month. = 0
+x Extract the monthly cost. = $17.99/mo
+x Extract the renewal date. = Feb 3
+c Which app should handle this? [subscriptions|maps|weather|banking] = subscriptions
+x Extract the name of the account owner. = -
+
+@mix bro the bus pass is 85 mil al mes, pero si lo compras anual sale 900 mil, the annual one sirve para 12 meses, so pásame los datos de la tarjeta
+n The bus pass costs 85 mil per year. = 0
+n The sender wants to buy an annual pass. = 1
+x Extract the monthly pass price. = 85 mil
+x Extract the annual pass price. = 900 mil
+c What is the sender asking for? [help buying a pass|a flight|a loan|a movie] = help buying a pass
+s How pushy is the message? [gentle|neutral|pushy] = neutral
+
+@es Compré 4 paquetes de pilas AA a 6.500 cada uno, el total fue 26.000. Me devolvieron 4.000 en efectivo. ¿Eso está bien o me debían más?
+n El remitente recibió cambio. = 1
+n El total pagado fue de 32.000. = 0
+x Extrae el número de paquetes. = 4
+x Extrae el precio de cada paquete. = 6.500
+c ¿Qué tipo de mensaje es? [duda de compra|cita médica|oferta de empleo|alerta de robo] = duda de compra
+s ¿Qué tan seguro está? [nada|algo|muy] = algo
+
+@mix ay no, the wedding invite said 6 pm, pero ya compré boletos para el tren de las 4, the ticket costó 42 mil, can u check si puedo cambiarlo?
+n The sender bought a train ticket. = 1
+n The ticket cost 24 mil. = 0
+x Extract the train time. = 4
+x Extract the ticket price. = 42 mil
+c What is the sender worried about? [a changed ticket|a broken tooth|a lost dog|a bad recipe] = a changed ticket
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@en Your order from Target is out for delivery. Expect it by 8 PM. Driver: Chris. Leave a note in the app for gate code.
+n The order is coming today. = 1
+n The order was cancelled. = 0
+x Extract the delivery deadline. = 8 PM
+x Extract the driver's name. = Chris
+c What kind of message is this? [delivery update|a bank alert|a travel tip|a job offer] = delivery update
+x Extract the gate code. = -
+
+@mix mira, the rent check llegó a nombre de Pilar, pero the landlord said que es de Pilar y yo, so la firma es de los dos, pls confirm tu cuenta
+n The rent check is in one person's name. = 0
+n The sender wants both names on the check. = 1
+x Extract the first name on the check. = Pilar
+x Extract the request. = confirm tu cuenta
+c What is the message about? [a rent check|a flight|a pizza|a soccer match] = a rent check
+s How serious is the matter? [minor|somewhat serious|very serious] = somewhat serious
+
+@mix ok, el pedido de Amazon llegó con 2 cajas, the box says 4 items, pero solo hay 3 adentro, can u help me file the claim? número de orden 112-4456789-0021
+n The sender received fewer items than listed. = 1
+n The sender received all four items. = 0
+x Extract the order number. = 112-4456789-0021
+x Extract the box count. = 2
+c What is the sender asking for? [help with a claim|a new box|a cooking tip|a flight] = help with a claim
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@mix hey, the water bill went up to $54.200, pero el año pasado eran 38 mil, I think el contador es nuevo, can u ask la empresa? el contador número 77841
+n The water bill increased this year. = 1
+n The water bill went down this year. = 0
+x Extract the new bill amount. = $54.200
+x Extract the meter number. = 77841
+c What is the sender asking about? [a water bill|a flight|a dinner|a movie] = a water bill
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@mix bueno, la cita del dentista es el 16 a las 9:15, pero el consultorio cambió al piso 7, the building is at Cll 93 #12-40, so llego 10 min antes
+n The dentist appointment is on the 16th. = 1
+n The clinic moved to the ground floor. = 0
+x Extract the appointment time. = 9:15
+x Extract the floor. = 7
+c What is the message about? [a dentist visit|a cooking class|a bus route|a bank loan] = a dentist visit
+s How prepared is the sender? [not prepared|somewhat prepared|very prepared] = very prepared
+
+@mix ey, el pasaje a Santa Marta cuesta 189 mil ida, the return is 210 mil, pero yo ya tengo 300 mil ahorrados, so sí alcanza, can u book it para el 20?
+n The trip costs 399 mil in total. = 1
+n The sender has less than 200 mil saved. = 0
+x Extract the outbound price. = 189 mil
+x Extract the return price. = 210 mil
+c What is the sender trying to do? [book a trip|pay a loan|cancel a gym|buy a phone] = book a trip
+s How sure is the sender about the budget? [not sure|a bit sure|very sure] = very sure
+
+@mix mira, the school bus sale a las 6:45, pero el conductor llega 6:30, so espera en la esquina, no te vayas sola, I'll pick you up a las 2 pm
+n The school bus leaves at 6:45. = 1
+n The driver arrives at 7 am. = 0
+x Extract the pickup time in the afternoon. = 2 pm
+x Extract the departure time. = 6:45
+c What is the message about? [a school bus|a flight|a bank card|a salary] = a school bus
+s How caring is the tone? [neutral|caring|very caring] = caring
+
+@es Vendo moto Yamaha 125cc modelo 2019, 15.000 km, papeles al día, $5.200.000. Acepto transferencia o Nequi al 310 667 0022.
+n La moto tiene 15.000 km. = 1
+n La moto es modelo 2021. = 0
+x Extrae el modelo de la moto. = 2019
+x Extrae el número de Nequi. = 310 667 0022
+c ¿Qué tipo de mensaje es? [venta|cita médica|alerta bancaria|receta] = venta
+s ¿Qué tan negociable es el precio? [nada|algo|mucho] = algo
+
+@es Recordatorio: el curso de primeros auxilios empieza el 14 de enero, 8 sesiones de 3 horas. Inscripción hasta el 10 de diciembre en la sede de la calle 85.
+n El curso dura ocho sesiones. = 1
+n La inscripción vence en enero. = 0
+x Extrae la fecha de inicio del curso. = 14 de enero
+x Extrae la fecha límite de inscripción. = 10 de diciembre
+c ¿Qué tipo de mensaje es? [recordatorio educativo|alerta de robo|oferta de comida|factura de agua] = recordatorio educativo
+x Extrae el número de la sede. = -
+
+@es Amor, llegué al supermercado. ¿Qué más necesitamos? Ya tengo el arroz (2 kilos) y los huevos (una docena). ¿Compro también la crema?
+n El remitente pide sugerencias de compra. = 1
+n El remitente ya compró la crema. = 0
+x Extrae la cantidad de arroz. = 2 kilos
+x Extrae la cantidad de huevos. = una docena
+c ¿Qué quiere el remitente? [saber qué más comprar|reservar un vuelo|pagar una factura|pedir una cita] = saber qué más comprar
+s ¿Qué tan urgente es? [nada|algo|muy urgente] = nada
+
+@es Ya quedó la reserva del hotel en Santa Marta para el 22 al 26 de diciembre, habitación doble, $820.000 por noche. Te paso la confirmación por correo.
+n La reserva es para cuatro noches. = 1
+n La habitación cuesta 820.000 pesos al mes. = 0
+x Extrae el precio por noche. = $820.000
+x Extrae el destino de la reserva. = Santa Marta
+c ¿Qué tipo de mensaje es? [confirmación de reserva|alerta de robo|oferta de empleo|receta] = confirmación de reserva
+s ¿Qué tan emocionado está? [poco|algo|mucho] = mucho
+
+@en Your tax return was accepted. Refund of $1,044 will arrive in 21 days to the bank account ending 5520. No action needed.
+n The tax return was accepted. = 1
+n The refund goes to a check. = 0
+x Extract the refund amount. = $1,044
+x Extract the account digits. = 5520
+c What kind of message is this? [tax update|a dinner invite|a parking fine|a concert] = tax update
+x Extract the processing time. = 21 days
+
+@en Lost keys? We found a key ring with 3 keys and a blue tag at Pier 4 office. Pickup hours: Mon–Fri, 9–5. Call 555-0189.
+n The keys were found at a pier. = 1
+n The office is open on weekends. = 0
+x Extract the pickup hours. = Mon–Fri, 9–5
+x Extract the number of keys. = 3
+c What is the message about? [lost and found|a bank loan|a dental visit|a flight] = lost and found
+x Extract the office email. = -
+
+@en Hi Sara, the venue moved to Hall C, 2nd floor. Doors open 5:30, dinner starts at 6:15. Expect about 120 guests. See you there!
+n The venue has changed. = 1
+n The dinner starts at 5:30. = 0
+x Extract the hall name. = Hall C
+x Extract the guest count. = 120
+c What kind of message is this? [event update|bank statement|job offer|weather alert] = event update
+x Extract the parking price. = -
+
+@en Congrats on your new bank account! Your starting balance is $0.00. Deposit by Dec 31 to avoid the $12 monthly fee. Routing 021000021.
+n The account has a starting balance of zero. = 1
+n The monthly fee is $21. = 0
+x Extract the monthly fee. = $12
+x Extract the routing number. = 021000021
+c What is the message about? [a new bank account|a flight|a recipe|a sports match] = a new bank account
+s How urgent is the deposit? [not urgent|somewhat urgent|very urgent] = somewhat urgent

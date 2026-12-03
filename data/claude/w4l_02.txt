@@ -1,0 +1,276 @@
+@mix bro no way I'm going to the gym hoy, tengo un examen mañana y me muero de sueño
+n The sender is going to the gym today. = 0
+n The sender has an exam tomorrow. = 1
+x Extract the day of the exam. = mañana
+x Extract the place they will skip. = gym
+c What is the sender's reason to skip? [an exam tomorrow|a broken knee|a work trip|a birthday] = an exam tomorrow
+s How tired is the sender? [not tired|a bit tired|exhausted] = exhausted
+
+@en Yeah no, I'm not saying you're wrong. I'm just saying the report isn't due until next Tuesday, so maybe chill?
+n The sender thinks the report is due today. = 0
+n The sender says the other person is wrong. = 0
+n The sender suggests relaxing about the deadline. = 1
+x Extract the due day. = next Tuesday
+x Extrae el nombre del reporte. = -
+c What is the sender's stance? [calm reassurance|angry demand|cancellation|a question about money] = calm reassurance
+s How heated is the discussion? [calm|tense|heated] = tense
+
+@es Qué bueno que no me invitaron, así no tengo que fingir que me caen bien los cuñados
+n The sender was invited to the event. = 0
+n The sender does not really like the in-laws. = 0.9
+x Extract the group they'd have to pretend to like. = los cuñados
+x Extrae el nombre del evento. = -
+c What is the sender's feeling about not being invited? [relieved|hurt|excited|confused] = relieved
+s How sarcastic is the sender? [not at all|a little|very] = a little
+
+@mix Ya lo arreglé, the bug is fixed, no más errores en prod, pero the deploy todavía no sale hasta mañana
+n The bug has been fixed. = 1
+n The deploy is already live. = 0
+n The deploy goes out tomorrow. = 1
+x Extract the environment. = prod
+x Extrae el nombre del servicio. = -
+c What is the main update? [bug fixed, deploy pending|deploy done, bug open|server moved|password reset] = bug fixed, deploy pending
+s How relieved is the sender? [not relieved|somewhat relieved|very relieved] = somewhat relieved
+
+@en Remember when you said you'd pay me back "next week"? I'm just checking, not mad lol. Next week was in March.
+n The sender is angry at the other person. = 0
+n The other person promised to repay the sender next week. = 1
+n The sender is asking about the repayment date. = 1
+x Extract the promised time. = next week
+x Extract the amount owed. = -
+c What is the sender's intention? [remind about a debt|apologize|cancel a dinner|ask for a job] = remind about a debt
+s How annoyed is the sender? [not mad|a little annoyed|very angry] = a little annoyed
+
+@es Ay sí, claro, me encanta que me escriban a las 2 de la mañana para pedirme "un favor rapidito". Súper.
+n The sender is being sarcastic. = 1
+n The sender enjoys late-night messages. = 0
+n The sender is talking about a message received at 2 am. = 1
+x Extract the time they mention. = a las 2 de la mañana
+x Extrae qué les piden. = un favor rapidito
+c What is the sender's real feeling? [annoyed|grateful|sleepy|thrilled] = annoyed
+s How sarcastic is the tone? [not at all|somewhat|very] = very
+
+@mix ya no quiero nada con él, pero si me escribe otra vez, I might just reply jaja
+n The sender wants no more contact with him. = 1
+n The sender promised to ignore future messages. = 0
+n The sender will definitely reply. = 0
+x Extract the condition. = si me escribe otra vez
+x Extrae el nombre de la persona. = -
+c What is the sender's stance? [wants no contact|wants to date him|wants a loan|wants a job] = wants no contact
+s How firm is the decision? [wavering|mostly firm|very firm] = wavering
+
+@en Would you still go if the weather was bad? Asking for the hike, not the pizza.
+n The sender is asking a hypothetical about bad weather. = 1
+n The sender is asking about a pizza. = 0
+n The sender is asking about a hike. = 1
+x Extract the activity. = hike
+x Extrae la hora del plan. = -
+c What kind of message is this? [a hypothetical question|a complaint|a receipt|a greeting] = a hypothetical question
+s How serious is the question? [joking|neutral|serious] = neutral
+
+@es No me digas que no vas a venir, o sí. Tú sabes que sin ti el asado no tiene gracia.
+n The sender is inviting the other person to a barbecue. = 1
+n The sender says the event is fun without the other person. = 0
+n The sender is asking the person to confirm. = 1
+x Extract the event. = asado
+x Extrae el nombre de la persona invitada. = -
+c What does the sender want? [confirmation of attendance|a payment|a ride|a recipe] = confirmation of attendance
+s How much does the sender want them there? [not much|some|a lot] = a lot
+
+@mix Dicen que el cumple es el sábado, but the invitation says viernes, so I don't know cuál creer
+n According to the group, the party is on Saturday. = 1
+n The invitation says the party is on Friday. = 1
+n The sender has confirmed the date. = 0
+x Extract the day in the invitation. = viernes
+x Extrae el día que dicen en el grupo. = sábado
+c What is the sender unsure about? [the date|the gift|the dress code|the venue] = the date
+s How clear is the information? [contradictory|mostly clear|clear] = contradictory
+
+@en Got the job offer. Salary is fine, but I'd have to move to Denver in March. Not sure I'm ready for that.
+n The sender received a job offer. = 1
+n The sender has already moved to Denver. = 0
+n The job would require moving in March. = 1
+x Extract the city. = Denver
+x Extrae el nombre de la empresa. = -
+c What is the sender's main concern? [moving|money|health|school] = moving
+s How positive is the news? [negative|mixed|positive] = mixed
+
+@es Yo no digo que sea mala idea, pero dejar el trabajo sin tener otro es un riesgo, ¿no?
+n The sender thinks quitting without another job is risky. = 1
+n The sender says quitting is a bad idea. = 0
+n The sender is asking for a second opinion. = 1
+x Extract the risky action. = dejar el trabajo sin tener otro
+x Extrae la palabra que describe el riesgo. = riesgo
+c What is the sender's stance? [cautious|enthusiastic|angry|indifferent] = cautious
+s How strong is the warning? [mild|moderate|strong] = mild
+
+@mix Mi ex wants to meet up for coffee pero no le voy a dar the time ni the place, forget it
+n The sender's ex wants to meet for coffee. = 1
+n The sender agreed to meet up. = 0
+n The sender will share the location. = 0
+x Extract the activity. = coffee
+x Extrae quién quiere verse. = Mi ex
+c What is the sender's decision? [refuse to meet|agree to meet|ask for money|book a flight] = refuse to meet
+s How firm is the refusal? [unsure|mostly firm|very firm] = very firm
+
+@en Pretty sure the bank called me about my card. But honestly, if it were real they'd have my account name, right?
+n The sender is certain the bank call was real. = 0
+n The sender is wondering whether the call is legitimate. = 1
+n The sender says the bank called about their card. = 1
+x Extract the institution. = bank
+x Extract the card's last digits. = -
+c What is the sender worried about? [a possible scam|a lost package|a bill|a delay] = a possible scam
+s How suspicious is the sender? [not at all|a little|quite] = a little
+
+@mix Si el curso fuera gratis yo ya estaría inscrito, pero it costs 300 dollars, so no, I'm out
+n The course costs 300 dollars. = 1
+n The sender is already enrolled. = 0
+n The sender would enroll if the course were free. = 1
+x Extract the price. = 300 dollars
+x Extrae el nombre del curso. = -
+c What is the sender's decision? [not enrolling|enrolling now|asking for a refund|booking a trip] = not enrolling
+s How disappointed is the sender? [not at all|a little|very] = a little
+
+@es Me dijeron que el vuelo sale a las 6, pero el boleto dice 6:40. ¿Cuál es, por favor?
+n The sender was told the flight leaves at 6. = 1
+n The ticket says 6:40. = 1
+n The sender is sure of the departure time. = 0
+x Extract the time on the ticket. = 6:40
+x Extrae la hora que les dijeron. = 6
+c What is the sender asking? [which departure time is right|a refund|a seat change|a visa] = which departure time is right
+s How urgent is the question? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en I promise I'm not late on purpose. The bus didn't wait for me and the app said it was on time. Ugh.
+n The sender was late on purpose. = 0
+n The sender is late because of the bus. = 1
+n The app said the bus was on time. = 1
+x Extract the transport. = bus
+x Extrae el nombre de la app. = -
+c What is the sender's purpose? [explain being late|ask for a ride|cancel a ticket|book a hotel] = explain being late
+s How frustrated is the sender? [mildly|moderately|very] = moderately
+
+@mix Ayer le dije a mi jefe que no iba a trabajar el fin, but he said "we'll see", so I'm still not sure
+n The sender told the boss they won't work the weekend. = 1
+n The boss confirmed the sender's weekend off. = 0
+n The sender is certain about the weekend. = 0
+x Extract what the boss said. = we'll see
+x Extrae el día que no va a trabajar. = el fin
+c What is the sender's doubt? [whether the weekend is off|the salary|the route|the menu] = whether the weekend is off
+s How firm is the sender's position? [unsure|somewhat firm|firm] = somewhat firm
+
+@es Te cuento que el profe ya subió las notas. Sacaste 4,5, no está mal, pero tampoco es para celebrar.
+n The teacher has posted the grades. = 1
+n The recipient got a 4,5. = 1
+n The grade is excellent. = 0
+x Extract the grade. = 4,5
+x Extrae quién subió las notas. = el profe
+c What tone does the message have? [encouraging but restrained|furious|celebratory|sad] = encouraging but restrained
+s How good is the grade? [poor|okay|excellent] = okay
+
+@en lol when my sister says "I'm fine" that means she's definitely not fine and I should call her.
+n The sister said she's fine. = 1
+n The sender should call the sister. = 1
+n The sister is actually fine. = 0
+x Extract what the sister said. = I'm fine
+x Extrae el lugar donde está la hermana. = -
+c What does the sender think "I'm fine" means? [she's not fine|she's happy|she's on vacation|she's late] = she's not fine
+s How amused is the sender? [not at all|a bit|a lot] = a bit
+
+@es Oye, si no te afecta, me cambio de turno contigo el martes. Si no, lo dejamos así.
+n The sender is asking to swap shifts on Tuesday. = 1
+n The sender has already swapped shifts. = 0
+n The swap depends on the other person's agreement. = 1
+x Extract the day. = el martes
+x Extrae qué quiere cambiar. = turno
+c What is the sender requesting? [a shift swap|a raise|a vacation|a loan] = a shift swap
+s How pushy is the request? [not pushy|mildly pushy|pushy] = not pushy
+
+@mix Ya la reserva está hecha, pero el hotel dice que no hay cancelación gratis, so if we don't go, I'm losing the money
+n The hotel reservation is already booked. = 1
+n The hotel offers free cancellation. = 0
+n The sender may lose money if they skip the trip. = 1
+x Extract the place. = hotel
+x Extrae el monto que se pierde. = -
+c What is the main worry? [losing money|a delay|a bad review|a lost passport] = losing money
+s How worried is the sender? [a little|somewhat|very] = somewhat
+
+@en Some people will say you can't change your mind after a deposit. They're wrong, you can ask.
+n The sender says a deposit cannot be changed. = 0
+n The sender believes you can ask to change after a deposit. = 1
+n The message is reporting what others claim. = 1
+x Extract the item mentioned. = deposit
+x Extrae el nombre del banco. = -
+c What is the topic? [refunds|music|sports|weather] = refunds
+s How confident is the sender? [unsure|somewhat|very confident] = very confident
+
+@mix Me pasaron la factura del gas, por $120.000, pero la lectura del medidor está mal, I'm pretty sure ahí se equivocaron, and I'm calling the company
+n The gas bill is about 120.000 pesos. = 1
+n The sender thinks the meter reading is correct. = 0
+n The sender believes the company made a mistake. = 1
+x Extract the amount. = $120.000
+x Extrae qué está mal. = la lectura del medidor
+c What is the sender's complaint? [wrong meter reading|late payment|missing bill|no gas] = wrong meter reading
+s How sure is the sender? [unsure|pretty sure|certain] = pretty sure
+
+@es Mi mamá me escribió que ya no quiere ir al hospital, pero no le creo, ella dice eso cada vez
+n The sender's mom wrote that she doesn't want to go to the hospital. = 1
+n The sender believes the mom is serious. = 0
+n The mom says this every time. = 1
+x Extract the place the mom refuses to go. = al hospital
+x Extrae quién escribió. = Mi mamá
+c What is the sender's attitude? [doubtful|trusting|excited|angry] = doubtful
+s How worried is the sender? [not worried|a little worried|very worried] = a little worried
+
+@en I'd buy a house if I could afford one, but rent is the only thing I can afford right now
+n The sender owns a house. = 0
+n The sender can afford a house. = 0
+n The sender is talking about a hypothetical purchase. = 1
+x Extract the thing they'd buy. = a house
+x Extrae la ciudad donde vive. = -
+c What kind of statement is this? [a hypothetical|a complaint about rent|a receipt|a question] = a hypothetical
+s How realistic is buying now? [not realistic|maybe|realistic] = not realistic
+
+@es Quisiera pedirle al jefe el viernes libre, pero el presupuesto ya está cerrado y no quiero pedir algo que no puede dar
+n The sender wants to ask the boss for Friday off. = 1
+n The budget is still open. = 0
+n The sender is sure the boss will say yes. = 0
+x Extract the day requested. = viernes
+x Extrae el motivo por el que no pedirá nada. = el presupuesto ya está cerrado
+c What is the sender thinking of doing? [asking for a day off|quitting|buying a car|sending a bill] = asking for a day off
+s How hopeful is the sender? [not hopeful|unsure|hopeful] = not hopeful
+
+@mix Honestly si la mamá me llama otra vez para la boda, I'll just say I'm working, so no es mentira del todo
+n The sender's mom is calling about a wedding. = 1
+n The sender plans to say they're working. = 1
+n The sender is telling the complete truth. = 0
+x Extract the event. = la boda
+x Extrae quién llama. = la mamá
+c What is the sender's plan? [make an excuse|accept the invite|buy a gift|cancel the wedding] = make an excuse
+s How guilty does the sender feel? [not at all|a little|quite] = a little
+
+@es Dijeron en el noticiero que la lluvia sigue hasta el domingo, pero mi tía dice que es mentira, que es un cuento.
+n The news said the rain continues until Sunday. = 1
+n The aunt says the news is false. = 1
+n The rain will stop on Saturday. = 0
+x Extract the day the rain lasts until. = domingo
+x Extrae quién dice que es mentira. = mi tía
+c What is being disputed? [the rain forecast|the salary|the football score|the traffic] = the rain forecast
+s How sure is the sender about the news? [not sure|a bit sure|very sure] = not sure
+
+@en Could you maybe not bring the dog to the party? Not because I don't like him, I'm just allergic lol
+n The sender doesn't like the dog. = 0
+n The sender is allergic to dogs. = 1
+n The sender asks the person not to bring the dog. = 1
+x Extract the thing they're asking to leave out. = the dog
+x Extrae el lugar de la fiesta. = -
+c What is the sender's reason? [allergy|dislike|cost|weather] = allergy
+s How polite is the request? [blunt|neutral|polite] = polite
+
+@mix Hay que mandar el email hoy but I can't find the attachments, so lo mando mañana y ya
+n The email must be sent today. = 1
+n The sender has found the attachments. = 0
+n The sender will send the email tomorrow. = 1
+x Extract the thing they can't find. = the attachments
+x Extrae qué se debe mandar. = el email
+c What is the sender's plan? [send it tomorrow|send it now|cancel the email|call the client] = send it tomorrow
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed

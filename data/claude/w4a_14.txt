@@ -1,0 +1,255 @@
+@mix hey, ¿ya viste el correo de RH? the new PTO policy starts January y necesitamos firmar el acuse, so please confirm.
+n The new PTO policy starts in January. = 1
+n The HR email asks for a refund. = 0
+x Extract the date the policy was announced. = -
+x Extract what needs to be signed. = el acuse
+c What is the sender asking the reader to do? [confirm and sign|cancel a flight|book a table|buy a cake] = confirm and sign
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ok, la reunión de las 3 se movió a the Thursday, so cambia tu calendario. Tengo que ir al doctor a las 2, I'm sorry!
+n The 3pm meeting moved to Thursday. = 1
+n The sender is going to the doctor at 3. = 0
+x Extract the new day. = Thursday
+x Extract the time of the doctor visit. = las 2
+c What is the sender asking the reader to do? [update their calendar|renew a license|buy a ticket|pay a bill] = update their calendar
+s How apologetic is the sender? [not at all|a little|very] = a little
+
+@mix bro, the expense report is listo pero I'm missing un receipt del taxi. ¿Alguien me puede prestar el suyo?
+n The expense report is ready. = 1
+n The sender has all the receipts. = 0
+x Extract the missing item. = receipt
+x Extract what the sender asks someone for. = el suyo
+c What is the sender asking for? [a receipt|a plane seat|a parking spot|a cake] = a receipt
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix si viene el cliente el viernes, tenemos que tener el demo listo. Can you check the staging environment for me? Gracias.
+n The client visits on Friday. = 1
+n The demo is ready already. = 0
+x Extract the client's name for the demo. = -
+x Extract the environment to check. = staging environment
+c What is the sender asking for? [a staging check|a bus ticket|a new couch|a haircut] = a staging check
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix the design review is at 10 y nadie me avisó. Can I join aunque ya empezó? Mi laptop está en la otra oficina.
+n The design review has already started. = 1
+n The sender's laptop is at home. = 0
+x Extract the meeting time. = 10
+x Extract the name of the design review's facilitator. = -
+c What is the sender asking? [whether they can join late|where to eat|how to pay|what time it is] = whether they can join late
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@en Ugh, the printer on floor 2 ate my badge. Facilities says they'll swap it out tomorrow. Anyone have a spare badge clip for now?
+n The sender's badge was eaten by the printer. = 1
+n Facilities already replaced the printer. = 0
+x Extract the floor with the printer. = floor 2
+x Extract what the sender needs. = a spare badge clip
+c What is the sender asking for? [a spare badge clip|a parking spot|a lunch voucher|a new laptop] = a spare badge clip
+s How annoyed is the sender? [a little|annoyed|very annoyed] = annoyed
+
+@es Hola, quería avisar que el archivo de nómina de octubre tiene un error en la columna de bonos. Ya lo reporté a finanzas.
+n El archivo de nómina de octubre tiene un error. = 1
+n La persona no reportó el error a finanzas. = 0
+x Extrae el mes del archivo. = octubre
+x Extrae el área a la que se reportó. = finanzas
+c ¿Qué tipo de mensaje es? [aviso de error|oferta de empleo|receta|cupón] = aviso de error
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Can we get the Q4 roadmap on the wiki before the offsite? People keep asking, and the link in the old doc is dead.
+n The Q4 roadmap is not on the wiki yet. = 1
+n The link in the old doc works. = 0
+x Extract the name of the wiki page's author. = -
+x Extract what link is dead. = the link in the old doc
+c What is the sender asking for? [the roadmap on the wiki|a flight refund|a new keyboard|a dentist slot] = the roadmap on the wiki
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix hey Jorge, pasa por mi escritorio cuando puedas. The contract is ready to sign, y necesitamos que lo revises antes de mandarlo.
+n The contract is ready to sign. = 1
+n The contract was already sent to the client. = 0
+x Extract the person addressed. = Jorge
+x Extract where to go. = mi escritorio
+c What is the sender asking for? [a contract review|a train ticket|a birthday cake|a car wash] = a contract review
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ojo, no olviden llenar la encuesta de bienestar antes del lunes. Only 4 people have replied, the rest of us pls do it!
+n Only four people have replied to the survey. = 1
+n The wellbeing survey is due after Monday. = 0
+x Extract the number of replies. = 4
+x Extract the survey name. = bienestar
+c What is the message asking? [fill out a survey|book a hotel|pay a fine|order coffee] = fill out a survey
+s How pushy is the message? [polite|firm|pushy] = firm
+
+@en Hey, I'm sorry for the back-and-forth on the offer letter. Legal changed the wording again. New draft is in your inbox.
+n The offer letter wording changed again. = 1
+n The sender's inbox is empty. = 0
+x Extract the document. = offer letter
+x Extract what changed. = wording
+c What is the message about? [an updated offer letter|a broken car|a birthday invite|a dinner reservation] = an updated offer letter
+s How apologetic is the sender? [not at all|a little|very] = very
+
+@en Team, we're sunsetting the old dashboards next Friday. Anything you still need from them, export it before then or ping the analytics team.
+n The old dashboards will be shut down next Friday. = 1
+n The sender says the dashboards will be kept. = 0
+x Extract the day the dashboards close. = next Friday
+x Extract the team to ping. = analytics team
+c What kind of message is this? [a tool retirement notice|a salary note|a flight alert|a lunch menu] = a tool retirement notice
+s How urgent is the action? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix buenos días, I need the approval for the vendor PO antes de mañana. Te paso el monto: 12 mil dólares.
+n The sender needs a vendor PO approved before tomorrow. = 1
+n The vendor PO amount is 1,200 dollars. = 0
+x Extract the name of the vendor. = -
+x Extract the due date of the PO. = -
+c What is the sender asking for? [an approval|a holiday schedule|a flight|a dentist note] = an approval
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Los de finanzas dicen que el presupuesto de viajes se redujo 10%. Hay que revisar los planes del trimestre con cada jefe.
+n El presupuesto de viajes bajó. = 1
+n Finanzas aumentó el presupuesto de viajes. = 0
+x Extrae el porcentaje de reducción. = 10%
+x Extrae con quién hay que revisar los planes. = cada jefe
+c ¿De qué trata el mensaje? [cambio de presupuesto|receta|boda|cupón de tienda] = cambio de presupuesto
+s ¿Qué tan importante es? [poco|algo|muy] = muy
+
+@en Pro tip: if you're on the 6am flight tomorrow, the shuttle leaves at 4:30 from the north lot. Don't trust the app's time.
+n The shuttle leaves at 4:30 from the north lot. = 1
+n The shuttle leaves at 6 from the south lot. = 0
+x Extract the shuttle departure time. = 4:30
+x Extract the flight time. = 6am
+c What is the message about? [a travel tip|a tax deadline|a sales pitch|a dental plan] = a travel tip
+s How useful is the tip? [not useful|helpful|very helpful] = very helpful
+
+@mix ya quedó la minuta de la reunión con Pedro, pero I didn't add the action items. Los agrego hoy, promise!
+n The meeting minutes are finished. = 1
+n The action items are already in the minutes. = 0
+x Extract the person in the meeting. = Pedro
+x Extract what is still missing. = action items
+c What is the sender promising? [to add action items today|to buy lunch|to renew a card|to book a flight] = to add action items today
+s How sure is the promise? [unsure|somewhat sure|certain] = certain
+
+@en Quick check: are the new hires still getting access tomorrow, or did IT push that back a week? Want to make sure before I email them.
+n The sender is unsure about the new hires' access date. = 1
+n The sender confirmed access starts tomorrow. = 0
+x Extract the group getting access. = new hires
+x Extract the action planned after checking. = email them
+c What is the sender asking about? [new hires' access|a lunch plan|a parking spot|a travel visa] = new hires' access
+s How certain is the sender? [unsure|somewhat certain|certain] = unsure
+
+@es ¡Felicidades por el ascenso! Te lo mereces. Nos vemos el lunes para celebrar con el equipo en el café de la esquina.
+n La persona felicita a alguien por un ascenso. = 1
+n La celebración será en la oficina. = 0
+x Extrae el nombre del café. = -
+x Extrae dónde será la celebración. = el café de la esquina
+c ¿Qué tipo de mensaje es? [felicitación|factura|alerta de seguridad|cupón] = felicitación
+s ¿Qué tan emocionado suena el mensaje? [neutral|emocionado|muy emocionado] = muy emocionado
+
+@mix hey, ya le dije a Marta que sí, but she wants the final doc antes del viernes. Could you add the last changes, please?
+n The sender told Marta yes. = 1
+n Marta wants the final doc on Monday. = 0
+x Extract the person who wants the doc. = Marta
+x Extract the day of the deadline. = viernes
+c What is the sender asking for? [add the last changes|a flight|a haircut|a concert ticket] = add the last changes
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Picked up the wrong badge at the front desk, so I'm going back to get mine now. I'll be 10 min late to standup.
+n The sender picked up the wrong badge. = 1
+n The sender will be on time for standup. = 0
+x Extract how late the sender will be. = 10 min
+x Extract the meeting that will be late. = standup
+c What is the message about? [a late arrival|a tax refund|a train ticket|a garden plan] = a late arrival
+s How apologetic is the sender? [not at all|a little|very] = a little
+
+@en Anyone seen the vendor's tax forms? Their W-8 never got filed in our system, so we can't pay the invoice till it's in.
+n The vendor's W-8 is not in the system. = 1
+n The invoice has already been paid. = 0
+x Extract the vendor's name. = -
+x Extract the action blocked by the missing form. = pay the invoice
+c What is the sender asking about? [a missing tax form|a lost lunch|a bus schedule|a house lease] = a missing tax form
+s How blocked is the sender? [not blocked|a bit blocked|fully blocked] = fully blocked
+
+@mix le escribí al cliente que el deploy va a ser el martes, pero honestly I'm not sure si QA ya lo aprobó. ¿Lo confirmamos?
+n The sender told the client the deploy is on Tuesday. = 1
+n QA has already approved the deploy. = 0
+x Extract the day of the deploy. = martes
+x Extract who the sender is unsure about. = QA
+c What is the sender asking? [whether QA approved|where to park|what to order|when to sleep] = whether QA approved
+s How sure is the sender? [unsure|somewhat sure|sure] = unsure
+
+@en Thanks for flagging the duplicate invoices. I've voided the extras and reissued the correct batch, so the vendor should see it by Thursday.
+n The sender voided the extra invoices. = 1
+n The vendor will see the invoices on Monday. = 0
+x Extract the total value of the voided invoices. = -
+x Extract the day the vendor should see them. = Thursday
+c What is the message about? [a billing fix|a dental plan|a gym pass|a concert ticket] = a billing fix
+s How certain is the fix? [unsure|mostly done|done] = done
+
+@mix bro, the team still wants the sprint review en el mismo horario, pero honestly creo que deberíamos moverla a las 4. ¿Qué opinas?
+n The team wants the sprint review at the same time. = 1
+n The sender already moved the review to 4. = 0
+x Extract the time the sender suggests. = las 4
+x Extract the meeting. = sprint review
+c What is the sender asking for? [an opinion on the time|a flight|a dinner menu|a new car] = an opinion on the time
+s How sure is the sender about moving it? [unsure|somewhat sure|sure] = somewhat sure
+
+@en Heads up that the coffee machine on floor 3 is being replaced Monday. Use the kitchen on 5 until the new one is in, thanks!
+n The floor 3 coffee machine is being replaced Monday. = 1
+n Floor 3 will keep the old machine forever. = 0
+x Extract the day of the replacement. = Monday
+x Extract the alternate location. = kitchen on 5
+c What kind of notice is this? [an office maintenance notice|a holiday offer|a bank statement|a travel ad] = an office maintenance notice
+s How important is this to the reader? [not important|somewhat important|very important] = somewhat important
+
+@mix hola, quería saber si el viaje a Chicago sigue en pie. Creo que the client might cancel, so necesito confirmar hoy.
+n The sender wants to know if the Chicago trip is still on. = 1
+n The client has confirmed the Chicago trip. = 0
+x Extract the destination. = Chicago
+x Extract the timing of confirmation. = hoy
+c What is the sender asking? [whether a trip is still on|a dinner order|a gym pass|a book club] = whether a trip is still on
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en You're on the on-call rotation for Saturday. The pager goes to you at 8am, and the runbook is pinned in the channel.
+n The reader is assigned to on-call on Saturday. = 1
+n The runbook is not pinned in the channel. = 0
+x Extract the time the pager starts. = 8am
+x Extract where the runbook is. = channel
+c What kind of message is this? [an on-call assignment|a grocery list|a dinner invite|a tax notice] = an on-call assignment
+s How firm is the assignment? [optional|recommended|required] = required
+
+@mix ojo que the final cut of the video ya salió, pero el subtítulo en español tiene un error. Lo arreglamos antes de publicar?
+n The video's final cut is out. = 1
+n The Spanish subtitle has no errors. = 0
+x Extract the element with an error. = subtítulo en español
+x Extract what happens before publishing. = -
+c What is the sender asking? [whether to fix a subtitle before publishing|where to eat|when to sleep|what to buy] = whether to fix a subtitle before publishing
+s How urgent is the fix? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Te escribo para pedirte que no subas los documentos del proyecto al canal general. Mejor sube todo a la carpeta del equipo.
+n La persona pide no subir documentos al canal general. = 1
+n La persona pide subir los documentos al canal general. = 0
+x Extrae el nombre del proyecto. = -
+x Extrae qué no se debe hacer en el canal general. = subas los documentos del proyecto
+c ¿Qué tipo de mensaje es? [instrucción de equipo|factura|oferta de viaje|cupón] = instrucción de equipo
+s ¿Qué tan firme es el pedido? [sugerencia|pedido|orden] = pedido
+
+@mix hey, the wifi on floor 4 keeps dropping, pero IT ya lo reportó, so can you pasarme el número de ticket?
+n The wifi on floor 4 keeps dropping. = 1
+n IT has already fixed the wifi. = 0
+x Extract the floor. = floor 4
+x Extract what the sender wants. = el número de ticket
+c What is the request? [a ticket number|a sandwich|a bike|a ticket to a show] = a ticket number
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix ok, el reporte de horas del mes se cerró mal, a veces doble, y the admin says it's fixed. Pero yo no lo veo, ¿me confirmas?
+n The monthly hours report closed with duplicates. = 1
+n The sender sees the report as fixed. = 0
+x Extract the report. = reporte de horas
+x Extract who says it's fixed. = the admin
+c What is the sender asking the reader to do? [confirm the report is fixed|book a flight|buy a plant|cancel a gym] = confirm the report is fixed
+s How sure is the sender it's fixed? [unsure|somewhat sure|certain] = unsure
+
+@en Please read the latest security memo before Friday. It covers the new password rules and what to do if you spot a phishing email.
+n The security memo covers password rules. = 1
+n The security memo is about parking rules. = 0
+x Extract the deadline to read the memo. = before Friday
+x Extract the topic that the memo covers. = password rules
+c What is the memo about? [security rules|a holiday party|a lunch menu|a bank fee] = security rules
+s How urgent is reading the memo? [not urgent|somewhat urgent|very urgent] = somewhat urgent

@@ -1,0 +1,255 @@
+@mix Sofi said que va a venir al baby shower pero she's bringing a su nuevo novio, is that ok? le dije que sí pero I'm kinda nervous
+n The sender is nervous about the guest. = 1
+n The sender told Sofi not to come. = 0
+x Extract the guest's name. = Sofi
+x Extract the event. = baby shower
+c What kind of message is this? [event question|bank alert|job offer|sports update] = event question
+s How nervous is the sender? [not nervous|a little nervous|very nervous] = a little nervous
+
+@en Hey, I'm out of town Thursday through Saturday so I won't be at the Tuesday standup. Can you post my updates in the channel?
+n The sender will be out of town Thursday. = 1
+n The sender will miss the Tuesday standup. = 0
+x Extract the days away. = Thursday through Saturday
+x Extract the Slack channel name. = -
+c What is the request? [post updates for the sender|book a hotel|cancel a meeting|buy a plane ticket] = post updates for the sender
+s How important is it to pass along? [not important|somewhat important|very important] = somewhat important
+
+@es Jefe, le mando el informe de ventas de octubre. Lo revisé dos veces, los números están bien pero falta la columna de Monterrey.
+n El informe incluye Monterrey. = 0
+n El remitente terminó la revisión del informe. = 1
+x Extrae el mes del informe. = octubre
+x Extrae la ciudad que falta. = Monterrey
+c ¿Qué tipo de mensaje es? [reporte de trabajo|oferta de viaje|alerta de banco|invitación] = reporte de trabajo
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix bro I finally got the job offer from the hospital!! starting nurse in January, lo celebramos el sábado?
+n The sender got a job offer. = 1
+n The sender is starting work in December. = 0
+x Extract the job. = nurse
+x Extract the start month. = January
+c What is the news about? [a new job|a lost wallet|a car crash|a new puppy] = a new job
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@en Hi! Quick reminder that your library books are due Monday. Renew online to avoid the $2 late fee.
+n The books are due on Monday. = 1
+n The books are due on Friday. = 0
+x Extract the late fee amount. = $2
+x Extract the library card number. = -
+c What should the user do? [renew online|pay a fine in person|return a book|buy a new book] = renew online
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ok so the plan is we meet at 7, pero si hay tráfico, we'll just eat at the taco place, sounds good? te aviso
+n The plan is to meet at 7. = 1
+n The sender wants to meet at 9. = 0
+x Extract the meeting time. = 7
+x Extract the food place. = taco place
+c What is the message about? [dinner plans|a car loan|a school form|a job interview] = dinner plans
+s How flexible is the plan? [fixed|a little flexible|very flexible] = a little flexible
+
+@en Your flight to Denver has been delayed 2 hours. New departure is 4:15 PM from gate B12.
+n The flight is delayed. = 1
+n The flight was canceled. = 0
+x Extract the new departure time. = 4:15 PM
+x Extract the seat number. = -
+c What kind of message is this? [flight update|spam|bank alert|job offer] = flight update
+s How important is this? [low|medium|high] = high
+
+@mix mi amor, can you pick up the dry cleaning? I'm stuck en la junta y no llego a la tintorería antes de las 6
+n The sender cannot get to the cleaners before 6. = 1
+n The sender is already at the cleaners. = 0
+x Extract the errand. = dry cleaning
+x Extract the place. = tintorería
+c What is the request? [pick up dry cleaning|cook dinner|renew a license|buy a car] = pick up dry cleaning
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix recuerda que mañana es el turno de Carlos en la estación, don't be late, the shift starts at 6, it's important
+n The sender reminds about tomorrow's shift. = 1
+n Carlos has tomorrow off. = 0
+x Extrae el nombre. = Carlos
+x Extract the start time. = 6
+c ¿Qué tipo de mensaje es? [recordatorio laboral|oferta de viaje|spam|factura] = recordatorio laboral
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ayy I just saw the new Dune movie, it's so good!! you have to go, la fotografía es increíble y the score is wild, trust me
+n The sender recommends a movie. = 1
+n The sender did not like the movie. = 0
+x Extract the movie name. = Dune
+x Extract the director's name. = -
+c What is the message? [movie recommendation|bill reminder|job offer|weather alert] = movie recommendation
+s How positive is the review? [negative|neutral|positive] = positive
+
+@en Please confirm your attendance for the quarterly all-hands on Wed at 10. Let us know if you can't make it.
+n The sender wants a reply. = 1
+n The all-hands is on Friday. = 0
+x Extract the meeting type. = all-hands
+x Extract the location. = -
+c What does the sender want? [a confirmation|a payment|a photo|a cake] = a confirmation
+s How formal is the message? [informal|neutral|formal] = formal
+
+@mix tu tía called asking if we're coming to the reunion, she says que la comida es a las 2 y que traigamos los chicos
+n The aunt asked if the family is coming. = 1
+n The food will be served at 4. = 0
+x Extract the meal time. = 2
+x Extract the event. = reunion
+c What is the message about? [family event|job offer|bank alert|car sale] = family event
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en I'm so done with my phone's battery. It dies by noon every single day, can someone recommend a case or a charger?
+n The sender is frustrated with the battery. = 1
+n The sender wants to buy a new car. = 0
+x Extract the device. = phone
+x Extract the store name. = -
+c What is the sender asking for? [a recommendation|a refund|a ride|a loan] = a recommendation
+s How annoyed is the sender? [a little annoyed|somewhat annoyed|very annoyed] = very annoyed
+
+@mix the cable company charged me twice este mes, ya llamé y dijeron que lo arreglan, but I want the money back
+n The sender was charged twice. = 1
+n The company already refunded the sender. = 0
+x Extract the company. = the cable company
+x Extract the number of charges. = twice
+c What does the sender want? [a refund|a new cable|a bigger bill|a discount on food] = a refund
+s How upset is the sender? [calm|annoyed|furious] = annoyed
+
+@es Mamá, ya llegué al aeropuerto. El vuelo sale a las 6:40, ya facturé la maleta. Te llamo cuando aterrice.
+n La persona ya está en el aeropuerto. = 1
+n La persona ya aterrizó. = 0
+x Extrae la hora del vuelo. = 6:40
+x Extrae el número de vuelo. = -
+c ¿Qué tipo de mensaje es? [aviso de viaje|oferta de trabajo|alerta de seguridad|factura] = aviso de viaje
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@en Heyyy sorry I missed your call. Is everything ok? Call me back when you can, I'll be up late.
+n The sender missed a call. = 1
+n The sender is asking for a call tomorrow morning. = 0
+x Extract the reason for the call. = -
+x Extract the time of availability. = late
+c What is the message? [a call-back request|a bill|a sale|a weather report] = a call-back request
+s How concerned is the sender? [not concerned|a little concerned|very concerned] = a little concerned
+
+@mix bro pls reply to the group chat, el plan para el domingo sigue o no? I need to know by tonight para comprar los boletos
+n The sender needs an answer about Sunday. = 1
+n The sender already bought the tickets. = 0
+x Extract the day. = domingo
+x Extract the deadline. = tonight
+c What does the sender want? [a yes or no|a new phone|a cake recipe|a bank loan] = a yes or no
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Congrats on finishing the marathon!! Your time was 4:12, that's a new personal best. Proud of you.
+n The runner set a personal best. = 1
+n The race was a half marathon. = 0
+x Extract the finish time. = 4:12
+x Extract the race location. = -
+c What is the message? [a congratulations|a warning|a bill|a job offer] = a congratulations
+s How proud is the sender? [not proud|somewhat proud|very proud] = very proud
+
+@mix ok so el dentista said I need a root canal, pero the insurance only covers la mitad, no sé qué hacer, can u help?
+n The sender needs dental work. = 1
+n The insurance covers all of the cost. = 0
+x Extract the procedure. = root canal
+x Extract the cost amount. = -
+c What is the sender asking for? [advice|a refund|a car ride|a recipe] = advice
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@en Check out the new Thai place on 5th. The pad see ew is unreal and they deliver until 11.
+n The sender recommends a restaurant. = 1
+n The sender says the food is bad. = 0
+x Extract the dish. = pad see ew
+x Extract the street. = 5th
+c What kind of message is this? [restaurant recommendation|job offer|bank alert|weather report] = restaurant recommendation
+s How positive is the review? [negative|neutral|positive] = positive
+
+@mix uff I forgot mi cartera en la gasolinera, can u check if the cashier kept it? mi número es 555-0198
+n The sender lost their wallet. = 1
+n The sender found the wallet. = 0
+x Extract the phone number. = 555-0198
+x Extract the place. = gasolinera
+c What does the sender want? [check for a wallet|a loan|a gas refund|a cake] = check for a wallet
+s How worried is the sender? [not worried|a little worried|very worried] = very worried
+
+@en Quick update: the Q4 numbers are in, revenue is up 12% from last year. Full deck in the drive.
+n Revenue went up this year. = 1
+n The deck is printed on paper. = 0
+x Extract the percentage. = 12%
+x Extract the file location. = the drive
+c What kind of message is this? [work update|personal invite|bill|spam] = work update
+s How positive is the news? [negative|neutral|positive] = positive
+
+@mix I hate when the wifi goes out at night, ya no puedo ni ver Netflix, can u call the company tomorrow?
+n The wifi went out at night. = 1
+n The sender can watch Netflix now. = 0
+x Extract the time of the outage. = at night
+x Extract the company name. = -
+c What should happen tomorrow? [call the company|buy a TV|cancel a flight|send a card] = call the company
+s How annoyed is the sender? [not annoyed|somewhat annoyed|very annoyed] = very annoyed
+
+@es Oye, ¿tú sabes si el restaurante de la esquina cierra temprano los lunes? Quiero llevar a mi mamá a cenar.
+n El mensaje pregunta por un restaurante. = 1
+n La persona quiere cenar sola. = 0
+x Extrae qué día pregunta. = lunes
+x Extrae la persona para cenar. = mi mamá
+c ¿Qué tipo de mensaje es? [pregunta|orden de compra|alerta|noticia] = pregunta
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@mix damn the gym closed early again, can you tell the coach que no voy a llegar el jueves? I'll reschedule
+n The gym closed early. = 1
+n The sender will attend Thursday. = 0
+x Extract the day. = jueves
+x Extract the coach's name. = -
+c What is the request? [pass a message to a coach|buy gym shoes|pay a membership|book a flight] = pass a message to a coach
+s How upset is the sender? [not upset|a little upset|very upset] = a little upset
+
+@en Hi, just checking in on the invoice #3312. Payment was due last Friday. Let me know if you need anything.
+n The invoice was due last Friday. = 1
+n The invoice was paid in full. = 0
+x Extract the invoice number. = 3312
+x Extract the amount due. = -
+c What kind of message is this? [payment follow-up|birthday card|job offer|travel alert] = payment follow-up
+s How pushy is the message? [not pushy|a little pushy|very pushy] = a little pushy
+
+@mix happy birthday tía!! te quiero muchísimo, I hope your day is amazing y que the cake is as good as last year
+n The message wishes someone a happy birthday. = 1
+n The message is about a work contract. = 0
+x Extract the relative. = tía
+x Extract the gift. = -
+c What kind of message is this? [birthday wish|bank notice|sales pitch|job offer] = birthday wish
+s How warm is the tone? [neutral|warm|very warm] = very warm
+
+@mix ok pero el Lakers game is at 8 and mi hermano wants to watch it at his place, do u want to come?
+n The game is at 8. = 1
+n The sender is inviting someone to a restaurant. = 0
+x Extract the team. = Lakers
+x Extract the time. = 8
+c What does the sender ask? [join for a game|pay for food|book a flight|buy a shirt] = join for a game
+s How casual is the invite? [formal|neutral|casual] = casual
+
+@en Reminder: your car is due for an oil change. We have openings Saturday at 9 or Monday at 1.
+n The car needs an oil change. = 1
+n The car was just washed. = 0
+x Extract the open days. = Saturday
+x Extract the price. = -
+c Which app should handle this? [reminders|music|weather|maps] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix mija I'm sorry por no llamar, the week was crazy, pero te quiero y I'll call you el domingo, ok?
+n The sender promises to call on Sunday. = 1
+n The sender called this week. = 0
+x Extract the apology. = I'm sorry
+x Extract the day for the call. = domingo
+c What is the sender feeling? [apologetic|angry|bored|excited] = apologetic
+s How warm is the message? [cold|neutral|warm] = warm
+
+@en Taking my kid to the dentist after school so I'll be late to the 4pm sync. Start without me pls
+n The sender will be late to the sync. = 1
+n The sender will attend the 4pm sync on time. = 0
+x Extract the time of the sync. = 4pm
+x Extract the child's name. = -
+c What is the sender asking for? [start the meeting without them|move the meeting|cancel the meeting|add a guest] = start the meeting without them
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix bro the rent check is late again, por favor no me corten el agua, I'll pay Friday, can u tell the landlord?
+n The sender's rent check is late. = 1
+n The sender will pay on Monday. = 0
+x Extract the day the sender will pay. = Friday
+x Extract the utility mentioned. = agua
+c Who should be contacted? [the landlord|the bank|the gym|a teacher] = the landlord
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = very urgent

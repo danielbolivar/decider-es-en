@@ -1,0 +1,249 @@
+@mix oye el precio del iPhone en Falabella está en 3.499.000 pesos, but the card installments are 12 de 291.583, can you check if it's cheaper on Amazon?
+n The sender wants to compare prices. = 1
+n The price is given in dollars. = 0
+x Extract the price in pesos. = 3.499.000 pesos
+x Extract the store name. = Falabella
+c What is the main task? [compare prices|book a flight|pay a bill|send money] = compare prices
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Hola doña Ruth, le confirmo que el arriendo es de $850.000 mensuales y el depósito son dos meses, o sea $1.700.000. Cualquier duda me escribe.
+n El mensaje confirma el precio del arriendo. = 1
+n El depósito es de un mes. = 0
+x Extrae el monto del arriendo mensual. = $850.000
+x Extrae el número de habitación. = -
+c ¿Qué tipo de mensaje es? [acuerdo de pago|oferta de trabajo|alerta bancaria|chat casual] = acuerdo de pago
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = nada urgente
+
+@en Order #448213 shipped! 2 items, total $64.98, arriving Thu Dec 5. Track it at ups.com
+n The order has shipped. = 1
+n The order was cancelled. = 0
+x Extract the order number. = 448213
+x Extract the phone number. = -
+c What kind of message is this? [order update|marketing|bank alert|job offer] = order update
+x Extract the total. = $64.98
+
+@mix ya le pagué 150 mil a la señora de la tienda pero la factura dice 185 mil, can u check the receipt # 00412? the diff is 35 mil
+n The sender paid the full amount. = 0
+n The sender wants help with a receipt. = 1
+x Extract the amount paid. = 150 mil
+x Extract the store's city. = -
+c What is the problem? [wrong amount|lost card|late delivery|password reset] = wrong amount
+s How upset is the sender? [not upset|a bit upset|very upset] = a bit upset
+
+@es Mamá dice que mañana hay que llevar 3 kilos de papa y 2 litros de leche a la reunión de la iglesia. Trae también 12 vasos.
+n El mensaje pide llevar comida. = 1
+n La reunión es el próximo mes. = 0
+x Extrae la cantidad de vasos. = 12
+x Extrae la hora de la reunión. = -
+c ¿Qué tipo de mensaje es? [recado familiar|oferta comercial|alerta de seguridad|factura] = recado familiar
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Hey, can you send me your home address? I need it for the delivery of the couch. Also what's your zip code?
+n The sender is asking for an address. = 1
+n The sender is offering a couch for sale. = 0
+x Extract the item. = couch
+x Extract the zip code. = -
+c Which category fits best? [delivery|music|health|travel] = delivery
+s How polite is the request? [rude|neutral|polite] = polite
+
+@mix pedí 3 pizzas medianas but I got only 2, la dirección es calle 72 #11-40 apto 502, lol. Llama al 300 555 0147 porfa
+n The sender wants to complain about an order. = 1
+n The pizza order was for large pizzas. = 0
+x Extract the apartment number. = 502
+x Extract the phone number. = 300 555 0147
+c What is the main issue? [missing items|late delivery|wrong card|expired code] = missing items
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Recuerda que el domingo cierra la tienda a las 2 pm y el lunes abre a las 8 am, no vayas tarde
+x Extrae la hora de cierre. = 2 pm
+x Extrae el nombre del dueño de la tienda. = -
+n El mensaje pide llegar tarde. = 0
+n El mensaje es un recordatorio sobre horario. = 1
+c ¿Qué tipo de mensaje es? [recordatorio|oferta|pregunta de trabajo|alerta bancaria] = recordatorio
+s ¿Qué tan importante es? [poco importante|importante|muy importante] = importante
+
+@en Your card ending in 4471 was charged $12.50 at STARBUCKS #2281. If this wasn't you, call 1-800-555-0199.
+n The message is a bank alert. = 1
+n The charge was $125. = 0
+x Extract the last four digits of the card. = 4471
+x Extract the store number. = 2281
+x Extract the phone number. = 1-800-555-0199
+c What should the user do if they did not make the charge? [call the number|reply with the card|ignore it|share the code] = call the number
+s How serious is it? [low|medium|high] = medium
+
+@mix bro I think el vuelo de Medellín is at 6:45 am, vuelo AV 9231, I need to be at el aeropuerto at 4:30 so I can check in
+n The sender is going to an airport. = 1
+n The flight is in the afternoon. = 0
+x Extract the flight number. = AV 9231
+x Extract the gate number. = -
+c What is the message about? [a trip|a bill|a sale|a contract] = a trip
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Reminder: your dentist appointment is Tuesday Dec 9 at 10:15 AM. Reply C to cancel or call 555-0182.
+n The message is a reminder. = 1
+n The appointment is on Monday. = 0
+x Extract the appointment time. = 10:15 AM
+x Extract the clinic's email. = -
+c Which app should handle this? [calendar|maps|music|notes] = calendar
+x Extract the phone number. = 555-0182
+
+@es Vendo bicicleta de montaña Trek, rodado 29, en $1.200.000 negociable. Escríbeme al 3104478812 si te interesa.
+n El mensaje es una venta. = 1
+n El precio es fijo y no se puede negociar. = 0
+x Extrae el número de celular. = 3104478812
+x Extrae el tamaño del rodado. = 29
+c ¿Qué tipo de mensaje es? [venta|cita médica|alerta bancaria|invitación] = venta
+s ¿Qué tan urgente es vender? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix ok so the total de la cuenta es 84.300, split between 4 people, that's 21.075 each, tú me debes 21 mil, pay me on Nequi
+n The sender is asking to be paid. = 1
+n The bill is split between two people. = 0
+x Extract the total bill. = 84.300
+x Extract the payment app. = Nequi
+c What is the main topic? [splitting a bill|buying a car|medical visit|job interview] = splitting a bill
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@en Hi Ana, the invoice #2290 for $3,450.00 is overdue by 15 days. Please pay by Friday to avoid a late fee of $75.
+n The invoice is overdue. = 1
+n The invoice was paid already. = 0
+x Extract the invoice number. = 2290
+x Extract the late fee. = $75
+c What is being requested? [payment|meeting|refund|password] = payment
+x Extract the name of the sender's company. = -
+
+@es Me llegaron $380.000 de más en la quincena, ¿qué hago? ¿Lo devuelvo o lo dejo? Creo que es un error del banco.
+n El mensaje pregunta qué hacer con dinero. = 1
+n La persona recibió menos dinero de lo esperado. = 0
+x Extrae la cantidad recibida de más. = $380.000
+x Extrae el nombre del banco. = -
+c ¿Qué tipo de mensaje es? [duda financiera|cita médica|oferta de empleo|receta] = duda financiera
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@mix hey I'm at the gym, can u send me the rutina de piernas? la última vez tenía 4 series de 12 reps pero hoy quiero subir a 15
+n The sender asks for a workout plan. = 1
+n The sender wants fewer reps. = 0
+x Extract the number of sets. = 4
+x Extract the rest time between sets. = -
+c What is the message about? [exercise|cooking|banking|travel] = exercise
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Your package from Amazon (2 boxes, 14.2 lbs) will be delivered between 2:00 and 4:00 PM today. Leave at front door?
+n The package is arriving today. = 1
+n The package weighs under 10 pounds. = 0
+x Extract the weight. = 14.2 lbs
+x Extract the delivery window. = 2:00 and 4:00 PM
+c Which category fits best? [delivery tracking|music|cooking|banking] = delivery tracking
+s How important is it? [not important|a bit important|very important] = a bit important
+
+@es Hola! Te quedan 3 días de prueba gratis. Después se cobra $29.900 al mes. Para cancelar entra a Configuración.
+n El mensaje avisa que quedan días de prueba. = 1
+n El mensaje dice que el plan es gratis. = 0
+x Extrae el monto mensual. = $29.900
+x Extrae el número de tarjeta. = -
+c ¿Qué tipo de mensaje es? [suscripción|parque|trabajo|salud] = suscripción
+s ¿Qué tan urgente es? [nada|algo|mucho] = algo
+
+@mix el envío de 5 cajas cuesta 42 dólares, but the customs fee is 18.50 USD, so the total es 60.50 USD, is that ok?
+n The sender asks about the total cost. = 1
+n The shipping costs less than 20 dollars. = 0
+x Extract the customs fee. = 18.50 USD
+x Extract the tracking code. = -
+c What is the sender asking about? [cost|weather|a recipe|a song] = cost
+s How worried is the sender about the price? [not worried|a bit worried|very worried] = a bit worried
+
+@en Quick reminder: rent of $1,250 is due on the 1st. Venmo me or bank transfer to account ending 0931.
+n The message is a rent reminder. = 1
+n The rent is $2,500. = 0
+x Extract the rent amount. = $1,250
+x Extract the account digits. = 0931
+c What does the sender want? [payment|a call|a meeting|a recipe] = payment
+x Extract the due day. = 1st
+
+@es Compré 2 boletos para el partido, cada uno cuesta 65.000 pesos, la entrada es por la puerta 7 a las 6:30 pm. Nos vemos.
+n El mensaje confirma una compra. = 1
+n El partido es por la mañana. = 0
+x Extrae el precio de cada boleto. = 65.000 pesos
+x Extrae el nombre del estadio. = -
+c ¿Qué tipo de mensaje es? [confirmación de compra|oferta de trabajo|alerta de seguridad|receta] = confirmación de compra
+s ¿Qué tan emocionado está? [poco|algo|mucho] = algo
+x Extrae la puerta de entrada. = 7
+
+@mix Ya llegué al hotel en Cartagena, the room is 240 mil la noche, breakfast included?? me dijeron que sí pero I want to confirm
+n The sender has arrived at a hotel. = 1
+n The room costs 420 mil per night. = 0
+x Extract the price per night. = 240 mil
+x Extract the hotel's phone. = -
+c What does the sender want to confirm? [breakfast|parking|wifi|checkout time] = breakfast
+s How sure is the sender about the info? [not sure|somewhat sure|very sure] = somewhat sure
+
+@en I'm 6 ft tall and 180 lbs, can you tell me my BMI? My goal is 165 lbs by March.
+n The sender wants a health calculation. = 1
+n The goal weight is 180 lbs. = 0
+x Extract the goal weight. = 165 lbs
+x Extract the blood pressure. = -
+c What kind of request is this? [health question|bank transfer|travel booking|music request] = health question
+s How serious is the goal? [casual|somewhat serious|very serious] = somewhat serious
+
+@es Primer día de clases: el colegio queda en la calle 45 # 12-08, el bus sale a las 6:15 am y la maestra es la señora Gómez. Llevar 2 cuadernos.
+n El mensaje es un aviso escolar. = 1
+n El bus sale por la tarde. = 0
+x Extrae la dirección del colegio. = calle 45 # 12-08
+x Extrae la hora de salida del bus. = 6:15 am
+c ¿Qué tipo de mensaje es? [aviso escolar|factura|venta|recordatorio médico] = aviso escolar
+s ¿Qué tan importante es? [poco|importante|muy importante] = muy importante
+
+@mix ey, the store said la TV es 2.199.000 pesos pero the sign says 1.899.000, can u confirm which price is right? I'm at la tienda now
+n The sender is in a store. = 1
+n The sender already bought the TV. = 0
+x Extract the price the store said. = 2.199.000 pesos
+x Extract the TV brand. = -
+c What is the sender asking? [which price is correct|how to return it|where to park|what time it opens] = which price is correct
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@en Wedding invite: Sat Jan 17, 4 PM at Oak Hall, 1200 Maple Ave. RSVP by Dec 20. Dress code: cocktail.
+n The message is an invitation. = 1
+n The wedding is on a Sunday. = 0
+x Extract the street address. = 1200 Maple Ave
+x Extract the RSVP date. = Dec 20
+c What kind of message is this? [event invite|bank alert|job offer|shipping update] = event invite
+s How formal is the message? [casual|neutral|formal] = formal
+
+@es Te mando el código 482913 para verificar tu cuenta. No lo compartas con nadie. Vence en 10 minutos.
+n El mensaje contiene un código de verificación. = 1
+n El código vence en 1 hora. = 0
+x Extrae el código. = 482913
+x Extrae el número de teléfono. = -
+c ¿Qué tipo de mensaje es? [código de verificación|oferta|chat personal|tarea] = código de verificación
+s ¿Qué tan urgente es? [nada|algo|muy urgente] = muy urgente
+
+@mix Mañana te paso los 300 dólares del viaje, I'll transfer it por Zelle, pero no te preocupes si tarda, the bank es lento
+n The sender promises to pay soon. = 1
+n The payment is in euros. = 0
+x Extract the amount. = 300 dólares
+x Extract the payment method. = Zelle
+c What is the money for? [a trip|rent|a car|a phone] = a trip
+s How relaxed is the sender? [stressed|neutral|relaxed] = relaxed
+
+@en Your Netflix plan renews on 01/15 for $15.49. Update your card before then to avoid losing access.
+n The message is about a renewal. = 1
+n The plan renews for free. = 0
+x Extract the renewal date. = 01/15
+x Extract the renewal price. = $15.49
+c Which app should handle this? [subscriptions|maps|weather|notes] = subscriptions
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Abuela dice que la receta de los tamales lleva 2 libras de masa, 1 taza de manteca y 20 hojas. Te los dejo en la nevera.
+n El mensaje es sobre una receta. = 1
+n La masa es de un kilo. = 0
+x Extrae la cantidad de masa. = 2 libras
+x Extrae la cantidad de hojas. = 20
+c ¿De qué tema es? [cocina|finanzas|salud|viajes] = cocina
+s ¿Qué tan cariñoso es el tono? [frío|neutral|cariñoso] = cariñoso
+
+@mix call the bank at 1-800-123-4567 y pregunta por el número de caso 77-3041, tell them it's urgente, the card is blocked
+n The sender needs to call the bank. = 1
+n The sender wants to open a new account. = 0
+x Extract the case number. = 77-3041
+x Extract the bank phone number. = 1-800-123-4567
+c What is the sender trying to do? [resolve a bank issue|buy a ticket|book a hotel|sign a lease] = resolve a bank issue
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent

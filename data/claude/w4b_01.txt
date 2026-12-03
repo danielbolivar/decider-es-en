@@ -1,0 +1,228 @@
+@mix hey Sofi, the bus de la escuela no llegó otra vez, can you pick Mateo up at 3:15? I have a call
+n The sender asks someone to pick up a child. = 1
+n The school bus arrived on time today. = 0
+x Extract the child's name. = Mateo
+x Extract the time. = 3:15
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c Which category fits best? [school transport|banking|music|shopping] = school transport
+
+@es Señora Ramírez, le recuerdo que mañana es el día de la camiseta blanca para la foto del colegio. Gracias por su apoyo.
+n El mensaje es un recordatorio de una foto escolar. = 1
+n La profesora pide que los niños traigan la lonchera. = 0
+x Extract the day of the event. = mañana
+x Extrae el color de la camiseta. = blanca
+x Extrae el nombre del maestro de arte. = -
+c ¿Qué tipo de mensaje es? [recordatorio|factura|oferta|alerta de seguridad] = recordatorio
+
+@en Hi, this is Mr. Okafor from 4B. Jaden forgot his science project at home, can someone drop it off by 10am at the front office?
+n The sender is a teacher. = 1
+n Jaden's project was already turned in. = 0
+x Extract the student's name. = Jaden
+x Extract the drop-off time. = 10am
+c What is the main request? [pick up a child|drop off an item|pay a fee|sign a form] = drop off an item
+
+@es ¿Alguien sabe si el taller de robótica de los sábados sigue en pie o lo cancelaron? Mi hijo ya pagó la mensualidad 😩
+n El padre pregunta si el taller se mantiene. = 1
+n La mensualidad ya fue cancelada. = 0
+x Extract the activity. = taller de robótica
+x Extrae el día del taller. = sábados
+s ¿Qué tan molesto está el padre? [nada|algo|mucho] = algo
+c ¿Qué quiere el remitente? [saber el estado del taller|cambiar de colegio|pedir un préstamo|comprar uniforme] = saber el estado del taller
+
+@en reminder: parent-teacher conferences are Thursday 4-7pm, sign up in the portal before Monday or you lose your slot lol
+n The message is a reminder about parent-teacher meetings. = 1
+n Sign-up is not needed. = 0
+x Extract the day. = Thursday
+x Extract the deadline to sign up. = Monday
+x Extract the name of the portal. = -
+c What kind of message is this? [school notice|bank alert|job offer|sales promo] = school notice
+
+@mix ok so the field trip al zoológico es el martes, permission slip needs to be signed, la mamá de Lucas me dijo que no lo ha firmado
+n The field trip is on Tuesday. = 1
+n The permission slip has already been signed by Lucas's mom. = 0
+x Extract the destination. = zoológico
+x Extract the name of the child. = Lucas
+c What needs to be done? [sign a permission slip|pay tuition|buy a uniform|book a flight] = sign a permission slip
+s How important is the task? [low|medium|high] = high
+
+@en Hey team, can u confirm if the lunch menu for next week includes the gluten free option? My daughter's allergy list is updated.
+n The sender is asking about a meal option. = 1
+n The sender says their daughter has no allergies. = 0
+x Extract the dietary option. = gluten free
+x Extract the name of the cafeteria. = -
+c Who is this message most likely for? [a school cafeteria|a bank|a car dealer|a gym] = a school cafeteria
+
+@es Mi niña dice que la profe de matemáticas la puso en el grupo de refuerzo, ¿eso es malo? No entiendo por qué.
+n The mother is confused about a school placement. = 1
+n La niña fue expulsada del colegio. = 0
+x Extract the subject. = matemáticas
+x Extrae quién la asignó. = la profe de matemáticas
+s ¿Qué tan preocupada parece la madre? [tranquila|algo preocupada|muy preocupada] = algo preocupada
+c ¿Qué tipo de mensaje es? [pregunta personal|oferta de trabajo|factura|alerta de virus] = pregunta personal
+
+@mix hola, the bus escolar va a salir 15 min antes de lo normal this friday because of the lluvia, please let the kids know
+n The bus will leave earlier than usual. = 1
+n The bus is cancelled on Friday. = 0
+x Extract the reason. = lluvia
+x Extract the number of minutes early. = 15 min
+s How urgent is the notice? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+c Which category fits best? [school transport|banking|music|sports] = school transport
+
+@en Congrats to your son on the spelling bee!! He came 2nd, we're so proud. Ceremony is at the gym on Oct 12 at 6pm.
+n The sender is congratulating a student. = 1
+n The spelling bee ceremony is in the library. = 0
+x Extract the place. = 2nd
+x Extract the time. = 6pm
+c What kind of message is this? [school achievement|bank alert|sales offer|work request] = school achievement
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix Doña Marta, el uniforme de educación física quedó listo pero no hay talla 12 ni 14, can you check if the store in Chapinero has them?
+n The sender asks about a uniform in stock. = 1
+n The sizes 12 and 14 are available. = 0
+x Extract the sizes missing. = 12 ni 14
+x Extract the place. = Chapinero
+c Which app should handle this? [shopping|music|banking|weather] = shopping
+
+@en Parent night is cancelled due to a water leak in the cafeteria. We'll reschedule soon. Sorry for the trouble!
+n The event is cancelled. = 1
+n The reschedule date is already set. = 0
+x Extract the reason. = water leak
+x Extract the place with the problem. = cafeteria
+c What does the school plan to do? [reschedule the event|sell the building|hire a new principal|close the school] = reschedule the event
+
+@es Oye, ¿tú sabes si la asociación de padres ya tiene el presupuesto para la fiesta de fin de año? Me toca la boletería porque nadie se ofrece.
+n El remitente pregunta por el presupuesto de la asociación de padres. = 1
+n La persona ya compró los boletos para la fiesta. = 0
+x Extract the event. = fiesta de fin de año
+x Extrae la tarea que le toca. = la boletería
+x Extrae el monto del presupuesto. = -
+c ¿Qué quiere saber el remitente? [el presupuesto de la fiesta|el horario de bus|el costo de la matrícula|el menú del almuerzo] = el presupuesto de la fiesta
+
+@mix Hey, the kids soccer practice moved to 5pm on Wednesday pero el campo de la escuela está cerrado, so we're going to the park
+n The practice is moving to a different field. = 1
+n Practice is on Monday. = 0
+x Extract the new time. = 5pm
+x Extract the new location. = park
+c What is the main news? [a schedule change|a tuition increase|a new coach|a canceled holiday] = a schedule change
+
+@es Buenas tardes, le escribo porque mi hijo perdió el carné del bus escolar. ¿Cómo lo reponemos? Gracias.
+n El padre pide ayuda para reponer un documento. = 1
+n El niño perdió el uniforme. = 0
+x Extrae el objeto perdido. = carné del bus escolar
+x Extrae el nombre del hijo. = -
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+c ¿Qué tipo de mensaje es? [solicitud administrativa|oferta de viaje|alerta de banco|chiste] = solicitud administrativa
+
+@en URGENT: bus 7 broke down near Calle 80, all kids are safe but we need pickup ASAP. Call the office at 555-0142.
+n The bus broke down. = 1
+n All the kids are injured. = 0
+x Extract the bus number. = 7
+x Extract the phone number. = 555-0142
+s How urgent is it? [low|medium|high|critical] = critical
+
+@mix mami no me quiero ir al campamento de verano, pero you said I have to go, dime si puedo quedarme en casa
+n The child wants to stay home. = 1
+n The camp is free. = 0
+x Extract the activity. = campamento de verano
+x Extract what the child is asking. = puedo quedarme en casa
+c What does the child need? [permission to skip camp|money for camp|a new bike|a ride to school] = permission to skip camp
+
+@es Hola, ¿nos podrían mandar la lista de útiles del tercer grado? Ya compré lápices pero no sé cuántos cuadernos necesita.
+n El remitente pide una lista de útiles. = 1
+n El remitente ya compró los cuadernos. = 0
+x Extrae el grado escolar. = tercer grado
+x Extrae el precio de los cuadernos. = -
+c ¿Qué pide el remitente? [la lista de útiles|un cambio de salón|el reporte de notas|un permiso de salida] = la lista de útiles
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@en Coach says the swim meet is Saturday at 8am, bring two towels and a water bottle. Don't be late like last time lol
+n The swim meet is on Saturday. = 1
+n The swim meet starts at noon. = 0
+x Extract the start time. = 8am
+x Extract the number of towels. = two
+c What should the kid bring? [towels and a water bottle|a laptop|a tent|a bicycle] = towels and a water bottle
+
+@mix profe Lina says the tarea de biología se entrega el jueves, pero pa' los de quinto there's an extension hasta el lunes, I think
+n The homework is due on Thursday. = 1
+n The fifth graders have no extension. = 0
+x Extract the new deadline. = lunes
+x Extract the teacher's name. = Lina
+c What kind of message is this? [school update|bank alert|job offer|travel notice] = school update
+
+@es Hijo, ya llegaste del colegio? Te dejé la comida en el microondas y no te olvides de hacer la tarea de ciencias antes de jugar.
+n The parent is telling the child about food. = 1
+n El mensaje dice que el niño ya terminó la tarea. = 0
+x Extrae la materia de la tarea. = ciencias
+x Extract the appliance. = microondas
+c ¿Qué quiere que haga el hijo? [hacer la tarea|ir al médico|pagar una cuenta|dormir la siesta] = hacer la tarea
+s ¿Qué tan importante es? [poco importante|algo importante|muy importante] = algo importante
+
+@en Please remember that the school bus stop has moved to the corner of Maple and 5th. Drivers will not stop at the old one.
+n The bus stop location changed. = 1
+n The bus will stop at the old location. = 0
+x Extract the new location. = corner of Maple and 5th
+x Extract the phone number for the driver. = -
+c What should parents do? [note the new bus stop|pay a fee|sign a waiver|buy a ticket] = note the new bus stop
+
+@mix mi hija dice que el profe de historia la castigó sin recreo, ask him if it's true? honestly no me parece justo
+n The parent thinks the punishment is fair. = 0
+n The parent asks the teacher about a punishment. = 1
+x Extract the student's subject. = historia
+x Extract the punishment. = sin recreo
+s How does the parent feel? [fine|a bit upset|very upset] = a bit upset
+
+@en Hi! Dropping off the signed field trip forms and the $12 for the museum. Thanks for being so flexible with us this year.
+n The sender is paying for a museum trip. = 1
+n The forms were not signed. = 0
+x Extract the amount. = $12
+x Extract the sender's concern. = -
+c What is the message mainly about? [a school trip payment|a car repair|a gym membership|a job interview] = a school trip payment
+
+@es ¿Me puedes avisar si los niños de la ruta 3 ya llegaron al colegio? Mi bebé no contesta el teléfono y estoy preocupada.
+n La madre pide información sobre la ruta 3. = 1
+n La madre está tranquila. = 0
+x Extrae el problema de comunicación. = no contesta el teléfono
+x Extrae el nombre de la escuela. = -
+s ¿Qué tan preocupada está? [tranquila|algo preocupada|muy preocupada] = muy preocupada
+
+@mix Good morning, the Parent Association vota el presupuesto del viernes, please bring tu voto, you can vote online too
+n The vote is on Friday. = 1
+n Voting is only in person. = 0
+x Extract the group. = Parent Association
+x Extract the voting method. = online
+c What is the request? [vote on the budget|pay for lunch|sign a waiver|donate a laptop] = vote on the budget
+
+@en cant make pickup today, my neighbor Sue is taking Nina home. Her name is on the approved list at the front desk so it's fine
+n The sender will not pick up Nina. = 1
+n The neighbor is not on the approved list. = 0
+x Extract the child's name. = Nina
+x Extract the neighbor's name. = Sue
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Recuerden que el examen de inglés es el miércoles a primera hora, que estudien los verbos irregulares porque ese tema sale seguro.
+n El mensaje es un recordatorio de examen. = 1
+n El examen es el jueves. = 0
+x Extrae la materia. = inglés
+x Extrae el tema que va a salir. = verbos irregulares
+c ¿Qué tipo de mensaje es? [aviso escolar|oferta de empleo|alerta de seguridad|publicidad] = aviso escolar
+
+@mix bro el colegio mandó el correo otra vez, pidiendo el pago de la matrícula antes del 30 de noviembre, I'm so done with these emails
+n The school asks for tuition payment. = 1
+n The sender is happy about the emails. = 0
+x Extract the deadline. = 30 de noviembre
+x Extract the sender's bank. = -
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = very annoyed
+
+@en Mom of the week! Ms. Diaz wants you to bring cookies for the bake sale next Friday, drop them at room 12 before 8:30am
+n The sender is asking for cookies. = 1
+n The bake sale is on Monday. = 0
+x Extract the room number. = 12
+x Extract the teacher's name. = Ms. Diaz
+c What is the parent asked to do? [bring baked goods|pay a fine|buy a bus pass|sign a lease] = bring baked goods
+
+@mix wait, where's the bus schedule? I need to know la hora de salida de la ruta 12, no encuentro el PDF en el portal
+n The sender cannot find the bus schedule. = 1
+n The sender knows the bus time. = 0
+x Extract the route number. = 12
+x Extract the place where it's not found. = portal
+c What is the sender trying to do? [find a bus schedule|book a hotel|buy shoes|renew a passport] = find a bus schedule

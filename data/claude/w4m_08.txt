@@ -1,0 +1,258 @@
+@es Buenas, ¿tiene todavía el sofá que vio la semana pasada en la tienda? Lo quiero para la sala, pero necesito que me lo entreguen en Soyapango.
+n The sender wants to buy a sofa. = 1
+n The sender is asking for a refund. = 0
+x Extract the item. = sofá
+x Extract the place. = Soyapango
+x Extract the store name. = -
+c What is the message about? [a product question|a bank loan|a medical visit|a school exam] = a product question
+
+@mix hey mano, the chicken bus was late again, I was like 20 minutos tarde pal examen. ¿Me pasas tus apuntes?
+n The sender was late to an exam. = 1
+n The sender missed the exam completely. = 0
+x Extract the time late. = 20 minutos
+x Extract the event. = examen
+x Extract the item requested. = apuntes
+c What is the sender asking for? [their notes|a ride|a loan|a refund] = their notes
+
+@es Feliz Navidad a la familia desde Honduras. Este año no pude ir a la casa, pero les mando un abrazo y tamales por encomienda.
+n The sender wishes the family a Merry Christmas. = 1
+n The sender is visiting the family in person this year. = 0
+x Extract the place. = Honduras
+x Extract the item sent. = tamales
+x Extract the way sent. = encomienda
+c What kind of message is this? [a holiday greeting|a bank notice|a sports result|a job offer] = a holiday greeting
+
+@en Just finished the 5k at the Parque Central!! 27:14, not bad for a first one. Coffee on me next time, tell Lucho I'll be there
+n The sender finished a 5k race. = 1
+n The sender finished in under 20 minutes. = 0
+x Extract the race distance. = 5k
+x Extract the time. = 27:14
+x Extract the place. = Parque Central
+c What is the message about? [a sports achievement|a bill|a job interview|a recipe] = a sports achievement
+s How proud is the sender? [not proud|a bit proud|very proud] = a bit proud
+
+@es Mami llamó para decir que mi abuelo ya salió del hospital y está en la casa. Ahorita le llevo la sopa de pollo que hizo.
+n The grandfather left the hospital. = 1
+n The grandfather is still at the hospital. = 0
+x Extract the relative. = abuelo
+x Extract the food. = sopa de pollo
+x Extract the time. = Ahorita
+c What kind of message is this? [a family update|a bank alert|a job offer|a store coupon] = a family update
+s How relieved is the sender? [not relieved|a bit relieved|very relieved] = very relieved
+
+@mix I got the email from the school: el examen de física se movió to next Monday. Repasen los capítulos 4 y 5, please.
+n The physics exam was moved. = 1
+n The physics exam is this week. = 0
+x Extract the subject. = física
+x Extract the new day. = next Monday
+x Extract the chapters. = capítulos 4 y 5
+c What kind of message is this? [school update|a bank statement|a sales offer|a doctor visit] = school update
+
+@es Vecina, ¿le puedo pedir un favor? Me puede cuidar el perro del lunes al miércoles, yo me voy para Guatemala por trabajo.
+n The sender is asking a neighbor for help. = 1
+n The sender is staying home all week. = 0
+x Extract the animal. = perro
+x Extract the days. = del lunes al miércoles
+x Extract the destination. = Guatemala
+c What does the sender ask for? [a pet-sitting favor|a bank loan|a recipe|a car ride] = a pet-sitting favor
+
+@es Atención usuarios: por mantenimiento el servicio de la plataforma no estará disponible el 15 de diciembre de 10 pm a 2 am. Gracias.
+n The platform will be unavailable on December 15. = 1
+n The platform will be unavailable on December 14. = 0
+x Extract the date. = 15 de diciembre
+x Extract the start hour. = 10 pm
+x Extract the end hour. = 2 am
+c What kind of message is this? [service maintenance notice|a sports game|a birthday card|a recipe] = service maintenance notice
+s How much does this affect users? [minor|moderate|major] = moderate
+
+@es Hermano, ahí van 3 mil lempiras para la cuenta del hospital de mamá. El resto lo pongo la próxima quincena, no te preocupes.
+n The sender transferred 3,000 lempiras. = 1
+n The sender will pay the entire bill now. = 0
+x Extract the amount. = 3 mil lempiras
+x Extract the person. = mamá
+x Extract the timing. = la próxima quincena
+c What kind of message is this? [a payment update|a bank code|a job offer|a sports score] = a payment update
+s How worried is the sender? [not worried|a bit worried|very worried] = not worried
+
+@es ¡Llegó la carta de admisión! Empiezo en la Universidad Nacional en febrero. Mis papás no lo pueden creer jajaja.
+n The sender got an acceptance letter. = 1
+n The sender starts school in March. = 0
+x Extract the institution. = Universidad Nacional
+x Extract the start month. = febrero
+x Extract the scholarship amount. = -
+c What kind of message is this? [good news|a bill|a warning|a sales pitch] = good news
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@mix Yo sé que it's late, pero can you please revisar el contrato del depto antes de firmar? Me preocupa la cláusula 7.
+n The sender wants a contract reviewed. = 1
+n The sender is signing the contract today. = 0
+x Extract the document. = contrato del depto
+x Extract the clause. = cláusula 7
+x Extract the timing. = antes de firmar
+c What does the sender ask for? [a contract review|a loan|a flight|a recipe] = a contract review
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Acabo de llegar al hospital con la niña, tiene fiebre de 39 y vomitó dos veces. Llamen a su papá porfa.
+n The child has a fever. = 1
+n The child feels completely fine. = 0
+x Extract the symptom. = fiebre
+x Extract the temperature. = 39
+x Extract the action. = Llamen a su papá
+c What kind of message is this? [a health emergency|a sales offer|a holiday card|a bank alert] = a health emergency
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Recordá que el lunes es el pago de la cuota de la moto. Ya sabés que si no pagás te cobran mora y el carro se queda.
+n The motorcycle installment is due Monday. = 1
+n The sender has already paid the motorcycle installment. = 0
+x Extract the payment. = cuota de la moto
+x Extract the day. = lunes
+x Extract the penalty. = mora
+c What is the message about? [a payment reminder|a birthday party|a flight|a sports score] = a payment reminder
+
+@en Hi! I'm the new admin at the church office. The bulletin for Sunday is due Thursday, send me the announcements by email please. Blessings!
+n The sender is the new office admin. = 1
+n The bulletin is due Monday. = 0
+x Extract the document. = bulletin
+x Extract the day. = Thursday
+x Extract the channel. = email
+c Which app should handle this? [email|music|maps|banking] = email
+
+@es Mi tía Carmen dice que el terreno del pueblo ya tiene escritura a su nombre. Eso lo va a arreglar el notario de Sonsonate.
+n The aunt says the land has a deed. = 1
+n The notary is in San Miguel. = 0
+x Extract the relative. = tía Carmen
+x Extract the place. = pueblo
+x Extract the professional. = notario
+x Extract the town. = Sonsonate
+c Which category fits best? [property|sports|music|cooking] = property
+
+@mix bro cuándo sale tu vuelo a Miami? I want to pick you up, pero the parking at the airport is caro. Avísame.
+n The sender wants to pick up someone at the airport. = 1
+n The sender is taking a taxi to the airport. = 0
+x Extract the destination. = Miami
+x Extract the action. = pick you up
+x Extract the complaint. = caro
+c What does the sender ask? [the flight time|a loan|a recipe|a bus pass] = the flight time
+
+@es Señora Ortiz, le escribo para confirmar que el tratamiento de la rodilla empieza el 4 de enero. Venga sin comer ese día.
+n The treatment starts on January 4. = 1
+n The patient should eat before the visit. = 0
+x Extract the treatment. = tratamiento de la rodilla
+x Extract the date. = 4 de enero
+x Extract the instruction. = sin comer
+c What kind of message is this? [a clinic reminder|a sales offer|a bank alert|a sports result] = a clinic reminder
+
+@es Vea amigo, el perro del vecino se metió a la casa y se comió las pupusas. Ya le avisé al dueño, dice que lo lleva al veterinario.
+n The dog ate the pupusas. = 1
+n The owner refused to take the dog to the vet. = 0
+x Extract the animal. = perro
+x Extract the food eaten. = pupusas
+x Extract the place of the vet. = veterinario
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+c What kind of message is this? [a complaint about a pet|a bank code|a job offer|a recipe] = a complaint about a pet
+
+@es Hola, soy de la empresa de cable. Le informo que su servicio de internet tendrá una interrupción mañana de 8 am a 12 pm.
+n The internet company announces a service outage. = 1
+n The outage is today at 8 am. = 0
+x Extract the company. = empresa de cable
+x Extract the day. = mañana
+x Extract the time window. = de 8 am a 12 pm
+c What kind of message is this? [a service notice|a job offer|a holiday greeting|a bank alert] = a service notice
+
+@en Got my sister's wedding dress back from the seamstress. The ivory one is perfect. She'll be so happy. The veil still needs the beads.
+n The wedding dress is ready. = 1
+n The veil is completely finished. = 0
+x Extract the dress color. = ivory
+x Extract what's missing. = beads
+x Extract the relative. = sister
+c What kind of message is this? [good news|a bill|a warning|a job offer] = good news
+
+@mix Hermano, ya subí el video al Facebook del grupo pero it's not showing up. ¿Me ayudas a checar? I think the algorithm is weird.
+n The sender uploaded a video. = 1
+n The video is visible to everyone. = 0
+x Extract the platform. = Facebook
+x Extract the problem. = not showing up
+x Extract the group. = grupo
+c What does the sender want? [help checking a post|a new phone|a loan|a flight] = help checking a post
+
+@es Padre Julio dice que la misa del domingo será a las 7 am por la visita del obispo. Traigan a los niños temprano, por favor.
+n The mass on Sunday is at 7 am. = 1
+n The bishop is not visiting. = 0
+x Extract the time. = 7 am
+x Extract the visitor. = obispo
+x Extract the people to bring. = niños
+c What kind of message is this? [a church announcement|a bank notice|a job offer|a sports result] = a church announcement
+s How important is it? [low|medium|high] = medium
+
+@es El teléfono de la ferretería don Juan: 2234 5678. Llamen antes de las 5 pm que cierran temprano los domingos.
+n The hardware store closes early on Sundays. = 1
+n The store's number is 2234 5679. = 0
+x Extract the phone number. = 2234 5678
+x Extract the business. = ferretería don Juan
+x Extract the closing time. = antes de las 5 pm
+c What is the message about? [a store contact|a flight schedule|a medical test|a school grade] = a store contact
+
+@es Tengo que devolver el libro de la biblioteca el viernes o me cobran 10 lempiras por día de retraso. Ya lo tengo en la mochila.
+n The sender has the library book with them. = 1
+n The sender owes a fine for a late book. = 0
+x Extract the item. = libro
+x Extract the fine rate. = 10 lempiras
+x Extract the book title. = -
+c What kind of message is this? [a personal note|a bank statement|a job application|a sports score] = a personal note
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Compa, en serio gracias por cubrirme el turno ayer. Te debo una, en la chamba te lo pago con la cena del viernes.
+n The sender thanks someone for covering a shift. = 1
+n The sender refuses to pay back the favor. = 0
+x Extract the favor. = cubrirme el turno
+x Extract the payback. = cena del viernes
+x Extract the workplace. = chamba
+c What is the message about? [thanks for a favor|a bank code|a sports result|a flight] = thanks for a favor
+
+@mix So the baby shower is on the 12th, and la tía wants us to bring pasteles. ¿Tú llevas los refrescos? We need más sillas too.
+n The baby shower is on the 12th. = 1
+n The sender will bring the drinks. = 0
+x Extract the event. = baby shower
+x Extract the food. = pasteles
+x Extract the chairs needed. = sillas
+c What is the message about? [event planning|a bank loan|a medical test|a car sale] = event planning
+
+@es Hijo, no te olvides que mañana es la reunión de la escuela de tu hermana. Yo no puedo ir por el turno, ve tú y tomá nota.
+n The sender asks the child to attend a school meeting. = 1
+n The sender will attend the meeting personally. = 0
+x Extract the event. = reunión de la escuela
+x Extract the sibling. = hermana
+x Extract the day. = mañana
+c What does the sender ask the child to do? [attend a meeting|pay a bill|cook dinner|cancel a trip] = attend a meeting
+
+@es Compañeros, cerramos la caja hoy a las 6 y no hay cambio hasta el lunes. Favor no fiar a nadie sin autorización.
+n The cash register closes at 6 pm today. = 1
+n Change will be available on Friday. = 0
+x Extract the time. = a las 6
+x Extract the rule. = no fiar a nadie
+x Extract the day. = lunes
+c What kind of message is this? [a workplace rule|a sports game|a holiday card|a bank alert] = a workplace rule
+
+@es Tenemos un nuevo local en la zona 1 y abrimos el sábado. Pasen a probar el café de la casa, a mitad de precio las primeras 50 tazas.
+n The shop opens on Saturday. = 1
+n The shop is in zone 5. = 0
+x Extract the location. = zona 1
+x Extract the promotion. = a mitad de precio
+x Extract the phone number. = -
+c What kind of message is this? [a store opening|a bank statement|a school notice|a medical result] = a store opening
+
+@es Ahí ya te fijaste en los precios del terreno en Yoro? Me dijo el agente que bajaron, pero yo no lo he visto en el catastro.
+n The agent said prices went down. = 1
+n The sender has checked the cadastral records. = 0
+x Extract the place. = Yoro
+x Extract the source. = catastro
+x Extract the person. = agente
+c What is the message asking? [if land prices fell|a flight price|a bank rate|a sports result] = if land prices fell
+
+@en Please stop sending me forwarded chain messages about the miracle prayer. My mom already sent three today. Can you just send the recipe instead?
+n The sender's mom sent three messages today. = 1
+n The sender wants more prayer messages. = 0
+x Extract the messages count. = three
+x Extract the thing requested. = the recipe
+x Extract the relative. = mom
+c What does the sender ask for? [a recipe instead|a loan|a ride|a bank code] = a recipe instead

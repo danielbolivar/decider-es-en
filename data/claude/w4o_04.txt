@@ -1,0 +1,255 @@
+@mix hermanita, the car is making a weird noise again y el mechanic said it's the brakes, cuánto me va a costar?
+n The car makes a noise. = 1
+n The mechanic said it's the engine. = 0
+x Extract the car part. = brakes
+x Extract the repair price. = -
+c What does the sender want to know? [the repair cost|the weather|a movie time|a bank balance] = the repair cost
+s How worried is the sender? [not worried|a little worried|very worried] = a little worried
+
+@en Hey team, the new hire starts Monday. Can everyone send a welcome note to HR by Friday? Thanks!
+n The new hire starts Monday. = 1
+n The welcome notes are due Monday. = 0
+x Extract the department. = HR
+x Extract the number of hires. = -
+c What should the team do? [send a welcome note|file taxes|book a flight|cancel a meeting] = send a welcome note
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ay mi amor, ya no aguanto el ruido de los vecinos. Llama al administrador y dile que hoy mismo lo arreglen.
+n El remitente quiere que arreglen el ruido hoy. = 1
+n El remitente ya habló con el administrador. = 0
+x Extrae a quién llamar. = administrador
+x Extrae el número de teléfono. = -
+c ¿Qué tipo de mensaje es? [queja vecinal|oferta|alerta bancaria|invitación] = queja vecinal
+s ¿Qué tan molesto está? [nada|algo|muy] = muy
+
+@mix omg ok so the group project is due Thursday, pero I haven't even started y no tengo ni idea del tema
+n The group project is due Thursday. = 1
+n The sender has finished the project. = 0
+x Extract the deadline day. = Thursday
+x Extract the subject. = -
+c What is the sender's situation? [behind on schoolwork|ahead on schoolwork|on vacation|selling a car] = behind on schoolwork
+s How stressed is the sender? [calm|a bit stressed|very stressed] = very stressed
+
+@en Your Spotify Premium is renewing on the 3rd for $11.99. Manage your plan in settings if you want to change it.
+n The subscription renews on the 3rd. = 1
+n The renewal price is $9.99. = 0
+x Extract the renewal price. = $11.99
+x Extract the cancellation fee. = -
+c What kind of message is this? [billing notice|job offer|sports update|gift card] = billing notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix I'm at the Costco en Pico Rivera y they're out of the good paper towels, want me to get the Bounty? respondeme ya
+n The sender is at a store. = 1
+n The store has plenty of paper towels. = 0
+x Extract the store. = Costco
+x Extract the brand. = Bounty
+c What is the message about? [a store question|a tax form|a doctor visit|a loan] = a store question
+s How quick does the sender need an answer? [no rush|soon|right away] = right away
+
+@en Dear customer, your account statement is ready. Log in to view your recent transactions.
+n The statement is available to view. = 1
+n The sender asks the customer to mail a check. = 0
+x Extract the document. = account statement
+x Extract the due date. = -
+c What is the message type? [account notice|marketing|job offer|spam] = account notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix ya estoy en el cine, the movie starts at 7:20 and I'm saving you a seat, ven rápido porfa
+n The sender is at the theater. = 1
+n The movie starts at 9:20. = 0
+x Extract the movie time. = 7:20
+x Extract the seat count. = -
+c What is the sender asking for? [come quickly|send money|cancel plans|pick up keys] = come quickly
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Lol the dog ate my homework, not really, but my dog did eat a whole sock. Vet bill incoming.
+n The dog ate a sock. = 1
+n The dog ate the homework. = 0
+x Extract the pet's action. = eat a whole sock
+x Extract the animal. = dog
+c What is the message about? [a pet incident|a tax refund|a flight|a job] = a pet incident
+s How serious is the situation? [not serious|a little serious|very serious] = a little serious
+
+@mix tía, la lavadora se rompió otra vez and the repairman can't come until Tuesday, I don't know qué hacer con la ropa mojada
+n The washing machine is broken. = 1
+n The repairman came today. = 0
+x Extract the appliance. = lavadora
+x Extract the repair day. = Tuesday
+c What kind of problem is this? [broken appliance|car accident|lost keys|bad weather] = broken appliance
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@en Heads up, the parking lot at Westfield is closed Saturday for repaving. Use the east garage instead.
+n The parking lot is closed Saturday. = 1
+n The east garage is closed. = 0
+x Extract the location. = Westfield
+x Extract the alternative. = the east garage
+c What kind of message is this? [notice|invite|bill|job offer] = notice
+s How important is this to drivers? [not important|somewhat important|very important] = very important
+
+@mix I'm so proud of you, mijo!! tu speech at graduation was perfecta, my heart is full, te amo tanto
+n The sender is praising a graduation speech. = 1
+n The graduation was canceled. = 0
+x Extract the event. = graduation
+x Extract the sender's relation to the person. = mijo
+c What kind of message is this? [family praise|work request|sales offer|bank notice] = family praise
+s How warm is the message? [cold|neutral|very warm] = very warm
+
+@es Buenos días, le recordamos que su pago de la hipoteca vence el 5 de enero. Puede pagar en la sucursal o en línea.
+n El mensaje recuerda un pago. = 1
+n El pago ya fue hecho en su totalidad. = 0
+x Extrae el tipo de pago. = hipoteca
+x Extrae el número de cuenta. = -
+c ¿Qué tipo de mensaje es? [aviso de pago|oferta de empleo|promoción|encuesta] = aviso de pago
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+
+@mix so el Uber said it's 15 min away pero el driver is calling me and I can't hear him, la señal es terrible
+n The driver is 15 minutes away. = 1
+n The driver is already at the pickup. = 0
+x Extract the time. = 15 min
+x Extract the car color. = -
+c What is the sender worried about? [a missed ride|a lost ring|a fee|a dead battery] = a missed ride
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@en Thanks for the great dinner last night!! The lamb was perfect. Let's do it again soon, my treat next time
+n The sender thanks someone for dinner. = 1
+n The sender is asking for money for dinner. = 0
+x Extract the food. = lamb
+x Extract the restaurant name. = -
+c What kind of message is this? [thank you note|bank alert|job offer|complaint] = thank you note
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@mix bruh the nurse said my test is tomorrow a las 8, pero I didn't study nada, ¿qué hago? should I call the office?
+n The sender has a test tomorrow. = 1
+n The sender studied all night. = 0
+x Extract the test time. = 8
+x Extract the subject. = -
+c What is the sender asking for? [advice|a refund|a recipe|a flight] = advice
+s How nervous is the sender? [calm|a little nervous|very nervous] = very nervous
+
+@en So proud of the team for shipping v2 on time. Great work everyone, let's celebrate Friday.
+n The team shipped v2 on time. = 1
+n The team missed the v2 deadline. = 0
+x Extract the version. = v2
+x Extract the venue for the celebration. = -
+c What is the message? [praise|complaint|bill|weather alert] = praise
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix bro did u see the game? the refs were trash, pero honestly the Cowboys played hard y eso cuenta
+n The sender thinks the refs played badly. = 1
+n The sender thinks the Cowboys played poorly. = 0
+x Extract the team. = Cowboys
+x Extract the referee's name. = -
+c What kind of message is this? [sports chat|bank alert|job offer|weather report] = sports chat
+s How does the sender feel? [upset|mixed|cheerful] = mixed
+
+@en Your appointment at Lincoln Dental is moved to Thursday, 2:30 pm. Reply C to confirm.
+n The appointment was moved. = 1
+n The appointment is on Monday. = 0
+x Extract the clinic name. = Lincoln Dental
+x Extract the insurance company. = -
+c What should the reader do? [reply to confirm|pay a fee|call a lawyer|buy a ticket] = reply to confirm
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix uh yeah so the internship interview went well i think?? they said they'd email me por el viernes, pero I'm not sure
+n The sender had an interview. = 1
+n The sender already got a job offer. = 0
+x Extract the job type. = internship
+x Extract the number of interviews. = -
+c What is the sender waiting for? [an email|a paycheck|a refund|a delivery] = an email
+s How hopeful is the sender? [not hopeful|a bit hopeful|very hopeful] = a bit hopeful
+
+@en Hi, this is Sam from the city council. We're hosting a town hall at the library Feb 12. All welcome!
+n The town hall is at the library. = 1
+n The town hall is at the school. = 0
+x Extract the date. = Feb 12
+x Extract the sender's first name. = Sam
+c What kind of message is this? [community invite|job offer|bank alert|spam] = community invite
+s How formal is the message? [informal|neutral|formal] = formal
+
+@mix tía me llamó la nurse de la escuela, el niño tiene fiebre y I need to pick him up ya, can u cover my shift?
+n The child has a fever. = 1
+n The sender is covering a shift. = 0
+x Extract the symptom. = fiebre
+x Extract the school worker. = nurse
+c What does the sender ask? [cover a shift|buy groceries|pay the rent|book a cruise] = cover a shift
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en I'm so bored at work today lol. Any good podcast recs? Something funny, not too long.
+n The sender is bored at work. = 1
+n The sender wants a book recommendation. = 0
+x Extract the requested item. = podcast recs
+x Extract the time limit. = not too long
+c What is the request? [a podcast recommendation|a flight|a loan|a coupon] = a podcast recommendation
+s How bored is the sender? [not bored|a little bored|very bored] = very bored
+
+@mix mom said que sí we can visit Abuelo in Guadalajara in December, pero the flights are so expensive, ¿tú crees que vale la pena?
+n The family may visit in December. = 1
+n The flights are cheap. = 0
+x Extract the city. = Guadalajara
+x Extract the relative. = Abuelo
+c What is the sender asking? [if the trip is worth it|what to cook|where to rent a car|how to pay taxes] = if the trip is worth it
+s How undecided is the sender about the trip? [sure|a little unsure|very unsure] = a little unsure
+
+@es Buenas, necesito cambiar mi cita del dentista para la próxima semana. ¿Tienen espacio el martes en la mañana?
+n La persona quiere cambiar una cita. = 1
+n La persona quiere cancelar su seguro. = 0
+x Extrae el día que pide. = martes
+x Extrae la parte del día. = la mañana
+c ¿Qué tipo de mensaje es? [solicitud de cita|alerta de virus|oferta|factura] = solicitud de cita
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Looking for a roommate near USC, $1,100 a month, utilities included. DM if interested!
+n The sender is looking for a roommate. = 1
+n The rent is $1,500 a month. = 0
+x Extract the rent amount. = $1,100
+x Extract the phone number. = -
+c What kind of post is this? [housing ad|job posting|sale|sports news] = housing ad
+s How urgent is the post? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix omg the fireworks on el 4th were insane, I took like 80 videos, pero my phone is almost full ya, can u send me the link?
+n The sender took many videos. = 1
+n The sender's phone is empty. = 0
+x Extract the number of videos. = 80
+x Extract the holiday. = 4th
+c What does the sender want? [a link|a refund|a taxi|a recipe] = a link
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@en Final notice: your car registration expires March 31. Renew online or visit a DMV office to avoid a late fee.
+n The registration expires in March. = 1
+n The sender should go to the bank. = 0
+x Extract the expiration date. = March 31
+x Extract the fee amount. = -
+c What kind of notice is this? [vehicle registration|sports|music|travel] = vehicle registration
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix hey bro, la mamá de Jake is asking if you're coming to the bbq on Saturday, respond pronto pa' ella
+n Jake's mom wants a response. = 1
+n The bbq is on Sunday. = 0
+x Extract the person's name. = Jake
+x Extract the event. = bbq
+c What is the message asking for? [an RSVP|a loan|a tax form|a photo album] = an RSVP
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix feliz aniversario a mi couple favorita!! here's to many more trips y malos chistes, I love you both
+n The message celebrates an anniversary. = 1
+n The message is about a work promotion. = 0
+x Extract the favorite thing mentioned. = malos chistes
+x Extract the number of years. = -
+c What kind of message is this? [celebration|bill|scam|job offer] = celebration
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@mix ok so I'm at the DMV y they say I need another ID pero tengo solo mi passport, ¿qué hago? I'm so tired already
+n The sender is at the DMV. = 1
+n The sender has the right ID. = 0
+x Extract the document the sender has. = passport
+x Extract the place. = DMV
+c What is the sender asking? [what to do next|what to cook|what time to meet|how to bake] = what to do next
+s How tired is the sender? [not tired|a bit tired|very tired] = very tired
+
+@mix creo que me van a cerrar la cuenta, the bank sent a letter, and I think it says there's a hold, ¿alguien sabe qué hacer?
+n The sender got a letter from the bank. = 1
+n The bank already closed the account. = 0
+x Extract the institution. = bank
+x Extract the amount of the hold. = -
+c What does the sender want? [advice|a new credit card|a loan|a pizza] = advice
+s How worried is the sender? [not worried|a little worried|very worried] = very worried

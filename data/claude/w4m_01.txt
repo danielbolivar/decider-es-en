@@ -1,0 +1,248 @@
+@es Oye, ya quedé con el Chepe para la chamba mañana a las 7. ¿Me pasas la dirección del taller? Que no tengo pisto pa' taxi.
+n The sender is asking for an address. = 1
+n El mensaje confirma que el remitente ya tiene dinero para el taxi. = 0
+c What does the sender need? [a ride|an address|a loan|a receipt] = an address
+x Extract the time. = a las 7
+x Extrae el nombre del amigo. = Chepe
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es jajaja ni modo, la tienda me cobró 150 quetzales por dos panes dulces, qué chunche tan caro. Ya lo reporté.
+n The sender is complaining about a price. = 1
+n El mensaje habla de una compra de electrónicos. = 0
+x Extract the amount. = 150 quetzales
+x Extract the store name. = -
+c What is the topic? [shopping|health|travel|music] = shopping
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix bro el depósito de la quincena ya cayó? I need to pagar la renta el viernes, so I'm kind of stressed.
+n The sender is asking about a deposit. = 1
+n The sender already paid the rent. = 0
+x Extract the day of the payment. = viernes
+x Extract the payment being waited on. = el depósito de la quincena
+c What kind of message is this? [personal money update|job offer|promotion|scam] = personal money update
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@es Mamá dice que pases por la farmacia y compres el jarabe pa la tos del cipote, que ya no duerme nada.
+n The sender asks someone to go to the pharmacy. = 1
+n The child is feeling better. = 0
+x Extract what to buy. = el jarabe
+x Extract the symptom. = la tos
+c Which app should handle this? [shopping list|music|calendar|banking] = shopping list
+x Extract the person being cared for. = cipote
+
+@en Closed the stall for today, we open tomorrow around 8. If the soda order comes, have Nelson sign for it, don't leave it outside.
+n The sender closed the stall for the day. = 1
+n The order is confirmed to arrive today. = 0
+x Extract the time they open. = around 8
+x Extract the name of the person who signs. = Nelson
+x Extract the bank name. = -
+c What should happen with the order? [sign for it|cancel it|pay for it|send it back] = sign for it
+
+@es Ya llegué a la casa, todo bien, solo la llanta de atrás está ponchada. Mañana llamo al mecánico de la colonia.
+n The sender arrived home safely. = 1
+n El mensaje dice que el carro está en perfecto estado. = 0
+x Extract the damaged part. = la llanta de atrás
+x Extract the car brand. = -
+s How serious is the problem? [not serious|somewhat serious|very serious] = somewhat serious
+c What is the sender going to do? [call a mechanic|buy a new car|cancel the trip|file a claim] = call a mechanic
+
+@mix ya me llegó el correo de la beca, pero the form says que falta mi acta de nacimiento. Can you help me find it?
+n The sender received an email. = 1
+n The form is complete. = 0
+x Extract the document missing. = acta de nacimiento
+x Extract the scholarship name. = -
+c What does the sender want? [help finding a document|a new scholarship|a flight|a recipe] = help finding a document
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Vos, ¿qué onda con el partido de Municipal? Me dijeron que lo pasan en el canal de cable, pero yo no tengo esa señal.
+n The sender is asking about a football match. = 1
+n El remitente ya vio el partido. = 0
+x Extract the team. = Municipal
+x Extract the channel. = canal de cable
+c What does the sender want to know? [where to watch the match|the match score|ticket prices|team rosters] = where to watch the match
+s How excited is the sender? [not excited|a bit excited|very excited] = a bit excited
+
+@es Ayer en la noche se cayó la luz otra vez en toda la colonia. Ya llamé a la ENEE y dijeron que vuelve a las 6.
+n El remitente llamó a la empresa de electricidad. = 1
+n The power was restored last night. = 0
+x Extract the utility company. = ENEE
+x Extract when the power returns. = a las 6
+c What is this message about? [a power outage|a water leak|a school closure|a road accident] = a power outage
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = a bit frustrated
+
+@es Güey me quedé dormido y ya perdí el bus de las 6:30. ¿Me puedes cubrir con la jefa? Llego como a las 8, perdón.
+n The sender missed the bus. = 1
+n The sender will arrive before 7. = 0
+x Extract the bus time. = 6:30
+x Extract the arrival time. = como a las 8
+c What does the sender want? [cover for them with the boss|a bus refund|a taxi|a new job] = cover for them with the boss
+s How sorry is the sender? [not sorry|a bit sorry|very sorry] = a bit sorry
+
+@en Mom says the new "Soda Lupita" next to the bakery is open, want to go after work? Tacos on me this time lol
+n The sender invites someone to go out. = 1
+n The sender is asking for a loan. = 0
+x Extract the restaurant or place. = Soda Lupita
+x Extract the time frame. = after work
+c What kind of message is this? [a casual invitation|a bill reminder|a work request|a security alert] = a casual invitation
+s How excited is the sender? [not excited|somewhat excited|very excited] = somewhat excited
+
+@es Confirmo la cita con el Dr. Ramírez el miércoles 9 de diciembre a las 3 de la tarde. Lleve sus análisis de sangre.
+n The message confirms a medical appointment. = 1
+n La cita es el martes. = 0
+x Extract the doctor's name. = Dr. Ramírez
+x Extract the date. = miércoles 9 de diciembre
+x Extrae qué debe llevar. = sus análisis de sangre
+c Which app should handle this? [calendar|music|maps|shopping] = calendar
+
+@mix Ya pagué el recibo de la luz, but I think the app still says pending. Did it go through?
+n The sender paid a bill. = 1
+n The sender got a confirmation already. = 0
+x Extract the bill type. = recibo de la luz
+x Extract the status shown. = pending
+c What is the sender asking for? [payment status|a new bill|a discount|a phone number] = payment status
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Hola amigo, te quería preguntar si todavía tenés la bici que me ofreciste. Pago 500 lempiras y la recojo el sábado.
+n The sender wants to buy a bike. = 1
+n The sender is selling a car. = 0
+x Extract the price. = 500 lempiras
+x Extract the pickup day. = sábado
+x Extrae el objeto. = bici
+c What does this message do? [asks about availability|cancels a sale|sends a bill|sets a reminder] = asks about availability
+
+@es Bueno, ya quedó listo el arreglo de la cocina, pero el maestro quiere cobrar 2 mil lempiras más por la pintura. No estoy de acuerdo.
+n The sender disagrees with a charge. = 1
+n The kitchen work is not finished. = 0
+x Extract the extra amount. = 2 mil lempiras
+x Extract what the charge is for. = la pintura
+s How strong is the disagreement? [mild|moderate|strong] = moderate
+c What is the sender most likely going to do? [dispute the charge|pay the extra|cancel the kitchen|sell the house] = dispute the charge
+
+@es Hijo, no olvides que mañana es el día de la madre de la escuela. Llevá una foto tuya o algo que hiciste, las maestras lo piden.
+n The message is a reminder for a school event. = 1
+n The message is a request for money. = 0
+x Extract the event. = el día de la madre
+x Extract what to bring. = una foto tuya
+x Extract the school's name. = -
+c Who is this message probably addressed to? [a child|a boss|a bank|a doctor] = a child
+
+@en Can't do the dinner tonight, my cousin's baptism ran long. Sorry! Tomorrow for lunch? I'll bring the pupusas
+n The sender is declining dinner. = 1
+n The sender is moving the lunch to next week. = 0
+x Extract the food they'll bring. = pupusas
+x Extract the day offered for lunch. = Tomorrow
+x Extract the reason for cancelling. = my cousin's baptism
+c What should the reply be about? [rescheduling a meal|paying a bill|sending a file|booking a flight] = rescheduling a meal
+
+@mix ok bro, dile a la chava que mañana I'm not gonna make it temprano, the traffic en el periférico is insane
+n The sender will arrive early tomorrow. = 0
+n The sender asks someone to tell a woman about the delay. = 1
+x Extract the place of the traffic. = el periférico
+x Extract who to tell. = la chava
+c Which app should handle this? [messages|calendar|banking|music] = messages
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es No manches, otra vez se me olvidó el cumpleaños de mi suegra. ¿Podés comprar un pastel de tres leches en el súper de la esquina?
+n The sender forgot a birthday. = 1
+n The sender is buying a cake for the next week. = 0
+x Extract the cake flavor. = tres leches
+x Extract the person's relation. = suegra
+x Extract the store name. = -
+c What does the sender want? [buy a cake|buy a flight|pay a loan|file a tax form] = buy a cake
+
+@es Recordatorio: la reunión de la cooperativa es el jueves 10 a las 6 pm en la casa comunal. Traer el recibo de cuotas.
+n The message is a meeting reminder. = 1
+n The meeting is on a Monday. = 0
+x Extract the day. = jueves 10
+x Extract the time. = 6 pm
+x Extrae qué hay que traer. = el recibo de cuotas
+c What kind of message is this? [event reminder|shopping list|bank alert|travel booking] = event reminder
+s How important is this message? [low|medium|high] = medium
+
+@es Ya llegó el paquete de la tía, dice que tiene 3 cajas grandes. Lo dejaron con la vecina Doña Mirna porque nadie estaba en la casa.
+n The package arrived. = 1
+n The sender needs to pick up the package from a neighbor. = 1
+x Extract the number of boxes. = 3
+x Extract who received it. = la vecina Doña Mirna
+x Extract the relative. = tía
+c What is the message about? [a delivery|a wedding|a school report|a doctor visit] = a delivery
+
+@es Cuidado con esa llamada: alguien dice ser del Banco Agrícola y pide la clave de 6 dígitos. No la des, eso es estafa. Ya lo bloqueé.
+n This message warns about a scam. = 1
+n The sender gave the code to the caller. = 0
+x Extract the bank named. = Banco Agrícola
+x Extract the code length. = 6 dígitos
+s How risky is the call? [harmless|somewhat risky|very risky] = very risky
+c What should the reader do? [never share the code|share the code|call back|forward the message] = never share the code
+
+@es Qué onda vos, ¿me das el número de la señora que vende las pupusas en el mercado? Quiero encargar para el domingo.
+n The sender wants to place an order. = 1
+n The sender is asking for a bank number. = 0
+x Extract the item. = pupusas
+x Extract the day of the order. = domingo
+x Extract the phone number. = -
+c Which app should handle this? [contacts|music|banking|weather] = contacts
+
+@es Hola, le escribo porque su pedido #45871 salió con una caja dañada. Por favor mándenos fotos antes del viernes para reembolsar.
+n The message says the order arrived damaged. = 1
+n The order was delivered in perfect condition. = 0
+x Extract the order number. = 45871
+x Extract the deadline. = antes del viernes
+x Extrae qué piden. = fotos
+c What does the sender want the customer to do? [send photos|pay again|cancel the order|call a lawyer] = send photos
+
+@mix Pa' la boda de mi prima necesito un vestido azul y zapatos cómodos, but I only have the black dress. ¿Hay algo en el Metro Centro?
+n The sender needs a new outfit. = 1
+n The sender already bought the blue dress. = 0
+x Extract the color wanted. = azul
+x Extract the event. = boda de mi prima
+c What is the sender asking for? [shopping advice|a recipe|a flight|a medical result] = shopping advice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Hey mija, I think the tamales are ready en la olla, ya los saqué del fuego. Ven cuando puedas, they get cold so fast.
+n The sender has taken the tamales off the fire. = 1
+n The tamales are still cooking. = 0
+x Extract the food. = tamales
+x Extract the sender's name. = -
+c What is the sender asking the reader to do? [come over soon|send money|cancel dinner|buy groceries] = come over soon
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ya llegué al terminal de Tegucigalpa. Me quedan dos horas de bus hasta San Pedro. Te aviso cuando esté en el hotel.
+n The sender arrived at the bus station in Tegucigalpa. = 1
+n The sender has already reached San Pedro. = 0
+x Extract the first city. = Tegucigalpa
+x Extract the destination. = San Pedro
+x Extract the remaining time. = dos horas
+c Which app should handle this? [maps|banking|recipes|music] = maps
+
+@es Me toca el turno de noche otra vez, ya van cuatro semanas seguidas. Voy a hablar con el gerente el lunes, esto ya no es justo.
+n The sender is upset about the schedule. = 1
+n The sender is asking for a raise. = 0
+x Extract the shift type. = turno de noche
+x Extract how many weeks. = cuatro semanas
+x Extract the person to talk to. = gerente
+s How strong is the complaint? [mild|moderate|strong] = strong
+
+@es Ayer en el taller me dijeron que el carro necesita frenos nuevos, pero el precio es caro. ¿Será que lo vendo?
+n The sender is thinking about selling the car. = 1
+n The mechanic said the car is fine. = 0
+x Extract the car problem. = frenos nuevos
+x Extract the day of the visit. = Ayer
+c What kind of message is this? [a car decision|a school form|a health update|a party invite] = a car decision
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es ¡Feliz cumple tía Rosa! Que Dios la bendiga siempre. Le mandamos un abrazo grande desde Ciudad de Guatemala.
+n The message wishes someone a happy birthday. = 1
+n The sender is writing from Honduras. = 0
+x Extract the name of the person celebrating. = tía Rosa
+x Extract the city. = Ciudad de Guatemala
+x Extract the gift. = -
+c What kind of message is this? [birthday greeting|bank notice|work email|shopping list] = birthday greeting
+
+@en Just got the email, the lease renewal is due Friday. Rent goes up $100 starting January. Can you check it before I sign?
+n The sender wants a second opinion before signing. = 1
+n The lease renewal is due next Monday. = 0
+x Extract the due day. = Friday
+x Extract the new rent increase. = $100
+x Extract the start month. = January
+c What does the sender ask the reader to do? [check the lease|pay the rent|cancel the lease|call the landlord] = check the lease

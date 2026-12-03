@@ -1,0 +1,247 @@
+@mix bro mi hijo sacó 5 en matemáticas and I'm kind of worried, pero he says the test was hard, ¿tú qué opinas?
+n The parent is worried about a math grade. = 1
+n The son got a 10 in math. = 0
+n The parent thinks the test was easy. = 0
+x Extract the subject. = matemáticas
+x Extract the grade. = 5
+c What is the sender asking for? [an opinion|a loan|a bus pass|a recipe] = an opinion
+
+@en Hi Mr. Torres, Ben got a late slip again because of the bus. Is there a way he can get a pass for the first period?
+n The sender asks about a late pass. = 1
+n Ben was never late. = 0
+s How polite is the message? [blunt|polite|very polite] = polite
+x Extract the child's name. = Ben
+x Extract the cause. = bus
+c What does the sender ask? [a late pass|a new bus|a refund|a uniform] = a late pass
+
+@es Mami, saqué 10 en el examen de biología! La profe me dijo que pase a la feria de ciencias. ¿Me llevas a la feria el sábado?
+n La hija sacó 10 en biología. = 1
+n La hija no irá a la feria de ciencias. = 0
+s ¿Qué tan emocionada está la hija? [tranquila|contenta|muy emocionada] = muy emocionada
+x Extrae la materia. = biología
+x Extrae el lugar del examen. = -
+c ¿Qué le pide la hija a la madre? [que la lleve a la feria|que pague la matrícula|que cambie de bus|que compre un uniforme] = que la lleve a la feria
+
+@es Buenas, le informamos que el estudiante de grado 10 tiene matrícula pendiente de $180.000. Por favor acercarse a tesorería.
+n El colegio informa que hay un pago pendiente. = 1
+n El estudiante ya pagó todo. = 0
+n Hay que acercarse a tesorería. = 1
+x Extrae el monto pendiente. = $180.000
+x Extrae el número de la tesorería. = -
+c ¿Qué tipo de mensaje es? [aviso de cobro|invitación|oferta de viaje|chiste] = aviso de cobro
+
+@mix Good morning! The bus 9 driver is out sick today so route 9 will be replaced by a van, a las 7:15 en la esquina de la Av. 68
+n Route 9 will be served by a van today. = 1
+n Route 9 has its normal bus today. = 0
+c What is the main news? [a bus replacement|a tuition raise|a holiday|a new principal] = a bus replacement
+c Which group is affected? [route 9 riders|teachers|the cafeteria|the PTA] = route 9 riders
+s How urgent is the notice? [not urgent|somewhat urgent|very urgent] = very urgent
+x Extract the pickup time. = 7:15
+
+@es Atención padres: el martes no habrá clases por la reunión de docentes. Los niños deben quedarse en casa, no hay servicio de comedor.
+n Los niños no tienen clases el martes. = 1
+n El comedor estará abierto el martes. = 0
+n Hay servicio de comedor el martes. = 0
+x Extrae el día sin clases. = martes
+x Extrae el costo del comedor. = -
+c ¿Qué tipo de aviso es? [día sin clases|cobro|invitación|chiste] = día sin clases
+
+@en Please note: Maya will need to repeat the reading test on Monday after school. Let me know if she can stay until 4:30.
+n Maya will repeat the reading test. = 1
+n Maya passed the reading test with an A. = 0
+s How urgent is the reply needed? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the child's name. = Maya
+x Extract the time. = 4:30
+c What is the teacher asking? [if Maya can stay late|to pay for a test|to change schools|to buy a book] = if Maya can stay late
+
+@mix Ya le dije a mi mamá que el bus no vino, but she's not answering, can you call the school office por favor?
+n The sender's mom is not answering. = 1
+n The bus came to school today. = 0
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the place to call. = school office
+x Extract the time of the bus. = -
+c What does the sender need? [someone to call the school office|a new bike|a ride to Miami|a recipe] = someone to call the school office
+
+@es Sra. Patiño, mi hijo Santiago dice que lo amenazaron en el recreo. ¿Me puede llamar hoy? Es urgente.
+n La madre reporta una amenaza en el recreo. = 1
+n Santiago dice que todo está tranquilo en el recreo. = 0
+n La madre no pidió que la llamaran hoy. = 0
+x Extrae el nombre del hijo. = Santiago
+x Extrae la hora de la llamada. = -
+c ¿Qué pide la madre? [que la llamen hoy|un préstamo|un viaje|un cambio de horario] = que la llamen hoy
+
+@en Sorry for the late reply! Lily's recital costume is ready. We can pick it up tomorrow after the 3pm bell.
+n The costume is ready for pickup. = 1
+n The costume is not finished yet. = 0
+c What kind of message is this? [school update|bank alert|travel notice|sales offer] = school update
+c What is being picked up? [a costume|a bike|a laptop|a tent] = a costume
+s How positive is the tone? [negative|neutral|positive] = positive
+x Extract the time. = 3pm
+
+@mix hola, la profe de historia me dio un 2 en el trabajo de grupo pero yo hice mi parte, can I talk to her? I have the proof
+n The sender thinks the grade is unfair. = 1
+n The sender did not do their part of the group work. = 0
+n The sender has evidence of their work. = 1
+x Extract the subject. = historia
+x Extract the grade. = 2
+c What does the sender want? [to talk to the teacher|to change schools|a new uniform|a bus pass] = to talk to the teacher
+
+@en Reminder: the science fair registration closes Wednesday. Projects need a one-page summary and a signed form. Thanks!
+n Registration for the science fair closes Wednesday. = 1
+n Projects do not need a summary. = 0
+s How formal is the reminder? [casual|neutral|formal] = neutral
+x Extract the event. = science fair
+x Extract the closing day. = Wednesday
+c What is due for projects? [a one-page summary and a signed form|a ticket|a bus pass|a receipt] = a one-page summary and a signed form
+
+@mix amiga, mi hijo no quiere ir al colegio hoy, dice que le duele el estómago but I think it's the examen de sociales, ¿tú sabes algo?
+n The child may be avoiding a social studies test. = 1
+n The child wants to go to school today. = 0
+s How sure is the sender about the reason? [not sure|somewhat sure|very sure] = somewhat sure
+x Extract the symptom. = le duele el estómago
+x Extract the friend's name. = -
+c What is the sender asking? [if the friend knows anything|a loan|a recipe|a dentist] = if the friend knows anything
+
+@es Buenas tardes, la profesora de inglés envió una carta por el mal comportamiento de su hija en clase. Favor pasar por coordinación.
+n La profesora envió una carta por mal comportamiento. = 1
+n La hija tuvo un excelente comportamiento. = 0
+n Hay que pasar por coordinación. = 1
+x Extrae la materia. = inglés
+x Extrae el nombre de la hija. = -
+c ¿Qué tipo de mensaje es? [queja de conducta|oferta de empleo|aviso bancario|receta de cocina] = queja de conducta
+
+@en Hey coach, is practice still on Thursday? My son has the dentist on Wednesday so he might miss the scrimmage
+n The sender asks if practice is on Thursday. = 1
+n The son has a dentist appointment on Thursday. = 0
+c What does the sender want to know? [if practice is still on|the cost of the team|a new coach|the bus fare] = if practice is still on
+c Which event might the son miss? [the scrimmage|the bake sale|the recital|the field trip] = the scrimmage
+s How casual is the tone? [formal|neutral|casual] = casual
+x Extract the day of the dentist. = Wednesday
+
+@mix perdón, my daughter no fue a la escuela hoy porque tiene fiebre, I'll send the note mañana, is that ok?
+n The daughter was absent because of a fever. = 1
+n The parent will send the note today. = 0
+n The parent is asking if the note is acceptable. = 1
+x Extract the symptom. = fiebre
+x Extract the child's name. = -
+c What is the parent asking? [if the note is okay|for a loan|for a bus pass|for a uniform] = if the note is okay
+
+@es Hola, recuerde que el padre de familia debe firmar el acta de compromiso antes del viernes 28. Sin firma no puede seguir en el programa.
+n El acta de compromiso debe firmarse antes del viernes 28. = 1
+n El acta no es necesaria para seguir en el programa. = 0
+s ¿Qué tan importante es la firma? [poco importante|importante|muy importante] = muy importante
+x Extrae el documento. = acta de compromiso
+x Extrae el nombre del padre. = -
+c ¿Qué pasa si no firma? [no puede seguir en el programa|nada|le pagan|cambia de horario] = no puede seguir en el programa
+
+@mix Hey! Mi hija got the lead role in the play, she's so excited, pero she's nervous too, can we practice tonight?
+n The daughter got a lead role in the play. = 1
+n The daughter does not want the role. = 0
+s How nervous is the daughter? [calm|a bit nervous|very nervous] = a bit nervous
+x Extract the role. = lead role
+x Extract the time to practice. = tonight
+c How does the daughter feel? [excited and nervous|angry|bored|sleepy] = excited and nervous
+
+@en Please sign the consent form for the overnight trip to Bogotá and return it by Friday. Late forms will not be accepted.
+n The trip is an overnight trip. = 1
+n Late forms will be accepted. = 0
+n The form must be returned by Friday. = 1
+x Extract the destination. = Bogotá
+x Extract the fee. = -
+c What is needed? [sign a consent form|pay a parking ticket|buy a bus card|call a dentist] = sign a consent form
+
+@es Hijo, ¿ya hiciste la tarea de sociales? Recuerda que la profe pone nota de comportamiento también. Un beso.
+n La madre le pregunta al hijo por la tarea. = 1
+n La profesora no toma en cuenta el comportamiento. = 0
+c ¿Qué quiere saber la madre? [si ya hizo la tarea|dónde está el carro|cuánto cuesta el bus|si tiene gripa] = si ya hizo la tarea
+c ¿A quién se dirige el mensaje? [al hijo|a la profesora|al chofer|al director] = al hijo
+s ¿Qué tan cariñoso es el tono? [neutro|cariñoso|muy cariñoso] = cariñoso
+x Extrae la materia de la tarea. = sociales
+
+@mix uff the homework for physics is 40 pages, pero le dije a mi hermano que me ayude, bro can you take a look at the chapter 5?
+n The sender asks for help with physics homework. = 1
+n The physics homework is only 4 pages. = 0
+n The sender already asked a brother for help. = 1
+x Extract the subject. = physics
+x Extract the number of pages. = 40
+c What does the sender want? [a review of chapter 5|a new bike|a bus pass|a holiday] = a review of chapter 5
+
+@en The spring concert has been moved to the 17th because of the storm. Please tell your kids to keep practicing their solos.
+n The spring concert date changed. = 1
+n The concert is still on the 12th. = 0
+s How serious is the change? [minor|moderate|major] = moderate
+x Extract the new date. = 17th
+x Extract the reason. = storm
+c What should kids keep doing? [practicing their solos|sleeping late|skipping school|painting walls] = practicing their solos
+
+@es Buenas, mi hijo está en la lista de espera para el colegio bilingüe. ¿Cuándo sabremos si lo aceptan? Gracias.
+n La familia está esperando respuesta de admisión. = 1
+n El hijo ya fue aceptado en el colegio bilingüe. = 0
+s ¿Qué tan ansiosa está la familia? [tranquila|algo ansiosa|muy ansiosa] = algo ansiosa
+x Extrae el tipo de colegio. = bilingüe
+x Extrae el precio de la matrícula. = -
+c ¿Qué quiere saber la familia? [cuándo sabrán la decisión|cuánto cuesta el bus|dónde queda el parque|quién es el director] = cuándo sabrán la decisión
+
+@mix por favor, can someone tell me the room for the robotics meeting? me perdí, the schedule is on the portal pero no lo veo
+n The sender is lost about the room. = 1
+n The sender sees the schedule on the portal. = 0
+n The sender is asking for help finding the room. = 1
+x Extract the event. = robotics meeting
+x Extract the platform. = portal
+c What is the request? [tell the room for a meeting|pay a fee|buy a ticket|sign a waiver] = tell the room for a meeting
+
+@en I know you're busy, but could you check if the lunch account has enough balance? Ethan says it's almost empty.
+n The sender wants the lunch account balance checked. = 1
+n Ethan says the account is full. = 0
+c What is being checked? [the lunch account balance|the bus schedule|the uniform|the tuition] = the lunch account balance
+c Who says the account is low? [Ethan|the teacher|the bus driver|the principal] = Ethan
+s How concerned is the sender? [not concerned|a bit concerned|very concerned] = a bit concerned
+x Extract the child's name. = Ethan
+
+@es Te escribo para decirte que tu hijo se portó muy bien en la excursión al museo. Felicitaciones a los dos.
+n La persona felicita al padre por el buen comportamiento. = 1
+n El hijo se portó mal en la excursión. = 0
+n La excursión fue al museo. = 1
+x Extrae el lugar de la excursión. = museo
+x Extrae el número de estudiantes. = -
+c ¿Qué tipo de mensaje es? [felicitación|multa|cobro|alerta] = felicitación
+
+@mix hey, the school nurse called, mi hijo tiene piojos otra vez, so I need to come pick him up ya, sorry for the rush
+n The child has lice. = 1
+n The child does not need to be picked up. = 0
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = very urgent
+x Extract the health issue. = piojos
+x Extract the person who called. = school nurse
+c What is the sender going to do? [pick up the child|buy lice shampoo|cancel school|call a bus] = pick up the child
+
+@mix Hola! ¿Me podrían mandar the exam schedule de noveno? Mi hijo can't find the paper y I don't want that se le olvide.
+n El padre pide el horario de exámenes de noveno. = 1
+n El hijo ya tiene el horario de exámenes. = 0
+s ¿Qué tan preocupado está el padre? [tranquilo|algo preocupado|muy preocupado] = algo preocupado
+x Extrae el grado. = noveno
+x Extrae el nombre de la escuela. = -
+c What does the parent ask for? [the exam schedule|a scholarship|a travel permit|the menu] = the exam schedule
+
+@en Reminder: the dentist visit form for the school nurse is due Monday. Kids without it will not be allowed in the field trip.
+n The dentist form is due Monday. = 1
+n Kids can join the field trip without the form. = 0
+n Kids without the form cannot go on the field trip. = 1
+x Extract the form. = dentist visit form
+x Extract the consequence. = not be allowed in the field trip
+c What is the reminder about? [a health form|a bus route|a book fair|a food truck] = a health form
+
+@mix chicos, the group project ya está en el drive, pero Pablo no ha subido su parte, can you remind him please? gracias
+n Pablo has not uploaded his part of the project. = 1
+n Pablo already uploaded his part. = 0
+c What is the request? [remind Pablo|buy a book|cancel the project|pay a fee] = remind Pablo
+c Where is the group project? [the drive|the library|the gym|the office] = the drive
+s How polite is the request? [blunt|polite|very polite] = very polite
+x Extract the name of the student. = Pablo
+
+@es Mañana traigan la carta firmada de los padres para el campamento de matemáticas. Sin carta no pueden entrar al bus del campamento.
+n Mañana hay que traer una carta firmada para el campamento. = 1
+n El bus del campamento no tiene restricciones. = 0
+n Sin carta no pueden entrar al bus del campamento. = 1
+x Extrae el documento. = carta firmada
+x Extrae la hora de salida. = -
+c ¿Qué tienen que traer mañana? [carta firmada|pelota|almuerzo|flauta] = carta firmada

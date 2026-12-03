@@ -1,0 +1,254 @@
+@mix bro es en serio, the neighborhood watch chat is full of fake alerts, and la gente comparte cualquier cosa sin verificar. Pausemos el grupo un rato
+n The sender thinks the watch chat shares unverified alerts. = 1
+n The sender wants to add more alerts. = 0
+x Extract the group. = neighborhood watch chat
+x Extract how often alerts happen. = -
+x Extract the tone word. = en serio
+c What is the sender proposing? [pause the group|add more admins|buy a radio|move to Spain] = pause the group
+
+@es Vecinos: el agua caliente del bloque D estará suspendida el martes. Avisen si necesitan ayuda para bañar a los niños.
+n El agua caliente del bloque D está suspendida el martes. = 1
+n El bloque D tendrá agua caliente todo el día. = 0
+x Extrae qué servicio se suspende. = agua caliente
+x Extrae cuándo. = el martes
+x Extrae el bloque. = bloque D
+c ¿Qué tipo de aviso es? [aviso de servicio|receta|oferta de empleo|alerta de robo] = aviso de servicio
+
+@en Voice memo from the HOA president: we are going to vote on the pool fence Thursday night. Please come in person, not on the app.
+n The HOA will vote on the pool fence Thursday night. = 1
+n Votes will be taken only on the app. = 0
+x Extract the item. = pool fence
+x Extract the day. = Thursday
+x Extract the way to come. = in person
+c What kind of message is this? [a voice memo|a bank alert|a sales pitch|a menu] = a voice memo
+
+@mix nota para mí: call the plumber about the leak in la cocina, and ask si lo pueden hacer el jueves. Llevar la factura anterior
+n The sender needs a plumber for the kitchen. = 1
+n The sender will call the plumber today. = 0
+x Extract the room. = cocina
+x Extract the day to ask. = jueves
+x Extract the document to bring. = factura
+c What kind of note is this? [a reminder to self|a sales pitch|a fine|a menu] = a reminder to self
+
+@mix dictado: "recordar que el martes hay reunión del consejo, the agenda is about the parking budget, and la ciclovía"
+n The agenda mentions the ciclovía. = 1
+n The council meets on Friday. = 0
+x Extract the day. = martes
+x Extract the topic. = parking budget
+x Extract the body. = consejo
+c What is this note? [a voice reminder|a bank alert|a sale|a menu] = a voice reminder
+
+@es Se regalan tres gatitos de dos meses, son muy cariñosos y ya están desparasitados. Interesados por favor escribir al número del portón.
+n Hay gatitos disponibles para regalar. = 1
+n Los gatitos cuestan 50 mil. = 0
+x Extrae cuántos gatitos. = tres
+x Extrae la edad de los gatitos. = dos meses
+x Extrae el número de contacto. = -
+c ¿Qué ofrece la persona? [regalar gatitos|vender bicis|dar clases|alquilar casas] = regalar gatitos
+
+@mix vecinos, the camioneta de la leche no llegó hoy, so no hay nada en la tienda, pero mañana sí, I hope
+n The milk truck didn't come today. = 1
+n The store has milk today. = 0
+x Extract the item. = leche
+x Extract the day it comes back. = mañana
+x Extract the store status. = no hay nada en la tienda
+c What is the message about? [a delivery delay|a new bakery|a sports result|a tax form] = a delivery delay
+
+@mix there's a free flu vaccine clinic at the Riverside school, sábado de 9 a 1, sin cita. Lleven su tarjeta del seguro
+n There is a free flu clinic at Riverside school. = 1
+n The clinic requires an appointment. = 0
+x Extract the day. = sábado
+x Extract the hours. = de 9 a 1
+x Extract the item to bring. = tarjeta del seguro
+c What is the message about? [a flu clinic|a yoga class|a bike sale|a school bus] = a flu clinic
+
+@es Recordatorio: mañana hay vacunación contra la rabia en la plaza principal de 8 am a 12 m. Lleven a sus perros con correa.
+n Mañana hay vacunación contra la rabia. = 1
+n La vacunación es solo para gatos. = 0
+x Extrae la vacuna. = rabia
+x Extrae el lugar. = plaza principal
+x Extrae el horario. = de 8 am a 12 m
+c ¿Qué tipo de aviso es? [aviso de salud animal|oferta de empleo|alerta de tránsito|receta] = aviso de salud animal
+
+@mix I need volunteers para el concierto de la escuela el 14, pero solo necesito 5 y they must be there a las 5 pm. Avísenme si pueden
+n The school concert needs five volunteers. = 1
+n Volunteers must arrive at 9 pm. = 0
+x Extract the number of volunteers. = 5
+x Extract the time. = 5 pm
+x Extract the date. = el 14
+c What is being asked? [volunteers|money|furniture|a ride] = volunteers
+
+@mix bueno, el taller de carpintería empieza en enero, I think it's 300 mil for the whole course, and they give you the tools
+n The woodworking course starts in January. = 1
+n The course costs 30 mil. = 0
+n The course includes the tools. = 1
+x Extract the course. = taller de carpintería
+x Extract the price. = 300 mil
+x Extract the start month. = enero
+c What kind of course is this? [woodworking|cooking|swimming|sewing] = woodworking
+
+@es Se perdió un manojo de llaves con un llavero rojo cerca de la piscina. Si las encuentran, dejarlas en la caseta de vigilancia.
+n Las llaves ya están en la caseta. = 0
+n Se perdieron llaves cerca de la piscina. = 1
+x Extrae qué se perdió. = un manojo de llaves
+x Extrae el color del llavero. = rojo
+x Extrae dónde dejarlas. = la caseta de vigilancia
+c ¿Qué pide el mensaje? [devolver las llaves|comprar llaves|pagar un llavero|cerrar la piscina] = devolver las llaves
+
+@mix ya tienen el aviso del corte de luz? the power is off en la 9 from 1 to 4 pm, so cargue los celulares antes
+n The power outage is on street 9. = 1
+n The outage starts at 4 pm. = 0
+x Extract the time window. = from 1 to 4 pm
+x Extract the advice. = cargue los celulares
+x Extract the phone number of the utility. = -
+c What should residents do before the outage? [charge their phones|buy a generator|call a bank|paint the fence] = charge their phones
+
+@en Calling all rec-league parents: the field 2 lights are out and the game is moved to field 4. Same time, same snacks.
+n The game moved to field 4. = 1
+n The game is still at field 2. = 0
+x Extract the field that's out. = field 2
+x Extract the new field. = field 4
+x Extract the snack detail. = -
+c What is the message about? [a game location change|a car recall|a bakery sale|a tax filing] = a game location change
+
+@mix she was so rude at the bank again, pero ya ni me sorprende. Alguien sabe si el banco de la 7 es mejor? I want to switch
+n The sender is thinking about switching banks. = 1
+n The sender is happy with the current bank. = 0
+x Extract the bank they might switch to. = el banco de la 7
+x Extract the complaint. = so rude
+x Extract the time frame. = -
+s How annoyed is the sender? [a little|quite|very] = quite
+c What is the sender considering? [switching banks|buying a car|moving abroad|quitting school] = switching banks
+
+@en Our CSA pickup is Wednesdays at the church lot. Bring your own bags please, we ran out last week. Extra kale this time!
+n Pickup is on Wednesdays. = 1
+n The CSA provides bags. = 0
+x Extract the place. = church lot
+x Extract the day. = Wednesdays
+x Extract the extra item. = kale
+c What should members bring? [their own bags|cash|a ladder|a tent] = their own bags
+
+@mix the scout troop is selling cookies outside the market Saturday, cuestan 5 mil la caja y they can deliver a tu puerta
+n The scouts sell cookies outside the market on Saturday. = 1
+n The cookies cost 10 mil a box. = 0
+x Extract the group. = scout troop
+x Extract the price. = 5 mil
+x Extract the service. = deliver a tu puerta
+c What is the group selling? [cookies|tickets|cars|tiles] = cookies
+
+@es Gracias por la ayuda con las bolsas del mercado, señora Inés. Usted es una vecina de verdad y nos hace falta gente así.
+n The sender thanks señora Inés. = 1
+n La señora Inés pidió ayuda. = 0
+x Extrae a quién agradecen. = señora Inés
+x Extrae con qué ayudaron. = las bolsas del mercado
+x Extrae el adjetivo que usan. = de verdad
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+c ¿Qué quiere el remitente? [agradecer|vender algo|pedir dinero|reportar un robo] = agradecer
+
+@mix quiero agradecer al equipo de la biblioteca, they kept the doors open late for my exam week, y eso me salvó. Thank you!
+n The sender thanks the library team. = 1
+n The library closed early during exam week. = 0
+x Extract the reason for thanks. = exam week
+x Extract the thing that was kept open. = the doors
+x Extract the phone number. = -
+s How grateful is the sender? [a little|quite|very] = very
+c What is the message for? [thanking staff|a loan request|a travel plan|a car sale] = thanking staff
+
+@en Parking enforcement will be active on Oak Street during the holiday week. Two-hour limit, no exceptions. Check the signs.
+n Parking enforcement is active on Oak Street. = 1
+n Parking is free on Oak Street during the holidays. = 0
+x Extract the street. = Oak Street
+x Extract the time limit. = Two-hour limit
+x Extract the week. = holiday week
+c What should drivers check? [the signs|the weather|the bus map|the menu] = the signs
+
+@es El concurso de dibujo para niños cierra inscripciones el 10 de enero. Los premios son libros y una bici. Gratis para menores de 12.
+n The drawing contest closes January 10. = 1
+n The contest is for adults only. = 0
+x Extrae la fecha de cierre. = 10 de enero
+x Extrae el premio principal. = una bici
+x Extrae el grupo de edad. = menores de 12
+c ¿Qué tipo de concurso es? [concurso de dibujo|concurso de cocina|torneo de fútbol|feria de libros] = concurso de dibujo
+
+@en Our apartment building is holding a clothing swap in the lobby Saturday from 10 to 2. Bring what you don't wear, take what you love.
+n The clothing swap is on Saturday. = 1
+n The swap is in the parking lot. = 0
+x Extract the time range. = from 10 to 2
+x Extract the place. = lobby
+x Extract the rule. = take what you love
+c What kind of event is this? [a clothing swap|a car wash|a job fair|a bike race] = a clothing swap
+
+@es Hoy en la reunión del barrio se decidió que el parque tendrá juegos nuevos en marzo. Gracias a todos los que votaron.
+n El parque tendrá juegos nuevos. = 1
+n La reunión del barrio fue cancelada. = 0
+x Extrae cuándo llegan los juegos. = en marzo
+x Extrae qué se decidió. = juegos nuevos
+x Extrae el lugar. = parque
+c ¿Qué tipo de mensaje es? [resultado de votación|aviso de robo|oferta de carro|receta] = resultado de votación
+
+@mix Se ofrece cuidado de adultos mayores en mi casa, de lunes a viernes. I have experience y referencias, so llámame en la tarde
+n The sender offers elderly care on weekdays. = 1
+n The sender only works on weekends. = 0
+x Extrae el servicio. = cuidado de adultos mayores
+x Extrae los días. = de lunes a viernes
+x Extrae cuántas referencias. = -
+c ¿Qué ofrece la persona? [cuidado de adultos mayores|vender ropa|dar clases de piano|reparar techos] = cuidado de adultos mayores
+
+@es Aviso de la empresa de gas: revisión de medidores en el barrio Las Acacias del 15 al 20. Los técnicos no necesitan acceso al patio.
+n La empresa de gas revisará medidores en Las Acacias. = 1
+n Los técnicos necesitan acceso al patio. = 0
+x Extrae el barrio. = Las Acacias
+x Extrae las fechas. = del 15 al 20
+x Extrae el número de la cuadrilla. = -
+c ¿Qué tipo de aviso es? [aviso de servicio|oferta de empleo|receta|alerta de robo] = aviso de servicio
+
+@en Notice: parking aside, the hearing aid is beige in a black case, lost in the library parking lot. Please turn it in at the circulation desk if found.
+n The hearing aid is beige. = 1
+n The sender found the hearing aid. = 0
+x Extract the color. = beige
+x Extract the place. = library parking lot
+x Extract the case color. = black
+c What is the sender asking for? [return a lost item|sell a gadget|buy a case|join a library] = return a lost item
+
+@mix bro, the garbage truck skipped our block again and la basura ya huele. Llamen a la alcaldía, please, mañana es festivo
+n The garbage truck skipped the block. = 1
+n The garbage was collected today. = 0
+x Extract the thing that smells. = la basura
+x Extract the day of the holiday. = mañana
+x Extract the office to call. = la alcaldía
+c What do they ask neighbors to do? [call the city|sell trash|bring food|skip work] = call the city
+
+@es Se busca quien preste su camioneta para llevar muebles de la bodega del barrio el sábado a las 9. Pagamos el combustible.
+n The sender needs a van for Saturday. = 1
+n The sender will pay for gas. = 1
+n The sender needs a van on Monday. = 0
+x Extrae qué se busca. = camioneta
+x Extrae el día. = sábado
+x Extrae la hora. = 9
+x Extrae el número de teléfono. = -
+c ¿Qué pide el mensaje? [préstamo de camioneta|venta de muebles|clases de baile|reparación de techos] = préstamo de camioneta
+
+@es ¿Alguien conoce un dentista que atienda sin seguro en el barrio? Mi sobrino tiene dolor fuerte desde ayer. Gracias de antemano.
+n The sender asks for a dentist. = 1
+n El sobrino ya fue al dentista. = 0
+x Extrae qué busca la persona. = un dentista
+x Extrae desde cuándo hay dolor. = ayer
+x Extrae el nombre del dentista. = -
+s ¿Qué tan urgente es? [poco|algo|muy] = muy
+c ¿Qué necesita la persona? [un dentista|un préstamo|un carro|un curso] = un dentista
+
+@es Atención vecinos del 7B: el ascensor se revisa el jueves de 8 a 11 am. Pueden usar las escaleras, lo siento por las molestias.
+n The elevator inspection is Thursday. = 1
+n The inspection is at night. = 0
+x Extrae el día. = jueves
+x Extrae el horario. = de 8 a 11 am
+x Extrae qué pueden usar. = las escaleras
+c ¿Qué tipo de aviso es? [aviso de mantenimiento|oferta de empleo|receta|alerta de robo] = aviso de mantenimiento
+
+@en Heads up: the Dogwood bridge is closed for inspection all next week. Use the River Road detour, and expect slower mornings on Route 3.
+n The Dogwood bridge is closed next week. = 1
+n Route 3 is closed this week. = 0
+x Extract the bridge. = Dogwood bridge
+x Extract the detour. = River Road
+x Extract the cost of the detour. = -
+c What kind of message is this? [traffic alert|job posting|wedding invite|pet adoption] = traffic alert

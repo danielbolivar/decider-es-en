@@ -1,0 +1,240 @@
+@mix ok hear me out: we should move the team lunch to Friday, el jueves la mitad no puede
+n The sender proposes changing the lunch day. = 1
+n The sender says the lunch stays on Thursday. = 0
+x Extract the proposed day. = Friday
+x Extract the event. = team lunch
+c What is the main intent? [question|request|information|complaint] = request
+
+@es Hola profe, ¿puede darme una prórroga de dos días para entregar el ensayo? Estuve enfermo.
+n The sender asks for an extension. = 1
+n The sender already submitted the essay. = 0
+x Extrae cuánto tiempo pide. = dos días
+x Extrae la razón. = Estuve enfermo
+x Extrae el trabajo pendiente. = ensayo
+s How polite is the request? [blunt|neutral|polite] = polite
+c ¿Cuál es la intención principal? [pregunta|pedido|queja|agradecimiento] = pedido
+
+@en hey did u see the game last night?? they blew a 20 point lead, I'm still mad lol
+n The sender is upset about a game. = 1
+n The sender is asking for tickets. = 0
+x Extract the team's problem. = blew a 20 point lead
+x Extract the time. = last night
+s How angry is the sender? [calm|a bit mad|very mad] = a bit mad
+c What is the main intent? [question|complaint|greeting|thanks] = complaint
+
+@mix yo sé que llegué tarde ayer, I'm sorry, but the tren se atrasó 40 minutos
+n The sender apologizes for arriving late. = 1
+n The sender says they arrived early yesterday. = 0
+x Extract the transport. = tren
+x Extract the delay. = 40 minutos
+c ¿Cuál es la intención principal? [pregunta|pedido|aviso|queja] = aviso
+
+@es Mañana cierro la cuenta del banco porque me cobran comisiones cada mes. ¿Qué papeles necesito?
+n The sender plans to close a bank account. = 1
+n The sender is happy with the bank fees. = 0
+x Extrae lo que quiere cerrar. = cuenta del banco
+x Extrae cuándo lo quiere hacer. = Mañana
+x Extrae la razón. = comisiones
+c ¿Qué tipo de mensaje es? [pregunta|pedido|queja|agradecimiento] = pregunta
+
+@en Got your text, sounds good. Pick me up at 6:45 and don't be late this time 😉
+n The sender agrees to a pickup. = 1
+n The sender is canceling the pickup. = 0
+x Extract the time. = 6:45
+x Extract the instruction. = don't be late
+s How playful is the tone? [serious|neutral|playful] = playful
+c What is the main intent? [question|request|complaint|greeting] = request
+
+@mix bro, ¿cuánto te debo por el Airbnb? so I'm gonna send the transfer hoy mismo
+n The sender asks how much they owe. = 1
+n The sender has already paid for the Airbnb. = 0
+x Extract the lodging. = Airbnb
+x Extract when they will send money. = hoy mismo
+x Extract the payment method. = transfer
+c What is the main intent? [question|request|complaint|greeting] = question
+
+@es Acabo de ver la noticia de tu ascenso. ¡Felicidades, qué orgullo! Hay que celebrar.
+n The sender is congratulating someone on a promotion. = 1
+n The sender is asking for a loan. = 0
+x Extrae el logro. = ascenso
+x Extrae la propuesta. = Hay que celebrar
+s How proud is the sender? [neutral|proud|very proud] = very proud
+c ¿Cuál es la intención principal? [pregunta|pedido|queja|saludo] = saludo
+
+@en Heads up, the Uber driver cancelled on me twice tonight. Using a different app now
+n The sender is switching ride apps. = 1
+n The sender is happy with the Uber driver. = 0
+x Extract the company. = Uber
+x Extract how many times. = twice
+x Extract the time. = tonight
+c What is the main intent? [information|request|complaint|question] = complaint
+
+@mix hermano, el carro no prende, can you help me jump it mañana temprano? que no tengo cables
+n The sender needs help starting a car. = 1
+n The sender's car starts perfectly. = 0
+x Extract the vehicle. = carro
+x Extract the problem. = no prende
+x Extract when they need help. = mañana temprano
+c What is the main intent? [question|request|complaint|thanks] = request
+
+@es ¡Llegó el informe anual! Revisen el capítulo 4 antes del viernes, porfa.
+n The sender announces the annual report arrived. = 1
+n The sender says the report has not arrived. = 0
+x Extrae el documento. = informe anual
+x Extrae el capítulo. = capítulo 4
+c ¿Cuál es la intención principal? [pregunta|pedido|aviso|queja] = pedido
+
+@en Hi, could you please confirm my appointment for Wednesday at 3? Thank you so much
+n The sender asks for appointment confirmation. = 1
+n The sender is canceling the appointment. = 0
+x Extract the day. = Wednesday
+x Extract the time. = 3
+x Extract the phrase of thanks. = Thank you so much
+c What is the main intent? [question|request|complaint|thanks] = request
+
+@mix la vaina del internet otra vez no sirve, I've called three times and nobody answers, qué rabia
+n The sender reports that the internet is down again. = 1
+n The sender has called only once. = 0
+x Extract the service. = internet
+x Extract how many times they called. = three times
+s How angry is the sender? [calm|annoyed|furious] = furious
+c What is the main intent? [question|request|complaint|greeting] = complaint
+
+@es Oiga, ¿el hotel tiene parqueadero gratis o hay que pagar? Llegamos a las 4 de la tarde.
+n The sender asks about parking. = 1
+n The sender is checking out of the hotel. = 0
+x Extrae la pregunta sobre el parqueo. = parqueadero gratis
+x Extrae la hora de llegada. = 4 de la tarde
+x Extract the hotel name. = -
+c ¿Cuál es la intención principal? [pregunta|pedido|queja|saludo] = pregunta
+
+@en Hi! My order came with the wrong size. I need a medium, not a large. Can you swap it?
+n The sender received the wrong size. = 1
+n The sender wants a large instead. = 0
+x Extract the size wanted. = medium
+x Extract the size received. = large
+s How upset is the customer? [not upset|a little upset|upset] = a little upset
+c What is the main intent? [question|request|complaint|thanks] = request
+
+@mix soy nueva aquí, what's the best way to get to la universidad desde el centro? a pie es muy lejos?
+n The sender is new in the city. = 1
+n The sender asks about a university bus route. = 0
+x Extract the destination. = la universidad
+x Extract the origin. = el centro
+c What is the main intent? [question|request|complaint|greeting] = question
+
+@en Hey, quick question: do you still have the spare key to the apartment? I left mine at work
+n The sender asks about a spare key. = 1
+n The sender lost their key at home. = 0
+x Extract the item. = spare key
+x Extract where their key is. = at work
+c What is the main intent? [question|request|complaint|greeting] = question
+
+@es Doña Carmen, le aviso que el agua se corta el lunes de 7 a 9 para reparar la tubería principal.
+n The message gives notice of a water cut. = 1
+n The water will be cut on Tuesday. = 0
+x Extrae el día del corte. = lunes
+x Extrae el motivo. = reparar la tubería principal
+s How important is the notice? [not important|somewhat important|very important] = somewhat important
+c ¿Cuál es la intención principal? [pregunta|pedido|aviso|queja] = aviso
+
+@mix bueno pues, I am going to cancel the course, es que no tengo tiempo y it's too much work
+n The sender is canceling a course. = 1
+n The sender has plenty of free time. = 0
+x Extract the activity. = course
+x Extract the reason. = no tengo tiempo
+s How firm is the decision? [not sure|fairly firm|firm] = firm
+c What is the main intent? [question|request|complaint|information] = information
+
+@es Hola, ¿la tienda aún vende las botas de cuero en talla 38? Quiero comprarlas esta semana.
+n The sender asks whether a shop sells boots. = 1
+n The sender wants shoes in size 40. = 0
+x Extrae el producto. = botas de cuero
+x Extrae la talla. = 38
+c ¿Cuál es la intención principal? [pregunta|pedido|queja|saludo] = pregunta
+
+@en Haha the kids just finished painting the whole wall, send help 😂 but it looks great
+n The sender is sharing a funny family moment. = 1
+n The sender is asking for paint advice. = 0
+x Extract the activity. = painting
+x Extract who did it. = kids
+s How playful is the tone? [neutral|playful|very playful] = playful
+c What is the main intent? [question|request|information|greeting] = information
+
+@mix ya sé que no es mi turno, but can you cover me el viernes? tengo cita del médico
+n The sender asks someone to cover a shift. = 1
+n The sender is working on Sunday. = 0
+x Extract what they ask. = cover me
+x Extract the day. = viernes
+x Extract the reason. = cita del médico
+c What is the main intent? [question|request|complaint|thanks] = request
+
+@es ¿Me podrías regalar 2 minutos para explicarte lo del contrato? Es importante, se vence hoy.
+n The sender asks for two minutes. = 1
+n The sender says the contract expires next week. = 0
+x Extrae el tiempo que pide. = 2 minutos
+x Extrae el documento. = contrato
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c ¿Cuál es la intención principal? [pregunta|pedido|queja|saludo] = pedido
+
+@en Our flight got cancelled and the airline is not answering the phone. Any ideas?
+n The sender's flight was canceled. = 1
+n The sender is happy with the airline. = 0
+x Extract the company. = airline
+x Extract the problem. = flight got cancelled
+s How frustrated is the sender? [calm|frustrated|very frustrated] = frustrated
+c What is the main intent? [question|request|complaint|greeting] = question
+
+@mix jaja, my neighbor's dog se metió a mi cocina otra vez, he ate my pan dulce 🐶
+n The sender reports a dog eating food. = 1
+n The sender's neighbor has a cat. = 0
+x Extract the animal. = dog
+x Extract the food. = pan dulce
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+c What is the main intent? [information|request|complaint|greeting] = information
+
+@es Buenas tardes, me llamo Iván Restrepo y soy el nuevo coordinador de compras. Quedo atento.
+n The sender introduces themselves. = 1
+n The sender is the sales coordinator. = 0
+x Extrae el nombre. = Iván Restrepo
+x Extrae el cargo. = coordinador de compras
+s How formal is the message? [informal|neutral|formal] = formal
+c ¿Cuál es la intención principal? [pregunta|pedido|aviso|saludo] = saludo
+
+@en I need to talk to my landlord ASAP about the leak in the bathroom. Are you free today?
+n The sender needs to talk to their landlord. = 1
+n The sender is asking about a leak in the kitchen. = 0
+x Extract the person to talk to. = landlord
+x Extract the problem. = leak
+c What is the main intent? [question|request|complaint|greeting] = question
+
+@mix ayer me lo dijiste, pero hoy ya no me acuerdo de la contraseña del wifi, can you resend it?
+n The sender asks for a Wi-Fi password. = 1
+n The sender remembers the password. = 0
+x Extract the item. = contraseña del wifi
+x Extract the request. = resend it
+c What is the main intent? [question|request|complaint|thanks] = request
+
+@es Hola, mi pedido #77130 aún no llega y el rastreo dice 'en tránsito' desde el lunes.
+n The sender reports a delayed order. = 1
+n The order arrived on Monday. = 0
+x Extrae el número de pedido. = 77130
+x Extrae el estado del rastreo. = en tránsito
+x Extrae el email del vendedor. = -
+s How impatient is the customer? [patient|a bit impatient|very impatient] = a bit impatient
+c ¿Qué quiere el cliente? [pregunta|pedido|queja|agradecimiento] = queja
+
+@mix dude, the gym cerró por remodelación, so I no sé dónde voy a entrenar esta semana
+n The sender says the gym is closed for renovation. = 1
+n The sender is going to the gym today. = 0
+x Extract the place. = gym
+x Extract the reason. = remodelación
+c What is the main intent? [information|request|complaint|question] = information
+
+@en Final reminder: the quarterly survey closes tonight at midnight. Takes 3 minutes
+n The sender reminds people about a survey. = 1
+n The survey is closing next Friday. = 0
+x Extract the deadline. = tonight at midnight
+x Extract how long it takes. = 3 minutes
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c What is the main intent? [information|request|complaint|greeting] = information

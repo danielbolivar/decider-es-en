@@ -1,0 +1,257 @@
+@mix recruiter me escribió por LinkedIn, dice que la vacante es remota pero the salary range is not on the post, ¿tú crees que vale la pena aplicar?
+n The recruiter messaged the sender on LinkedIn. = 1
+n The job post shows the salary range. = 0
+x Extract the platform. = LinkedIn
+x Extract the salary range. = -
+c What does the sender want to know? [whether to apply|where to live|what to cook|when to sleep] = whether to apply
+s How interested is the sender? [not interested|somewhat interested|very interested] = somewhat interested
+
+@en Hey, the hiring team wants a second interview next Tuesday at 10am. Can you confirm you're available?
+n The sender is asked to reply. = 1
+n The interview is on Monday. = 0
+x Extract the day. = Tuesday
+x Extract the time. = 10am
+x Extract the company name. = -
+c What is the message about? [interview scheduling|tax filing|gym membership|car repair] = interview scheduling
+s How urgent is the reply? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Me rechazaron otra vez. Van cuatro entrevistas y ninguna pasó. Ya no sé qué estoy haciendo mal.
+n La persona pasó cuatro entrevistas con éxito. = 0
+n La persona ya consiguió trabajo. = 0
+x Extrae el número de entrevistas. = cuatro
+x Extrae la empresa. = -
+s ¿Qué tanto se nota la frustración? [tranquilo|algo frustrado|muy frustrado] = muy frustrado
+c ¿Qué tipo de mensaje es? [desahogo|oferta de trabajo|factura|promoción] = desahogo
+
+@en I got the offer!! $95k base, start date Jan 12, they want an answer by Friday. Lowkey nervous lol
+n The sender received a job offer. = 1
+n The offer wants an answer by Monday. = 0
+x Extract the salary. = $95k
+x Extract the start date. = Jan 12
+x Extract the deadline. = Friday
+c What kind of message is this? [job offer|rent receipt|flight change|doctor reminder] = job offer
+s How positive is the tone? [negative|neutral|positive] = positive
+n The sender feels nervous. = 1
+
+@mix bro el recruiter de Trazo Digital me llamó, quiere que hable con el hiring manager mañana, pero I have no idea qué decir
+n The recruiter called the sender. = 1
+n The sender is meeting the hiring manager today. = 0
+x Extract the company. = Trazo Digital
+x Extract the day of the meeting. = mañana
+c What does the sender need? [advice on what to say|a plumber|a new laptop|a visa] = advice on what to say
+s How prepared does the sender feel? [not prepared|a bit prepared|very prepared] = not prepared
+
+@es Oye, ¿me puedes mandar el CV en PDF? El de mi amigo sale en inglés pero el mío en español, y el reclutador lo quiere en ambos.
+n La persona pide un CV en PDF. = 1
+n El reclutador quiere el CV solo en inglés. = 0
+x Extrae el formato del archivo. = PDF
+x Extrae el nombre del reclutador. = -
+c ¿Qué tipo de tarea es? [enviar un documento|pagar una deuda|reservar un vuelo|hacer ejercicio] = enviar un documento
+s ¿Qué tan formal es el tono? [informal|neutral|formal] = informal
+
+@mix tengo una freelance gig de diseño, the client wants the logo by Thursday, pero no me han pagado el anticipo todavía
+n The client already paid the deposit. = 0
+n The sender has a design freelance job. = 1
+x Extract the deadline. = Thursday
+x Extract the role. = diseño
+x Extract the amount owed. = -
+c What is the sender worried about? [getting paid|catching a flight|the weather|a school test] = getting paid
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@en Can you update my LinkedIn headline to Product Designer, open to work? I want recruiters to find me.
+n The sender asks for a LinkedIn update. = 1
+n The sender wants to delete their account. = 0
+x Extract the job title. = Product Designer
+x Extract the platform. = LinkedIn
+c Which app should handle this? [profile|music|maps|weather] = profile
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Gracias por la entrevista de hoy. Quedo atento a la respuesta. Un saludo, Andrea.
+n La persona agradece una entrevista. = 1
+n La persona rechaza la oferta. = 0
+x Extrae el nombre de la persona. = Andrea
+x Extrae la fecha de la entrevista. = -
+c ¿Qué tipo de mensaje es? [agradecimiento|queja|spam|factura] = agradecimiento
+n The sender is waiting for a reply. = 1
+
+@en URGENT: your application to the Analyst role has been reviewed. Click here to see your score and pay $29 to unlock feedback.
+n The message is probably a scam. = 0.8
+n The message offers a job. = 0
+x Extract the job title. = Analyst
+x Extract the price. = $29
+c What kind of message is this? [spam|job offer|personal chat|bank receipt] = spam
+s How suspicious is the message? [not suspicious|a bit suspicious|very suspicious] = very suspicious
+
+@mix dice el hiring manager que el budget se aprobó, so they can offer 10% más, ¿acepto sin negociar?
+n The hiring manager approved a higher budget. = 1
+n The sender is negotiating for less money. = 0
+x Extract the percentage. = 10%
+x Extract the job title. = -
+c What is the sender deciding? [whether to accept the offer|what to wear|where to eat|which bus to take] = whether to accept the offer
+s How tempted is the sender to accept? [not tempted|somewhat tempted|very tempted] = somewhat tempted
+
+@es Ya llevo tres meses buscando trabajo de marketing. ¿Alguien sabe si el portal Empleo Ya sirve de algo?
+n La persona busca empleo en marketing. = 1
+n La persona lleva tres semanas buscando. = 0
+x Extrae el tiempo de búsqueda. = tres meses
+x Extrae el nombre del portal. = Empleo Ya
+c ¿Qué quiere saber la persona? [si un portal sirve|dónde comer|cómo cocinar|qué ver en Netflix] = si un portal sirve
+s ¿Qué tanto se nota el cansancio? [poco|algo|mucho] = mucho
+
+@en The portfolio review is tomorrow at 2pm with Maya from the design team. Bring your case study on the checkout flow.
+n The portfolio review is tomorrow. = 1
+n The review is with the finance team. = 0
+x Extract the person's name. = Maya
+x Extract the time. = 2pm
+x Extract the topic to bring. = checkout flow
+c Which app should handle this? [calendar|music|weather|maps] = calendar
+n The sender must bring a case study. = 1
+
+@mix recordatorio: la entrevista con Nimbus es el jueves, but the link changed, check your email pls
+n The interview is on Thursday. = 1
+n The link has not changed. = 0
+x Extract the company. = Nimbus
+x Extract the day. = jueves
+x Extract the new meeting room. = -
+c What does the message warn about? [a changed link|a flight|a bill|a sale] = a changed link
+s How urgent is this reminder? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Me ofrecieron trabajo de cajera en el súper, pero yo estudio diseño. ¿Qué hago?
+n La persona recibió una oferta de empleo. = 1
+n La persona quiere ser cajera. = 0
+x Extrae el tipo de trabajo. = cajera
+x Extrae el sueldo ofrecido. = -
+c ¿Qué quiere la persona? [consejo|un café|un pasaje|un préstamo] = consejo
+s ¿Qué tan dudoso suena el mensaje? [seguro|algo dudoso|muy dudoso] = algo dudoso
+
+@en Two offers on the table now. Company A pays more, company B has better hours. Which should I pick?
+n The sender has two job offers. = 1
+n The sender has no offers yet. = 0
+x Extract the number of offers. = Two
+x Extract the company with better hours. = company B
+c What is the sender asking for? [advice on choosing|a ride|a recipe|a password reset] = advice on choosing
+s How torn is the sender? [not torn|a bit torn|very torn] = very torn
+
+@mix ey, do you know si el recruiter de Trazo Digital revisa mi LinkedIn o solo el CV? I applied hace dos semanas y nada
+n The sender applied two weeks ago. = 1
+n The sender got a reply from Trazo Digital. = 0
+x Extract the company name. = Trazo Digital
+x Extract the time since applying. = hace dos semanas
+c What is the sender trying to find out? [whether recruiters check LinkedIn|the score of a game|a bus route|a movie time] = whether recruiters check LinkedIn
+s How impatient is the sender? [patient|a bit impatient|very impatient] = a bit impatient
+
+@es Hola, vi tu perfil en LinkedIn y tengo una vacante de analista de datos. ¿Te interesa? Te paso el detalle por correo.
+n El mensaje ofrece un puesto de analista de datos. = 1
+n La vacante es de diseñador gráfico. = 0
+x Extrae el puesto. = analista de datos
+x Extrae el salario. = -
+c ¿Qué tipo de mensaje es? [oferta de trabajo|factura|saludo familiar|promoción de comida] = oferta de trabajo
+s ¿Qué tan formal es el tono? [informal|neutral|formal] = formal
+
+@en Dear Ms. Patel, thank you for applying. We regret to inform you that the position has been filled.
+n The company is rejecting the candidate. = 1
+n The position is still open. = 0
+x Extract the candidate's name. = Patel
+x Extract the reason given. = -
+c What kind of message is this? [job rejection|job offer|bank alert|party invite] = job rejection
+s How positive is the tone? [negative|neutral|positive] = negative
+
+@mix ya mandé 40 applications y solo tengo dos entrevistas, is that normal or am I doing something wrong?
+n The sender has sent 40 applications. = 1
+n The sender has received three interviews. = 0
+x Extract the number of applications. = 40
+x Extract the number of interviews. = dos
+c What is the sender asking? [whether this is normal|where to buy shoes|how to cook rice|when the bus leaves] = whether this is normal
+s How discouraged does the sender sound? [not at all|a little|very] = a little
+
+@es Recuerda llevar tu identificación y el certificado de estudios el lunes. Oficina de Recursos Humanos, piso 3.
+n La persona debe llevar documentos el lunes. = 1
+n La cita es el martes. = 0
+x Extrae el documento. = identificación
+x Extrae el piso. = 3
+x Extrae la hora. = -
+c ¿Qué app debe manejar esto? [calendario|música|clima|fotos] = calendario
+s ¿Qué tan importante es el aviso? [no tan importante|algo importante|muy importante] = algo importante
+
+@en the hiring manager said I can do a remote trial day on Friday if I send a short Loom video first
+n The sender was offered a remote trial day. = 1
+n The trial day is in person. = 0
+x Extract the day. = Friday
+x Extract the tool to use. = Loom
+c What is the sender deciding? [whether to send a video|what to eat|which movie to watch|when to renew a car] = whether to send a video
+s How confident does the sender sound? [unsure|somewhat confident|very confident] = somewhat confident
+
+@mix qué onda, me llamó el headhunter y dice that hay una vacante en Medellín, pero the job is onsite 5 días a la semana
+n The job is in Medellín. = 1
+n The job is fully remote. = 0
+x Extract the city. = Medellín
+x Extract the number of days onsite. = 5 días
+c Which category fits best? [job opportunity|music|weather|grocery list] = job opportunity
+s How positive is the tone? [negative|neutral|positive] = neutral
+
+@es ¿Me das tu opinión sobre mi carta de presentación? Es para la vacante de ingeniera de software en Xeno Labs.
+n La persona pide una opinión sobre una carta. = 1
+n La persona quiere cancelar la solicitud. = 0
+x Extrae el puesto. = ingeniera de software
+x Extrae la empresa. = Xeno Labs
+c ¿Qué quiere la persona? [revisión de un texto|reservar un hotel|pagar una cuenta|comprar comida] = revisión de un texto
+s ¿Qué tan seguro suena el mensaje? [dudoso|neutral|seguro] = neutral
+
+@en Can you proofread my cover letter before 6? I'm applying to the data role at Pulse Health tonight.
+n The sender wants a proofread. = 1
+n The application is for a sales role. = 0
+x Extract the time. = before 6
+x Extract the company name. = Pulse Health
+x Extract the job title. = data role
+c What should the reader do? [proofread a letter|book a flight|cancel a subscription|send money] = proofread a letter
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix ok the company wants a case study y también una prueba técnica de 2 horas, due mañana a las 9
+n The company wants a technical test. = 1
+n The test takes 4 hours. = 0
+x Extract the duration. = 2 horas
+x Extract the deadline. = mañana a las 9
+x Extract the number of case studies. = -
+c What does the sender need to do? [complete a task|cancel a flight|pay a bill|cook dinner] = complete a task
+s How urgent is the deadline? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola amigo, ¿sabes si el puesto de gerente de ventas sigue abierto? Vi el aviso hace un mes.
+n La persona busca información sobre un puesto. = 1
+n El aviso se publicó hace un año. = 0
+x Extrae el puesto. = gerente de ventas
+x Extrae cuánto tiempo pasó. = hace un mes
+c ¿Qué quiere saber la persona? [si el puesto sigue abierto|el clima del fin de semana|la receta del arroz|el precio del pasaje] = si el puesto sigue abierto
+s ¿Qué tan urgente suena? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en I'm trying to negotiate my offer but the recruiter says the budget is locked. Should I walk away or push one more time?
+n The recruiter says the budget is locked. = 1
+n The sender has already signed the offer. = 0
+x Extract the budget status. = budget is locked
+x Extract the number of times to push. = -
+c What is the sender asking about? [negotiating an offer|planting a tree|washing a car|learning Korean] = negotiating an offer
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix me acaban de decir que pasé la primera etapa!! next step is a call with the CEO, I'm so nervous jajaja
+n The sender passed the first stage. = 1
+n The next step is a call with the CFO. = 0
+x Extract the next step. = a call with the CEO
+x Extract the person in the call. = CEO
+c How does the sender feel? [nervous and happy|sad and tired|angry|bored] = nervous and happy
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@en Your resume matched 3 roles on our board. Reply YES to see them or STOP to unsubscribe.
+n The message offers a list of job matches. = 1
+n The message asks the reader to pay for matches. = 0
+x Extract the number of roles. = 3
+x Extract the word to unsubscribe. = STOP
+c What kind of message is this? [job alert|bank statement|personal chat|grocery promo] = job alert
+s How much action does the message ask for? [none|a little|a lot] = a little
+
+@mix ey tengo una entrevista mañana con el equipo de Nimbus, pero mi laptop no prende. Can someone help me, pls?
+n The sender has an interview tomorrow. = 1
+n The sender's laptop works fine. = 0
+x Extract the company. = Nimbus
+x Extract the device problem. = no prende
+x Extract the request. = help
+c What is the sender asking for? [help with a device|a dinner plan|a plane ticket|a movie] = help with a device
+s How stressed is the sender? [calm|a bit stressed|very stressed] = very stressed

@@ -1,0 +1,286 @@
+@en FW: fwd from Dad. "Did you get the thing from the bank? They called me twice about your account. Call them back tomorrow."
+n The bank called the dad twice. = 1
+n The bank called the reader only once. = 0
+x Extract the number of calls. = twice
+x Extract the institution. = bank
+c What is the message about? [a bank callback|a school trip|a car sale|a medical bill] = a bank callback
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the sender's phone. = -
+
+@es 🌧️ Alerta amarilla por lluvias fuertes hoy en la noche en la zona centro. Eviten cruzar quebradas y no estacionen en zonas bajas.
+n The message warns about heavy rain tonight. = 1
+n The alert is for the coast only. = 0
+x Extract the weather type. = lluvias fuertes
+x Extract the area. = zona centro
+s How urgent is it? [not urgent|somewhat urgent|very urgent|critical] = very urgent
+c What should people avoid? [crossing streams|going to school|watching TV|cooking rice] = crossing streams
+x Extract the time. = hoy en la noche
+
+@mix Hey I'm sorry, el taxi no llegó al aeropuerto, the driver cancelled. ¿Me puedes pasar a buscar a las 5? I owe you
+n The taxi didn't reach the airport. = 1
+n The sender is at the airport already. = 0
+x Extract the time. = 5
+x Extrae qué quiere la persona. = pasar a buscar
+c What is the sender asking for? [a pickup|a bank loan|a recipe|a doctor's note] = a pickup
+s How apologetic is the tone? [not at all|a bit|very] = very
+x Extract the taxi company. = -
+
+@en Your appointment with Dr. Sung is moved to Thursday at 1:15. Please arrive 10 minutes early and bring your updated medication list.
+n The appointment moved to Thursday. = 1
+n The appointment is with Dr. Lee. = 0
+x Extract the doctor's name. = Dr. Sung
+x Extract the time. = 1:15
+c What should the patient bring? [an updated medication list|a bank card|a school form|a bike] = an updated medication list
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the clinic's address. = -
+
+@es Mi amor, la factura de internet llegó. Son $65.000 y hay que pagar antes del 18. Yo la pago desde la app, ¿tú puedes revisar que el banco no tenga nada raro?
+n The internet bill is $65.000. = 1
+n The sender will pay the bill by mail. = 0
+x Extract the amount. = $65.000
+x Extrae la fecha límite. = antes del 18
+c What is the message about? [a bill and a bank check|a dinner menu|a flight|a music release] = a bill and a bank check
+s How calm is the tone? [anxious|neutral|calm] = calm
+x Extract the service. = internet
+
+@en Hi! This is Ruby's school nurse. Ruby threw up twice at recess. Her temperature is 99.8. We have called home, please pick her up.
+n The child threw up twice. = 1
+n The school has not called the parent. = 0
+x Extract the child's name. = Ruby
+x Extract the temperature. = 99.8
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c What is the nurse asking? [a pickup|a bank deposit|a book report|a bus ticket] = a pickup
+x Extract the nurse's name. = -
+
+@es Hola, le llamo de la Cooperativa Norte para confirmar que su crédito de vehículo fue aprobado. El desembolso se hará en tres días hábiles.
+n The vehicle loan was approved. = 1
+n The disbursement will happen today. = 0
+x Extract the loan type. = crédito de vehículo
+x Extrae el tiempo. = tres días hábiles
+c What kind of call is this? [loan approval|bank fee|school notice|dentist reminder] = loan approval
+s How positive is the news? [negative|neutral|positive] = positive
+x Extract the cooperative's name. = Cooperativa Norte
+
+@mix Ya llegué a la estación. The train is delayed 20 min, pero no hay problema. I'll let you know si cambia. Bye
+n The train is delayed. = 1
+n The sender is still at home. = 0
+x Extract the delay. = 20 min
+x Extrae a dónde llegó. = la estación
+c What is the message about? [a travel update|a bank loan|a school trip|a dentist visit] = a travel update
+s How worried is the sender? [not worried|a bit worried|very worried] = not worried
+x Extract the train line. = -
+
+@en ASAP: prod is returning 503 on the checkout API again. Rollback is ready if you approve. Paging the on-call for payments.
+n Checkout API returns 503 errors. = 1
+n The rollback has already been done. = 0
+x Extract the API. = checkout API
+x Extract the error code. = 503
+s How urgent is it? [not urgent|somewhat urgent|very urgent|critical] = critical
+c What is the team waiting for? [approval for the rollback|a bank loan|a flight|a dentist visit] = approval for the rollback
+x Extract the team to page. = payments
+
+@es Señora Yoana: le informamos que el paquete con sus artículos de bebé fue entregado a su vecina por error. Por favor, comuníquese con la vecina para recuperarlo.
+n The package was delivered to the neighbor by mistake. = 1
+n The package was delivered to the right address. = 0
+x Extract the item. = artículos de bebé
+x Extrae a quién le entregaron. = su vecina
+c What should the recipient do? [contact the neighbor to get it back|pay a fee|send a photo|cancel the order] = contact the neighbor to get it back
+s How serious is the mistake? [minor|moderate|serious] = moderate
+x Extract the name. = Yoana
+
+@mix mira, la cuenta de Stream Plus está ok, the subscription is paid, ya no me cobres, I'll cancel the trial. Gracias por nada lol
+n The sender will cancel the trial. = 1
+n The subscription is unpaid. = 0
+x Extract the service. = Stream Plus
+x Extrae qué hará la persona. = cancel the trial
+c What is the sender mainly doing? [cancelling a subscription|booking a flight|paying a bill|buying a car] = cancelling a subscription
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+x Extract the bank name. = -
+
+@en Your insurance card has been updated and mailed to your home address. Allow 7-10 days for delivery. Keep your old card until the new one arrives.
+n The new card was mailed. = 1
+n The new card will be delivered in one day. = 0
+x Extract the timeframe. = 7-10 days
+x Extract the document. = insurance card
+c What kind of message is this? [account update|bank loan|school notice|travel alert] = account update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+x Extract the insurer's name. = -
+
+@es Manuel, ¿sabes dónde quedó el sobre con las fotos del bautizo? Mi mamá lo busca desde ayer. Revisa en el cajón del comedor, por favor.
+n The envelope with baptism photos is missing. = 1
+n The envelope is in the bedroom drawer. = 0
+x Extract the item. = sobre con las fotos del bautizo
+x Extrae dónde buscar. = en el cajón del comedor
+c What is the message about? [a lost item|a bank deposit|a school test|a car sale] = a lost item
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+x Extract the person searching. = Mi mamá
+
+@mix ok the lab called, tu análisis salió normal. Dice que no tienes que venir hasta el año que viene, so relax! Nos vemos el domingo
+n The lab result came back normal. = 1
+n The person must come back next month. = 0
+x Extract the test. = análisis
+x Extrae cuándo deben volver. = el año que viene
+c What is the message about? [medical good news|bank alert|school notice|car recall] = medical good news
+s How relieved is the tone? [worried|neutral|relaxed] = relaxed
+x Extract the day. = domingo
+
+@en Hey, quick reminder, you have a dentist appointment tomorrow at 8:30 with Dr. Patel. Please don't forget the X-ray form. Thanks!
+n The dentist appointment is tomorrow. = 1
+n The X-ray form is not needed. = 0
+x Extract the time. = 8:30
+x Extract the doctor's name. = Dr. Patel
+c What is the reader asked to bring? [the X-ray form|a bank card|a school bag|a bike] = the X-ray form
+s How urgent is the reminder? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the clinic's name. = -
+
+@es URGENTE: se cayó el sistema de la notaría. Los trámites de hoy están en pausa. Esperen nuestro aviso antes de venir.
+n The notary system is down. = 1
+n The notary is open with full service today. = 0
+x Extract the office. = notaría
+x Extrae qué está en pausa. = Los trámites de hoy
+c What should visitors do? [wait for the notice before coming|come right away|pay a fine|cancel the trip] = wait for the notice before coming
+s How urgent is it? [not urgent|somewhat urgent|very urgent|critical] = very urgent
+x Extract the time. = -
+
+@en Dinner reservation for 4 at Lantern House, 7:30 Saturday. The table is by the window. Please call if you need to change anything.
+n The reservation is for four people. = 1
+n The reservation is for Sunday. = 0
+x Extract the restaurant. = Lantern House
+x Extract the time. = 7:30
+c What kind of message is this? [restaurant confirmation|bank alert|school notice|job offer] = restaurant confirmation
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+x Extract the table location. = by the window
+
+@es Hola vecina, le escribo para avisar que mañana se hará la fumigación del edificio. Por favor cierren las ventanas y saquen las mascotas. Gracias.
+n The building will be fumigated tomorrow. = 1
+n Residents should leave their pets inside. = 0
+x Extract the service. = fumigación
+x Extrae qué deben sacar. = las mascotas
+c What is the message about? [building maintenance|bank fee|school enrollment|car recall] = building maintenance
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the apartment's number. = -
+
+@mix bro the flight to Medellín got moved to 9pm, ya lo cambié en la app. Te mando el nuevo boarding pass after I check in
+n The flight was moved to 9pm. = 1
+n The sender already checked in. = 0
+x Extract the city. = Medellín
+x Extrae qué va a mandar. = boarding pass
+c What is the message about? [a flight change|a bank loan|a school notice|a medical result] = a flight change
+s How casual is the tone? [formal|neutral|casual] = casual
+x Extract the seat number. = -
+
+@en Hi all, please remember that the staff potluck is Friday. Sign up on the sheet by the coffee machine so we can plan the menu.
+n The potluck is on Friday. = 1
+n The potluck sign-up sheet is at the front desk. = 0
+x Extract the event. = staff potluck
+x Extract the place to sign up. = by the coffee machine
+c What is the message asking? [sign up for the potluck|pay a bill|book a flight|renew a license] = sign up for the potluck
+s How friendly is the tone? [cold|neutral|friendly] = friendly
+x Extract the sender's department. = -
+
+@es Hijo, la abuela preguntó si vas a venir el domingo. Dice que hizo el sancocho y te guardó un plato. Llama antes de las 2 para confirmar.
+n The grandmother cooked a stew. = 1
+n The grandmother asked the child to pay. = 0
+x Extract the dish. = sancocho
+x Extrae la hora límite. = antes de las 2
+c What is the message about? [a family visit|a bank loan|a dentist visit|a car sale] = a family visit
+s How caring is the tone? [cold|neutral|caring] = caring
+x Extract the day. = domingo
+
+@mix ya llegó la carta del juzgado. the envelope says urgent, pero I haven't opened it. ¿Qué hago? Dime si la abro o la llevo al abogado
+n The court letter arrived. = 1
+n The letter was already opened. = 0
+x Extract the institution. = juzgado
+x Extrae qué quiere saber. = Qué hago
+c What does the sender need to know? [what to do with the letter|a dinner menu|a flight price|a music title] = what to do with the letter
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+x Extract the lawyer. = abogado
+
+@en Heads up: the Maple Street parking garage will be closed for resurfacing from Monday to Friday. Please use the Lot B entrance on 3rd.
+n The garage is closed Monday to Friday. = 1
+n The Lot B entrance is closed. = 0
+x Extract the street. = Maple Street
+x Extract the alternate lot. = Lot B
+c What kind of notice is this? [parking notice|bank alert|school notice|medical result] = parking notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+x Extract the repair type. = resurfacing
+
+@es Cuidado con la llamada de la "empresa de energía" que dice que vienen a cortarle la luz hoy si no paga $200.000 por teléfono. Es una estafa, cuelgue y llame a su empresa.
+n The call threatens to cut the power. = 1
+n The call is from the official power company. = 0
+x Extract the amount. = $200.000
+x Extract what the reader should do. = cuelgue y llame
+s How risky is the call? [harmless|somewhat risky|very risky] = very risky
+c What should the reader do? [hang up and call the company|pay by phone|share the account|forward the call] = hang up and call the company
+
+@en Your order #A-4410 has shipped. Estimated arrival is Wednesday between 9 and 1. Track your package in the app or reply STOP for updates.
+n The order has shipped. = 1
+n The order arrives Friday. = 0
+x Extract the order number. = A-4410
+x Extract the day. = Wednesday
+c What kind of message is this? [shipping update|bank alert|school notice|medical result] = shipping update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+x Extract the courier's phone. = -
+
+@mix dude, el partido de hoy got canceled because of the rain. Te aviso cuando reprogramen, pero creo que será en diciembre
+n The match today was cancelled. = 1
+n The match will be in June. = 0
+x Extract the reason. = the rain
+x Extrae cuándo lo reprogramarán. = diciembre
+c What is the message about? [a sports cancellation|a bank deposit|a school notice|a doctor visit] = a sports cancellation
+s How sure is the sender about the new date? [not sure|a bit sure|very sure] = a bit sure
+x Extract the sender's team. = -
+
+@es Amigos, les cuento que ya me mudé al apartamento nuevo en Chapinero. Vengan cuando quieran, el wifi es el nombre "Casa 4B".
+n The sender moved to a new apartment. = 1
+n The sender still lives in the old place. = 0
+x Extract the neighborhood. = Chapinero
+x Extrae el nombre del wifi. = Casa 4B
+c What is the message about? [a home move|a bank fee|a school trip|a car recall] = a home move
+s How welcoming is the tone? [unwelcoming|neutral|welcoming] = welcoming
+x Extract the apartment number. = -
+
+@en The city says the road work on Pine and Vine will continue until Friday. Expect single-lane traffic and some detours. Thank you for your patience.
+n The road work continues until Friday. = 1
+n The roadwork has been finished. = 0
+x Extract the streets. = Pine and Vine
+x Extract the deadline. = Friday
+c What is the message about? [road work|bank loan|school enrollment|music festival] = road work
+s How much delay is expected? [none|some|a lot] = some
+x Extract the city council's name. = -
+
+@mix ya te pasé los números, the total is $1.200.000, I think, y la factura va por correo. Revisa antes de firmar, please. Gracias
+n The total is $1.200.000. = 1
+n The invoice will be sent by text. = 0
+x Extract the total. = $1.200.000
+x Extrae cómo llega la factura. = por correo
+c What should the reader do before signing? [check the numbers|pay a fee|cancel the contract|buy a ticket] = check the numbers
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the document. = factura
+
+@es Doña Carmen, le recordamos que hoy es el último día para inscribir a su nieto en el curso de natación. Puede hacerlo en la oficina del centro cívico.
+n The swimming course deadline is today. = 1
+n The enrollment deadline was last week. = 0
+x Extract the activity. = curso de natación
+x Extrae dónde inscribir. = oficina del centro cívico
+c What is the message reminding about? [course enrollment|a bank loan|a school trip|a car sale] = course enrollment
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+x Extract the grandchild's name. = -
+
+@en Thanks for applying to the open coordinator role. We'd like to set up a 30-minute call next Tuesday. Please reply with a few times that work.
+n The sender wants a call next Tuesday. = 1
+n The sender rejected the application. = 0
+x Extract the role. = coordinator
+x Extract the call length. = 30-minute
+c What kind of message is this? [hiring follow-up|bank alert|school notice|medical result] = hiring follow-up
+s How positive is the tone? [negative|neutral|positive] = positive
+x Extract the company's address. = -
+
+@mix ya salí del gym, the bus is late again y tengo frío. I'll write cuando llegue a casa, ok? Mándame la foto del recibo
+n The sender left the gym. = 1
+n The sender is already home. = 0
+x Extract the problem. = the bus is late again
+x Extrae qué debe mandar la otra persona. = la foto del recibo
+c What does the sender want? [a photo of a receipt|a bank loan|a flight|a dentist visit] = a photo of a receipt
+s How cold does the sender feel? [not cold|a bit cold|very cold] = a bit cold
+x Extract the place. = gym

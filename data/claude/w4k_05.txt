@@ -1,0 +1,247 @@
+@mix nota pa mí: I need the PIN del locker es 5520, la caja 3B, recoger antes de las 8 pm, don't forget the receipt
+n The message is a note to self. = 1
+n The locker code is 5502. = 0
+x Extract the locker code. = 5520
+x Extract the box number. = 3B
+c What kind of message is this? [a note to self|a bank alert|a job offer|a sales pitch] = a note to self
+x Extract the store name. = -
+
+@es Acabo de llegar al hotel, la habitación es la 1012 y el wifi es HOTELAZUL88. Mañana te llamo desde el aeropuerto al 011 4455 7790.
+n El remitente ya llegó al hotel. = 1
+n El remitente estará en la casa. = 0
+x Extrae el número de habitación. = 1012
+x Extrae la clave del wifi. = HOTELAZUL88
+c ¿Qué tipo de mensaje es? [aviso de viaje|oferta de trabajo|alerta bancaria|receta] = aviso de viaje
+x Extrae el número al que llamará. = 011 4455 7790
+
+@en Your Apple Store appointment is at 11:20 AM tomorrow for the screen repair. Quote #AR-5501: $189.00 + tax.
+n The appointment is for a screen repair. = 1
+n The repair quote is for a battery. = 0
+x Extract the appointment time. = 11:20 AM
+x Extract the quote number. = AR-5501
+c Which app should handle this? [calendar|music|photos|weather] = calendar
+s How urgent is the reminder? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ey bro, I need 2 litros de aceite, 3 latas de atún, and la leche descremada, no traigas la de entera, can u get it by 6?
+n The sender wants a grocery run. = 1
+n The sender wants whole milk. = 0
+x Extract the first quantity. = 2 litros
+x Extract the time limit. = 6
+c What is the message about? [groceries|a parking ticket|a dental visit|a flight] = groceries
+s How demanding is the request? [casual|somewhat firm|very firm] = somewhat firm
+
+@es Llamada perdida del 3012 88 4401. Si es de la clínica devuelve la llamada antes de las 4 pm, si no, no contestes.
+n Hubo una llamada perdida. = 1
+n La llamada es de un banco. = 0
+x Extrae el número que llamó. = 3012 88 4401
+x Extrae la hora límite para devolver. = 4 pm
+c ¿Qué tipo de mensaje es? [aviso de llamada|receta|oferta de viaje|alerta de salud] = aviso de llamada
+s ¿Qué tan urgente es? [nada|algo|muy urgente] = algo
+
+@en Congrats!! You've won 2 tickets to the Coldplay show. Claim your seats with code WIN-4482 by Friday at 5 PM.
+n The message says the user won tickets. = 1
+n The claim deadline is Monday. = 0
+x Extract the claim code. = WIN-4482
+x Extract the number of tickets. = 2
+c What kind of message is this? [prize notice|bank alert|work request|shipping update] = prize notice
+x Extract the sender's phone number. = -
+
+@mix mamá dice que el vuelo a Cali llega 9:15 am pero recoger en el aeropuerto cuesta 25 mil en taxi, and she says she can take the bus for 3.500, can u ask her?
+n The flight arrives at 9:15 pm. = 0
+n The bus costs 3.500 pesos. = 1
+x Extract the taxi price. = 25 mil
+x Extract the arrival time. = 9:15 am
+c What is being decided? [how to get from the airport|which bank to use|what to cook|when to sleep] = how to get from the airport
+s How upset is the sender? [calm|a bit upset|very upset] = calm
+
+@es ¡Hola! Tu saldo es de 12 GB de datos y 350 minutos. Recarga $20.000 para seguir usando el servicio. Código: *123#
+n El saldo incluye datos y minutos. = 1
+n El saldo es de 35 GB. = 0
+x Extrae los minutos disponibles. = 350
+x Extrae el código de recarga. = *123#
+c ¿Qué tipo de mensaje es? [aviso de saldo|cita médica|oferta de trabajo|alerta de robo] = aviso de saldo
+s ¿Qué tan urgente es? [nada|algo|mucho] = algo
+
+@en Mrs. Chen, the contractor quote for the kitchen is $14,850 and deposit is 30% ($4,455) due Dec 10. Sign and return by Dec 5.
+n The quote includes a deposit. = 1
+n The deposit is 50% of the quote. = 0
+x Extract the total quote. = $14,850
+x Extract the deposit amount. = $4,455
+c What kind of message is this? [contract quote|dating app match|shipping notice|school newsletter] = contract quote
+x Extract the sender's email. = -
+
+@mix ya le escribí al seguro, the claim number es 88-0341, dicen que tarda 15 días hábiles, mientras tanto no manejes el carro sin la póliza
+n The sender contacted the insurer. = 1
+n The claim takes 5 working days. = 0
+x Extract the claim number. = 88-0341
+x Extract the processing time. = 15 días hábiles
+c What is the message about? [an insurance claim|a flight|a diet|a holiday] = an insurance claim
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Recuerda: la reunión de padres es el 9 de diciembre a las 6:30 p. m. en el salón 204. Lleva la tarjeta de vacunas.
+n El mensaje es un recordatorio escolar. = 1
+n La reunión es el 19 de diciembre. = 0
+x Extrae la fecha de la reunión. = 9 de diciembre
+x Extrae el número de salón. = 204
+c ¿Qué tipo de mensaje es? [recordatorio escolar|oferta comercial|alerta de robo|factura] = recordatorio escolar
+x Extrae el nombre del profesor. = -
+
+@en Heads up: your Amazon Prime renews Dec 15 at $139. Want to switch to monthly ($14.99)? Reply MONTHLY to switch.
+n The plan renews in December. = 1
+n The annual plan costs $14.99. = 0
+x Extract the renewal price. = $139
+x Extract the monthly price. = $14.99
+c What is the message asking? [whether to switch plans|a job offer|a bank code|a dinner plan] = whether to switch plans
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix oye, I'm en el hospital, the bill es 780 mil, pero the insurance covers 70%, so the copago es 234 mil? tell me si está bien
+n The sender is at a hospital. = 1
+n The insurance covers all of the bill. = 0
+x Extract the total bill. = 780 mil
+x Extract the copay. = 234 mil
+c What is the sender checking? [a medical bill|a movie ticket|a bus schedule|a grocery list] = a medical bill
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Your order #A7731-B is delayed. New delivery: Dec 8 between 9 AM–1 PM. We're sorry for the trouble, here's $10 off.
+n The order is delayed. = 1
+n The order arrives today. = 0
+x Extract the order number. = A7731-B
+x Extract the discount amount. = $10
+c What kind of message is this? [delivery delay|a loan offer|a sports score|a school notice] = delivery delay
+x Extract the store's phone number. = -
+
+@es Compré el apartamento: 78 m², piso 6, torre 2, parqueadero 14 y depósito 3. Precio final: 287 millones. Nos vemos el lunes en la notaría.
+n El apartamento tiene 78 m². = 1
+n El precio final es de 28 millones. = 0
+x Extrae el área del apartamento. = 78 m²
+x Extrae el precio final. = 287 millones
+c ¿Qué tipo de mensaje es? [noticia personal|alerta de seguridad|oferta de empleo|receta] = noticia personal
+s ¿Qué tan emocionado está? [nada|algo|mucho] = mucho
+
+@mix Yo, the guy from the store called: el pedido de 40 cajas de cerveza llega 3 pm, pero necesitan la firma de alguien, 2 personas minimum, so bring a friend
+n The sender is receiving a delivery. = 1
+n The delivery needs one person to sign. = 0
+x Extract the number of boxes. = 40
+x Extract the delivery time. = 3 pm
+c What do they need to do? [sign for the delivery|pay a tax|book a table|renew a passport] = sign for the delivery
+s How urgent is the message? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Your Visa ending 7712 was used for $212.40 at ZARA MADRID (€190.12). If this wasn't you, reply FRAUD or call the number on the back.
+n The card was used abroad. = 1
+n The charge was in dollars only. = 0
+x Extract the last four digits. = 7712
+x Extract the amount in euros. = €190.12
+c What should the user do? [report fraud|pay the charge|share the card|ignore it] = report fraud
+x Extract the store's street address. = -
+
+@es Nos quedan 6 cajas de vino del lote 17, a $85.000 la caja. Si quieres 2, pagas $170.000 y te lo mandamos el jueves.
+n Quedan más de 10 cajas. = 0
+n El precio por caja es de $85.000. = 1
+x Extrae el número de cajas disponibles. = 6
+x Extrae el número de lote. = 17
+c ¿Qué tipo de mensaje es? [oferta comercial|alerta de salud|recordatorio escolar|factura de agua] = oferta comercial
+s ¿Qué tan urgente es el pedido? [nada|algo|muy urgente] = algo
+
+@mix bro I'm late, the meeting es a las 10:30 but I'm still 20 min away, can u tell Sofi que llego a las 11? sorry, she's la de finanzas
+n The sender is running late. = 1
+n The meeting is at 11:30. = 0
+x Extract the new arrival time. = 11
+x Extract the name of the person to tell. = Sofi
+c What is the sender asking someone to do? [pass on a message|pay a fine|send a file|book a hotel] = pass on a message
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@en Thanks for choosing Dr. Patel's clinic. Your co-pay is $25. Please arrive 15 minutes early and bring your insurance card.
+n The message is about a medical visit. = 1
+n The co-pay is $52. = 0
+x Extract the co-pay. = $25
+x Extract the arrival time before the visit. = 15 minutes
+c What should the patient bring? [insurance card|a bike|a suitcase|a passport] = insurance card
+x Extract the clinic's address. = -
+
+@es Esta semana me pagaron 3 quincenas atrasadas por un total de $2.100.000, del cual 600.000 eran de horas extra. ¡Qué alivio!
+n La persona recibió un pago atrasado. = 1
+n El total de horas extra fue de 2.100.000. = 0
+x Extrae el total pagado. = $2.100.000
+x Extrae cuántas quincenas eran atrasadas. = 3
+c ¿Qué tipo de mensaje es? [noticia de pago|alerta de robo|cita médica|oferta de viaje] = noticia de pago
+s ¿Qué tan aliviado está? [poco|algo|mucho] = mucho
+
+@mix ey, si puedes, send me the list de los 12 productos, pero not the prices, just the codes, I need los códigos SKU for the inventory
+n The sender wants a list of products. = 1
+n The sender wants prices included. = 0
+x Extract the number of products. = 12
+x Extract the code type. = SKU
+c What is the message asking for? [an inventory list|a flight|a playlist|a loan] = an inventory list
+s How polite is the request? [rude|neutral|polite] = neutral
+
+@en Your ride is 4 min away. Silver Toyota Camry, plate 7XKP392. Your driver is Dana (4.92★). Tap to call.
+n A car is almost here. = 1
+n The driver is rated 3 stars. = 0
+x Extract the license plate. = 7XKP392
+x Extract the driver's rating. = 4.92
+c What is the message about? [a ride|a medical test|a dinner|a bank loan] = a ride
+x Extract the car color. = Silver
+
+@es Hola Gerardo, el contrato de arriendo empieza el 1 de febrero, el depósito de $900.000 lo pagas en efectivo a la firma. Llama al 318 440 7713.
+n El contrato empieza en febrero. = 1
+n El depósito es de $90.000. = 0
+x Extrae el monto del depósito. = $900.000
+x Extrae el número de teléfono. = 318 440 7713
+c ¿Qué tipo de mensaje es? [aviso de contrato|oferta de viaje|alerta de salud|tarea] = aviso de contrato
+s ¿Qué tan importante es? [poco|importante|muy importante] = muy importante
+
+@mix ok so the new tire costs $380 each, 4 tires = 1520, labor is 60 more, pero I'll wait, the mechanic says es un problema de frenos too
+n The sender is discussing car repairs. = 1
+n The total with labor is 1,520 dollars. = 0
+x Extract the price per tire. = $380
+x Extract the labor cost. = 60
+c What is the message about? [car repairs|a dinner plan|a school trip|a lost pet] = car repairs
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Ticket #4493 has been resolved. Refund of $48.00 will appear in 5–7 business days. Thanks for your patience.
+n The support ticket is closed. = 1
+n The refund will arrive tomorrow. = 0
+x Extract the ticket number. = 4493
+x Extract the refund amount. = $48.00
+c What kind of message is this? [support update|dating match|parking fine|fitness class] = support update
+x Extract the refund method. = -
+
+@es Felicitaciones, Nicolás: pasaste a la segunda ronda con 87 puntos. La cita es el martes 10 a las 2:00 p. m. Lleva tu cédula.
+n Nicolás pasó a la segunda ronda. = 1
+n La cita es el martes 20. = 0
+x Extrae el puntaje. = 87 puntos
+x Extrae la hora de la cita. = 2:00 p. m.
+c ¿Qué tipo de mensaje es? [aviso de selección|alerta bancaria|oferta de viaje|receta] = aviso de selección
+s ¿Qué tan emocionante es la noticia? [poco|algo|muy] = algo
+
+@mix Hey! ¿Qué tal el paquete? the tracking dice que llega mañana, sin firma required, pero deja en la portería, el código 4471#
+n The sender is asking about a package. = 1
+n The package needs a signature. = 0
+x Extract the door code. = 4471#
+x Extract the delivery day. = mañana
+c What is the message about? [a package|a bus|a bank|a school] = a package
+s How relaxed is the sender? [stressed|neutral|relaxed] = relaxed
+
+@en Your bill for water is $47.82 for 6,200 gallons. Pay by Dec 28 to avoid a $5 late fee. Pay online at cityutil.org.
+n The bill is due by the end of the year. = 1
+n The bill is for electricity. = 0
+x Extract the water usage. = 6,200 gallons
+x Extract the late fee. = $5
+c What kind of bill is this? [utility bill|credit card|car loan|phone upgrade] = utility bill
+x Extract the website. = cityutil.org
+
+@es Hermana, ya llegué a Miami, el taxi cobró 45 dólares y el hotel queda en 1200 NW 36th St. Mañana te paso las fotos.
+n La persona llegó a Miami. = 1
+n El taxi cobró 54 dólares. = 0
+x Extrae el costo del taxi. = 45 dólares
+x Extrae la dirección del hotel. = 1200 NW 36th St
+c ¿Qué tipo de mensaje es? [aviso de viaje|alerta de robo|oferta de trabajo|receta] = aviso de viaje
+s ¿Qué tan cariñoso es el tono? [frío|neutral|cariñoso] = cariñoso
+
+@mix bro can u check the fare? the Uber cobró $28 pero el mapa dice que el trayecto fue 9 km, la app dice 11 km, no tiene sentido, es como 3 dólares de diferencia
+n The sender is asking about a fare. = 1
+n The trip was 9 km according to the app. = 0
+x Extract the fare charged. = $28
+x Extract the distance given by the app. = 11 km
+c What is the sender complaining about? [a fare mismatch|a missing bag|a broken phone|a late bill] = a fare mismatch
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed

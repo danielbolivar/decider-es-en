@@ -1,0 +1,257 @@
+@es Buenos días, le hablo de la clínica para recordarle su control de presión mañana a las 8. Venga en ayunas.
+n The clinic is calling to remind about a checkup. = 1
+n The checkup is at 4 pm. = 0
+x Extract the appointment type. = control de presión
+x Extract the time. = a las 8
+x Extract the instruction. = en ayunas
+c What kind of message is this? [a medical reminder|a sales offer|a school note|a bank alert] = a medical reminder
+
+@mix Bro, the Uber is 15 min away, but ya cancelé la otra opción. I'll meet you en la esquina, ¿va?
+n The Uber will arrive in 15 minutes. = 1
+n The sender canceled the Uber. = 0
+x Extract the time away. = 15 min
+x Extract the place. = esquina
+c Which app should handle this? [maps|music|banking|recipes] = maps
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ay no, se me olvidó pagar el agua otra vez. Ahora sí, ya le transferí 175 quetzales a la cuenta de la municipalidad.
+n The sender paid the water bill. = 1
+n The sender forgot to pay. = 0
+x Extract the amount. = 175 quetzales
+x Extract the payee. = municipalidad
+x Extract the service. = agua
+c What is the sender reporting? [a payment made|a loan request|a job offer|a medical result] = a payment made
+
+@es Tía, ¿te acordás de la receta del mole que hacía la abuela? Necesito la lista de ingredientes para la fiesta del 24.
+n The sender wants a recipe. = 1
+n The sender is planning a party for the 25th. = 0
+x Extract the dish. = mole
+x Extract the family member. = abuela
+x Extract the date. = el 24
+c What does the sender ask for? [a recipe|a bank code|a flight|a doctor's number] = a recipe
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Ugh, the bus was packed again and some dude stepped on my foot. Took a bit to get to school. Can we push the meeting to 3?
+n The sender was late to school. = 1
+n The sender wants to cancel the meeting. = 0
+x Extract the time requested. = 3
+x Extract the complaint. = bus was packed
+x Extract the body part hurt. = foot
+c What is the sender asking for? [a meeting time change|a refund|a new bus|a school form] = a meeting time change
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Miren, ya llegó la pizza a la casa de Joel, pero le falta el queso extra que pidió. Bueno, no pasa nada, después lo arreglamos.
+n The pizza arrived. = 1
+n The pizza has extra cheese. = 0
+x Extract the food. = pizza
+x Extract the missing item. = queso extra
+x Extract the person. = Joel
+c What kind of message is this? [a delivery update|a bank alert|a school notice|a job post] = a delivery update
+
+@mix ya subí las fotos del viaje a Roatán, pero the upload is still slow, I think. Me avisas si ya se ve el video?
+n The sender uploaded photos from a trip. = 1
+n The upload is finished already. = 0
+x Extract the destination. = Roatán
+x Extract the problem. = slow
+c What does the sender ask for? [confirmation the video loads|a refund|a new phone|a discount code] = confirmation the video loads
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = a bit frustrated
+
+@es Don Ricardo, le escribo para pedir el reembolso de la cuota de marzo. Se me cobró dos veces en la tarjeta de crédito.
+n The sender asks for a refund. = 1
+n The sender was charged once. = 0
+x Extract the month. = marzo
+x Extract the payment method. = tarjeta de crédito
+x Extract the person. = Don Ricardo
+c What does the sender want? [a refund|a new credit card|a loan|a flight] = a refund
+s How formal is the message? [informal|neutral|formal] = formal
+
+@es ¡Hoy es el cumpleaños de la Lupita! Llamala en la tarde que tiene el celular descargado jaja, mejor mandale un audio.
+n The message reminds someone about a birthday. = 1
+n Lupita's phone is fully charged. = 0
+x Extract the person. = Lupita
+x Extract the tool to use. = celular
+x Extract the suggested message type. = audio
+c What is the message about? [a birthday reminder|a bank alert|a job interview|a delivery] = a birthday reminder
+
+@en Need the kids' passports renewed before the trip to Cancun. Can you book the appointment at the consulate for the 8th? We need to fly out on the 14th
+n The sender needs passports renewed. = 1
+n The trip is to Mexico City. = 0
+x Extract the destination. = Cancun
+x Extract the appointment date. = the 8th
+x Extract the document. = passports
+c What does the sender ask the reader to do? [book an appointment|cancel the trip|pay the bill|send money] = book an appointment
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Acabamos de recibir la carta del colegio: el uniforme nuevo cuesta 450 lempiras, se paga en la secretaría antes del 15 de enero.
+n The school sent a payment notice. = 1
+n The uniform is free. = 0
+x Extract the amount. = 450 lempiras
+x Extract the place to pay. = secretaría
+x Extract the deadline. = antes del 15 de enero
+c What kind of message is this? [school billing notice|job offer|sports score|weather alert] = school billing notice
+
+@mix Qué onda, the store didn't have my size, así que I bought the shoes en Sears. Creo que me quedan bien. ¿Tú qué opinas?
+n The sender bought shoes. = 1
+n The store had the sender's size. = 0
+x Extract the store. = Sears
+x Extract the item. = shoes
+x Extract the color. = -
+c What is the sender asking for? [an opinion|a refund|a loan|a travel plan] = an opinion
+
+@es Señores de la aseguradora, llevo dos semanas esperando la respuesta del reclamo número 88214. Necesito una respuesta antes de fin de mes.
+n The customer has been waiting two weeks. = 1
+n The insurance claim was already approved. = 0
+x Extract the claim number. = 88214
+x Extract the waiting time. = dos semanas
+x Extract the deadline. = antes de fin de mes
+s How frustrated is the customer? [not frustrated|a bit frustrated|very frustrated] = very frustrated
+c What is the customer's request? [a claim response|a new policy|a discount|a service call] = a claim response
+
+@es Estoy en el hospital de Ciudad Barrios con mi papá. Ya le pusieron el suero. Lo vamos a tener aquí hasta mañana para observar.
+n The father is at the hospital. = 1
+n The father is already at home. = 0
+x Extract the city. = Ciudad Barrios
+x Extract the relative. = papá
+x Extract the time to stay. = hasta mañana
+c What kind of message is this? [a family health update|a sales pitch|a travel receipt|a school note] = a family health update
+
+@es Me muero de sueño, llevo tres noches sin dormir bien por el bebé. ¿Alguien sabe un té que ayude? Gracias de antemano.
+n The sender is very tired. = 1
+n The sender is asking for a job reference. = 0
+x Extract the cause. = bebé
+x Extract the duration. = tres noches
+x Extract the item wanted. = té
+s How tired is the sender? [not tired|a bit tired|very tired] = very tired
+c What is the sender asking for? [tea advice|a bank loan|a ride|a new job] = tea advice
+
+@es Lourdes, ya está el informe de auditoría en la carpeta compartida. Revísalo antes de la reunión del lunes y dime si hay errores en el presupuesto.
+n The report is in the shared folder. = 1
+n The report is still being written. = 0
+x Extract the document. = informe de auditoría
+x Extract the day of the meeting. = lunes
+x Extract the item to check. = presupuesto
+c Which app should handle this? [files|music|weather|maps] = files
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ay, the nursery is ready pero el bebé no ha llegado todavía. Mi hermana dice que la cuna is too small, can you check?
+n The baby has arrived. = 0
+n The sister thinks the crib is too small. = 1
+x Extract the room. = nursery
+x Extract the furniture. = cuna
+x Extract the sister's opinion. = too small
+c What is the sender asking the reader to do? [check the crib|buy a stroller|cancel the nursery|send money] = check the crib
+
+@es Ayer en la cena de la empresa me dieron un reconocimiento por cinco años de servicio. Gracias a todos por el apoyo.
+n The sender received a recognition award. = 1
+n The sender is quitting the company. = 0
+x Extract the number of years. = cinco años
+x Extract the event. = cena de la empresa
+x Extract the day. = Ayer
+c What kind of message is this? [a personal achievement|a complaint|a delivery notice|a loan request] = a personal achievement
+s How proud is the sender? [not proud|a bit proud|very proud] = very proud
+
+@mix Hoy me llamó el dentista, pero I didn't understand el mensaje, so can you call them back? Son las 4 y ya cerraron.
+n The dentist called today. = 1
+n The sender understood the dentist's message. = 0
+x Extract the caller. = dentista
+x Extract the time. = 4
+x Extract the request. = call them back
+c What does the sender ask the reader to do? [call the dentist back|cancel the appointment|pay a bill|book a flight] = call the dentist back
+
+@es Todos listos para el viaje a Panajachel: la camioneta sale a las 5 am desde la terminal. Lleven gorra y bloqueador.
+n The trip leaves in the afternoon. = 0
+n The trip is to Panajachel. = 1
+x Extract the place. = Panajachel
+x Extract the departure time. = 5 am
+x Extract the items to bring. = gorra y bloqueador
+c What kind of message is this? [a trip reminder|a bank alert|a job posting|a recipe] = a trip reminder
+
+@en I got the scholarship!!! Full ride to the Universidad de San Carlos, starting in February. Mom is crying lol
+n The sender got a scholarship. = 1
+n The sender turned the scholarship down. = 0
+x Extract the university. = Universidad de San Carlos
+x Extract the start month. = February
+x Extract the family member. = Mom
+c What kind of message is this? [good news|a bill|a job offer|a warning] = good news
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@es Yo sé que no es mi área, pero alguien me puede explicar qué es un crédito hipotecario con tasa variable? Gracias.
+n The sender asks what a term means. = 1
+n The sender already understands the term. = 0
+x Extract the financial product. = crédito hipotecario
+x Extract the rate type. = tasa variable
+c Which category fits best? [finance|cooking|sports|music] = finance
+s How confident is the sender? [not confident|somewhat confident|very confident] = not confident
+
+@es Nos vemos en la parada de Metrobús de la Insurgentes a las 7. Yo llevo el paraguas porque dicen que va a llover.
+n The sender will bring an umbrella. = 1
+n The meeting is at 9 pm. = 0
+x Extract the meeting place. = parada de Metrobús
+x Extract the street. = Insurgentes
+x Extract the time. = 7
+c What is the message about? [meeting plans|a bill|a doctor visit|a recipe] = meeting plans
+
+@es Hola, le confirmo la recepción de su pedido de 40 cajas de cartón. Llegará en 3 días hábiles a la bodega de Comayagüela.
+n The sender confirms receiving an order. = 1
+n The order arrives in one day. = 0
+x Extract the quantity. = 40 cajas de cartón
+x Extract the destination. = bodega de Comayagüela
+x Extract the lead time. = 3 días hábiles
+c What is the message about? [an order confirmation|a school test|a weather alert|a sports game] = an order confirmation
+
+@es Trabajo hasta tarde hoy y no voy a poder recoger a los niños. ¿Le puedes pedir a la vecina? Ella sí tiene la llave, así que por favor pídele que los recoja.
+n The sender will pick up the kids. = 0
+n The sender wants a neighbor to pick up the children. = 1
+x Extract the person to ask. = vecina
+x Extract the reason. = Trabajo hasta tarde
+x Extract what the neighbor has. = llave
+c What does the sender ask for? [a pickup favor|a tax form|a loan|a recipe] = a pickup favor
+
+@es ¿Cuánto cuesta el alquiler del salón para 50 personas el sábado? Quisiera saber si incluye sillas y mesas.
+n The sender asks about a venue price. = 1
+n The sender is booking for 100 people. = 0
+x Extract the venue. = salón
+x Extract the number of people. = 50 personas
+x Extract the day. = sábado
+c What is the sender asking about? [a rental price|a flight|a medical test|a bank code] = a rental price
+
+@es Mami, ya llegué a la escuela. Olvidé el almuerzo en la mesa, ¿me lo puedes traer antes de las 12? Gracias te quiero.
+n The child forgot lunch at home. = 1
+n The child has already eaten lunch. = 0
+x Extract the item. = almuerzo
+x Extract the time limit. = antes de las 12
+x Extract the place. = escuela
+c What does the child want? [lunch delivered|a new phone|a ride home|money for a trip] = lunch delivered
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Atención padres: el taller de robótica empieza la próxima semana. Inscripciones abiertas hasta el viernes en la biblioteca.
+n The robotics workshop starts next week. = 1
+n Registration closed yesterday. = 0
+x Extract the program. = taller de robótica
+x Extract the deadline. = hasta el viernes
+x Extract the place to register. = biblioteca
+c What kind of message is this? [school activity notice|job offer|bank alert|sales offer] = school activity notice
+
+@mix Hey jefe, the report is listo pero I need 10 min más para revisar las cifras. ¿Se puede mandar en la tarde?
+n The sender needs ten more minutes. = 1
+n The sender will send the report this morning. = 0
+x Extract the time needed. = 10 min
+x Extract the time to send. = en la tarde
+x Extract the document. = report
+c What is the sender asking the boss? [to send the report in the afternoon|a raise|a holiday|a new laptop] = to send the report in the afternoon
+
+@es Ya no quiero seguir con el gimnasio. Me cobraron otra vez la mensualidad. Por favor cancelen mi membresía número 4421.
+n The sender wants to cancel a gym membership. = 1
+n The sender wants to renew the membership. = 0
+x Extract the membership number. = 4421
+x Extract the charge. = mensualidad
+x Extract the request. = cancelen mi membresía
+c What kind of message is this? [a cancellation request|a job application|a birthday card|a weather alert] = a cancellation request
+
+@en Ok so the cake is in the fridge, the tamales are in the pot, and the drinks are in the cooler. Party starts at 4! Bring your swimsuits
+n The party starts at 4. = 1
+n The cake is in the oven. = 0
+x Extract the time. = 4
+x Extract the food. = tamales
+x Extract the item to bring. = swimsuits
+c What is the message about? [a party plan|a bank notice|a medical test|a job offer] = a party plan

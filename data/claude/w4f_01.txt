@@ -1,0 +1,249 @@
+@mix ya llevé el carro al taller, the mechanic says las pastillas de freno están gastadas, so I need new ones
+n The car was taken to a workshop. = 1
+n The mechanic says the tires are fine. = 0
+x Extract the part that needs replacing. = pastillas de freno
+x Extrae el lugar donde llevaron el carro. = taller
+c What is the car problem about? [brakes|engine|battery|paint] = brakes
+s How urgent is the repair? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Oye, el bus 221 otra vez llegó 25 minutos tarde a la estación de Suba, qué pesar con esta ruta
+n The message complains about a bus delay. = 1
+n El mensaje pide un reembolso del pasaje. = 0
+x Extrae la ruta del bus. = 221
+x Extract the bus company name. = -
+c ¿De qué trata el mensaje? [queja de transporte|receta de cocina|cita médica|factura de luz] = queja de transporte
+s ¿Qué tan molesto está el usuario? [nada|algo|mucho] = mucho
+
+@en Parking ticket #77213 issued 4:12pm on Calle 85, $65.000 fine. Pay within 30 days or the amount doubles.
+n The message is a parking fine notice. = 1
+n The ticket was already paid. = 0
+x Extract the ticket number. = 77213
+x Extract the fine amount. = $65.000
+c Which app should handle this? [payments|maps|music|notes] = payments
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en lol the Uber driver took the highway even tho I literally said no highways, now I'm paying extra 😂 ugh
+n The sender is annoyed with a driver. = 1
+n The sender is asking for a ride right now. = 0
+x Extract the company. = Uber
+x Extract what the driver ignored. = no highways
+s How upset is the sender? [not upset|a bit upset|very upset] = a bit upset
+c What kind of message is this? [complaint|job offer|bank alert|recipe] = complaint
+
+@es Hola, necesito un taxi mañana a las 6:30 am para el aeropuerto El Dorado, vuelo a Medellín
+n The sender wants a taxi booked. = 1
+n El mensaje confirma que ya llegó el taxi. = 0
+x Extrae la hora del taxi. = 6:30 am
+x Extract the flight destination. = Medellín
+c ¿Qué app debe manejar esto? [taxis|música|recetas|bancos] = taxis
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix ok so the road trip a Cartagena, salimos a las 5am pa' evitar el tráfico, bring the snacks y el cargador
+n The sender is planning a road trip. = 1
+n The trip starts in the afternoon. = 0
+x Extract the destination. = Cartagena
+x Extract the departure time. = 5am
+x Extract the name of the hotel. = -
+c What is the trip for? [road trip|flight|bus ticket|delivery] = road trip
+
+@en Your Rappi order is on the way! Driver Carlos is 6 min away, bring the cash ready if you chose cash on delivery.
+n The order is being delivered. = 1
+n The order was cancelled. = 0
+x Extract the driver's name. = Carlos
+x Extract the time left. = 6 min
+c What is the message about? [delivery update|bank statement|traffic jam|job offer] = delivery update
+s How urgent is this to the reader? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix el tráfico en la 80 está horrible hoy, so I'm stuck hace una hora and the app says 40 min more, mando el mensaje pa' que sepas que llego tarde
+n The sender is running late. = 1
+n The sender is already at home. = 0
+x Extrae la vía con tráfico. = la 80
+x Extract how long they have been stuck. = una hora
+s ¿Qué tan frustrado está? [nada|algo|mucho] = algo
+c What is the sender doing? [sitting in traffic|cooking dinner|buying a phone|reading a book] = sitting in traffic
+
+@es Multa de tránsito: Usted excedió el límite de velocidad en la Autopista Norte. Pague antes del 15 de marzo para descuento del 50%.
+n The message is a traffic fine. = 1
+n The fine was paid in full. = 0
+x Extrae la fecha límite. = 15 de marzo
+x Extrae el nombre del juzgado. = -
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+c ¿Qué debe hacer el usuario? [pagar a tiempo|cambiar de carro|llamar a un taxi|vender el seguro] = pagar a tiempo
+
+@en Hey can you check if the car insurance renewal went through? the email said the policy ends on the 2nd
+n The sender asks for a status check. = 1
+n The sender is buying a new car. = 0
+x Extract the document type. = car insurance renewal
+x Extract the insurance company name. = -
+c Which category fits best? [insurance|groceries|music|fitness] = insurance
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix mi hermana me dice que el mecánico le cobró 800 mil por cambiar el aceite, is that normal? I do it for 200 mil
+n The sender questions a price. = 1
+n The sender is selling a car. = 0
+x Extract the amount charged. = 800 mil
+x Extrae el servicio que se cambió. = aceite
+c What kind of message is this? [question about a price|travel plan|job offer|recipe] = question about a price
+s How angry is the sender? [not angry|a bit annoyed|very angry] = a bit annoyed
+
+@es bro ya me llegó la factura del peaje, $12.300 en la autopista del llano, ¿pago hoy o espero?
+n El mensaje pregunta cuándo pagar. = 1
+n La factura ya fue pagada. = 0
+x Extrae el monto del peaje. = $12.300
+x Extrae la vía del peaje. = autopista del llano
+c ¿Qué tipo de mensaje es? [consulta de pago|oferta de empleo|receta|alerta sísmica] = consulta de pago
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Scheduled bus route 14 change: starting Monday the 7am stop moves two blocks east to Maple Ave.
+n The message is about a bus route change. = 1
+n The stop is being removed. = 0
+x Extract the route number. = 14
+x Extract the new stop street. = Maple Ave
+c What is this notice about? [transit change|weather alert|bank fee|tax refund] = transit change
+s How important is it to a rider? [not important|important|very important] = important
+
+@es Mi taxi se quedó dando vueltas porque el GPS no sabía la dirección. Cobró igual. Quiero que me devuelvan la diferencia.
+n El usuario pide un reembolso. = 1
+n El taxi llegó a tiempo. = 0
+x Extrae lo que quiere el usuario. = la diferencia
+x Extrae el nombre de la empresa de taxis. = -
+c ¿Qué tipo de mensaje es? [queja|saludo|oferta|recordatorio] = queja
+s ¿Qué tan molesto está el usuario? [nada|algo|mucho] = mucho
+
+@en Hi! Could you pick up my dad from the airport terminal 2 tomorrow around 9? His flight lands at 8:40, he'll have 2 bags
+n The sender wants a pickup arranged. = 1
+n The sender is the one flying. = 0
+x Extract the terminal. = terminal 2
+x Extract the number of bags. = 2
+c Which app should handle this? [rideshare|music|notes|bank] = rideshare
+s How important is this pickup to the sender? [not important|somewhat important|very important] = very important
+
+@mix el bus de las 6 se pasó otra vez sin parar, the driver ni miró and I'm so done, qué descaro. Ya es la tercera vez esta semana
+n The bus skipped the sender's stop. = 1
+n The driver stopped and waited. = 0
+x Extract the time of the bus. = 6
+x Extract how many times it happened. = la tercera vez
+c What is the complaint about? [a bus that did not stop|a late flight|a broken bike|a bill] = a bus that did not stop
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = very frustrated
+
+@es Uber me canceló el viaje a última hora y ya no encontré otro. Quiero saber si me van a devolver los 18.000.
+n El usuario pregunta por un reembolso. = 1
+n El viaje se completó. = 0
+x Extrae el monto. = 18.000
+x Extrae la empresa. = Uber
+c ¿Qué quiere el usuario? [devolución|cambio de carro|licencia|vacaciones] = devolución
+s ¿Qué tan frustrado está? [nada|algo|mucho] = mucho
+n El usuario fue cobrado por el viaje cancelado. = 0.7
+
+@en The bridge on the 405 is closed both ways tonight. Use the detour via Route 9 or expect at least 40 min delays.
+n The message warns about road closures. = 1
+n The bridge is open tonight. = 0
+x Extract the highway. = 405
+x Extract the detour route. = Route 9
+x Extract the name of the bridge. = -
+s How urgent is this notice for drivers? [not urgent|somewhat urgent|very urgent] = very urgent
+c What kind of message is this? [traffic alert|event invite|bank code|recipe] = traffic alert
+
+@mix Bro, el peaje estaba cerrado so the cars were all stuck, I had to turn around, qué día tan malo
+n The sender had to change their route. = 1
+n The toll was open the whole day. = 0
+x Extract the reason for the delay. = el peaje estaba cerrado
+x Extrae el día. = -
+c What is the message about? [road delay|bank transfer|food order|music playlist] = road delay
+s How bad was the day? [not bad|bad|very bad] = bad
+
+@es Ya llegué al terminal de Transmilenio en Portal Norte, el bus de las 8 no llegó. Voy a pedir un Uber.
+n El remitente ya está en la estación. = 1
+n El remitente decidió esperar el bus. = 0
+x Extrae la hora del bus. = 8
+x Extrae la estación. = Portal Norte
+c ¿Qué va a hacer el remitente? [pedir un Uber|cocinar|dormir|pagar una multa] = pedir un Uber
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Please confirm: your rideshare to the hospital was booked for 7:15am. Driver Ana arrives in 4 min.
+n The message confirms a booking. = 1
+n The ride was cancelled. = 0
+x Extract the time of the ride. = 7:15am
+x Extract the name of the driver's vehicle. = -
+c What kind of message is this? [ride confirmation|bank alert|job offer|sports score] = ride confirmation
+s How time-sensitive is it? [not sensitive|somewhat sensitive|very sensitive] = very sensitive
+
+@mix mañana tengo cita de inspección técnica del carro, so I think the mechanic said to bring the registration y la póliza
+n The sender has a car appointment tomorrow. = 1
+n The sender is missing the registration. = 0
+x Extract the type of inspection. = inspección técnica
+x Extrae el segundo documento. = la póliza
+c Which app should handle this? [calendar|music|recipes|weather] = calendar
+s How important is it? [not important|important|very important] = important
+
+@es Viajé en Uber desde el aeropuerto y el conductor no me dejó poner el cinturón. Voy a reportarlo, no es normal.
+n El remitente va a presentar una queja. = 1
+n El conductor fue muy amable. = 0
+x Extrae el servicio usado. = Uber
+x Extrae lo que hizo mal el conductor. = no me dejó poner el cinturón
+c ¿Qué tipo de mensaje es? [queja de servicio|saludo|receta|oferta laboral] = queja de servicio
+s ¿Qué tan grave es? [leve|moderada|grave] = grave
+
+@en Hey, did you get the car back from the shop? The mechanic said the battery was dead, not the alternator. Let me know.
+n The sender asks about a repaired car. = 1
+n The mechanic said the alternator is dead. = 0
+x Extract the broken part. = battery
+x Extract the part that is fine. = alternator
+c What is the message mostly about? [car repair|cooking|sports|banking] = car repair
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix el metro estaba lleno and the doors kept closing on me, and I missed the train 2 times, pero llegué a la oficina
+n The sender was on the subway. = 1
+n The sender missed work. = 0
+x Extract the number of times they missed the train. = 2
+x Extract the place they arrived at. = la oficina
+c What is the main topic? [public transport|grocery shopping|a medical visit|a wedding] = public transport
+s How annoyed is the sender? [not annoyed|a little annoyed|very annoyed] = a little annoyed
+
+@es Recordatorio: su revisión técnico-mecánica vence el 30 de abril. Agende su cita en el portal oficial.
+n The message is a reminder. = 1
+n La revisión ya se hizo. = 0
+x Extrae la fecha de vencimiento. = 30 de abril
+x Extrae el nombre del portal. = -
+c ¿Qué tipo de mensaje es? [recordatorio|chiste|oferta de empleo|factura de agua] = recordatorio
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Hello team, the road trip to Medellín is pushed to next weekend because the car needs an oil change first. Sorry!
+n The trip is postponed. = 1
+n The sender is canceling the trip. = 0
+x Extract the destination. = Medellín
+x Extract the reason for the delay. = an oil change
+c What type of message is this? [travel update|bank statement|recipe|sports news] = travel update
+s How apologetic is the sender? [not apologetic|somewhat apologetic|very apologetic] = somewhat apologetic
+
+@mix Oye, the parking lot del mall cobra 15 mil la hora, pero if you validate el ticket dentro de 2 horas, te devuelven algo?
+n The sender asks about a parking fee. = 1
+n The sender says the parking is free. = 0
+n The sender wants to know about a refund. = 1
+x Extract the hourly price. = 15 mil
+x Extrae el tiempo para validar. = 2 horas
+c What is the sender asking about? [parking cost|car loan|bus route|flight time] = parking cost
+
+@es Ayer el carro quedó sin frenos en la bajada de Monserrate, por suerte nadie se lastimó. Ya lo tiene el taller.
+n Un carro perdió los frenos. = 1
+n Hubo heridos en el accidente. = 0
+x Extrae el lugar del incidente. = la bajada de Monserrate
+x Extrae quién tiene el carro ahora. = el taller
+s ¿Qué tan grave fue? [leve|moderada|grave] = moderada
+c ¿Cuál es el tema? [seguridad vial|cocina|música|finanzas] = seguridad vial
+
+@en Just got my license renewed!! Only took 3 hours at the DMV, but the new photo is so bad lol
+n The sender renewed a driver's license. = 1
+n The sender still has an expired license. = 0
+x Extract the time it took. = 3 hours
+x Extract what the sender complains about. = the new photo
+c What is the message about? [driver's license|bank loan|airline|apartment] = driver's license
+s How happy is the sender? [not happy|a bit happy|very happy] = a bit happy
+
+@mix bro, I'm waiting at la parada de la 72 hace 40 min y el bus no aparece, the app says it's coming pero no way
+n The sender has been waiting for a bus. = 1
+n The bus arrived on time. = 0
+x Extract the stop. = la parada de la 72
+x Extract how long they have waited. = 40 min
+c What is the sender's problem? [bus delay|bank error|wrong order|lost phone] = bus delay
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = very frustrated

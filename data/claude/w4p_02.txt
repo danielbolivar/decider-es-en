@@ -1,0 +1,256 @@
+@es Banco Sierra: tu crédito de libre inversión fue aprobado por $12.000.000. El desembolso se hará mañana en tu cuenta de ahorros.
+n The message is a loan approval notice. = 1
+n The money will be disbursed today. = 0
+x Extract the loan amount. = $12.000.000
+x Extrae el tipo de cuenta. = ahorros
+c Which app should handle this? [banking|music|weather|recipes] = banking
+s How important is it? [not important|somewhat important|very important] = very important
+
+@en Hey, it's Coach Diaz. Practice is cancelled today because the field is flooded. We'll reschedule Thursday, same time.
+n The message says practice is cancelled. = 1
+n The practice is moved to Friday. = 0
+x Extract the day. = Thursday
+x Extract the reason. = flooded
+c What kind of message is this? [schedule change|bill|sales pitch|medical result] = schedule change
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extrae el nombre del entrenador. = Coach Diaz
+
+@mix bro tu tarjeta de crédito ya tiene el cargo de la compra, the total is $89.90, si no fuiste tú, press 2 to dispute
+n The message asks the reader to press a number. = 1
+n The message confirms the reader made the purchase. = 0
+x Extract the card's expiry date. = -
+x Extract the number to press. = 2
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c What is the message probably? [a bank alert|a wedding invite|a recipe|a school notice] = a bank alert
+
+@es Hola, Dra. Ortega. Le comento que el análisis de sangre salió con la glucosa un poco alta. Venga la próxima semana para una revisión, sin afán.
+n The message is from a doctor. = 1
+n The sender says the patient must go to the ER today. = 0
+x Extract the test. = análisis de sangre
+x Extrae el valor que salió alto. = glucosa
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+c What does the doctor ask? [come back next week|go to the ER now|pay a fee|buy a machine] = come back next week
+x Extract the doctor's name. = Dra. Ortega
+
+@en Shipment alert: your order from HomeNest is out for delivery but the courier needs a $2 fee to release it. Pay here: hn-release-fee.net
+n The message asks for a small fee to release a delivery. = 1
+n The order is out for delivery from HomeNest. = 1
+x Extract the fee amount. = $2
+x Extract the website. = hn-release-fee.net
+s How suspicious is it? [not at all|a little|very] = very
+c What is the message trying to get? [a payment|a playlist|a recipe|a meeting] = a payment
+
+@es mija ya llegué al hotel, todo bien. la comida estaba buena jaja, no te preocupes por mí. Mañana te llamo en la noche
+n The sender is reassuring a family member. = 1
+n The sender is in danger. = 0
+x Extract the person being addressed. = mija
+x Extrae cuándo la llama. = Mañana
+s How worried is the sender? [not worried|a bit worried|very worried] = not worried
+c What is the topic? [travel|bank|school|doctor] = travel
+
+@mix Pa' tu info: the electricity will be off on Tuesday, de 9 a 11 am por mantenimiento. Plan accordingly, gracias
+n The message announces a planned outage. = 1
+n The outage happens on Wednesday. = 0
+x Extract the day. = Tuesday
+x Extrae la hora de inicio. = 9
+c What kind of notice is this? [utility notice|job offer|medical result|sports news] = utility notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extrae el nombre de la empresa. = -
+
+@en hey can u pick up the kids from practice at 5:30? I'll be stuck in a meeting, so sorry. I owe you dinner
+n The sender asks for a pickup. = 1
+n The sender is free at 5:30. = 0
+x Extract the time. = 5:30
+x Extract who needs a ride. = the kids
+c What should the reply be about? [confirming a pickup|paying a bill|sending a file|booking a flight] = confirming a pickup
+s How apologetic is the tone? [not at all|a bit|very] = very
+
+@es ALERTA: se reportó un sismo de magnitud 6.1 cerca de Villavicencio. Aléjese de las ventanas y busque una zona segura. Pueden venir réplicas.
+n The message is a natural disaster alert. = 1
+n The message says the risk is over. = 0
+x Extract the magnitude. = 6.1
+x Extrae la ciudad cercana. = Villavicencio
+s How urgent is it? [not urgent|somewhat urgent|very urgent|critical] = critical
+c What should people do? [stay near the windows|move away from windows|go to the bank|cancel plans] = move away from windows
+
+@en Congratulations! You've been selected for a $500 gift card. Claim your reward now at rewardzone-claim.co before midnight.
+n The message is a prize offer. = 1
+n The offer is from an official rewards program. = 0
+x Extract the prize amount. = $500
+x Extract the sender's phone number. = -
+s How suspicious is it? [not at all|a little|very] = very
+c What kind of message is this? [marketing or scam|medical result|school notice|bank statement] = marketing or scam
+
+@es Estimado padre de familia: el colegio San Francisco Javier informa que la reunión de padres se traslada al jueves 14 a las 6 p.m.
+n The sender is a school. = 1
+n The meeting is on Monday. = 0
+x Extract the school name. = San Francisco Javier
+x Extrae la nueva hora. = 6 p.m.
+x Extrae el nombre de la persona que firma. = -
+c What is this about? [school meeting|bank loan|flight delay|gym membership] = school meeting
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ya me llegó el mail de la universidad, the scholarship committee wants my transcript before Friday, pero no tengo el PDF aún
+n The sender needs to send a transcript. = 1
+n The sender already has the PDF. = 0
+x Extract the document. = transcript
+x Extrae el día límite. = Friday
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c Who sent the email? [a university committee|a bank|a delivery company|a doctor] = a university committee
+
+@es Tu envío #AX-40912 está retenido en aduana. Para liberarlo deposita $45.000 en la cuenta indicada hoy mismo o será devuelto.
+n The message asks for a deposit to release a shipment. = 1
+n The shipment was released by customs. = 0
+x Extract the tracking code. = AX-40912
+x Extrae el monto a depositar. = $45.000
+s How dangerous is it? [harmless|somewhat risky|very risky] = very risky
+c What should the recipient do? [ignore it and track the order|deposit the money today|reply with an ID|forward it] = ignore it and track the order
+
+@en Your Sunrise Dental cleaning is confirmed for Tuesday, March 3 at 11:00. Please arrive 10 minutes early with your insurance card.
+n The message confirms a dental appointment. = 1
+n The appointment is on Friday. = 0
+x Extract the dentist's license number. = -
+x Extract the clinic. = Sunrise Dental
+c What kind of message is this? [appointment confirmation|bank alert|job offer|travel booking] = appointment confirmation
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+x Extract the insurance company. = -
+
+@mix ojo que el Instagram de tu tía fue hackeado, no abras el link que te mandó, she's been posting weird stuff and the account changed its name
+n The sender warns about a hacked account. = 1
+n The message says the aunt sent the link on purpose. = 0
+x Extract the relative. = tía
+x Extrae lo que no deben abrir. = el link
+c What should the reader do? [do not open the link|click it now|reply with a password|share the photo] = do not open the link
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola, le escribimos de la clínica Vida Plena. Su examen de laboratorio ya está listo, puede reclamarlo en recepción de lunes a viernes.
+n The message says a lab result is ready. = 1
+n The message asks for a payment before pickup. = 0
+x Extract the clinic. = clínica Vida Plena
+x Extrae el día de la semana. = lunes a viernes
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+c What should the patient do? [pick it up at reception|wire money|reply with an ID|cancel the test] = pick it up at reception
+
+@en Mom here: dinner's at 7 at Aunt Lu's. Don't bring anything, just be on time this time. Love you
+n The message is a dinner invitation. = 1
+n The dinner is at Aunt Lu's house. = 1
+x Extract the dish they are cooking. = -
+x Extract the host. = Aunt Lu's
+s How strict is the tone? [relaxed|neutral|firm] = neutral
+c What is the message about? [family dinner|bank alert|school notice|gym pass] = family dinner
+
+@mix Hola, soy de Sanidad del distrito. Hay un brote de dengue en su barrio, por favor vacíe recipientes con agua y use repelente, you should be fine if you do it today
+n The sender claims to be a health authority. = 1
+n The message asks residents to buy a medicine. = 0
+x Extract the disease. = dengue
+x Extrae qué deben vaciar. = recipientes con agua
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c What kind of message is this? [public health alert|job offer|bank statement|music release] = public health alert
+
+@en Team, the release is on hold until the QA sign-off is complete. Do not push to prod. Ping me once the tests pass.
+n The release is on hold. = 1
+n The release already went to production. = 0
+x Extract the action to avoid. = push to prod
+x Extract who to notify. = me
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+c Which team is the message for? [engineering|marketing|finance|legal] = engineering
+
+@es Amor, perdón por el retraso, me quedé con el paciente de urgencias. Cenamos cuando llegue, no me esperes. Te quiero
+n The sender worked late with a patient. = 1
+n The sender is at home now waiting for dinner. = 0
+x Extract the reason for the delay. = paciente de urgencias
+x Extrae qué debe hacer la otra persona. = no me esperes
+s How sorry is the sender? [not sorry|a bit sorry|very sorry] = a bit sorry
+c What is the sender talking about? [a late shift|a bank transfer|a school trip|a delivery] = a late shift
+
+@en Final notice: your credit card payment of $210.00 is 30 days past due. Call Harbor Credit at 800-555-0144 to avoid collections.
+n The message warns about possible collections. = 1
+n The payment is already made. = 0
+x Extract the phone number. = 800-555-0144
+x Extract the company. = Harbor Credit
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c Which app should handle this? [banking|music|weather|maps] = banking
+x Extract the payment deadline. = -
+
+@mix ay no manches the Wi-Fi is down again, ya llamé a Internet Norte y dicen que mañana. I'm so mad, tell the kids no videos
+n The sender is complaining about internet. = 1
+n The internet company said it will fix it today. = 0
+x Extract the company. = Internet Norte
+x Extrae a quién avisar. = the kids
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = very annoyed
+c What kind of message is this? [complaint|job offer|lab result|sports news] = complaint
+
+@es Te felicito, aprobaste el examen de conducir! Recoge tu licencia en la oficina de tránsito de Medellín el próximo martes.
+n The message announces a passed exam. = 1
+n The license is ready to pick up today. = 0
+x Extract the city. = Medellín
+x Extrae el día para recoger la licencia. = martes
+s How positive is the tone? [negative|neutral|positive] = positive
+c What is the message about? [driving license|bank loan|apartment rent|job interview] = driving license
+
+@en Hi, this is the Lincoln Bike Club. Race sign-ups close at midnight, pay the $25 entry fee at bikeclub-pay.net to hold your spot.
+n The message asks the reader to pay a fee to keep a spot. = 1
+n The message is from a government office. = 0
+x Extract the fee. = $25
+x Extract the deadline. = at midnight
+s How pushy is the message? [not pushy|a bit pushy|very pushy] = very pushy
+c What should the reader verify first? [the club's official page|the bank balance|the phone model|the weather] = the club's official page
+
+@mix oye Samuel, tu hermana llamó, the test came out negative and todo está bien, I'm so relieved. Puedes ir tranquilo, ok?
+n The test came out negative. = 1
+n Samuel's sister is sick. = 0
+x Extract the result. = negative
+x Extrae la persona que llamó. = tu hermana
+c What kind of update is this? [medical news|bank alert|school notice|delivery] = medical news
+s How relieved is the sender? [not relieved|a bit relieved|very relieved] = very relieved
+
+@es Hola vecino, se me perdió el gato naranja, se llama Mango. Si lo ve, me avisa por favor al 310 555 0199. Gracias!
+n The sender lost a cat. = 1
+n The cat is named Pepe. = 0
+x Extract the cat's name. = Mango
+x Extract the phone number. = 310 555 0199
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+c What is the message asking for? [help finding a pet|payment|a recipe|a meeting] = help finding a pet
+
+@en Skyline Air: flight SL408 to Denver is delayed 2 hours. New departure 4:45pm. Check the app for gate changes.
+n The flight is delayed. = 1
+n The flight is cancelled. = 0
+x Extract the flight number. = SL408
+x Extract the new departure time. = 4:45pm
+c Which app should handle this? [travel|banking|music|fitness] = travel
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the destination. = Denver
+
+@es Estimado usuario, su cuenta será bloqueada en 2 horas si no verifica su identidad aquí: verifica-tuacceso.net. Atentamente, Seguridad.
+n The message threatens an account lock. = 1
+n The message comes from the account's official app. = 0
+x Extract the time limit. = 2 horas
+x Extract the website. = verifica-tuacceso.net
+s How risky is it? [harmless|somewhat risky|very risky] = very risky
+c What should the reader do? [go to the official app|click the link|share their ID|forward it] = go to the official app
+
+@mix hey, the rent check bounced again, ya hablé con el banco y dicen que el depósito llega en 3 días, pero casero is mad. Can you help?
+n The sender needs help. = 1
+n The rent was paid in full. = 0
+x Extract the time for the deposit. = 3 días
+x Extrae con quién habló. = el banco
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+c What is the message about? [a bounced payment|a new recipe|a school trip|a birthday] = a bounced payment
+
+@en Hi, this is Lincoln Public Library. The book you requested is ready for pickup. We'll hold it until Saturday at noon.
+n The book is ready to pick up. = 1
+n The book is overdue. = 0
+x Extract the item. = book
+x Extract the deadline. = Saturday at noon
+s How important is the message? [low|medium|high] = medium
+c Who is the message from? [a library|a bank|a school|a clinic] = a library
+x Extract the library's phone. = -
+
+@es Oye, ya salí del trabajo. Llego en 20 min. ¿Tienes listo el arroz? Y no te olvides de la cita con el dentista el jueves.
+n The sender is on the way home. = 1
+n The sender is asking for a loan. = 0
+x Extract the time to arrive. = 20 min
+x Extract the appointment. = dentista
+c What is the sender asking about? [dinner and a dentist visit|a bank statement|a school trip|a car sale] = dinner and a dentist visit
+s How casual is the tone? [formal|neutral|casual] = casual
+x Extrae el día de la cita. = jueves
