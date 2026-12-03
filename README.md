@@ -26,4 +26,6 @@ No TinyDecide weights or code are used.
 
 - `decider/` Python: tokenizer, model, training, export, NumPy engine
 - `kotlin/` pure-Kotlin engine for Android and the JVM (no native code)
-- `pipeline/` corpus generation and teacher labelling with a local open LLM (llama.cpp)
+- `pipeline/` corpus parsing and checks; `data/claude/` the Claude-written training corpus
+- `scripts/` download, data build and corpus build
+- `eval/` hand-labelled gold set
