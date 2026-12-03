@@ -1,0 +1,214 @@
+@mix ey parce, el meeting con los de marketing se movió pa' las 4, can you let Laura know?
+n The sender asks for something. = 1
+n El mensaje es spam. = 0
+x Extract the new time. = las 4
+x Extrae el nombre de la persona a avisar. = Laura
+c ¿Qué área se menciona? [marketing|ventas|finanzas|legal] = marketing
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hoy fui al médico y me dijo que tengo el colesterol alto, toca dejar los fritos
+n The message is about health. = 1
+n La persona está pidiendo una cita. = 0
+x Extract the condition. = colesterol alto
+c What kind of message is this? [personal update|work request|promotion|scam] = personal update
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = negativo
+n The person plans to change their diet. = 0.9
+
+@en Hey! Are we still on for tacos tonight at 8? I can pick you up
+n The sender is confirming a plan. = 1
+x Extract the time. = 8
+x Extrae la comida. = tacos
+n El remitente ofrece transporte. = 1
+c What should the reply be about? [confirming the plan|paying a bill|sending a file|rescheduling a doctor] = confirming the plan
+x Extract the restaurant name. = -
+
+@mix Necesito que me revises el pitch deck antes del demo day, especially los slides de financials
+n El mensaje pide una revisión. = 1
+n The demo day already happened. = 0
+x Extract the document. = pitch deck
+x Extrae qué slides importan más. = financials
+c ¿Qué tipo de tarea es? [revisar un documento|comprar algo|hacer ejercicio|llamar a alguien] = revisar un documento
+s How formal is the message? [informal|neutral|formal] = informal
+
+@es Banco Davivienda: Su clave dinámica es 739201. No la comparta con nadie.
+x Extract the code. = 739201
+x Extrae el banco. = Davivienda
+n This message asks the reader to share the code. = 0
+n El mensaje es una notificación automática. = 1
+c What kind of message is this? [security code|marketing|personal chat|job offer] = security code
+n The message needs a reply. = 0
+
+@en I need you to tell me what my top 3 priorities are for this week
+n The person wants an answer now. = 1
+n El mensaje es una nota para guardar. = 0
+x Extract the number of priorities. = 3
+x Extract the time frame. = this week
+c Which app should handle this? [tasks|music|weather|maps] = tasks
+
+@mix Ya compré los tickets para el concierto de Bad Bunny!!! section 112, row F 🔥
+x Extract the artist. = Bad Bunny
+x Extrae la sección. = 112
+x Extract the row. = F
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+n El remitente compró boletas. = 1
+n The concert was cancelled. = 0
+
+@es Señores Claro, llevo tres días sin internet y nadie me da solución. Exijo que me descuenten de la factura.
+n This is a complaint. = 1
+x Extract the company. = Claro
+x Extrae cuánto tiempo lleva sin servicio. = tres días
+s ¿Qué tan molesto está el cliente? [nada|algo|mucho] = mucho
+c What does the customer want? [a discount on the bill|a new phone|to cancel a trip|a recipe] = a discount on the bill
+n El cliente está satisfecho. = 0
+
+@en Note: Marco's birthday is June 14, he likes whisky and vinyl records
+n This is information to remember. = 1
+x Extract the date. = June 14
+x Extrae el nombre. = Marco
+n The sender asks a question. = 0
+c Where should this go? [contacts or notes|calendar invite to others|bank|music] = contacts or notes
+x Extract a gift idea. = whisky
+
+@mix Mi mamá anda con dolor de espalda, should I take her to urgencias or esperar al lunes?
+n The sender is asking for advice. = 1
+x Extrae quién está enfermo. = Mi mamá
+x Extract the symptom. = dolor de espalda
+s How urgent is the situation? [low|medium|high] = medium
+n El mensaje es de trabajo. = 0
+c ¿Qué opciones considera? [ir a urgencias o esperar|comprar o vender|viajar o quedarse|llamar o escribir] = ir a urgencias o esperar
+
+@es Mañana a las 7 am salimos para Cartagena, no se les olvide el bloqueador
+x Extract the destination. = Cartagena
+x Extrae la hora de salida. = 7 am
+n The message is about a trip. = 1
+n El mensaje pide dinero. = 0
+x Extract what not to forget. = el bloqueador
+c Who is this most likely for? [family or friends|a client|a bank|a teacher] = family or friends
+
+@en URGENT: Server prod-db-02 is down. Customers can't log in. All hands on deck.
+s How urgent is it? [low|medium|high|critical] = critical
+x Extract the server name. = prod-db-02
+n El mensaje es de trabajo. = 1
+n Customers are affected. = 1
+c What kind of team should respond? [engineering|marketing|legal|HR] = engineering
+n This is a joke. = 0
+
+@mix Cuando salga del trabajo remind me to pick up la ropa de la lavandería
+n The person wants a reminder. = 1
+x Extract the place. = la lavandería
+x Extrae qué debe recoger. = la ropa
+n La persona quiere una respuesta ya. = 0
+c Which app should handle this? [reminders|music|banking|weather] = reminders
+
+@es ¿Me puedes explicar la diferencia entre un fondo indexado y un CDT?
+n El mensaje es una pregunta. = 1
+n The person wants a reminder for later. = 0
+c ¿De qué tema es? [finanzas|salud|deportes|cocina] = finanzas
+x Extract the first product. = fondo indexado
+x Extrae el segundo producto. = CDT
+
+@en ur package could not be delivered. update address here: bit.ly/3xUpS-track
+n This looks like a scam. = 0.9
+x Extract the link. = bit.ly/3xUpS-track
+n El mensaje viene de un amigo. = 0
+c What should the user do? [ignore it|click the link|reply with their address|share it] = ignore it
+s ¿Qué tan sospechoso es? [nada|algo|mucho] = mucho
+
+@mix Ayer me quedé hasta las 2am terminando el assignment de machine learning, I'm dead
+x Extract the subject. = machine learning
+x Extrae la hora. = 2am
+s How tired is the person? [not tired|a bit tired|very tired] = very tired
+n El mensaje es sobre estudios. = 1
+n The assignment is not started. = 0
+
+@es Gracias por la atención de hoy, Dra. Morales. Ya me tomé la primera dosis del antibiótico.
+x Extract the doctor's name. = Dra. Morales
+x Extrae el medicamento. = antibiótico
+n The sender is thanking someone. = 1
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+n El paciente se niega a tomar el medicamento. = 0
+
+@en Can you add milk, eggs and coffee to the grocery list?
+c Which app should handle this? [lists|calendar|email|maps] = lists
+x Extract the first item. = milk
+n The person wants to add items to a list. = 1
+n La persona quiere borrar la lista. = 0
+x Extract the store. = -
+
+@mix el Uber me cobró 45 mil por un viaje de diez minutos, qué robo 😤 voy a pedir refund
+x Extract the amount. = 45 mil
+x Extrae la duración del viaje. = diez minutos
+n The sender plans to ask for a refund. = 1
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+c Which company is involved? [Uber|Rappi|Netflix|Amazon] = Uber
+
+@es Tengo que entregar la declaración de renta antes del 20 de agosto, me falta el certificado de ingresos
+n This is a deadline. = 1
+x Extract the date. = 20 de agosto
+x Extrae el documento que falta. = certificado de ingresos
+c ¿De qué tema es? [impuestos|vacaciones|deporte|música] = impuestos
+n Ya entregó la declaración. = 0
+
+@en lmao that meme is so accurate 😂😂
+s How positive is the tone? [negative|neutral|positive] = positive
+n El mensaje necesita una acción. = 0
+c What kind of message is this? [casual chat|work request|invoice|alert] = casual chat
+n The sender found something funny. = 1
+
+@mix Bro, I can't make it al partido del sábado, se me cruzó un family thing
+n The sender will miss an event. = 1
+x Extract the day. = sábado
+x Extrae el evento. = partido
+x Extract the reason. = family thing
+n El remitente va a ir al partido. = 0
+s ¿Qué tan formal es? [informal|neutral|formal] = informal
+
+@es Estimado cliente, su factura de gas natural por $98.500 vence el 12 de diciembre. Pague en línea y evite recargos.
+x Extract the amount. = $98.500
+x Extrae la fecha de vencimiento. = 12 de diciembre
+x Extract the service. = gas natural
+n This is a billing notice. = 1
+n El mensaje es de un amigo. = 0
+c Which app should handle this? [payments|music|notes|maps] = payments
+
+@en I'm thinking about quitting my job to work on my startup full time. Scared but excited.
+n The person is considering a big decision. = 1
+n El remitente ya renunció. = 0
+s How does the person feel? [only negative|mixed|only positive] = mixed
+c What is the topic? [career|cooking|sports|weather] = career
+x Extract what they want to work on. = my startup
+
+@mix Porfa mándame el PDF del contrato firmado, lo necesito para el visa appointment
+n The sender asks for a document. = 1
+x Extract the document. = PDF del contrato firmado
+x Extrae para qué lo necesita. = visa appointment
+n The contract has not been signed. = 0
+c ¿Qué tipo de trámite se menciona? [visa|matrícula|hipoteca|seguro] = visa
+
+@es No me llames ahora, estoy en clase. Te escribo cuando salga.
+n El remitente está ocupado. = 1
+n The sender wants a call right now. = 0
+x Extract where the sender is. = en clase
+c What does the sender prefer? [texting later|a call now|a video call now|an email to their boss] = texting later
+
+@en Pay $50 to unlock your account. Send gift card codes to this number.
+n This is a scam. = 1
+x Extract the amount. = $50
+n El mensaje es legítimo. = 0
+c ¿Qué hacer? [bloquear y reportar|pagar|responder con datos|guardar como nota] = bloquear y reportar
+s How dangerous is it? [harmless|somewhat risky|very risky] = very risky
+
+@mix Quiero que me busques recetas fáciles con pollo y arroz para meal prep de la semana
+n The person wants the assistant to search now. = 1
+x Extract the ingredients. = pollo y arroz
+c Which app should handle this? [recipes|banking|calendar|music] = recipes
+x Extrae el objetivo. = meal prep
+n La persona solo comparte una idea para después. = 0
+
+@es Mi hermana se gradúa el 15 de diciembre en la Javeriana, hay que reservar hotel en Bogotá
+x Extract the event date. = 15 de diciembre
+x Extrae la universidad. = la Javeriana
+x Extract the city. = Bogotá
+n There is a booking to do. = 1
+x Extrae quién se gradúa. = Mi hermana
+n The graduation already happened. = 0
