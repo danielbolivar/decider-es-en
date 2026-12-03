@@ -36,8 +36,15 @@ You write training data for decider-es-en, a tiny model that reads ONE message a
   2 words to ~70 words. Vary names, cities, numbers, currencies and dialects (Colombia, Mexico, Argentina, Spain, Chile,
   Peru, Venezuela, Caribbean, US Latino). Some with typos, no accents, no punctuation, emojis, abbreviations (q, xq, pq,
   tmb, u, ur, lol, jaja, porfa, bro, parce, wey, che).
-- Language mix per file: about 35% `@es`, 30% `@en`, 35% `@mix`. `@mix` messages MUST really mix Spanish and English
-  inside the message (e.g. "bro el meeting se movió para el friday, can you confirm?"). Pure Spanish is `@es`.
+- Language mix per file: about 35% `@es`, 30% `@en`, 35% `@mix`.
+- `@mix` = real Spanglish: BOTH languages inside the same message, each with several of its own little grammar words
+  (Spanish: el, la, que, de, para, pero, ya, me, no sé...; English: the, I, you, can, is, to, so, like...).
+  A mostly-English message with one Spanish word ("que descaro") is NOT enough; neither is English nouns inside
+  Spanish only ("el meeting"). Good: "bro el pago salió rechazado otra vez, can you check if the card expired? creo
+  que es la de 09/26", "I'm so tired, mañana no voy al gym pero el sábado sí", "dile a tu mom que ya I'm on my way".
+  Before writing a `@mix` line, check it has at least 3 Spanish and 3 English grammar words. Otherwise tag it `@es`
+  or `@en` honestly.
+- The file must contain ONLY blocks in the format. Never write notes, drafts, comments or explanations in it.
 - Labels must be correct. If a question would be ambiguous, rewrite it or give an honest probability.
 - No real people's private data; invented names/numbers only. No sexual content involving minors, no slurs.
 
