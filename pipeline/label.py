@@ -73,10 +73,13 @@ async def label_span(llm, m, q):
     return None if s == "null" else s
 
 
-async def label_ex(llm, ex):
+async def label_ex(llm, ex, types=("noul", "choice", "score", "span")):
     m = ex["state"]
     out = []
     for q in ex["questions"]:
+        if q["type"] not in types:
+            out.append(q)  # left for another teacher
+            continue
         try:
             if q["type"] == "noul":
                 t = await label_noul(llm, m, q)
@@ -100,14 +103,16 @@ async def main():
     ap.add_argument("--inp", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--parallel", type=int, default=4)
+    ap.add_argument("--types", default="noul,choice,score,span", help="comma list of question types to label")
     a = ap.parse_args()
+    types = tuple(a.types.split(","))
     exs = [json.loads(l) for l in open(a.inp, encoding="utf-8")]
     done = sum(1 for _ in open(a.out, encoding="utf-8")) if os.path.exists(a.out) else 0
     llm = LLM(parallel=a.parallel)
     with open(a.out, "a", encoding="utf-8") as f:
         step = a.parallel * 4
         for i in range(done, len(exs), step):
-            res = await asyncio.gather(*(label_ex(llm, ex) for ex in exs[i:i + step]))
+            res = await asyncio.gather(*(label_ex(llm, ex, types) for ex in exs[i:i + step]))
             for r in res:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
             f.flush()
