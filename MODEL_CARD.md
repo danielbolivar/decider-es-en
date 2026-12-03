@@ -38,7 +38,8 @@ Questions and options can be in either language, independent of the message's la
 - Vocabulary pruned from 250k XLM-R pieces to the ~20k that Spanish, English and Spanglish use.
 - Block attention: message tokens see only the message; each question block sees itself and the message.
 - Heads: linear yes/no; option scoring for choice and score; null + start/end pointer for spans.
-- Weights shipped as int8 (per-row scales); see the release for sizes. <!-- TODO: fill sizes -->
+- 29.6M parameters. Weights shipped as int8 with per-row scales (30 MB) and as float32 (118 MB).
+- Trained 6,000 steps on one GTX 1650 in float32 (about 3 hours).
 
 ## Training data
 
@@ -56,7 +57,24 @@ Questions and options can be in either language, independent of the message's la
 
 ## Evaluation
 
-<!-- TODO: results table -->
+Accuracy (%) of the int8 release against TinyDecide (its own release, English-only) on the same questions.
+noul: p > 0.5 matches; choice and score: top answer matches; span: token F1 ≥ 0.5, or correctly says absent.
+
+| set | questions | decider-es-en | TinyDecide |
+|---|---:|---:|---:|
+| Gold, hand-labelled (`eval/gold.jsonl`) | 318 | **90.6** | 44.7 |
+| Claude-written held-out test | 9,474 | **88.4** | 45.5 |
+| MASSIVE test (es + en + Spanglish swaps, 3,000 messages) | 15,437 | **95.3** | 63.9 |
+
+By language, gold set: English 89.2 vs 56.8, Spanish 90.9 vs 37.3, Spanglish 91.8 vs 39.2.
+
+By type, gold set: choice 98.0, span 96.4, yes/no 86.9, score 70.4 (27 items). On the Claude test set,
+score is 70.9 exact and about 99 within one level: the levels are subjective and the model is usually one off at worst.
+
+Notes on fairness: the gold set was written by the same author (Claude) as the training corpus, in the same
+question style, so it favours this model; TinyDecide also never saw Spanish. Read the TinyDecide column as
+"what you get today without this model", not as a verdict on TinyDecide, which is strong in its own English domain.
+The gold set grew 85.8 → 90.6 when the corpus grew from 8k to 30k messages.
 
 ## Limitations
 

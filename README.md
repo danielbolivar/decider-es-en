@@ -4,7 +4,30 @@ A tiny decision model for **Spanish, English and Spanglish**. Give it one messag
 questions; it answers every question in one encoder pass, with a probability for each answer.
 Open source (Apache-2.0) and open weights.
 
-> Work in progress. Weights, benchmarks and the model card land with v0.1.
+Weights: GitHub release `v0.1.0` (int8, 30 MB; float32, 118 MB). Details and data: [MODEL_CARD.md](MODEL_CARD.md).
+
+| set | decider-es-en | TinyDecide |
+|---|---:|---:|
+| hand-labelled gold (318 questions, es/en/Spanglish) | **90.6** | 44.7 |
+| Claude-written held-out test (9,474 questions) | **88.4** | 45.5 |
+| MASSIVE test, es + en + Spanglish (15,437 questions) | **95.3** | 63.9 |
+
+## Use it
+
+Python (NumPy only):
+
+```python
+from decider.engine import Decider
+m = Decider.load("decider-es-en-i8")
+m.answer("parce, el meeting se movió pa' las 4, can you tell Laura?", [
+    {"type": "noul", "text": "The sender asks for something."},
+    {"type": "choice", "text": "¿Qué es?", "options": ["nota", "pregunta", "pedido"]},
+    {"type": "span", "text": "Extract the new time."},
+])
+```
+
+Kotlin / Android: `kotlin/` (`Decider.load(dir).answer(state, questions)`), pure Kotlin with no native code;
+its conformance test matches the NumPy engine to 1e-6.
 
 | type | you give | you get back |
 |---|---|---|
