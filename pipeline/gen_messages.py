@@ -16,8 +16,10 @@ from llm import LLM, parse_json_block
 LANGS = {
     "es": "in Spanish only",
     "en": "in English only",
-    "mix": "in Spanglish: mix Spanish and English inside the same message, the way bilingual people really text "
-           "(switch mid-sentence, English tech/work words inside Spanish, Spanish fillers inside English)",
+    "mix": "in SPANGLISH. Every message MUST mix Spanish and English words inside the same sentence, like bilingual "
+           "Latinos really text. Examples of the style: 'bro el meeting se movió para el friday, can you confirm?', "
+           "'ya llegué al airport pero el flight está delayed like two hours', 'necesito que me hagas un recap del "
+           "call de hoy porfa', 'I'm so cansada, mañana no voy al gym'. A message in only Spanish or only English is wrong",
 }
 LANG_W = {"es": 0.35, "en": 0.3, "mix": 0.35}
 REGIONS = ["Colombia", "Mexico", "Argentina", "Spain", "Chile", "Peru", "Venezuela", "a US Latino family",
