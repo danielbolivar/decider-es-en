@@ -57,6 +57,7 @@ def main():
     ap.add_argument("--eval-every", type=int, default=500)
     ap.add_argument("--val-limit", type=int, default=3000)
     ap.add_argument("--seed", type=int, default=0)
+    ap.add_argument("--amp", action="store_true", help="fp16 autocast (skip on GPUs without tensor cores, e.g. GTX 16xx)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
     torch.manual_seed(a.seed)
@@ -101,7 +102,7 @@ def main():
     base_lrs = [g["lr"] for g in groups]
     warm = int(a.warmup * a.steps)
     step, epoch, log = 0, 0, []
-    use_amp = device == "cuda"
+    use_amp = device == "cuda" and a.amp
     scaler = torch.amp.GradScaler(enabled=use_amp)
     model.train()
     t0 = time.time()
