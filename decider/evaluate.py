@@ -1,7 +1,7 @@
 """Score decider-es-en (NumPy engine) and, optionally, TinyDecide on the same decision JSONL.
 
 python -m decider.evaluate --model dist/decider-es-en --data test.jsonl [--tinydecide ext/tinydecide] [--limit 2000]
-Accuracy rules: noul p>0.5 vs target>0.5; choice/score argmax; span exact text match (or "absent" when gold is null).
+Accuracy rules: noul p>0.5 vs target>0.5; choice/score argmax; span token F1 >= 0.5 (or "absent" when gold is null).
 """
 from __future__ import annotations
 
@@ -28,7 +28,15 @@ def judge(q, a):
     present = a.get("p_present", 0) >= 0.5
     if t is None:
         return not present
-    return present and norm_text(a["text"]) == norm_text(q["_gold_text"])
+    if not present:
+        return False
+    # token F1 >= 0.5 against the gold words ("a las 8" vs "8" both count; unrelated text does not)
+    g, pr = norm_text(q["_gold_text"]).split(), norm_text(a["text"]).split()
+    common = sum(min(g.count(w), pr.count(w)) for w in set(g))
+    if not common:
+        return False
+    prec, rec = common / len(pr), common / len(g)
+    return 2 * prec * rec / (prec + rec) >= 0.5
 
 
 def score_model(name, answer_fn, exs):

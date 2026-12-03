@@ -130,6 +130,7 @@ def main():
                 print("eval", step, json.dumps(r), flush=True)
                 log.append({"step": step, **r})
                 torch.save(model.state_dict(), os.path.join(a.out, "model.pt"))
+                json.dump({"cfg": model.cfg, "args": vars(a), "log": log}, open(os.path.join(a.out, "run.json"), "w"), indent=1)
             if step >= a.steps:
                 break
         epoch += 1
