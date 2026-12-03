@@ -1,0 +1,247 @@
+@en Hi, I used my loyalty points at checkout but they didn't get applied. The cashier says the system is down. Can you fix it?
+n The sender used loyalty points at checkout. = 1
+n The points were applied to the order. = 0
+x Extract the reward used. = loyalty points
+x Extract the reason given. = the system is down
+c What is the request? [apply the points|cancel the order|buy a gift|change the address] = apply the points
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Me vendieron una tarjeta de regalo de 100 mil y ya no tiene saldo. La compré hace dos días. ¿Qué pasó?
+n La tarjeta de regalo tiene saldo. = 0
+n La tarjeta se compró hace dos días. = 1
+x Extract the amount. = 100 mil
+x Extrae el tiempo de compra. = hace dos días
+c ¿Qué pregunta el cliente? [qué pasó con el saldo|cómo hacer arepas|dónde está el parque|qué hora es] = qué pasó con el saldo
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@mix hola, la vendedora me dijo que el vestido sí tiene garantía, but the receipt says no refunds, ¿quién tiene la razón?
+n The seller said the dress has a warranty. = 1
+n The receipt says the dress has a warranty. = 0
+x Extract the item. = vestido
+x Extract the policy on the receipt. = no refunds
+c What is the question? [who is right about the warranty|a new dress|a cooking class|a bus route] = who is right about the warranty
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@en The store manager refused to let me exchange a sweater I bought 10 days ago. The sign says 30 days. I want to speak to someone higher up.
+n The sender bought the sweater 10 days ago. = 1
+n The store sign says 10 days. = 0
+x Extract the number of days on the sign. = 30 days
+x Extract the request. = speak to someone higher up
+c What is the sender asking for? [to speak to a manager|a discount|a new sweater|a gift card] = to speak to a manager
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@mix Compré en la tienda online y my order says delivered, pero yo no recibí nada, the photo shows a box en otra puerta
+n The sender did not receive the order. = 1
+n The photo shows a box at the sender's door. = 0
+x Extract the place in the photo. = otra puerta
+x Extract the status. = delivered
+c What is the complaint? [an order marked delivered but missing|a broken window|a lost cat|a bank code] = an order marked delivered but missing
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@es Señora, quiero cambiar el celular que compré ayer. La pantalla tiene una línea y el técnico dice que es normal. No me parece.
+n El cliente compró el celular ayer. = 1
+n El cliente quiere quedarse con el celular. = 0
+x Extract the product. = celular
+x Extrae el defecto. = una línea
+c ¿Qué quiere el cliente? [cambiar el celular|un viaje|un perro|un préstamo] = cambiar el celular
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Every time I go to the store the staff ignores me. I've waited 15 min at the counter twice this week. Is there a manager I can email?
+n The sender waited at the counter twice this week. = 1
+n The staff helped the sender right away. = 0
+x Extract the waiting time. = 15 min
+x Extract the number of times. = twice
+c What is the sender asking for? [a manager's email|a free coffee|a loyalty card|a parking spot] = a manager's email
+s How annoyed? [calm|a bit annoyed|very annoyed] = very annoyed
+
+@mix ¡Qué pena! Me cobraron el precio sin descuento, the cashier said it's a promo error, pero tengo la foto del cartel
+n The sender was charged the full price. = 1
+n The sender received the discount. = 0
+x Extract the error. = promo error
+x Extract the evidence. = la foto del cartel
+c What does the sender want? [the discount applied|a new bag|a cake|a bus ticket] = the discount applied
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es El local de la calle 72 cerró sin avisar y tengo un bono de 50 mil que no puedo usar en otra tienda. ¿Me lo cambian?
+n El bono no sirve en otra tienda. = 1
+n El local de la calle 72 sigue abierto. = 0
+x Extract the place. = calle 72
+x Extrae el monto del bono. = 50 mil
+c ¿Qué pide el cliente? [cambiar el bono|comprar pan|cerrar el local|un viaje] = cambiar el bono
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en Staff was lovely and fixed my order in minutes, but the store is always out of oat milk. Please restock!
+n The sender praised the staff. = 1
+n The store always has oat milk. = 0
+x Extract the praised thing. = Staff
+x Extract the request. = restock
+c What kind of message is this? [a mixed review|a refund request|a bank alert|a job post] = a mixed review
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix nada, solo quería saber si el reembolso de mi pedido ya salió, I don't see it in the app. Gracias de antemano
+n The sender wants to know if the refund was sent. = 1
+n The sender sees the refund in the app. = 0
+x Extract the thing they want to know. = si el reembolso de mi pedido ya salió
+x Extract the place they don't see it. = the app
+c What is the sender asking? [whether the refund was sent|a new order|a change of store|a holiday] = whether the refund was sent
+s How upset? [calm|a bit annoyed|very upset] = calm
+
+@es Quiero reclamar un producto que vino con la etiqueta de precio de otro artículo. Me cobraron más de lo que decía la góndola.
+n El cliente pagó más de lo que indicaba la góndola. = 1
+n La etiqueta del producto era correcta. = 0
+x Extract the problem. = etiqueta de precio de otro artículo
+x Extrae el precio de la góndola. = -
+c ¿Qué quiere el cliente? [que le devuelvan la diferencia|un nuevo carro|un viaje|una cita] = que le devuelvan la diferencia
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Got my online order today but the sizes are mixed up. Half the box is medium and half large. I ordered all small.
+n The sender ordered all small sizes. = 1
+n The box arrived with only small sizes. = 0
+x Extract the size ordered. = small
+x Extract the size received. = medium
+c What is the complaint? [a wrong size mix|a late delivery|a bank fee|a broken phone] = a wrong size mix
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Me dieron un cupón de 20% pero en caja no lo quisieron aplicar porque dicen que venció ayer. Yo lo recibí esta semana.
+n El cupón se recibió esta semana. = 1
+n El cliente recibió el cupón hace un mes. = 0
+x Extract the discount. = 20%
+x Extrae lo que dicen en caja. = venció ayer
+c ¿Qué quiere el cliente? [que apliquen el cupón|un viaje|una tarjeta nueva|un perro] = que apliquen el cupón
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Is the warranty on this blender still valid if I bought it 14 months ago? The box says 1 year but the receipt says 2.
+n The sender bought the blender 14 months ago. = 1
+n The receipt says 1 year. = 0
+x Extract the warranty term on the box. = 1 year
+x Extract the warranty term on the receipt. = 2
+c What is the question? [whether the warranty is still valid|a recipe for smoothies|a new kitchen|a travel plan] = whether the warranty is still valid
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@mix perdí mi tarjeta de fidelidad y the cashier won't give me points sin el número, pero I tengo el celular registrado, ¿qué hago?
+n The sender lost the loyalty card. = 1
+n The sender has no phone registered. = 0
+x Extract the thing lost. = tarjeta de fidelidad
+x Extract the problem with points. = won't give me points
+c What does the sender want? [points without the card|a new job|a bigger cart|a dinner] = points without the card
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Hoy fui a la tienda del centro y la señora de servicio fue súper amable. Me ayudó con la devolución en diez minutos.
+n La señora fue amable con el cliente. = 1
+n El cliente tuvo que esperar una hora. = 0
+x Extract the place. = la tienda del centro
+x Extrae el tiempo que tardó. = diez minutos
+c ¿Qué tipo de mensaje es? [agradecimiento|queja|oferta|alerta] = agradecimiento
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@en Looking for an update on my return. The label was printed on Monday and the drop-off point says nothing has been scanned.
+n The return label was printed on Monday. = 1
+n The return has been scanned at the drop-off. = 0
+x Extract the day printed. = Monday
+x Extract the status. = nothing has been scanned
+c What is the sender asking for? [an update on the return|a new label|a gift|a map] = an update on the return
+s How patient is the sender? [not patient|a bit impatient|very impatient] = a bit impatient
+
+@mix ey, la tienda del mall cerró a las 6 y the gift card no se pudo usar, ¿por qué no me avisaron? I drove 40 minutos para nada
+n The sender drove 40 minutes. = 1
+n The store closed after 6. = 0
+x Extract the place. = tienda del mall
+x Extract the closing time. = a las 6
+c What is the complaint? [a closed store and unusable gift card|a bad haircut|a flat tire|a lost cat] = a closed store and unusable gift card
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@es Tengo un bono de 30 mil que vence el 31 de diciembre. ¿Puedo usarlo para comprar en línea o solo en tienda física?
+n El bono vence el 31 de diciembre. = 1
+n El bono vence en enero. = 0
+x Extract the amount. = 30 mil
+x Extrae la fecha de vencimiento. = 31 de diciembre
+c ¿Qué quiere saber el cliente? [si puede usarlo en línea|cómo hacer pan|dónde está el mar|qué día es] = si puede usarlo en línea
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = algo urgente
+
+@en My receipt says 3 items but I only see 2 in the bag. Did I leave one at the counter? Please check the cameras if you can.
+n The receipt lists three items. = 1
+n The sender sees all three items. = 0
+x Extract the number of items on the receipt. = 3 items
+x Extract the number of items in the bag. = 2
+c What is the sender asking? [to check the cameras|a free sample|a new bag|a weather update] = to check the cameras
+s How worried? [not worried|a bit worried|very worried] = a bit worried
+
+@mix lo que más me molesta is that ya pagué, the item está fuera de stock, and ahora me ofrecen otro color, pero yo quería ese
+n The sender already paid. = 1
+n The sender wanted another color. = 0
+x Extract the problem. = fuera de stock
+x Extract the offer. = otro color
+c What does the sender want? [the original item|a discount|a new bag|a coupon] = the original item
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@es Un vendedor me dijo que el reloj tenía garantía de dos años. En la factura dice un año. ¿Cuál es la verdad?
+n El vendedor dijo dos años de garantía. = 1
+n La factura dice dos años de garantía. = 0
+x Extract the product. = reloj
+x Extrae el tiempo de garantía en la factura. = un año
+c ¿Qué tipo de problema es? [garantía confusa|cita médica|tarea|viaje] = garantía confusa
+s ¿Qué tan confundido está? [nada|algo|mucho] = algo
+
+@en Can the store hold my order until Saturday? I'm not sure when I can pick it up and I don't want it to go back to stock.
+n The sender wants the order held. = 1
+n The sender can pick up the order today. = 0
+x Extract the day. = Saturday
+x Extract what the sender fears. = go back to stock
+c What is the sender asking for? [hold the order|a refund|a larger size|a gift wrap] = hold the order
+s How certain is the sender? [not sure|somewhat sure|very sure] = not sure
+
+@mix bueno, la tienda me mandó un email con disculpas y un cupón de 15%, pero the item still hasn't arrived, ¿cuándo llega?
+n The store sent an apology email. = 1
+n The item has arrived. = 0
+x Extract the discount. = 15%
+x Extract the question. = cuándo llega
+c What is the sender asking? [when the item arrives|a coupon for later|a new email address|a different store] = when the item arrives
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Llevo media hora en la fila de la caja y solo hay una cajera. Por favor abran otra caja, hay mucha gente con niños.
+n El cliente lleva media hora en la fila. = 1
+n Hay dos cajeras atendiendo. = 0
+x Extract the waiting time. = media hora
+x Extrae lo que pide. = abran otra caja
+c ¿Qué queja tiene el cliente? [poca atención en caja|mal sabor del café|mal parqueadero|mucho ruido en la calle] = poca atención en caja
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Just bought the same headphones online for $20 less than I paid in store yesterday. Can I get the difference back?
+n The sender paid more in the store. = 1
+n The sender paid $20 less in the store. = 0
+x Extract the difference. = $20
+x Extract the place they paid more. = in store
+c What is the request? [a price difference refund|a bigger box|a new charger|a movie] = a price difference refund
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Me dijeron que el envío era gratis, pero en la factura aparece un cargo por 12 mil de manejo. ¿Qué es eso?
+n El cliente vio un cargo de manejo. = 1
+n Al cliente le dijeron que el envío era pagado. = 0
+x Extract the fee. = 12 mil
+x Extrae la promesa. = el envío era gratis
+c ¿Qué pregunta el cliente? [qué es el cargo de manejo|cómo cocinar huevos|dónde comprar gorra|qué día es] = qué es el cargo de manejo
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix hi, I just wanted to say the staff at the pharmacy were super helpful with my prescription. Gracias por todo!
+n The sender thanks the pharmacy staff. = 1
+n The sender complains about the pharmacy staff. = 0
+x Extract the place. = the pharmacy
+x Extract the thing they helped with. = my prescription
+c What kind of message is this? [a thank you|a complaint|a refund request|a bill] = a thank you
+s How positive? [negative|neutral|positive] = positive
+
+@es Por favor me confirman si el reembolso de la devolución de la chaqueta ya fue procesado. Escribí dos veces y nadie responde.
+n El cliente escribió dos veces sin respuesta. = 1
+n El cliente recibió respuesta del servicio. = 0
+x Extract the item. = chaqueta
+x Extrae cuántas veces escribió. = dos veces
+c ¿Qué pide el cliente? [confirmar el reembolso|un nuevo abrigo|un viaje|una cena] = confirmar el reembolso
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en Ordered a gift card as a present and the recipient says the code won't work. It was a $50 card. Can you check the code?
+n The recipient says the code won't work. = 1
+n The sender received the gift card in the mail. = 0
+x Extract the amount. = $50
+x Extract the item. = gift card
+c What is the sender asking? [check the code|send a bigger gift|cancel the card|book a dinner] = check the code
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed

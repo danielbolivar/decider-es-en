@@ -1,0 +1,247 @@
+@mix Oye Ana, I need the final budget for the Q3 offshore project by Friday at noon, pero los números de Colombia todavía no me cuadran. Can you check the travel line? Son unos 4.200 dólares más de lo que dijimos, y el cliente quiere ver la versión final antes del lunes. Also send me the contact at the vendor in Medellín. Gracias!
+n The sender needs the budget by Friday at noon. = 1
+n El mensaje dice que el presupuesto ya fue aprobado. = 0
+x Extract the client's name. = -
+x Extrae el monto de diferencia. = 4.200 dólares
+c What is the sender asking for? [a budget check|a flight booking|a vacation request|a new hire] = a budget check
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Hola mi amor, ya salí de la oficina y voy por Sofía al colegio a las 3:30, pero el tráfico en la 80 está terrible. Si llegas antes que yo, ¿puedes comprar pan y leche en el Éxito? Y no olvides que mañana es la reunión de padres a las 6 de la tarde, la profe dijo que es obligatoria. Te quiero, nos vemos en casa.
+n El mensaje dice que la reunión de padres es hoy. = 0
+n The sender is picking up a child from school. = 1
+x Extract the store. = Éxito
+x Extrae la hora de la reunión. = 6 de la tarde
+c What should the reader do? [buy groceries|pay a fine|cancel a meeting|book a flight] = buy groceries
+s How necessary is the meeting? [optional|expected|mandatory] = mandatory
+
+@en Hey it's Jordan. Quick heads up that the lease renewal is due on the 15th of January, so we need to sign before the 10th if you want the same rent. Landlord says the new price is 1,850 a month instead of 1,700. Let me know by Monday if you're in. Also the parking spot 14B is free if you want it.
+n The lease renewal is due on January 15. = 1
+n The new monthly rent is lower than before. = 0
+x Extract the new rent. = 1,850
+x Extrae el nombre del banco. = -
+c What is the sender mainly asking for? [a reply about the lease|a car repair|a gym membership|a tax form] = a reply about the lease
+s How urgent is the lease decision? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix bro no puedo hacer el turno del sábado, I have a dentist appointment at 9 and then my car is in the shop. Can you cover for me? Te invito una cerveza el viernes, para que no digas que no soy buena onda 🍻. Si no puedes, I'll ask Carla but she's on vacation till the 20th.
+n The sender wants someone to cover a shift. = 1
+n The sender is going to work on Saturday. = 0
+x Extract the day of the shift. = sábado
+x Extract the reason. = dentist appointment
+c What is the sender offering? [a drink on Friday|a ride to work|a shared rental|a loan] = a drink on Friday
+s How casual is the tone? [formal|neutral|informal] = informal
+
+@en Quarterly numbers are in. Revenue hit 2.3M, up 12 percent, but churn went up to 4.1 percent in the enterprise segment. Need the deck updated before the board call on Thursday at 2pm. Please loop in Priya on the churn slide and make sure the Europe numbers are reconciled with finance. Don't send anything to the board until I review.
+n Revenue went up by 12 percent. = 1
+n The board call is on Wednesday. = 0
+x Extract the Europe growth rate. = -
+x Extrae el nombre de la persona en la diapositiva. = Priya
+c What is the main action requested? [update the deck|book a flight|cancel the call|order lunch] = update the deck
+s How urgent is the board call? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Hey, my Netflix charge went through twice this month, 15.99 each, can you check on that? Also the old phone number 555-0182 is still on my account, please remove it and add the new one, which is 555-0917. I'm traveling to Austin on the 8th and need roaming turned on by then. Thanks so much!
+n The sender was charged twice for the same service. = 1
+n The sender wants to keep the old phone number. = 0
+x Extract the new phone number. = 555-0917
+x Extract the bank name. = -
+c What is the message mainly about? [a billing issue|a job offer|a recipe|a sports score] = a billing issue
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Mamá, ya le pagué la matrícula al colegio pero el recibo dice 'pending' todavía. Can you check with the bank if the transfer went out? El monto fue de 850 mil y la referencia es 44-2291. Si no aparece el lunes, I'll go to the office myself, pero no tengo tiempo antes de las 2.
+n The sender already paid the school fee. = 1
+n The bank has confirmed the transfer. = 0
+x Extract the name of the school. = -
+x Extrae el número de referencia. = 44-2291
+c What does the sender want from the bank? [check a transfer|open an account|apply for a loan|report a card] = check a transfer
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Buenas tardes, le escribo por el paquete 88213 de Mercado Libre que dice entregado pero yo nunca lo recibí. Estuve en casa todo el día del martes 14. Por favor abran una reclamación y me devuelvan los 129.900 pesos. Si no responden antes del viernes voy a poner una queja en la Superintendencia.
+n The sender received the package. = 0
+n The sender wants a refund. = 1
+x Extrae el número de teléfono del vendedor. = -
+x Extrae el nombre de la tienda. = Mercado Libre
+c What is the complaint about? [a missing package|a broken phone|a late bill|a wrong order size] = a missing package
+s How upset is the sender? [calm|annoyed|very upset] = very upset
+
+@en Dentist rescheduled your cleaning to Tuesday March 3 at 10:20am. Reply C to confirm or call the front desk at 512-555-0144 if you need another slot. Please arrive 10 minutes early for paperwork. Co-pay of $35 due at check-in.
+n This is a reminder about a dental appointment. = 1
+n The message asks the reader to pay the co-pay online now. = 0
+x Extract the phone number. = 512-555-0144
+x Extract the appointment time. = 10:20am
+c What should the reader do first? [reply C to confirm|pay a fine|cancel the account|send a photo] = reply C to confirm
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Oye, the Wi-Fi at the office is down again since 9am, nadie puede subir archivos al drive. IT dijo que ya lo están viendo pero llevan dos horas. Tell the team to save their work locally, y si necesitan el VPN, the password is still the same one from January. Aviso cuando vuelva.
+n The Wi-Fi outage began at 9am. = 1
+n The VPN password was changed last week. = 0
+x Extract the name of the vendor. = -
+x Extrae el nombre del departamento. = IT
+c What should the team do? [save work locally|buy new routers|go home early|update the app] = save work locally
+s How serious is the outage? [minor|moderate|serious] = serious
+
+@en Hi team, the sprint review moved to Thursday 4pm because Dev is out Wednesday. Please update your demo slides, and make sure the login bug (ticket ENG-482) is either fixed or marked as known issue. Lunch is on me if we finish the migration checklist by Friday. Thanks, Marisol
+n The sprint review is on Thursday. = 1
+n The login bug is ticket ENG-402. = 0
+x Extract the ticket number. = ENG-482
+x Extract the day Dev is out. = Wednesday
+c What is the main request? [update the demo slides|book a hotel|renew a license|file taxes] = update the demo slides
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ojo: la cita con el oftalmólogo es el 22 de octubre a las 11 am en la clínica del Country, pero el doctor me escribió para decir que ahora es el 23. Confirma conmigo antes del viernes porque tengo que pedir permiso en el trabajo. Llevar los lentes actuales por favor.
+n The sender needs to ask work for time off. = 1
+n The appointment is at the Country clinic at 3 pm. = 0
+x Extrae el nombre del doctor. = -
+x Extrae qué debe llevar. = lentes actuales
+c What should the reader bring? [current glasses|a passport|a laptop|a blood sample] = current glasses
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@en Yo, did you see the Lakers game last night? That last quarter was insane. I'm still hyped, but my fantasy team got destroyed. If you want to rematch next week, I'm down. I'll bring the chips this time, you bring the good salsa. LMK.
+n The sender wants to play a rematch next week. = 1
+n The sender is angry about the game. = 0
+x Extract the food the sender will bring. = chips
+x Extrae el nombre del equipo. = Lakers
+c What is the message mainly about? [sports|cooking|banking|travel] = sports
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@mix Hola tía, necesito que me digas si el cumpleaños de mi abuelo es el 3 o el 5 de abril, porque I wrote it down wrong. Y la reunión con la tía Pili en Cali, is it at the Hilton or the Intercontinental? Gracias, me dices cuando puedas.
+n The sender needs help with a birthday date. = 1
+n The birthday is confirmed as April 5. = 0
+x Extract the city. = Cali
+x Extrae la fecha de la reunión. = -
+c What is the message mainly about? [a family date|a work bill|a flight|a gym plan] = a family date
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Please process the refund for order #A-7731 to the original card. Customer was charged the wrong shipping rate, $14.50 extra, and is asking for compensation of $10 for the trouble. Escalate if the amount is over $50. Ticket owner: Raj.
+n The customer wants a refund. = 1
+n The shipping charge was correct. = 0
+x Extract the refund reason code. = -
+x Extract the owner of the ticket. = Raj
+c What is the request? [process a refund|cancel a subscription|reset a password|book a meeting] = process a refund
+s How serious is the complaint? [minor|moderate|serious] = moderate
+
+@mix Hoy el vuelo a Miami tuvo 3 horas de delay, pero el hotel dice que ya no tienen cuarto, so now I need a new place for two nights. ¿Puedes buscar algo cerca del aeropuerto? Mi budget es 200 dólares por noche, y no quiero nada con mala reseña. Thanks babe, ya me estoy cansando.
+n The hotel has no rooms left. = 1
+n The sender's budget is 300 dollars per night. = 0
+x Extract the hotel name. = -
+x Extrae cuántas noches necesita. = two nights
+c What should the reader do? [find a hotel|pay a fine|apply for a job|call a plumber] = find a hotel
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@es Bancolombia: recordatorio, el pago de la tarjeta de crédito vence el 30 de noviembre. El pago mínimo es de 312.450 pesos. Si paga después de la fecha se cobra intereses. Puede pagar desde la app o en cualquier oficina. Para dudas llame a la línea 6015551234.
+n This is a payment reminder. = 1
+n The sender can pay late without charges. = 0
+x Extract the due date. = 30 de noviembre
+x Extrae el pago mínimo. = 312.450 pesos
+c What kind of message is this? [bill reminder|job offer|party invite|weather alert] = bill reminder
+s How urgent is the payment? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Hi Sam, quick favor. Could you pick up the cake from Sweet Mango on Saturday around noon? It's for Mom's 60th, and it's already paid. The name on the order is Ortiz. Please don't let them put the chocolate one, she hates chocolate. Thanks a million, text me when you have it.
+n The cake is for someone's 60th birthday. = 1
+n The cake has not been paid for yet. = 0
+x Extract the cake's price. = -
+x Extract the name on the order. = Ortiz
+c Which app should handle this? [reminders|music|weather|maps] = reminders
+s How important is it to get the right cake? [not important|somewhat important|very important] = very important
+
+@mix Dra. Ruiz, buenas, me sale un sarpullido en el brazo desde ayer, and I took the antihistamine but it's not going away. ¿Es normal o debo ir a urgencias? Tengo alergia a la penicilina, just so you know. Gracias por su tiempo.
+n The sender has a rash. = 1
+n The sender is allergic to aspirin. = 0
+x Extract the allergy. = penicilina
+x Extract the body part. = brazo
+c What does the sender ask? [whether to go to the ER|a refund|a gym plan|a recipe] = whether to go to the ER
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Oye, ¿ya viste el precio del iPhone en la tienda de Medellín? Dicen que está 2 millones más barato que en el centro comercial. Ahí hay que ir este fin de semana porque la promo termina el domingo a las 8 pm. Si lo compro, te pido prestados 500 mil para completar.
+n The promotion ends on Sunday. = 1
+n The sender wants to sell a phone. = 0
+x Extract the phone's storage size. = -
+x Extrae la hora en que termina la promo. = 8 pm
+c What is the sender talking about? [a phone deal|a flight|a loan from a bank|a concert] = a phone deal
+s How excited is the sender? [not excited|a bit excited|very excited] = a bit excited
+
+@en Heads up team: the vendor invoice for $4,780 is past due. Accounting needs approval by end of day Friday or the supplier will pause shipments. Please reply with your sign-off, and attach the PO number 66102 so Tania can process it. Thanks all.
+n The invoice is past due. = 1
+n The supplier will keep shipping no matter what. = 0
+x Extract the vendor's name. = -
+x Extract the PO number. = 66102
+c What is the main ask? [approve an invoice|plan a party|renew a passport|order a pizza] = approve an invoice
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Carlos, I'm stuck in traffic en la Autopista Norte, so vas a tener que empezar la presentación sin mí. Please send the slides to Ana by 10, la última versión, y dile que yo llego a las 10:30 para the Q&A. Gracias, perdón!
+n The sender will be late. = 1
+n The sender is already at the office. = 0
+x Extract the name of the hotel. = -
+x Extrae la hora de llegada. = 10:30
+c What should the reader do? [send the slides|cancel the meeting|book a taxi|pay the bill] = send the slides
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Mañana te paso a buscar a las 7 para ir a la piscina de los Kennedy, pero no lleves comida porque ellos ponen todo. Eso sí, lleva toalla y bloqueador. Si llueve cancelamos, pero por ahora el pronóstico dice sol. Avísame si tu hermana también quiere ir.
+n The plan is to go to a pool tomorrow. = 1
+n The sender is bringing food to the party. = 0
+x Extract the bus stop name. = -
+x Extrae lo que debe llevar. = toalla y bloqueador
+c What is the message about? [a pool trip|a job interview|a medical test|a bank loan] = a pool trip
+s How certain is the plan? [maybe|probably|confirmed] = probably
+
+@en lol my cat just knocked my coffee onto the keyboard again 😭 now the laptop's dead and I have a 3pm call with the client, can someone send me your charger? I'll pay for lunch, I promise. Ur the best.
+n The sender needs a charger. = 1
+n The laptop is working fine. = 0
+x Extract the time of the call. = 3pm
+x Extract the client's name. = -
+c What is the message mainly about? [a broken laptop|a cooking recipe|a bank error|a road trip] = a broken laptop
+s How stressed is the sender? [calm|a bit stressed|very stressed] = very stressed
+
+@mix Bro, la fiesta de Halloween del sábado es en lo de Pablo, costume required. Si no tienes disfraz, I can lend you the bat wings de la vez pasada. Confírmame antes del jueves porque Pablo ya tiene que comprar hielo y, you know, hay que avisar.
+n The party is on Saturday. = 1
+n The sender needs to confirm by Thursday. = 1
+x Extract the host. = Pablo
+x Extrae qué puede prestar. = bat wings
+c What is the event? [a Halloween party|a wedding|a soccer match|a job fair] = a Halloween party
+s How casual is the tone? [formal|neutral|informal] = informal
+
+@es Hola, usted ya ganó un premio de 2.000.000 de pesos en el sorteo de Cruz Roja. Para reclamar haga clic en el enlace y digite su número de cédula y su clave del banco. Tiene 24 horas.
+n This is a prize notice. = 1
+n The message is trustworthy. = 0
+x Extract the prize amount. = 2.000.000 de pesos
+x Extrae el enlace. = -
+c What should the reader do? [delete it|click the link|share the bank key|reply with the cedula] = delete it
+s How suspicious is it? [not at all|somewhat|very] = very
+
+@en Hey, it's Ben from the rental place. The couch is ready for pickup on Sunday between 10 and 2. Bring the receipt and someone to help carry it, it's heavy. If you can't make it, let me know and I'll hold it till Tuesday. Otherwise it's $25 per extra day.
+n The couch is ready for pickup on Sunday. = 1
+n The rental place charges nothing for extra days. = 0
+x Extract the pickup window. = between 10 and 2
+x Extract the name of the sender. = Ben
+c What should the reader bring? [receipt and a helper|a credit card|a car seat|a pet carrier] = receipt and a helper
+s How heavy is the item? [light|medium|heavy] = heavy
+
+@mix Hola, I got accepted in the master's program, pero necesito confirmar antes del 15 de enero. La matrícula es 4.800 dólares and the scholarship covers 40%. Mami dice que sí, pero I'm still thinking about it, so I'll talk to you this weekend, ¿sí?
+n The sender has been accepted in a program. = 1
+n The sender has already paid the tuition. = 0
+x Extract the deadline. = 15 de enero
+x Extract the tuition. = 4.800 dólares
+c What is the message about? [a school decision|a car purchase|a gym membership|a holiday] = a school decision
+s How sure is the sender? [not sure|a bit sure|very sure] = not sure
+
+@es Mensaje para Laura: ayer olvidé decirte que el informe de ventas de febrero tiene que estar listo antes del martes 10. Si lo mandas con las cifras de Bogotá y Cali, Gerencia lo revisa el miércoles. Gracias y perdón por la prisa.
+n The sales report is due on Tuesday the 10th. = 1
+n The report includes Medellín numbers. = 0
+x Extract the recipient. = Laura
+x Extrae las ciudades mencionadas. = Bogotá y Cali
+c What should Laura do? [send the report|cancel the report|book a trip|call a plumber] = send the report
+s How urgent is the report? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Hi, I wanted to ask whether the gym membership can be paused for two months while I'm on maternity leave. I'm on the family plan with my husband. Please let me know the fee and the start date. I'd like to pause starting March 1. Thanks, Helen.
+n The sender wants to pause a membership. = 1
+n The sender wants to cancel the family plan. = 0
+x Extract the start date. = March 1
+x Extract the sender's name. = Helen
+c What is the request? [pause a membership|upgrade a phone|buy a bike|cancel a flight] = pause a membership
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Oye, the pizza order llegó fría otra vez. Dos pizzas de pepperoni por 58 mil y una gaseosa de regalo, I'm not paying again. Llamé al local y nadie contesta, so I'm writing a review. Tú dime si lo pongo en la app o en Google.
+n The sender is writing a review. = 1
+n The pizza arrived hot. = 0
+x Extract the delivery driver's name. = -
+x Extrae la bebida regalada. = gaseosa
+c What is the complaint about? [cold food|late delivery|wrong address|missing napkins] = cold food
+s How angry is the sender? [a little|somewhat|very] = very

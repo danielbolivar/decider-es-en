@@ -1,0 +1,247 @@
+@es Hola, la EPS me negó el medicamento porque no está en el plan. Mi médico dice que es el único que me sirve. ¿Qué hago?
+n El cliente tiene una orden médica. = 1
+n La EPS aprobó el medicamento. = 0
+x Extract the denial reason. = no está en el plan
+x Extrae la persona que lo recomienda. = Mi médico
+c ¿Qué quiere el cliente? [que aprueben el medicamento|un viaje|una factura nueva|un perro] = que aprueben el medicamento
+s ¿Qué tan preocupado está? [nada|algo|mucho] = mucho
+
+@en My health plan denied my MRI claim, saying it's not medically necessary. My doctor ordered it after two ER visits. Appeal?
+n The sender's doctor ordered the MRI. = 1
+n The health plan approved the MRI claim. = 0
+x Extract the denied item. = MRI claim
+x Extract the number of ER visits. = two
+c What is the sender asking about? [how to appeal a denial|a new doctor|a dental plan|a parking pass] = how to appeal a denial
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix la farmacia me cobró 80 mil por un jarabe, the pharmacist said el seguro no lo cubre, pero I tengo el carnet, ¿qué hago?
+n The pharmacy charged 80 mil. = 1
+n The insurance covers the syrup. = 0
+x Extract the product. = jarabe
+x Extract the amount. = 80 mil
+c What is the question? [whether the insurance should cover it|a bus ticket|a new bike|a wedding gift] = whether the insurance should cover it
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Llamé a la clínica tres veces para cambiar la cita y nadie contestó. Ya perdí la mañana en el trabajo.
+n El cliente intentó cambiar la cita tres veces. = 1
+n El cliente cambió la cita con éxito. = 0
+x Extract the number of calls. = tres veces
+x Extrae lo que perdió. = la mañana
+c ¿Qué problema tiene el cliente? [no contestan la llamada|una factura falsa|un perro|un cine] = no contestan la llamada
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en Got a bill from the hospital for $3,200 after my insurer already paid. Can someone explain what this balance is?
+n The insurer already paid part of the bill. = 1
+n The hospital bill is $0. = 0
+x Extract the amount. = $3,200
+x Extract the word the sender questions. = balance
+c What is the sender asking? [an explanation of the balance|a new hospital|a parking pass|a gym plan] = an explanation of the balance
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix mi hijo tiene fiebre desde ayer and the clínica me dijo que la cita es en 2 semanas, is that normal? qué hago ahora
+n The sender's son has had a fever since yesterday. = 1
+n The clinic gave an appointment for tomorrow. = 0
+x Extract the symptom. = fiebre
+x Extract the timing of the appointment. = 2 semanas
+c What is the sender asking? [what to do about the wait|a new school|a bike repair|a loan] = what to do about the wait
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@es amor, la EPS dice que la cirugía ya no está aprobada. Llamé y me dan cita para dentro de 45 días. ¿Qué hacemos?
+n La cirugía ya no está aprobada. = 1
+n La cita es esta semana. = 0
+x Extract the procedure. = cirugía
+x Extrae el tiempo de espera. = 45 días
+c ¿Qué quiere saber el remitente? [qué hacer ahora|cómo tocar la guitarra|dónde está el cine|qué hora es] = qué hacer ahora
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@en My pharmacy refill is rejected every time. The insurer says it's a prior authorization issue but my doctor already submitted it.
+n The doctor submitted the authorization. = 1
+n The pharmacy refill was accepted. = 0
+x Extract the problem. = prior authorization issue
+x Extract the person who submitted it. = my doctor
+c What is the complaint? [a refill rejection|a broken glasses frame|a late bus|a dinner bill] = a refill rejection
+s How frustrated? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@mix perdón, pero el sistema me dice que mi póliza venció, aunque I paid on time, pagué todo en enero, qué pasó con el pago?
+n The sender paid in January. = 1
+n The system shows the policy is active. = 0
+x Extract the status. = venció
+x Extract the month of payment. = enero
+c What does the sender want? [an explanation of the expired policy|a new house|a boat ride|a dance lesson] = an explanation of the expired policy
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es La aseguradora rechazó el reembolso del examen de sangre porque dicen que el código no es válido. El laboratorio dice que sí.
+n La aseguradora rechazó el reembolso. = 1
+n El laboratorio dice que el código no es válido. = 0
+x Extrae el examen. = examen de sangre
+x Extrae quién dice que sí. = El laboratorio
+c ¿Qué tipo de problema es? [reembolso rechazado|cita cancelada|cambio de médico|vacuna nueva] = reembolso rechazado
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Can you confirm if dental cleanings are covered twice a year? My hygienist said yes but the portal says no.
+n The hygienist said cleanings are covered. = 1
+n The portal says cleanings are covered. = 0
+x Extract the frequency. = twice a year
+x Extract the place that says no. = the portal
+c What is the question? [whether cleanings are covered|where to buy floss|when to brush|what time the clinic opens] = whether cleanings are covered
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@es Ayer fui a urgencias y me dieron una factura de 600 mil. Mi EPS dice que eso no debería cobrarse. ¿Me ayudan a reclamar?
+n El cliente fue a urgencias ayer. = 1
+n La EPS dice que la factura debe pagarse. = 0
+x Extract the place. = urgencias
+x Extract the amount. = 600 mil
+c ¿Qué pide el cliente? [ayuda para reclamar|un viaje|una cita|un préstamo] = ayuda para reclamar
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@mix Hola, I'm calling about my dad's medicine, la farmacia no la tiene and the doctor's office closed. ¿Dónde puedo conseguirla hoy?
+n The sender's dad needs medicine. = 1
+n The pharmacy has the medicine. = 0
+x Extract the item. = medicine
+x Extract the day. = hoy
+c What does the sender want? [where to buy the medicine today|a new car|a holiday|a bank loan] = where to buy the medicine today
+s How urgent? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en The dental office sent a bill for a procedure I didn't have. They say it's a coding error and to ignore it. Should I?
+n The dental office sent a bill for a procedure the sender didn't have. = 1
+n The dental office says the bill is correct. = 0
+x Extract the place. = dental office
+x Extract the instruction. = ignore it
+c What is the sender asking? [whether to ignore the bill|a dental cream|a new toothbrush|a sports camp] = whether to ignore the bill
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@mix mi suegra se cayó and the insurance says it doesn't cover la ambulancia, I think that's una locura, the ambulance cost 1 millón!
+n The sender's mother-in-law fell. = 1
+n The insurer covers the ambulance. = 0
+x Extract the cost. = 1 millón
+x Extract the item not covered. = la ambulancia
+c What is the complaint? [an ambulance not covered|a broken fence|a missing cat|a late train] = an ambulance not covered
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@es ¿Ya me pueden confirmar si el plan de salud cubre las gafas? Me las recetó el oftalmólogo pero no sé si me las pagan.
+n El oftalmólogo recetó gafas. = 1
+n El plan ya confirmó que cubre las gafas. = 0
+x Extract the item. = gafas
+x Extrae quién las recetó. = el oftalmólogo
+c ¿Qué quiere saber el cliente? [si el plan cubre las gafas|cómo tocar piano|cuánto cuesta el pan|dónde queda el mar] = si el plan cubre las gafas
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@en My claim was approved, but the payment hasn't hit my account yet. It's been 10 business days. What's the holdup?
+n The sender's claim was approved. = 1
+n The payment arrived in the sender's account. = 0
+x Extract the time waiting. = 10 business days
+x Extract the status. = approved
+c What does the sender want to know? [why the payment is delayed|a new policy|a doctor's name|a travel tip] = why the payment is delayed
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix bro la EPS me mandó una carta, dice que debo 2 meses de cuota moderadora, but I didn't go to the clinic en esos meses
+n The sender received a letter from the EPS. = 1
+n The sender visited the clinic in those months. = 0
+x Extract the fee. = cuota moderadora
+x Extract the number of months. = 2 meses
+c What is the complaint? [a fee for visits not made|a broken car|a loud party|a travel ticket] = a fee for visits not made
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@es Dra. Ruiz, le escribo porque el medicamento que me recetó no está en la farmacia del barrio. ¿Me puede mandar otro?
+n La doctora recetó un medicamento. = 1
+n La farmacia tiene el medicamento. = 0
+x Extract the doctor's title. = Dra. Ruiz
+x Extrae el lugar donde no lo tienen. = la farmacia del barrio
+c ¿Qué pide el paciente? [otra receta|un viaje|un perro|un préstamo] = otra receta
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = algo urgente
+
+@en Our office insurance policy renewal went up 40%. Our broker says the market changed, but nobody explained the details.
+n The sender's policy renewal went up. = 1
+n The broker explained the details. = 0
+x Extract the increase. = 40%
+x Extract the reason given. = the market changed
+c What is the complaint? [an unexplained premium rise|a broken printer|a late delivery|a missing chair] = an unexplained premium rise
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix la farmacia del centro me vendió vitaminas vencidas, the expiry date was last year, and I want my plata de vuelta
+n The pharmacy sold expired vitamins. = 1
+n The sender saw a current expiry date. = 0
+x Extract the product. = vitaminas
+x Extract the expiry info. = last year
+c What does the sender want? [a refund|a new pharmacy|a doctor visit|a holiday] = a refund
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@es Me cobraron el examen dos veces en el laboratorio. El recibo sale dos veces con diferente hora. Por favor devuelvan uno.
+n El laboratorio cobró el examen dos veces. = 1
+n El cliente recibió un solo recibo. = 0
+x Extract the test. = examen
+x Extrae cuántos recibos salen. = dos
+c ¿Qué quiere el cliente? [que devuelvan un cobro|un perro|un coche|una foto] = que devuelvan un cobro
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en They changed my prescription without calling me. The new one makes me dizzy. Who authorized this?
+n The prescription was changed without a call. = 1
+n The sender was called before the change. = 0
+x Extract the symptom. = dizzy
+x Extract the change. = changed my prescription
+c What is the sender asking? [who authorized the change|a new hobby|a train time|a recipe] = who authorized the change
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@es Hola, mi hijo recibió una vacuna en la EPS y el carné no se actualizó. ¿Me pueden decir si ya la tiene registrada?
+n El carné del hijo no se actualizó. = 1
+n El hijo ya tiene la vacuna registrada. = 0
+x Extract the item. = vacuna
+x Extrae el documento. = carné
+c ¿Qué quiere saber el remitente? [si la vacuna quedó registrada|dónde está el parque|qué hora es|cómo cocinar sopa] = si la vacuna quedó registrada
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@mix ok so the optometrist charged me $150 for lenses que ya dije que no quería, my insurance covers 0, ¿eso es normal?
+n The sender said no to the lenses. = 1
+n The insurance covers the lenses. = 0
+x Extract the amount. = $150
+x Extract the item. = lenses
+c What is the question? [whether the charge is normal|a cake recipe|a new pet|a trip to Spain] = whether the charge is normal
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en Hi, we'd like to add our new employee to the group health plan. Can you send the enrollment form and deadline?
+n The company has a new employee. = 1
+n The company wants to remove an employee. = 0
+x Extract the plan. = group health plan
+x Extract what they need sent. = the enrollment form
+c What is the request? [send an enrollment form|cancel a plan|book a meeting|order coffee] = send an enrollment form
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Señora, la EPS me dijo que la licencia de incapacidad no fue aprobada. Yo ya tengo el certificado firmado por el médico.
+n La licencia de incapacidad no fue aprobada. = 1
+n El cliente no tiene el certificado firmado. = 0
+x Extrae el documento. = certificado
+x Extrae quién firmó. = el médico
+c ¿Qué problema tiene la persona? [la licencia no fue aprobada|una factura de luz|una boda|un viaje] = la licencia no fue aprobada
+s ¿Qué tan molesta está? [nada|algo|mucho] = algo
+
+@en Thank you to the nurse at the walk-in clinic on 4th Street. She was patient, explained everything, and got me out in 30 minutes.
+n The sender was treated by a nurse. = 1
+n The sender waited more than two hours. = 0
+x Extract the place. = walk-in clinic
+x Extract the wait time. = 30 minutes
+c What kind of message is this? [a thank you|a complaint|a bill|a job offer] = a thank you
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix uf, the lab results llegaron y dicen pendiente otra vez, llevo 3 semanas, yo ya no puedo más, can someone tell me?
+n The lab results have been pending for three weeks. = 1
+n The lab results are ready. = 0
+x Extract the status. = pendiente
+x Extract the time waiting. = 3 semanas
+c What does the sender want? [an update on the results|a vacation|a new phone|a cake] = an update on the results
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@es Gracias a la EPS por aprobar la cirugía tan rápido. Me llamaron el mismo día. Muy agradecido con el equipo.
+n El remitente agradece a la EPS. = 1
+n La cirugía fue negada. = 0
+x Extrae la institución. = EPS
+x Extrae el tiempo que tardaron. = el mismo día
+c ¿Qué tipo de mensaje es? [agradecimiento|queja|oferta|aviso] = agradecimiento
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@mix la factura del hospital vino con un cargo de habitación privada que nunca pedimos, the nurse said it was standard, but we were in shared room
+n The bill includes a private room charge. = 1
+n The sender asked for a private room. = 0
+x Extract the charge. = habitación privada
+x Extract the room type they had. = shared room
+c What is the complaint? [a room charge that doesn't match|a broken chair|a lost ticket|a missed flight] = a room charge that doesn't match
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed

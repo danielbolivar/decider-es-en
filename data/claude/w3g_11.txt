@@ -1,0 +1,247 @@
+@mix hey, the HOA sent a notice about the trash cans, pero no dice nada de la multa. Should I pay anyway?
+n The HOA sent a notice about trash cans. = 1
+n The notice mentions a fine. = 0
+x Extract the topic. = trash cans
+x Extract the fine amount. = -
+c What is the sender asking? [whether to pay anyway|how to bake bread|where to buy a bike|when to visit a doctor] = whether to pay anyway
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@mix I'm turning in my keys Friday. The apartment is clean and I left the fridge door open to air out the smell. Hope that's fine! Cuéntame cuando puedas, ¿sí?
+n The sender is returning keys on Friday. = 1
+n The sender left the fridge closed. = 0
+x Extract the moving company name. = -
+x Extract the appliance. = fridge
+c What kind of message is this? [a move-out update|a dinner invite|a bank error|a sports game] = a move-out update
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@es Doña Lucía, ya le pagué la reparación de la cocina por transferencia. Me manda el recibo cuando pueda, porfa.
+n The sender paid for the kitchen repair. = 1
+n The sender asks for a refund. = 0
+x Extract the payment method. = transferencia
+x Extract the document asked. = recibo
+c What is the sender asking? [to send the receipt|to cancel the lease|to buy a fridge|to renew a passport] = to send the receipt
+s How polite is the message? [rude|neutral|polite] = polite
+
+@mix Okay so la visa del trabajo se venció en noviembre, y el empleador dice que ya está en trámite. Is that enough to keep working?
+n The sender's work visa expired in November. = 1
+n The employer says the visa is still valid. = 0
+x Extract the lawyer's phone number. = -
+x Extract the month. = noviembre
+c What is the sender asking? [whether a pending renewal is enough to keep working|how to cook corn|where to buy a car|when to vote] = whether a pending renewal is enough to keep working
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@mix Hello from the Riverside housing office. Your application for the affordable unit has been moved to the waitlist. We'll contact you if a unit opens. Lo que sea, avísame si hay que pagar algo.
+n The sender's application is on a waitlist. = 1
+n The sender has been offered a unit. = 0
+x Extract the unit number. = -
+x Extract the phone number. = -
+c What kind of message is this? [a housing waitlist update|a parking ticket|a tax notice|a pizza coupon] = a housing waitlist update
+s How good is the news? [bad|mixed|good] = mixed
+
+@es Vecino, perdón por el ruido de anoche. Estábamos celebrando el cumpleaños de mi hija y se nos pasó la hora. No volverá a pasar.
+n The sender apologizes for noise last night. = 1
+n The party was a work event. = 0
+x Extract the reason. = cumpleaños de mi hija
+x Extrae el momento del ruido. = anoche
+c What is the message about? [an apology for noise|a parking request|a rent reminder|a tax form] = an apology for noise
+s How sorry is the sender? [not sorry|a little sorry|very sorry] = very sorry
+
+@mix ok so we got approved for the first-time buyer program!! Now I need to find a real estate agent y ver casas en el barrio. Any tips?
+n The sender was approved for a buyer program. = 1
+n The sender has already found a house. = 0
+x Extract the program type. = first-time buyer program
+x Extract the neighborhood. = -
+c What does the sender need now? [a real estate agent|a new phone|a flight|a vacation] = a real estate agent
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@mix Your delivery of the 3-piece sectional has been scheduled for Saturday between 10 and 2. Please have the hallway clear for the movers. Gracias, ya me dices algo más.
+n The sectional delivery is on Saturday. = 1
+n The delivery is on Sunday. = 0
+x Extract the item. = 3-piece sectional
+x Extract the time window. = 10 and 2
+c What is the message about? [a furniture delivery|a dental plan|a gym promotion|a travel visa] = a furniture delivery
+s How important is this? [not important|somewhat important|very important] = somewhat important
+
+@es ¿Me puede confirmar si el código del portón es el mismo que el mes pasado? Los del delivery dicen que no pueden entrar.
+n The sender asks about the gate code. = 1
+n The delivery people got in with the code. = 0
+x Extrae el objeto. = portón
+x Extrae el número del código. = -
+c What is the sender asking? [whether the gate code changed|how to bake bread|where to buy shoes|when to file taxes] = whether the gate code changed
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix hi, I found a wallet in the laundry room, tiene una foto de una licencia. ¿Cómo lo devuelvo? I don't want to keep it.
+n The sender found a wallet. = 1
+n The sender is keeping the wallet. = 0
+x Extract the item found. = wallet
+x Extract the place where found. = laundry room
+c What does the sender want to do? [return the wallet|sell the wallet|post on social media|keep the wallet] = return the wallet
+s How worried is the sender? [not worried|a bit worried|very worried] = not worried
+
+@en Need the gym key back by Monday. If it's not returned, the $30 deposit is forfeited. Drop it at the front desk.
+n The gym key must be returned. = 1
+n The deposit will be returned. = 0
+x Extract the gym's address. = -
+x Extract the phone number. = -
+c What is the message about? [a gym key return|a car wash|a dental bill|a new lease] = a gym key return
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola, le escribo para decirle que el arreglo de la puerta quedó listo. Pase a recoger las llaves cuando pueda. Saludos.
+n The door repair is done. = 1
+n The keys must be mailed. = 0
+x Extract the repair. = arreglo de la puerta
+x Extrae el lugar para recoger. = -
+c What is the message about? [a finished repair|a car accident|a lost pet|a school trip] = a finished repair
+s How friendly is the tone? [cold|neutral|friendly] = friendly
+
+@mix ya cumplí con el pago de la licencia, pero the state website still says pending. ¿Hay que llamar? Not sure.
+n The sender paid for the license. = 1
+n The state website says paid. = 0
+x Extract the status. = pending
+x Extract the phone number. = -
+c What does the sender want to know? [whether to call the state|how to bake a cake|where to get a visa|when to buy a bike] = whether to call the state
+s How unsure is the sender? [sure|a bit unsure|very unsure] = a bit unsure
+
+@en Quick note: the gate code is 2580 for the next two weeks while they fix the keypad. Please don't post it anywhere.
+n The gate code is temporary. = 1
+n The gate code is posted on the website. = 0
+x Extract the code. = 2580
+x Extract the time frame. = next two weeks
+c What is the note about? [a temporary gate code|a bank code|a school form|a sale code] = a temporary gate code
+s How important is this? [not important|somewhat important|very important] = somewhat important
+
+@es Cuando salga del trabajo, pásame el número del plomero. Ya no aguanto el goteo del lavaplatos.
+n The sender asks for a plumber's number. = 1
+n The sender has already called a plumber. = 0
+x Extract the item. = lavaplatos
+x Extract the phone number. = -
+c What is the sender asking for? [a plumber's number|a recipe|a ride|a loan] = a plumber's number
+s How tired of the problem is the sender? [not tired|a bit tired|very tired] = very tired
+
+@mix Dude, I got my green card interview on Jan 12 pero el abogado says I need to bring my birth certificate y la carta del empleador. ¿Eso es todo?
+n The sender's interview is on January 12. = 1
+n The lawyer says the sender needs only a passport. = 0
+x Extract the interview date. = Jan 12
+x Extract the document list. = birth certificate
+c What is the sender asking? [whether that is all they need to bring|how to bake pie|when to renew a car|where to buy food] = whether that is all they need to bring
+s How relaxed is the sender? [stressed|neutral|relaxed] = neutral
+
+@en Lease ends Dec 31 and I'm not renewing. Can you send me the move-out checklist? I'd like to get the deposit back in full.
+n The sender is not renewing the lease. = 1
+n The sender wants a rent increase. = 0
+x Extract the end date. = Dec 31
+x Extract the document asked. = move-out checklist
+c What does the sender want? [a move-out checklist|a new apartment|a parking pass|a gym card] = a move-out checklist
+s How firm is the decision? [unsure|somewhat firm|very firm] = very firm
+
+@es Me acaban de subir la renta un 15%. Es el segundo aumento este año y ya no me alcanza. ¿Hay algo que pueda hacer?
+n The landlord raised the rent recently. = 1
+n The rent has only been raised once this year. = 0
+x Extract the percent. = 15%
+x Extract the number of raises. = segundo
+c What is the sender asking? [whether there is anything they can do|how to bake bread|where to buy shoes|when to file taxes] = whether there is anything they can do
+s How upset is the sender? [calm|a bit upset|very upset] = very upset
+
+@mix ok, la iglesia de al lado quiere usar nuestro garaje el domingo para el mercado. Can we say yes? Hablamos el sábado.
+n The church wants to use the garage on Sunday. = 1
+n The sender already said yes to the church. = 0
+x Extract the place. = garaje
+x Extract the day. = domingo
+c What is the sender asking the group? [whether they can say yes|whether to paint the fence|how to fix a car|where to park a bike] = whether they can say yes
+s How undecided is the sender? [decided|a bit undecided|very undecided] = a bit undecided
+
+@en Please don't forget your reusable bags on the bike rack. Thanks for keeping the lobby clean. See you at the building meeting.
+n The message thanks the residents. = 1
+n The message is about a rent increase. = 0
+x Extract the item. = reusable bags
+x Extract the place. = bike rack
+c What is the message about? [building etiquette|a bank scam|a car accident|a wedding] = building etiquette
+s How friendly is the tone? [cold|neutral|friendly] = friendly
+
+@es ¿Por qué me cobraron la mudanza si la agencia dijo que era gratis? Quiero que me devuelvan el dinero hoy.
+n The sender was charged for a move. = 1
+n The agency charged the sender nothing. = 0
+x Extract the amount. = -
+x Extract the action asked. = devuelvan el dinero
+c What does the sender want? [a refund today|a new truck|a lease change|a dog walk] = a refund today
+s How angry is the sender? [calm|a bit angry|very angry] = very angry
+
+@mix tía, the lawyer called. Dice que el caso se movió para junio. Dice que la carta sale hoy. Okay, I'll wait.
+n The case moved to June. = 1
+n The letter is coming tomorrow. = 0
+x Extract the month. = junio
+x Extract the person addressed. = tía
+c What is the sender doing? [waiting for news|booking a flight|cleaning the house|buying groceries] = waiting for news
+s How relaxed is the sender? [stressed|neutral|relaxed] = relaxed
+
+@en Final reminder: utility shutoff notice is effective Friday at 5pm if the $240 balance is not paid. Call before then to set up a plan.
+n The utility will shut off if unpaid. = 1
+n The balance is $420. = 0
+x Extract the balance. = $240
+x Extract the shutoff time. = 5pm
+c What is the notice about? [a utility shutoff|a school trip|a sale|a sports game] = a utility shutoff
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Buenos días, le recuerdo que el carro debe estar fuera del garaje antes del 15, porque vienen a revisar el garaje.
+n The car must be outside the garage before the 15th. = 1
+n The garage inspection was canceled. = 0
+x Extract the date. = 15
+x Extrae el objeto que se revisa. = garaje
+c What is the reminder about? [a garage inspection|a dentist visit|a bank loan|a lost cat] = a garage inspection
+s How polite is the reminder? [rude|neutral|polite] = polite
+
+@mix ya firmé, pero the notary wants $50 more por el sello. Is that a real fee? I think they're scamming.
+n The notary wants an extra fee. = 1
+n The sender signed nothing. = 0
+x Extract the fee amount. = $50
+x Extract the thing needed. = -
+c What is the sender suspicious of? [the notary fee|the rent|the weather|a family reunion] = the notary fee
+s How suspicious is the sender? [not suspicious|a bit suspicious|very suspicious] = a bit suspicious
+
+@en Attached is the signed copy of your lease. Please keep it somewhere safe. Let us know if you need a copy of the building rules.
+n The signed lease is attached. = 1
+n The reader must sign the lease again. = 0
+x Extract the item. = signed copy of your lease
+x Extract the landlord's email. = -
+c What is the message about? [a signed lease|a wedding|a traffic ticket|a tax refund] = a signed lease
+s How formal is the message? [informal|neutral|formal] = neutral
+
+@es Me llamaron de la oficina de impuestos para decir que mi número de identificación está mal. Dicen que lo corrijo en línea.
+n The sender was called by the tax office. = 1
+n The ID number is correct. = 0
+x Extract the office. = oficina de impuestos
+x Extract the correction method. = en línea
+c What is the sender being told to do? [fix the ID number online|pay a fine|move house|renew a license] = fix the ID number online
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@mix the inspector came today y dijo que the stove is fine. Pero the fridge needs a new seal, so la renta baja $20 por el momento.
+n The inspector said the stove is fine. = 1
+n The rent is going up by $20. = 0
+x Extract the appliance that needs a seal. = fridge
+x Extract the amount of the rent change. = $20
+c What did the inspector say? [the stove is fine|the fridge is new|the roof leaks|the sink is missing] = the stove is fine
+s How happy is the sender? [not happy|a bit happy|very happy] = a bit happy
+
+@en Your lost item has been found at the community center. Pick it up before Friday or it will be donated. Bring ID.
+n The lost item was found. = 1
+n The item will be donated on Monday. = 0
+x Extract the place. = community center
+x Extract the required document. = ID
+c What kind of message is this? [a lost item notice|a rental ad|a tax bill|a pizza coupon] = a lost item notice
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Muy buenas, quería saber si el programa de vivienda aún acepta solicitudes en el 2025. Mi situación cambió y creo que califico.
+n The sender asks if the housing program is still accepting applications. = 1
+n The sender's situation has not changed. = 0
+x Extract the year. = 2025
+x Extract the sender's guess. = creo que califico
+c What is the sender asking? [whether the housing program still accepts applications|how to cook beans|where to buy paint|when to renew a passport] = whether the housing program still accepts applications
+s How sure is the sender? [sure|a bit unsure|very unsure] = a bit unsure
+
+@mix bro, el seguro del carro me cobró $600 extra. They said es por el accidente pero I didn't have an accident. Can you help?
+n The insurer charged the sender $600 extra. = 1
+n The sender had an accident. = 0
+x Extract the amount. = $600
+x Extract the company. = -
+c What is the sender disputing? [an extra insurance charge|a parking fee|a gym bill|a school fee] = an extra insurance charge
+s How upset is the sender? [calm|a bit upset|very upset] = very upset

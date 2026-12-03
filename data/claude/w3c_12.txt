@@ -1,0 +1,223 @@
+@en My Anker charger gets super hot when I use it with the phone in the car. Is that normal or should I toss it?
+n The sender's charger gets very hot in the car. = 1
+n The charger stays cool at all times. = 0
+x Extract the charger wattage. = -
+x Extract where the charger is used. = in the car
+c What kind of advice is needed? [charger safety|a salad recipe|a tax form|a bus map] = charger safety
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Hola, me pueden decir si el software de la contabilidad funciona en Mac? Mi nuevo computador es un MacBook y no abre el archivo.
+n El remitente no puede abrir un archivo en su MacBook. = 1
+n El remitente ya tiene una computadora con Windows. = 0
+x Extrae el software. = software de la contabilidad
+x Extrae el tamaño de la pantalla. = -
+c ¿Qué pregunta el remitente? [si el software sirve en Mac|cómo cocinar|dónde viajar|qué comprar] = si el software sirve en Mac
+
+@mix ayer el Bluetooth del carro se cayó en medio de la llamada, now my phone says no device found, the car is old, ¿será el firmware?
+n The car Bluetooth dropped during a call. = 1
+n The phone finds the car Bluetooth without issue. = 0
+x Extract the car make. = -
+x Extract when it dropped. = ayer
+c What is the sender asking? [whether the car firmware caused it|a birthday gift|a movie|a sandwich] = whether the car firmware caused it
+
+@en Could I get access to the staging buckets? I'm on the data team and need to test the new parquet export
+n The sender needs access to staging buckets. = 1
+n The sender is not on the data team. = 0
+x Extract the storage type. = staging buckets
+x Extract the data warehouse name. = -
+x Extract the sender's team. = data team
+c What is the sender asking for? [access to storage|a lunch voucher|a gym card|a parking pass] = access to storage
+
+@mix the leaderboard de la app de fitness counts steps from the whole family, not just me, ¿alguien más lo ve?
+n The leaderboard includes steps from the whole family. = 1
+n The leaderboard counts only the sender's steps. = 0
+x Extract the app. = app de fitness
+x Extract the leaderboard refresh time. = -
+c What kind of issue is this? [data display bug|a lost wallet|a car crash|a new dog] = data display bug
+
+@mix ya le di "olvidar red" al wifi del hotel pero sigue sin conexión, I already tried that, the router is probably down, ¿tú sabes si hay otro?
+n The sender already forgot the hotel network. = 1
+n The hotel wifi is connected and working. = 0
+x Extract the network. = wifi del hotel
+x Extract the router's IP address. = -
+c What is the sender asking? [whether there is another network option|a bus ticket|a meal plan|a book list] = whether there is another network option
+
+@es Buenas, el correo del consultorio me manda un aviso de que el dominio expira en 5 días. ¿Lo renuevo yo o lo hace el proveedor?
+n El dominio expira en 5 días. = 1
+n El remitente ya renovó el dominio. = 0
+x Extrae el plazo de expiración. = 5 días
+x Extrae el costo anual del dominio. = -
+c ¿Qué quiere saber el remitente? [quién renueva el dominio|qué cocinar|dónde viajar|cuánto cuesta un vestido] = quién renueva el dominio
+
+@en Reminder that the printer on floor 4 needs new toner. Facilities ordered it but it's stuck in shipping
+n The printer on floor 4 needs toner. = 1
+n The toner for floor 4 has already arrived. = 0
+x Extract the floor. = floor 4
+x Extract the toner model number. = -
+c What kind of message is this? [supply update|dinner invite|sports news|a music video] = supply update
+
+@mix ok bro, el cable de mi cámara de seguridad se cortó, the feed is black on my phone, ¿es el cable o la fuente de poder?
+n The security camera cable was cut. = 1
+n The camera feed is working fine. = 0
+x Extract the device. = cámara de seguridad
+x Extract the camera's resolution. = -
+c What does the sender want to know? [whether the cable or power supply is at fault|a dinner|a bike repair|a train ticket] = whether the cable or power supply is at fault
+
+@en Quick question for the ops channel: which region hosts the EU backups? Need it for the GDPR form
+n The sender needs the EU backup region for a form. = 1
+n The sender already knows the EU backup region. = 0
+x Extract the document. = GDPR form
+x Extract the data retention period. = -
+c Which team should respond? [operations|catering|travel|sales] = operations
+
+@mix oye, la app del gym se cierra al abrir el QR, the scanner says permission denied, ¿tengo que dar permiso a la cámara? I need to know
+n The gym app closes when the QR scanner opens. = 1
+n The sender has already allowed camera access. = 0
+x Extract the app. = app del gym
+x Extract the QR code expiry time. = -
+c What is the sender asking? [whether to allow camera access|a pizza order|a bank card|a hotel room] = whether to allow camera access
+
+@en Team, deleted the old S3 bucket by accident — restoring from the nightly backup now. ETA 40 minutes. Sorry all
+n The sender deleted an old S3 bucket by accident. = 1
+n The sender restored data from a backup with no delay. = 0
+x Extract the storage type. = S3
+x Extract the time to restore. = 40 minutes
+x Extract the password. = -
+c What is the message about? [a data incident update|a lunch order|a birthday party|a parking ticket] = a data incident update
+s How serious is the incident? [minor|moderate|severe] = moderate
+
+@en For the reviewers: the CSS diff looks huge, but 80% of it is whitespace. Please ignore that part and focus on the logic
+n Most of the CSS diff is whitespace. = 1
+n The CSS diff is mostly logic changes. = 0
+x Extract the percentage of whitespace. = 80%
+x Extract the number of files changed. = -
+c Who is the message for? [code reviewers|bank tellers|students|pet owners] = code reviewers
+
+@mix compa, ¿por qué el iPad dice "espacio insuficiente" si tiene 40 GB? the storage shows 2 GB used, I'm so confused, ¿qué onda?
+n The iPad says it has no room left. = 1
+n The iPad has only 2 GB of storage. = 0
+x Extract the storage total. = 40 GB
+x Extract the storage used. = 2 GB
+c What is the sender confused about? [storage numbers|a pizza bill|a train|a sports score] = storage numbers
+
+@es Hola, el administrador me bloqueó el acceso a la carpeta compartida desde el lunes. Necesito los archivos para la entrega del viernes.
+n El remitente no puede entrar a la carpeta compartida. = 1
+n El remitente tiene la carpeta compartida abierta. = 0
+x Extrae qué quedó bloqueado. = acceso a la carpeta compartida
+x Extrae el nombre del archivo. = -
+c ¿Qué pide el remitente? [restaurar el acceso|un préstamo|una receta|un boleto] = restaurar el acceso
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = muy urgente
+
+@en Anyone know why our Jira board shows 412 open tickets when the dashboard says 380? Looks like duplicates
+n The Jira board has more tickets than the dashboard. = 1
+n The dashboard shows more tickets than the board. = 0
+x Extract the first count. = 412
+x Extract the project key. = -
+c What is the topic? [ticket count mismatch|a cake recipe|a flight|a concert] = ticket count mismatch
+
+@mix lol mi suegra no puede hacer videollamadas, the camera light is on pero no sale nada, ¿la tablet está mal?
+n The mother-in-law's video call shows nothing on screen. = 1
+n The tablet's camera works perfectly. = 0
+x Extract the person. = suegra
+x Extract the device. = tablet
+c What is the sender asking? [whether the tablet is broken|a lasagna recipe|a pet adoption|a dress size] = whether the tablet is broken
+
+@en Thanks for flagging the 404s on the docs site! Fixed the broken links in v2 and v3. Will push to prod tomorrow
+n The docs site had broken links fixed in v2 and v3. = 1
+n The fix will go to production today. = 0
+x Extract the versions. = v2 and v3
+x Extract the release day. = tomorrow
+c What kind of message is this? [status update|lost pet|bank alert|travel plan] = status update
+
+@mix ¿la app del banco me dejó entrar? no, dice "sesión inválida" pero I changed the password and it still fails, ¿qué hago?
+n The sender changed their password this morning. = 1
+n The bank app let the sender log in. = 0
+x Extract the error text. = sesión inválida
+x Extract the app. = app del banco
+c What does the sender need? [help logging into a bank app|a new car|a hotel|a concert ticket] = help logging into a bank app
+
+@es Doctor, la aplicación de citas no me deja cancelar la cita de mañana. Me dice que ya pasó el límite de horas. ¿Qué hago?
+n El remitente quiere cancelar una cita. = 1
+n El remitente ya canceló la cita de mañana. = 0
+x Extrae la cita que quiere cancelar. = la cita de mañana
+x Extrae el problema de la app. = pasó el límite de horas
+c ¿Qué pide el remitente? [cancelar una cita|pedir un préstamo|cambiar de casa|reservar un vuelo] = cancelar una cita
+
+@en Our VoIP phones in the warehouse drop calls every few minutes. Could the network team check the QoS settings?
+n The warehouse VoIP phones drop calls. = 1
+n The warehouse phones never drop calls. = 0
+x Extract the team. = network team
+x Extract the place. = warehouse
+c Which team should respond? [network team|marketing|HR|catering] = network team
+
+@mix bro el tablero del sistema de riego no muestra la hora, the clock resets every time there's a blackout, ¿cómo lo programo?
+n The irrigation panel's clock resets during blackouts. = 1
+n The irrigation panel keeps its time after blackouts. = 0
+x Extract the system. = sistema de riego
+x Extract the cause. = blackout
+c What is the sender asking for? [how to set the clock|a music playlist|a plant food brand|a hiking map] = how to set the clock
+
+@en Customer says the invoice PDF opens blank on their phone but works on desktop. Can someone reproduce it on Android?
+n The invoice PDF is blank on the customer's phone. = 1
+n The invoice PDF works on the customer's phone. = 0
+x Extract the document. = invoice PDF
+x Extract the platform to test. = Android
+c What is the request? [reproducing a bug|buying a house|booking a cab|a school trip] = reproducing a bug
+
+@en Is the new phone finally unlocked for international SIMs? I'm traveling to Japan next month and want to avoid roaming fees
+n The sender is traveling to Japan next month. = 1
+n The sender is staying in the US for the whole trip. = 0
+x Extract the destination. = Japan
+x Extract the time frame. = next month
+x Extract the fees to avoid. = roaming fees
+c What is the sender asking about? [phone unlocking for travel|a restaurant review|a bike tour|a yoga class] = phone unlocking for travel
+
+@mix ok, el sync de la base de datos quedó en "pending" desde ayer, the job fails every 10 minutes, ¿tú revisas los logs? I'm on call
+n The database sync has been pending since yesterday. = 1
+n The database sync finished this morning. = 0
+x Extract the status. = pending
+x Extract the failure frequency. = every 10 minutes
+c What is the sender asking? [someone to check the logs|a dinner|a bus|a tree] = someone to check the logs
+
+@es Hola, mi computadora dice "Windows no pudo completar la actualización" y ahora no arranca. ¿Me recomienda algo?
+n La computadora no pudo completar una actualización. = 1
+n La computadora arranca sin problemas. = 0
+x Extrae el mensaje de error. = Windows no pudo completar la actualización
+x Extrae el sistema operativo. = Windows
+c ¿Qué pide el remitente? [una recomendación|un préstamo|una receta|un pasaje] = una recomendación
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Need the team's VPN config for the new hire in Madrid. She starts Monday and her laptop is ready
+n The new hire starts on Monday. = 1
+n The new hire's laptop is not ready. = 0
+x Extract the location. = Madrid
+x Extract the start day. = Monday
+c What does the sender need? [VPN configuration|a lunch order|a parking pass|a bus pass] = VPN configuration
+
+@mix oye, the Zoom link de la reunión de hoy no funciona, dice "meeting ended", pero the meeting is still on, ¿me das otro?
+n The Zoom link says the meeting ended. = 1
+n The meeting is already over. = 0
+x Extract the link source. = Zoom
+x Extract the message. = meeting ended
+c What does the sender want? [a new meeting link|a dessert|a travel ticket|a cake recipe] = a new meeting link
+
+@en Could you tell me how to change the default browser on the company laptop? IT locked the settings and I can't
+n The sender cannot change the default browser. = 1
+n The sender changed the browser without any issue. = 0
+x Extract the device. = company laptop
+x Extract the setting. = default browser
+c What is the request about? [changing a default setting|a birthday gift|a car rental|a sports bet] = changing a default setting
+
+@mix ya me llegó el correo de los hackers, the subject line says "verify your account" y el link es raro, ¿lo abro? I think not
+n The email might be a phishing attempt. = 1
+n The sender is sure the link is safe to open. = 0
+x Extract the subject line. = verify your account
+x Extract the link feature. = raro
+c What is the sender asking? [whether to open the link|a dinner recipe|a flight time|a music list] = whether to open the link
+
+@es Mi hijo quiere que le pongan internet en el cuarto. ¿Eso cuánto cuesta y cuánto demora la instalación del técnico?
+n El remitente quiere internet para el cuarto de su hijo. = 1
+n El hijo ya tiene internet en su cuarto. = 0
+x Extrae el lugar donde se quiere el internet. = cuarto
+x Extrae lo que quiere saber del servicio. = cuánto cuesta
+c ¿Qué quiere saber el remitente? [costo e instalación de internet|cómo cocinar|dónde viajar|qué regalar] = costo e instalación de internet

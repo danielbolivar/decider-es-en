@@ -1,0 +1,237 @@
+@mix ya reinicié el router como 3 veces y el wifi sigue caído, I already tried, the lights are blinking orange, ¿qué hago?
+n The sender has already restarted the router. = 1
+n The router lights are green. = 0
+x Extract the light color. = orange
+x Extract the router brand. = -
+c What is the sender asking for? [help fixing the wifi|a new router|a refund|a password reset] = help fixing the wifi
+s How frustrated is the sender? [calm|a bit annoyed|very frustrated] = a bit annoyed
+
+@en my phone keeps saying "storage almost full" even tho I deleted like 4GB yesterday. is the photo backup stuck or what
+n The sender deleted about 4GB of files. = 1
+n The phone storage is empty. = 0
+x Extract the warning message. = storage almost full
+x Extract the name of the backup app. = -
+c Which app should handle this? [photos|music|maps|banking] = photos
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Oye, la clave del Wi-Fi de la casa cambió y ahora mi celular no se conecta. ¿Me la mandas de nuevo porfa?
+n The sender wants the Wi-Fi password sent again. = 1
+n El mensaje dice que el celular ya se conectó. = 0
+x Extrae el nombre de la red. = -
+x Extrae lo que no funciona. = no se conecta
+c ¿Qué quiere el remitente? [la nueva clave del Wi-Fi|un celular nuevo|cambiar de operador|reiniciar la casa] = la nueva clave del Wi-Fi
+
+@en CI is red again on main, the flaky test is test_checkout_timeout. can someone look before standup? prob the mock clock
+n The sender wants someone to check a failing build. = 1
+n The sender says all the tests pass. = 0
+x Extract the test name. = test_checkout_timeout
+x Extract the commit hash. = -
+c Which team should respond? [engineering|marketing|HR|finance] = engineering
+s How urgent is it? [low|medium|high] = medium
+
+@mix hey, el deploy del staging falló otra vez con un 502, the logs say it is connection refused on port 5432, ¿alguien tocó la db?
+n The deploy to staging failed. = 1
+n The sender says the database works fine. = 0
+x Extract the port number. = 5432
+x Extract the error code. = 502
+c What kind of message is this? [bug report|shopping list|birthday invite|bank alert] = bug report
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Subject: Your order #88213 has shipped. Track it with the link in the app.
+n This is a shipping notice. = 1
+n The sender wants a refund. = 0
+x Extract the order number. = 88213
+x Extract the carrier name. = -
+c What kind of message is this? [shipping update|password reset|work request|scam] = shipping update
+
+@es Mi laptop se apaga sola cuando la conecto al cargador. Ya cambié el cable y nada. ¿Puede ser la batería?
+n El remitente cambió el cable del cargador. = 1
+n El remitente quiere comprar una laptop nueva. = 0
+x Extrae qué hace la laptop al conectarse. = se apaga sola
+x Extrae la marca de la laptop. = -
+c ¿Cuál es el tema principal? [falla de hardware|recetas|viajes|deportes] = falla de hardware
+
+@mix bro la tele no me deja entrar a netflix, the app says error 012 and I already apagué y prendí, nada
+n The TV is blocking Netflix. = 1
+n The sender says Netflix works fine. = 0
+x Extract the error code. = 012
+x Extract the TV brand. = -
+s How annoyed is the sender? [not annoyed|a little annoyed|very annoyed] = a little annoyed
+
+@en my bf says the wifi is slow but i think its just the neighbours using the bandwidth lol. who's right
+n The sender thinks neighbors are using the bandwidth. = 1
+n The sender's boyfriend thinks the wifi is fine. = 0
+x Extract who says the wifi is slow. = my bf
+x Extract the internet provider name. = -
+c What is the message about? [home internet speed|car repair|a restaurant bill|a flight change] = home internet speed
+
+@en Please update your passwords: the company vault was reset. Use the link below to set a new one within 24 hours.
+n This is a security notice from the company. = 1
+n The message asks the reader to send their password by email. = 0
+x Extract the time limit. = 24 hours
+x Extract the reset link. = -
+c What is the best label for this message? [security notice|party invite|grocery list|lost pet] = security notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix mi mamá no puede imprimir desde su celular, the printer shows offline, can you help her connect it por wifi?
+n The sender wants help connecting the printer. = 1
+n The printer is already connected to wifi. = 0
+x Extract the connection type. = wifi
+x Extract the printer model. = -
+c Who is the message about? [a family member|a bank|a boss|a client] = a family member
+
+@en Bro the new headphones keep disconnecting from my laptop every time I walk away. Bluetooth thing again?
+n The sender's headphones disconnect when they walk away. = 1
+n The sender is asking for a new laptop. = 0
+x Extract the device that disconnects. = headphones
+x Extract the phone model. = -
+c What is the problem about? [bluetooth connection|battery charging|screen brightness|storage space] = bluetooth connection
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix ok so el Alexa no me entiende cuando le hablo en español, it always thinks I said something else, jaja
+n The sender says Alexa understands Spanish well. = 0
+n The sender is using a voice assistant. = 1
+x Extract the assistant name. = Alexa
+x Extract the wake word. = -
+c What is the sender's complaint about? [voice recognition|a broken phone|a bank charge|a parking ticket] = voice recognition
+
+@en Reminder: your subscription to CloudBox renews on Dec 15 for $9.99. Cancel in account settings if you dont want it.
+n This is a subscription renewal notice. = 1
+n The sender wants a bank transfer. = 0
+x Extract the renewal date. = Dec 15
+x Extract the credit card last four digits. = -
+c What should the user do to avoid the charge? [cancel in account settings|send a payment|reply to this email|call a bank] = cancel in account settings
+
+@es Papá, la impresora del trabajo está en la esquina, la tiene que resetear el de sistemas. Nosotros no tocamos nada.
+n The sender says the IT team must reset the printer. = 1
+n The printer is at home. = 0
+x Extrae quién debe resetearla. = el de sistemas
+x Extrae el lugar de la impresora. = la esquina
+c ¿Dónde está la impresora? [en el trabajo|en casa|en el banco|en el carro] = en el trabajo
+
+@mix no puedo entrar a mi cuenta de Gmail, it says my password is wrong but I'm sure it's the right one, ¿me ayudas?
+n The sender cannot log into Gmail. = 1
+n The sender thinks the password they typed is correct. = 1
+x Extract the email service. = Gmail
+x Extract the error message. = my password is wrong
+c What does the sender need? [help logging in|a new email address|an invoice|a music playlist] = help logging in
+
+@en the printer at the office is broken again, someone please ticket it with IT. I dont want to deal with it again on Monday
+n The sender wants IT to open a ticket. = 1
+n The sender is asking for a day off. = 0
+x Extract the printer's IP address. = -
+x Extract the day they dont want to deal with it. = Monday
+c Which team should handle this? [IT|sales|legal|cafeteria] = IT
+s How frustrated is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@en New login from a Windows PC in Lagos, Nigeria. If this wasn't you, reset your password now at the secure page.
+n The message says there was a login from a new device. = 1
+n The message confirms the login was done by the user. = 0
+x Extract the city. = Lagos
+x Extract the browser used. = -
+c What kind of message is this? [security alert|marketing|personal chat|job offer] = security alert
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix bro el iPhone ya no carga, the cable works on my ipad but the port looks dirty, ¿será el puerto?
+n The sender thinks the charging port might be dirty. = 1
+n The sender says the iPad won't charge. = 0
+x Extract the broken device. = iPhone
+x Extract the device that charges fine. = ipad
+c What is the problem? [charging port|screen size|battery life|sound volume] = charging port
+
+@en Hi, I need the reset link for my school portal. the email from last week must have expired. Thanks!
+n The sender wants a new reset link. = 1
+n The sender already got a new link. = 0
+x Extract the portal name. = school portal
+x Extract the phone number. = -
+c What is the sender's main need? [a password reset link|a school loan|a bus schedule|a grocery list] = a password reset link
+s How polite is the message? [rude|neutral|polite] = polite
+
+@mix mi compu se pone lentísima cuando abro más de tres pestañas, I have 8gb of ram, ¿es normal o ya toca cambiarla?
+n The sender has 8GB of RAM. = 1
+n The sender's computer is very fast. = 0
+x Extract the amount of RAM. = 8gb
+x Extract the laptop's storage size. = -
+c What is the topic? [computer performance|cooking|fitness|travel] = computer performance
+
+@en Our new Fitbit sync keeps failing on iOS 18. Logs attached. Can someone from mobile look?
+n The message asks the mobile team to investigate. = 1
+n The message says sync is working fine. = 0
+x Extract the operating system. = iOS 18
+x Extract the Android version. = -
+c Which team should respond? [mobile|finance|legal|facilities] = mobile
+
+@es Hola, el timbre inteligente de la casa no abre el portón desde la app. Se quedó pegado en "conectando". ¿Me ayudas?
+n El mensaje dice que el timbre funciona bien. = 0
+n El remitente tiene un problema con la app. = 1
+x Extrae el dispositivo. = timbre inteligente
+x Extrae la marca del portón. = -
+c ¿Qué quiere el remitente? [que le ayuden con la app|comprar un portón|pagar la luz|cambiar de casa] = que le ayuden con la app
+
+@mix ok ya corrí la actualización y ahora la app se cae cuando abro la cámara, can u check the logs? I think the crash happens every time
+n The sender reports the app crashes on camera open. = 1
+n The sender says the camera works fine now. = 0
+x Extract the feature that crashes. = cámara
+x Extract the frequency of the crash. = every time
+c What does the sender want? [a crash investigation|a new camera|a recipe|a concert ticket] = a crash investigation
+s How severe is the bug? [minor|moderate|severe] = moderate
+
+@en "Your Netflix payment method was declined. Update your card within 3 days to keep watching."
+n The message is about a failed payment. = 1
+n The sender is offering a free trial. = 0
+x Extract the time limit. = 3 days
+x Extract the service name. = Netflix
+c What should the user do? [update the card|reply with the card number|forward it to a friend|ignore it] = update the card
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix oye, ¿el airpods se conecta con la laptop? it says pairing failed twice but my phone sí lo ve
+n The sender's phone can see the AirPods. = 1
+n The sender has already paired the AirPods with the laptop successfully. = 0
+x Extract the accessory. = airpods
+x Extract the AirPods battery level. = -
+c What is the sender trying to do? [pair earbuds with a laptop|buy a new phone|book a flight|cancel a bill] = pair earbuds with a laptop
+
+@en Good morning. Can the IT desk check why the shared drive has been slow since Monday? It's blocking our team's work
+n The sender wants IT to look at the shared drive. = 1
+n The shared drive has been fast all week. = 0
+x Extract the storage type. = shared drive
+x Extract the server name. = -
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix kiddo, mi tablet no reconoce el lápiz, I tried the usb-c adapter and nothing. ¿tienes idea de qué puede ser?
+n The sender's tablet is not recognizing the pen. = 1
+n The sender is asking how to sell a tablet. = 0
+x Extract the connector type. = usb-c
+x Extract the tablet's battery percentage. = -
+c What is the topic? [hardware connection|tax filing|dog food|car insurance] = hardware connection
+
+@mix el wifi del trabajo va lentísimo, the VPN is making it worse I think, can IT check my laptop?
+n The sender thinks the VPN is slowing things down. = 1
+n The sender says the wifi is fast. = 0
+x Extract the network type. = wifi
+x Extract the VPN provider name. = -
+c Who should the sender ask for help? [IT|the bakery|a dentist|a driver] = IT
+s How slow is the connection? [fine|a bit slow|very slow] = very slow
+
+@es Descarga la nueva versión de la app antes del viernes porque la vieja se va a dejar de usar. Gracias!
+n El mensaje pide actualizar la app. = 1
+n El mensaje dice que la app nunca se actualiza. = 0
+x Extrae el día límite. = viernes
+x Extrae el número de versión. = -
+c ¿Qué tipo de mensaje es? [aviso de actualización|factura|cita médica|oferta de trabajo] = aviso de actualización
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@es Llevo toda la tarde intentando bajar la app del banco pero la tienda me dice que no es compatible con mi celular. ¿Qué hago?
+n El remitente no puede instalar la app. = 1
+n El remitente ya instaló la app del banco. = 0
+x Extrae el motivo del error. = no es compatible
+x Extrae el modelo del celular. = -
+c ¿Cuál es el problema? [app incompatible|mala cobertura|cuenta bloqueada|pantalla rota] = app incompatible
+
+@mix ya lo intenté todo, reinstalé la app, I cleared the cache, logged out and in, pero sigue igual, can someone help?
+n The sender has already tried several fixes. = 1
+n The sender has not tried reinstalling the app. = 0
+x Extract the fix they tried first. = reinstalé la app
+x Extract the thing that is still wrong. = sigue igual
+c What does the sender need? [more troubleshooting help|a new phone|a refund|a wedding gift] = more troubleshooting help
+s How frustrated are they? [calm|a bit frustrated|very frustrated] = a bit frustrated

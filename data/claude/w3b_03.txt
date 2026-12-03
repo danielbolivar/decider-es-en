@@ -1,0 +1,247 @@
+@es Papá, llegué a Bogotá el 20 de diciembre a las 8 am. Ya pedí el Uber para que no tengas que venir por mí.
+n The sender arrived in Bogotá on December 20. = 1
+n The sender asks their father to pick them up. = 0
+x Extract the arrival date. = 20 de diciembre
+x Extrae la hora de llegada. = 8 am
+c ¿Qué pidió el remitente? [un Uber|un vuelo|un préstamo|una visa] = un Uber
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@mix Quick q: does the Cancún hotel include el desayuno o hay que pagar extra? Our room is 512.
+n The sender asks about meals. = 1
+n The sender already paid for breakfast. = 0
+x Extract the hotel city. = Cancún
+x Extract the room number. = 512
+c What is the sender's question about? [breakfast policy|bus schedule|visa fees|flight refund] = breakfast policy
+s How urgent is the question? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix ya llegamos a Orlando! the car rental counter was closed so tuvimos que ir al hotel andando, lol it's raining
+n The family has arrived in Orlando. = 1
+n The car rental counter was open. = 0
+x Extract the city. = Orlando
+x Extract the weather. = raining
+c What kind of update is this? [trip update|bank alert|job offer|sale] = trip update
+s How annoyed is the sender? [not annoyed|a little annoyed|very annoyed] = a little annoyed
+
+@es Hola, le escribo por el Airbnb en Santa Marta. El aire del cuarto no funciona y el anfitrión no responde desde ayer.
+n The sender complains about the air conditioning. = 1
+n The host responded this morning. = 0
+x Extract the city. = Santa Marta
+x Extrae el número del anfitrión. = -
+c ¿Cuál es el problema principal? [el aire no funciona|el wifi es lento|falta una llave|el taxi no llegó] = el aire no funciona
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@en Your Spirit flight 1184 to Punta Cana is delayed until 9:20 pm. Please check the app for gate changes.
+n The flight is delayed. = 1
+n The flight leaves at 9:20 am. = 0
+x Extract the departure gate. = -
+x Extract the destination. = Punta Cana
+c What kind of message is this? [flight delay alert|job offer|bank statement|sports news] = flight delay alert
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Mija, I got la visa americana, pero the passport expires en marzo. ¿Lo renuevo antes del viaje de la boda?
+n The sender's passport expires in March. = 1
+n The sender has not received the visa yet. = 0
+x Extract the event. = boda
+x Extract the visa type. = -
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+c What is the sender asking about? [renewing a passport|buying a dress|booking a bus|paying rent] = renewing a passport
+
+@es Nos cobraron 30 dólares extra en el hotel de Montreal por un minibar que nunca usamos. Pedimos que lo revisen.
+n The guests were charged for a minibar. = 1
+n The guests used the minibar. = 0
+x Extract the amount. = 30 dólares
+x Extrae la ciudad. = Montreal
+c ¿Qué quieren los huéspedes? [revisar el cobro|cambiar de vuelo|pedir un taxi|comprar un seguro] = revisar el cobro
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Hey it's Jorge. Quick heads-up: the ferry to Isla Mujeres is cancelled tomorrow because of waves. Rebook through the app.
+n The ferry is cancelled tomorrow. = 1
+n Jorge is asking for a refund. = 0
+x Extract the island. = Isla Mujeres
+x Extract the ferry price. = -
+c What should the reader do? [rebook through the app|pay for a taxi|sell the ticket|call a bank] = rebook through the app
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Tía Rosa ya compró los boletos pa' Santa Marta, pero she wants to leave on the 27th not the 26th. Can you check?
+n The aunt bought the tickets. = 1
+n The trip leaves on the 26th. = 0
+x Extract the aunt's name. = Tía Rosa
+x Extract the hotel name. = -
+c What is the message asking to check? [the departure date|the hotel price|a visa status|a bank balance] = the departure date
+s How important is this? [low|medium|high] = medium
+
+@en Passport photo rejected. The background must be white. Upload a new one before Monday to keep your appointment.
+n The passport photo was approved. = 0
+n The sender must upload a new photo. = 1
+x Extract the deadline. = Monday
+x Extract the required background color. = white
+c What kind of message is this? [application update|job offer|sale|bank alert] = application update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Qué maravilla la playa de Tulum hoy! El agua turquesa es de otro planeta. Mañana repetimos temprano antes de la lluvia.
+n The sender is enjoying the beach. = 1
+n The sender is in the mountains. = 0
+x Extract the place. = Tulum
+x Extrae qué color tiene el agua. = turquesa
+c ¿Qué tipo de mensaje es? [publicación de viaje|factura|queja legal|oferta de crédito] = publicación de viaje
+s ¿Qué tan emocionado está? [nada emocionado|algo emocionado|muy emocionado] = muy emocionado
+
+@mix ok the Airbnb host accepted the late check-out, so we can stay until 2 pm y esto es clutch
+n The late check-out was accepted. = 1
+n The guests must leave at noon. = 0
+x Extract the new checkout time. = 2 pm
+x Extract the reason for the late checkout. = -
+s How happy are they? [not happy|a bit happy|very happy] = very happy
+c What is the message about? [a late checkout|a visa|a missed bus|a refund] = a late checkout
+
+@es Mi mamá dice que el pasaje a Medellín para Navidad ya subió a 800 mil. ¿Compramos ya o esperamos a enero?
+n The fare to Medellín has gone up. = 1
+n The family has already bought the tickets. = 0
+x Extract the price. = 800 mil
+x Extrae la fecha de la fiesta. = Navidad
+c ¿Sobre qué es la pregunta? [comprar tiquetes|pagar impuestos|cambiar de trabajo|llevar mascota] = comprar tiquetes
+s ¿Qué tan urgente es decidir? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Hey babe, I'm at the Cancun airport. Can you ask Mom if she wants me to bring the tamales from the market?
+n The sender is at the Cancun airport. = 1
+n The sender is asking about a flight refund. = 0
+x Extract the food. = tamales
+x Extract the person to ask. = Mom
+c What is the sender asking the reader to do? [ask Mom a question|book a hotel|pay a bill|renew a visa] = ask Mom a question
+s How casual is the message? [formal|neutral|informal] = informal
+
+@mix Acá en Bogotá llueve todo el día, the flight to Miami sigue normal pero the gate is far. I already have my maleta lista.
+n The flight to Miami is on schedule. = 1
+n The gate is near the entrance. = 0
+x Extract the city. = Bogotá
+x Extract the weather. = llueve todo el día
+c What is the sender talking about? [a trip|a salary|a lease|a recipe] = a trip
+s How calm is the sender? [stressed|neutral|calm] = calm
+
+@es Bienvenido a Cartagena. Tu check-in es a partir de las 3 pm. Para el parqueadero, pide la llave en recepción. Gracias por elegirnos.
+n The guest can check in at 3 pm. = 1
+n The guest must pick up keys from the bar. = 0
+x Extract the parking fee. = -
+x Extrae dónde pedir la llave. = recepción
+c ¿Qué tipo de mensaje es? [bienvenida de hotel|cobro de deuda|oferta de empleo|alerta de robo] = bienvenida de hotel
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+
+@en The Caribbean cruise leaves at 4:45 pm from Port of Miami. Boarding closes at 3:30 so don't be late!
+n The cruise leaves at 4:45 pm. = 1
+n Boarding closes at 4:30 pm. = 0
+x Extract the departure port. = Port of Miami
+x Extract the boarding close time. = 3:30
+c What is the message for? [cruise departure reminder|a new bank card|a job interview|a grocery delivery] = cruise departure reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix ey, I found una cartera negra en el taxi de Medellín, the driver dejó su número en el recibo, call me si es tuya
+n The sender found a wallet. = 1
+n The wallet was found in a hotel. = 0
+x Extract the city. = Medellín
+x Extract the item. = cartera negra
+c What does the sender want the reader to do? [call the sender|buy a taxi|book a flight|pay a fine] = call the sender
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Su vuelo a Santa Marta fue reprogramado para el martes 16. Por favor confirme su nuevo horario en el portal de la aerolínea.
+n The flight was moved to Tuesday. = 1
+n The reader must pay a fee. = 0
+x Extract the day. = martes 16
+x Extrae el lugar donde confirmar. = portal de la aerolínea
+c ¿Qué debe hacer el lector? [confirmar en el portal|pagar una multa|cancelar la reserva|enviar una foto] = confirmar en el portal
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Just landed in Lima, ya llegué, la fila de migración was 2 horas long. Got my bag though! Heading to the hostel now.
+n The sender landed in Lima. = 1
+n The sender is still waiting at the immigration line. = 0
+x Extract the wait time. = 2 horas
+x Extract the place they are going. = the hostel
+c What kind of message is this? [travel update|bank alert|job offer|sale] = travel update
+s How happy is the sender? [not happy|a bit happy|very happy] = a bit happy
+
+@mix Necesito que me ayudes con el itinerario: en Cusco, pero the flight to Lima is at 9 pm, so ¿hay tiempo para Machu Picchu?
+n The sender wants help with an itinerary. = 1
+n The sender plans to stay in Lima for 3 days. = 0
+x Extract the hotel in Cusco. = -
+x Extract the place to visit. = Machu Picchu
+c What is the sender asking? [help planning a trip|a bank loan|a visa renewal|a car repair] = help planning a trip
+s How complex is the question? [simple|medium|complex] = medium
+
+@es Hola, soy Yesenia del hostal. Su reserva de 4 noches en Cartagena está confirmada. Le enviamos la guía del barrio por correo.
+n The reservation is for four nights. = 1
+n The reservation has been cancelled. = 0
+x Extract the name of the sender. = Yesenia
+x Extract the street name. = -
+c ¿Qué tipo de mensaje es? [confirmación de reserva|oferta de empleo|alerta de robo|recibo de luz] = confirmación de reserva
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+
+@mix No te olvides de the vaccine card para el viaje a Brasil, you need it at the airport. Pregunta a la doctora si necesitas algo más.
+n The sender reminds someone about a vaccine card. = 1
+n The trip is to Argentina. = 0
+x Extract the document. = vaccine card
+x Extract the country. = Brasil
+c What kind of message is this? [travel reminder|music request|tax notice|dinner invitation] = travel reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Thanks for booking with us! Your luggage fee of $45 is due at check-in. Ticket number 7345190.
+n The sender owes a luggage fee. = 1
+n The ticket was refunded. = 0
+x Extract the fee amount. = $45
+x Extract the flight time. = -
+c What is this message? [airline fee notice|job offer|sale|news] = airline fee notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ya no quiero viajar a Panamá, mi jefe me pidió quedarme el fin de semana. Por favor reembolsen el pasaje si es posible.
+n The sender wants a refund for the ticket. = 1
+n The boss asked the sender to stay for the weekend. = 1
+x Extract the destination. = Panamá
+x Extrae el motivo. = mi jefe me pidió quedarme el fin de semana
+c What does the sender want? [a refund|a new passport|a hotel upgrade|a driver] = a refund
+s How sure is the sender about cancelling? [not sure|a bit sure|very sure] = very sure
+
+@mix Bro the Uber de Doral al hotel cost $80 pero el app dijo $42, I'm gonna screenshot it and send to support
+n The Uber cost more than the app said. = 1
+n The sender is calling a taxi. = 0
+x Extract the first price. = $80
+x Extract the app price. = $42
+c What is the sender planning? [report a price error|buy a ticket|book a hotel|pay a fine] = report a price error
+s How upset is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@en Congrats on the new job! Are you still going to Lisbon in June? We should grab coffee before you leave.
+n The sender congratulates someone. = 1
+n The sender asks about a job in Lisbon. = 0
+x Extract the city. = Lisbon
+x Extract the airline. = -
+c What is the sender suggesting? [grab coffee|cancel the trip|buy a visa|send a bill] = grab coffee
+s How friendly is the tone? [cold|neutral|warm] = warm
+
+@es Aquí en Cali la temperatura es de 31 grados, lleven ropa ligera para la playa en Buenaventura. Un abrazo a todos.
+n The temperature in Cali is 31 degrees. = 1
+n The beach trip is to Santa Marta. = 0
+x Extract the temperature. = 31 grados
+x Extrae el destino de playa. = Buenaventura
+c ¿Qué tipo de mensaje es? [consejo de viaje|alerta bancaria|oferta de trabajo|queja formal] = consejo de viaje
+s ¿Qué tan importante es? [no importante|algo importante|muy importante] = algo importante
+
+@mix Dile a tu mamá que the flight lands at 6:40 am, pero no la despiertes, we'll take a taxi a la casa
+n The flight lands at 6:40 am. = 1
+n The family will take a bus home. = 0
+x Extract the landing time. = 6:40 am
+x Extract the transport. = taxi
+c What is the message asking the reader to do? [tell the mom|cancel the flight|book a hotel|pay a fee] = tell the mom
+s How rushed is the message? [relaxed|a bit rushed|very rushed] = relaxed
+
+@en Final boarding call for Mexico City Flight 3307. Please proceed to gate 18 now. Last call!
+n The boarding is still open. = 1
+n The flight is to Bogotá. = 0
+x Extract the flight number. = 3307
+x Extract the seat number. = -
+c What kind of message is this? [boarding alert|job offer|bank statement|recipe] = boarding alert
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Hice la reserva en el hotel de Oaxaca para tres personas y dos perros. ¿Aceptan mascotas? Gracias de antemano.
+n The sender is booking for three people. = 1
+n The sender is booking for two cats. = 0
+x Extract the city. = Oaxaca
+x Extrae el número de mascotas. = dos
+c What does the sender ask? [if pets are allowed|if breakfast is included|if the pool is open|if parking is free] = if pets are allowed
+s ¿Qué tan formal es el mensaje? [informal|neutral|formal] = formal

@@ -1,0 +1,255 @@
+@en Hi, I got a renewal notice for my antivirus for $89.99. I thought I cancelled it in April. Can you confirm?
+n The sender thinks they cancelled in April. = 1
+n The renewal notice is for $99.99. = 0
+x Extract the amount. = $89.99
+x Extract the month of cancellation. = April
+c What is the sender asking? [whether the renewal is valid|a new laptop|a dinner menu|a bus route] = whether the renewal is valid
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Me llegó un mensaje de WhatsApp de un número que no conozco diciendo que ganó un premio. Piden mis datos del banco para entregarlo.
+n El mensaje pide datos bancarios. = 1
+n El remitente conoce a la persona. = 0
+x Extract the prize. = premio
+x Extrae qué datos piden. = datos del banco
+c ¿Qué tipo de mensaje es? [posible estafa|recibo de compra|invitación|noticia] = posible estafa
+s ¿Qué tan riesgoso es? [poco riesgoso|algo riesgoso|muy riesgoso] = muy riesgoso
+
+@mix hey, my Spotify plan se renovó con el precio nuevo and I didn't get any email, pero the charge is already there
+n The sender did not get an email about the new price. = 1
+n The sender got an email about the price. = 0
+x Extract the service. = Spotify
+x Extract the price status. = the charge is already there
+c What is the complaint? [a price change without notice|a broken speaker|a missing playlist|a late bus] = a price change without notice
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en App keeps charging me for a premium tier I never activated. The support bot keeps repeating the same answer. Fix this.
+n The sender never activated the premium tier. = 1
+n The support bot gave a different answer each time. = 0
+x Extract the tier. = premium tier
+x Extract the complaint about support. = keeps repeating the same answer
+c What kind of message is this? [an app review|a recipe|a birthday card|a travel quiz] = an app review
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@es Buen día, quisiera cancelar la membresía anual del gimnasio. Firmé en marzo y ya me quedan 8 meses. ¿Me cobran la multa?
+n El cliente firmó en marzo. = 1
+n El cliente quiere renovar la membresía. = 0
+x Extract the service. = membresía anual
+x Extrae el tiempo que queda. = 8 meses
+c ¿Qué pregunta el cliente? [si le cobran la multa|cómo cocinar|dónde comprar pan|qué día es] = si le cobran la multa
+s ¿Qué tan firme es la petición? [sugerencia|petición|exigencia] = petición
+
+@en Our SaaS seats went from 25 to 40 after the update, and we only added 3 users. Billing says it's an automatic true-up. Please review.
+n The sender only added three users. = 1
+n The seat count stayed at 25. = 0
+x Extract the old seat count. = 25
+x Extract the new seat count. = 40
+c What is the request? [review the seat charge|cancel the account|buy more seats|change the logo] = review the seat charge
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix ya le escribí al soporte de la nube 2 veces, the storage still says full y me siguen cobrando el plan de 2 TB, ¿alguien me ayuda?
+n The sender wrote to support two times. = 1
+n The storage is no longer full. = 0
+x Extract the number of messages. = 2 veces
+x Extract the plan size. = 2 TB
+c What does the sender want? [help with the storage charge|a new phone|a movie|a dinner] = help with the storage charge
+s How frustrated? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@en Got a text saying your package is on hold and asking me to pay 1.99 to release it. I haven't ordered anything. Legit?
+n The sender has not ordered anything. = 1
+n The sender ordered the package. = 0
+x Extract the fee. = 1.99
+x Extract the status. = on hold
+c What is the question? [whether the text is legit|a recipe|a new shirt|a train time] = whether the text is legit
+s How suspicious? [not suspicious|a bit suspicious|very suspicious] = very suspicious
+
+@es Quiero que me reembolsen la app de meditación que compré por error. Solo la abrí una vez y no me dejó cancelar desde el celular.
+n El cliente compró la app por error. = 1
+n El cliente usó la app todos los días. = 0
+x Extract the product. = app de meditación
+x Extrae el lugar donde no pudo cancelar. = desde el celular
+c ¿Qué quiere el cliente? [un reembolso|un viaje|otra app|una clase de yoga] = un reembolso
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix bro, cancelé mi Netflix hace 2 meses, pero my bank still shows the charge, can u tell me si lo tengo que reclamar yo?
+n The sender cancelled Netflix two months ago. = 1
+n The bank stopped showing the charge. = 0
+x Extract the service. = Netflix
+x Extract the time. = hace 2 meses
+c What is the question? [whether to claim the charge|where to buy snacks|when to vote|how to bake] = whether to claim the charge
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en I got a call from a security team at a big store asking to verify my account because of a suspicious order. I didn't give anything.
+n The sender received a call about a suspicious order. = 1
+n The sender gave information to the caller. = 0
+x Extract the request. = verify my account
+x Extract the reason given. = a suspicious order
+c What kind of call is this? [possible scam|a delivery update|a bank loan offer|a survey] = possible scam
+s How suspicious is the call? [not suspicious|a bit suspicious|very suspicious] = very suspicious
+
+@es Me cobraron dos veces la suscripción de la revista digital en octubre y noviembre. Ya la cancelé en septiembre, así que no debería haber cobro.
+n El cliente canceló en septiembre. = 1
+n El cliente quiere seguir con la revista. = 0
+x Extract the month of cancellation. = septiembre
+x Extrae cuántas veces cobraron. = dos veces
+c ¿Qué quiere el cliente? [que devuelvan los cobros|un viaje|un pastel|una factura nueva] = que devuelvan los cobros
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@mix Quiero saber si mi renovación del seguro de celular es automática, I didn't know that, y ya me cobraron 45 mil
+n The sender did not know about the auto renewal. = 1
+n The sender already knew about the auto renewal. = 0
+x Extract the insurance type. = seguro de celular
+x Extract the charge. = 45 mil
+c What is the question? [whether the renewal is automatic|a new phone color|a cake recipe|a car wash] = whether the renewal is automatic
+s How surprised? [not surprised|a bit surprised|very surprised] = a bit surprised
+
+@en Got a notice that my email plan will be downgraded unless I pay the $12 upgrade fee by Friday. Is this real?
+n The sender must pay a fee by Friday to avoid a downgrade. = 1
+n The sender's plan was already upgraded. = 0
+x Extract the fee. = $12
+x Extract the deadline. = Friday
+c What is the question? [whether the notice is real|a movie review|a yoga class|a pizza order] = whether the notice is real
+s How suspicious? [not suspicious|a bit suspicious|very suspicious] = a bit suspicious
+
+@mix a ver, la app del banco dice que mi cuenta será bloqueada si no actualizo datos, pero yo ya actualicé, the app still says it, ¿qué onda?
+n The bank app says the account will be blocked. = 1
+n The sender has not updated the data. = 0
+x Extract the warning. = será bloqueada
+x Extract what the sender did. = ya actualicé
+c What is the sender's issue? [the warning still shows|a broken lamp|a missing dog|a late train] = the warning still shows
+s How frustrated? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es Ayer una señora llamó diciendo que era del soporte técnico de mi operador y me pidió el código que llegó al celular. Colgué.
+n La señora pidió un código. = 1
+n El cliente le dio el código a la señora. = 0
+x Extrae lo que pidió la señora. = el código
+x Extrae cuándo llamó. = Ayer
+c ¿Qué tipo de llamada es? [posible estafa|encuesta|recordatorio de cita|oferta de viaje] = posible estafa
+s ¿Qué tan sospechoso es? [poco sospechoso|algo sospechoso|muy sospechoso] = muy sospechoso
+
+@en I signed up for a free trial and got charged $29.99 the next day. The site said the trial was 30 days. Canceling now.
+n The sender signed up for a free trial. = 1
+n The trial lasted 30 days before charging. = 0
+x Extract the amount. = $29.99
+x Extract the trial length. = 30 days
+c What is the sender doing? [canceling the subscription|buying a car|booking a trip|cooking dinner] = canceling the subscription
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix ya casi me caigo en the estafa del correo que dice verifique su cuenta, bro, I almost clicked, qué miedo
+n The sender almost clicked a link. = 1
+n The sender clicked the link. = 0
+x Extract the scam type. = verifique su cuenta
+x Extract the reaction. = qué miedo
+c What is the sender describing? [a near scam|a holiday|a recipe|a sports game] = a near scam
+s How worried? [not worried|a bit worried|very worried] = a bit worried
+
+@es Nos llegó un correo de la plataforma diciendo que se canceló la suscripción del equipo por falta de pago. Pero nosotros pagamos ayer.
+n La plataforma canceló la suscripción. = 1
+n El equipo no pagó. = 0
+x Extract the platform's reason. = falta de pago
+x Extrae cuándo pagaron. = ayer
+c ¿Qué quieren los clientes? [reactivar la suscripción|un viaje|un cuadro|una cena] = reactivar la suscripción
+s ¿Qué tan molestos están? [nada|algo|mucho] = mucho
+
+@en Just cancelled my design tool trial. Support said it'd be fine, but I still see the pending charge. Ugh.
+n The sender cancelled a trial. = 1
+n The pending charge is gone. = 0
+x Extract the thing cancelled. = design tool trial
+x Extract the charge status. = pending
+c What is the sender's frustration? [a pending charge|a broken chair|a lost cat|a stale bagel] = a pending charge
+s How frustrated? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix perdón, I got a notificación de mi banco pidiendo que apruebe una transferencia de 2 millones that I didn't make. ¿Es legítimo?
+n The sender did not make the transfer. = 1
+n The sender approved the transfer. = 0
+x Extract the amount. = 2 millones
+x Extract the action requested. = apruebe una transferencia
+c What is the sender asking? [whether the request is legit|a new card|a cake recipe|a bus ticket] = whether the request is legit
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es El banco me llamó para decirme que tengo un crédito preaprobado. Les dije que no quería, pero insisten. ¿Cómo los detengo?
+n El banco insiste con un crédito. = 1
+n El cliente aceptó el crédito. = 0
+x Extract the product. = crédito preaprobado
+x Extrae lo que el cliente ya dijo. = no quería
+c ¿Qué quiere el cliente? [que dejen de llamar|un viaje|una mascota|un cuadro] = que dejen de llamar
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en The cable box keeps flashing no signal and the streaming app says my subscription is expired. I paid last week!
+n The sender paid last week. = 1
+n The subscription has not expired. = 0
+x Extract the problem. = no signal
+x Extract the status. = expired
+c What is the sender's complaint? [a service shows expired after payment|a broken cup|a flat tire|a late delivery] = a service shows expired after payment
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@mix mi suscripción de música se cobró dos veces el mismo día, I checked twice, the amounts are the same, pls refund one
+n The music subscription was charged twice on the same day. = 1
+n The amounts charged were different. = 0
+x Extract the service. = suscripción de música
+x Extract the frequency. = dos veces
+c What does the sender want? [a refund for one charge|a new song|a concert ticket|a bigger speaker] = a refund for one charge
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Mi hijo se compró un paquete de monedas dentro del juego sin permiso con la tarjeta de mi esposo. ¿Cómo lo reclamo?
+n El hijo compró monedas sin permiso. = 1
+n El esposo autorizó la compra. = 0
+x Extract the product. = paquete de monedas
+x Extrae a quién pertenece la tarjeta. = mi esposo
+c ¿Qué quiere saber el remitente? [cómo reclamar la compra|cómo cocinar huevos|dónde está el cine|qué hora es] = cómo reclamar la compra
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Can someone tell me why the streaming service raised the price by $3 but only sent the email to the old address? I didn't see it.
+n The sender didn't see the price change email. = 1
+n The email was sent to the sender's current address. = 0
+x Extract the price change. = $3
+x Extract the problem with the email. = only sent the email to the old address
+c What is the sender asking? [why the price went up without notice|how to watch a movie|where to find music|how to cook pasta] = why the price went up without notice
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix ok, hice click en el enlace del SMS sin pensarlo y ya puse mi código, what should I do? el banco no me ha llamado
+n The sender clicked a link in an SMS. = 1
+n The bank called the sender. = 0
+x Extract the channel. = SMS
+x Extract what the sender entered. = mi código
+c What is the sender asking for? [what to do now|a new car|a cooking tip|a bus route] = what to do now
+s How worried? [not worried|a bit worried|very worried] = very worried
+
+@es Muy buena la atención del soporte de hoy. Resolvieron el cobro duplicado en 10 minutos y me pidieron disculpas.
+n El cliente agradece el soporte. = 1
+n El cobro duplicado sigue pendiente. = 0
+x Extrae el problema resuelto. = cobro duplicado
+x Extrae el tiempo que tardaron. = 10 minutos
+c ¿Qué tipo de mensaje es? [agradecimiento|queja|oferta|alerta] = agradecimiento
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@mix they charged me the annual plan without asking, pero yo elegí el mensual, I'm so mad, cancelen eso ya
+n The sender chose the monthly plan. = 1
+n The sender chose the annual plan. = 0
+x Extract the plan type. = annual plan
+x Extract the other plan. = mensual
+c What is the complaint? [an annual charge after choosing monthly|a broken toy|a late package|a sports game] = an annual charge after choosing monthly
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@en Thanks to support for rebuilding my account after the hack. My photos are back and I changed my password. Thank you!
+n The sender's account was hacked. = 1
+n The sender still cannot access their photos. = 0
+x Extract the problem. = the hack
+x Extract the thing restored. = photos
+c What kind of message is this? [a thank you|a complaint|a bill|a warning] = a thank you
+s How positive? [negative|neutral|positive] = positive
+
+@es ¿Me pueden explicar por qué la app me pide pagar $5 mensuales si yo nunca activé el modo premium? Ya reporté dos veces.
+n El cliente nunca activó el modo premium. = 1
+n El cliente pagó el modo premium este mes. = 0
+x Extract the amount. = $5
+x Extrae cuántas veces reportó. = dos veces
+c ¿Qué quiere saber el cliente? [por qué le cobran el premium|cómo llegar a la playa|qué tiempo hace|dónde comprar flores] = por qué le cobran el premium
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@mix ok so la app me cobró dos veces la membresía, and I already wrote to support, pero nadie me responde desde el lunes
+n The sender wrote to support. = 1
+n The sender has been answered by support. = 0
+x Extract how many times it was charged. = dos veces
+x Extract the day of the silence. = desde el lunes
+c What is the sender's complaint? [double charge and no reply|a broken cup|a lost cat|a delayed bus] = double charge and no reply
+s How upset? [calm|a bit annoyed|very upset] = very upset

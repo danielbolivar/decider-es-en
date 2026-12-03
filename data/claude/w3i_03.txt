@@ -1,0 +1,244 @@
+@mix dale bro, the uber is 5 min away, ya bajo
+n The sender's ride arrives in five minutes. = 1
+n The sender is already in the car. = 0
+x Extract the travel service. = uber
+x Extrae qué hace el remitente ahora. = bajo
+c What is the sender doing? [going downstairs|cancelling|paying taxes|cooking] = going downstairs
+
+@en Your order has shipped and will arrive by Wednesday, tracking number 7741-BX
+n The message is a shipping update. = 1
+n The order was cancelled. = 0
+x Extract the tracking number. = 7741-BX
+x Extract the arrival day. = Wednesday
+c Which app should handle this? [email|music|weather|maps] = email
+
+@es Hola vecina, ¿me prestas el taladro un ratito? Lo devuelvo mañana sin falta
+n The sender wants to borrow a tool. = 1
+n The sender is lending a tool to a neighbor. = 0
+x Extract the object. = taladro
+x Extrae cuándo lo devolverá. = mañana
+s How polite is the request? [rude|neutral|very polite] = very polite
+
+@mix ya quedó listo el presupuesto de la cocina, we can review it el jueves si quieres
+n The budget for the kitchen is ready. = 1
+n The kitchen budget was rejected. = 0
+x Extract the project. = cocina
+x Extrae el día de la revisión. = jueves
+c What is the message about? [a home project|a flight|a dentist visit|a dance class] = a home project
+
+@en Congrats on the promotion! Let's celebrate Saturday, my treat 🎉
+n The sender congratulates someone. = 1
+n The sender is offering to pay for lunch on Sunday. = 0
+x Extract the achievement. = the promotion
+x Extract the day. = Saturday
+c What is the tone? [warm|cold|legal|hostile] = warm
+
+@es che, ¿viste el partido de anoche? quedó 3 a 1 y yo ni lo creía
+n The sender talks about a game. = 1
+n The sender missed the game entirely. = 0
+x Extract the score. = 3 a 1
+x Extrae de qué país es el remitente. = -
+c What kind of message is this? [sports chat|bank alert|job offer|recipe] = sports chat
+
+@es Me duele mucho la muela desde ayer, necesito cita urgente con el odontólogo
+n The sender has a toothache. = 1
+n The sender needs a dentist for a cleaning next year. = 0
+x Extract the body part. = muela
+x Extrae cuándo empezó el dolor. = ayer
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en need the wifi password asap the guests are here lol
+n The sender needs a password. = 1
+n The guests have not arrived yet. = 0
+x Extract the item they need. = wifi password
+x Extract the number of guests. = -
+c What does the sender need right now? [the wifi password|a towel|a taxi|a ticket] = the wifi password
+
+@mix mami, ya te mandé el dinero, check the app pls
+n The sender sent money. = 1
+n The sender still owes money. = 0
+x Extract the recipient. = mami
+x Extrae dónde debe revisar. = the app
+c What kind of message is this? [payment confirmation|lab result|job interview|weather report] = payment confirmation
+
+@es Hola, llamo por el apartamento en Chapinero, ¿todavía está disponible?
+n The sender asks about a rental. = 1
+n The sender is selling a car. = 0
+x Extract the place. = Chapinero
+x Extrae el tipo de inmueble. = apartamento
+c What is the question about? [a rental listing|a car|a fishing trip|a school grade] = a rental listing
+
+@en Hi, your appointment is confirmed for March 4 at 2:30 PM with Dr. Lee
+n The message confirms an appointment. = 1
+n The appointment was moved to April. = 0
+x Extract the date. = March 4
+x Extract the doctor. = Dr. Lee
+s How formal is the message? [informal|neutral|formal] = formal
+
+@mix uff tengo hambre, pedimos pizza or you wanna cook? no tengo ganas
+n The sender asks what to eat. = 1
+n The sender has already eaten dinner. = 0
+x Extract the food option. = pizza
+x Extrae si quiere cocinar. = no tengo ganas
+c What is the question about? [dinner plans|a bank loan|a car lease|a dentist visit] = dinner plans
+
+@es ¿Me recuerdas comprar huevos y pan cuando pases por la tienda?
+n The sender asks for items to be bought. = 1
+n The sender is asking for a ride to school. = 0
+x Extract the first item. = huevos
+x Extrae el segundo producto. = pan
+c Which app should handle this? [shopping list|calendar|video calls|maps] = shopping list
+
+@en Did you hear the new album drops next friday? I'm so hyped
+n The sender is excited about music. = 1
+n The album was released last week. = 0
+x Extract the day of release. = next friday
+x Extract the artist. = -
+s How excited is the sender? [not excited|somewhat excited|very excited] = very excited
+
+@mix bro el meeting está en zoom, the link is in the invite
+n The meeting is on Zoom. = 1
+n The meeting is in person in the office. = 0
+x Extract the platform. = zoom
+x Extrae dónde está el link. = the invite
+c What is the message about? [a meeting|a flight|a recipe|a concert] = a meeting
+
+@es No olvides firmar el permiso del colegio antes de viernes, si no el niño no sale de excursión
+n The message is a school reminder. = 1
+n El mensaje es una oferta de trabajo. = 0
+x Extract the document. = permiso del colegio
+x Extrae qué pasa si no firma. = el niño no sale de excursión
+c Which app should handle this? [calendar|reminders|music|maps] = reminders
+
+@en There's a $25 gift card waiting for you, click here to claim before midnight
+n This looks like a promotion or scam. = 1
+n The message is from your bank. = 0
+x Extract the amount. = $25
+x Extract the deadline. = midnight
+s How suspicious is it? [not at all|somewhat|very] = very
+
+@mix tranquila, the test went fine, ya nos vemos en la casa
+n The sender says a test went well. = 1
+n The sender failed the test. = 0
+x Extract the subject. = the test
+x Extrae dónde se verán. = la casa
+s How relaxed is the message? [anxious|neutral|relaxed] = relaxed
+
+@es Parqueadero del centro comercial cierra a las 10 pm, recuerden sacar los carros
+n The message gives a closing time. = 1
+n The parking lot is open all night. = 0
+x Extract the closing time. = 10 pm
+x Extrae qué deben sacar. = los carros
+c Which category fits best? [parking|music|pets|wedding] = parking
+
+@en can u tell me the capital of australia? trying to win trivia tonight
+n The sender asks a factual question. = 1
+n The sender asks for a restaurant recommendation. = 0
+x Extract the country. = australia
+x Extract the event. = trivia tonight
+c What kind of message is this? [a question|a bill|a complaint|a birthday card] = a question
+
+@mix ay no, I left my keys in the office again, tienes una copia en casa?
+n The sender lost keys. = 1
+n The keys are in the sender's car. = 0
+x Extract the object. = keys
+x Extrae dónde las dejó. = the office
+c What is the sender asking for? [a spare key|a parking pass|a loan|a flight] = a spare key
+
+@es Hola, soy de la empresa de mudanzas. Llegamos el sábado a las 8 am.
+n The message is from a moving company. = 1
+n The moving company is coming on Sunday. = 0
+x Extract the arrival time. = 8 am
+x Extrae el día de llegada. = sábado
+c Who is this message from? [a moving company|a dentist|a school|a bank] = a moving company
+
+@en Apparently the gym is closed on holidays, which is annoying since I planned a workout
+n The sender is annoyed about a closure. = 1
+n The sender loves the gym on holidays. = 0
+x Extract the place. = gym
+x Extract the reason it is closed. = holidays
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix sí, mañana sí puedo, pero I need the notes del profe before 9
+n The sender can do something tomorrow. = 1
+n The sender cannot do anything tomorrow. = 0
+x Extract the time. = 9
+x Extrae qué necesita. = notes del profe
+c What is the request about? [class notes|car repair|dog walk|bank loan] = class notes
+
+@es Mi abuela cumple 80 el domingo, hay que hacerle una torta y llamar a los tíos
+n The sender mentions a birthday. = 1
+n The grandmother's birthday is on Monday. = 0
+x Extract the age. = 80
+x Extrae a quién hay que llamar. = los tíos
+c Which app should handle this? [calendar|maps|banking|music] = calendar
+
+@en Alarm went off at 5 again, I can't do mornings anymore
+n The sender is complaining about waking up early. = 1
+n The alarm went off at 7. = 0
+x Extract the alarm time. = 5
+x Extract the thing they can't do. = mornings
+s How tired is the sender? [rested|a bit tired|exhausted] = exhausted
+
+@mix dile a Luis que el café es en la esquina, not the mall
+n The sender gives directions to meet. = 1
+n The sender says the café is in the mall. = 0
+x Extract the person. = Luis
+x Extrae el lugar donde es el café. = la esquina
+c What does the sender want? [pass on a location|pay for coffee|cancel a trip|buy tickets] = pass on a location
+
+@es Hola señor Ramírez, le confirmo que el envío salió hoy hacia Medellín
+n The sender confirms a shipment. = 1
+n El envío salió para Cali. = 0
+x Extract the recipient name. = Ramírez
+x Extrae el destino. = Medellín
+c What kind of message is this? [a shipping update|a dating chat|a grocery list|a school test] = a shipping update
+
+@en Could you grab me a black coffee on your way in? Thanks so much!!
+n The sender asks for a drink. = 1
+n The sender wants a green tea. = 0
+x Extract the drink. = black coffee
+x Extract the sender's mood. = -
+c What does the sender ask for? [a coffee|a ride|a loan|a bike] = a coffee
+
+@mix la factura de agua subió 40%, somos cuatro, that is not normal
+n The water bill increased. = 1
+n The water bill went down this month. = 0
+x Extract the bill. = factura de agua
+x Extract the percentage. = 40%
+s How concerned is the sender? [not concerned|a bit concerned|very concerned] = a bit concerned
+
+@es Chicos, mañana no hay clase. El profe está enfermo, ya les aviso por WhatsApp
+n The message says there is no class tomorrow. = 1
+n The class is cancelled because of a holiday. = 0
+x Extract the reason. = profe está enfermo
+x Extrae la plataforma de aviso. = WhatsApp
+c What kind of message is this? [school notice|bank alert|job offer|party invite] = school notice
+
+@en You have 3 unread messages in your Gmail inbox from Carla
+n This is a notification. = 1
+n The sender is Carla's manager. = 0
+x Extract the number of messages. = 3
+x Extract the sender's name. = Carla
+c Which app should handle this? [email|music|maps|calendar] = email
+
+@mix oye pásame el número de Sofi, I lost her contact cuando cambié de celular
+n The sender needs a phone number. = 1
+n The sender lost Sofi's address. = 0
+x Extract the person. = Sofi
+x Extrae cuándo perdió el contacto. = cuando cambié de celular
+c What is the sender looking for? [a contact number|a restaurant|a bus route|a movie time] = a contact number
+
+@es ¿Cuánto cuesta el envío a Barranquilla? Quiero comprar dos camisetas
+n The sender asks about delivery cost. = 1
+n The sender is buying a television. = 0
+x Extract the city. = Barranquilla
+x Extrae cuántas camisetas quiere. = dos
+c What is the topic? [shipping cost|a dentist visit|a concert|a car sale] = shipping cost
+
+@en quick reminder: the dog needs the vet at 4 tomorrow, bring the blue leash
+n The sender reminds someone of a vet visit. = 1
+n The dog's vet visit was cancelled. = 0
+x Extract the time. = 4
+x Extract the item to bring. = blue leash
+s How important is the reminder? [low|medium|high] = high

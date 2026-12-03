@@ -1,0 +1,248 @@
+@en TICKET 40219: customer reports card ending 4471 declined at 3 merchants today. Account has sufficient funds. Needs urgent review.
+n The ticket reports a declined card. = 1
+n The ticket says the card was approved everywhere. = 0
+x Extract the ticket number. = 40219
+x Extract the card digits. = 4471
+c What kind of message is this? [support ticket|wedding invite|grocery list|weather alert] = support ticket
+s How urgent is it? [low|medium|high] = high
+
+@es amor no me llegó la plata de la quincena todavía, el banco dice que está en proceso desde el viernes jajaja qué tal
+n La quincena todavía no llega. = 1
+n El banco ya confirmó el depósito. = 0
+x Extract the thing that's late. = la plata de la quincena
+x Extrae el día desde que está en proceso. = viernes
+c ¿Qué tipo de mensaje es? [chat personal|factura|alerta de seguridad|oferta de trabajo] = chat personal
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@mix Hi, the bank called me about a loan I never applied for and they said it's approved, but yo no pedí nada, is this a mistake o qué?
+n The sender never applied for a loan. = 1
+n The bank called about a loan the sender applied for. = 0
+x Extract the product. = loan
+x Extract the bank's action. = called me
+c What is the sender asking? [whether the loan is a mistake|a new car|a vacation|a recipe] = whether the loan is a mistake
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@en Thanks for approving my credit limit increase! Quick question: when does the new limit show up on my statement?
+n The sender's limit was increased. = 1
+n The sender asks for the limit to be lowered. = 0
+x Extract the thing approved. = credit limit increase
+x Extract what they want to know. = when does the new limit show up on my statement?
+c What kind of message is this? [thank you and question|complaint|spam|job offer] = thank you and question
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es Asunto: Solicitud de reversión. Buenos días, el día 4 de noviembre me debitaron $320.000 por un préstamo que ya cancelé. Adjunto soporte.
+n El cliente adjunta un soporte. = 1
+n El cliente dice que el préstamo nunca se canceló. = 0
+x Extract the amount. = $320.000
+x Extrae la fecha del débito. = 4 de noviembre
+x Extrae el número de préstamo. = -
+c ¿Qué quiere el cliente? [revertir un débito|cambiar de banco|pedir una cita|reportar un robo] = revertir un débito
+
+@en Heads up: your savings account balance dropped below $500. Avoid a $10 monthly fee by adding funds before Dec 15.
+n The notification warns about a monthly fee. = 1
+n The notification says the balance is above $500. = 0
+x Extract the fee amount. = $10
+x Extract the deadline. = Dec 15
+c What kind of message is this? [bank alert|travel deal|music release|sports news] = bank alert
+s How urgent is the notice? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix bro acabo de recibir un SMS del banco que pide mi clave, pero I know the bank no pide eso por texto, esto es un fraude creo
+n The sender received a text asking for a password. = 1
+n The sender plans to send the password. = 0
+x Extract what the text asks for. = mi clave
+x Extract the channel. = SMS
+c What is the best label? [possible scam|bank statement|a shopping cart|weather update] = possible scam
+s How suspicious is the sender? [not suspicious|a bit suspicious|very suspicious] = very suspicious
+
+@es Recordar: llamar al banco el lunes para cerrar la cuenta de ahorros vieja. Pedir certificado de cierre.
+n El remitente quiere cerrar una cuenta. = 1
+n El remitente quiere abrir una cuenta hoy. = 0
+x Extract the day to call. = lunes
+x Extrae qué documento pedir. = certificado de cierre
+c ¿Qué tipo de nota es? [recordatorio|factura|mensaje de amor|receta] = recordatorio
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = algo urgente
+
+@en Opened a checking account at your branch last week. Staff were friendly but the online banking app won't let me sign in. Still waiting on help.
+n The sender opened an account last week. = 1
+n The sender can sign into the app easily. = 0
+x Extract the place. = your branch
+x Extract the problem. = won't let me sign in
+c What is the message about? [an app login problem|a new car|a broken fridge|a sports game] = an app login problem
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix Ayer hice una transferencia de 50 dólares a mi hermana, pero the app dice pendiente desde anoche. Ya le avisé, she's worried
+n The transfer is still pending. = 1
+n The sister has already received the money. = 0
+x Extract the amount. = 50 dólares
+x Extract the status. = pendiente
+c What is the sender worried about? [a pending transfer|a new haircut|a broken phone|a dinner party] = a pending transfer
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es @BancoEjemplo llevan 3 horas con el mismo error en la app y nadie responde en el chat. Qué cosa tan horrible.
+n The sender is complaining on social media. = 1
+n The bank's chat answered quickly. = 0
+x Extract the handle. = @BancoEjemplo
+x Extract how long the error has lasted. = 3 horas
+c What kind of post is this? [a complaint|a thank you|a job ad|a recipe] = a complaint
+s How angry is the sender? [calm|annoyed|angry] = angry
+
+@en Auto-reply: I'm out of the office until Monday, Dec 8. For urgent loan questions, call the branch line.
+n The sender is out of the office. = 1
+n The sender is in the office today. = 0
+x Extract the return day. = Monday
+x Extract the date. = Dec 8
+c What kind of message is this? [an auto-reply|a sales pitch|a gym invite|a court notice] = an auto-reply
+s How urgent is the notice? [low|medium|high] = low
+
+@mix Hola team, I wanted to confirm que la tarjeta platinum se renovó con cuota de 180 mil, is that right? no me lo esperaba
+n The sender is asking to confirm a card renewal fee. = 1
+n The sender expected the fee to be 180 mil. = 0
+x Extract the card type. = platinum
+x Extract the fee. = 180 mil
+c What is the request? [confirm a fee|order a card|close an account|book a trip] = confirm a fee
+s How surprised is the sender? [not surprised|a bit surprised|very surprised] = a bit surprised
+
+@es Pésimo servicio en la sucursal de Chapinero, me hicieron esperar 2 horas para un retiro de 100 mil. Nunca más.
+n El cliente esperó más de una hora. = 1
+n El cliente quedó contento con el servicio. = 0
+x Extract the branch. = Chapinero
+x Extrae el tiempo de espera. = 2 horas
+c ¿Qué tipo de reseña es? [queja|elogio|oferta|noticia] = queja
+s ¿Qué tan negativa es la opinión? [leve|moderada|muy negativa] = muy negativa
+
+@en Hi! Got my new card today, but it's not activated yet and I can't use it for my rent payment due tomorrow. Help?
+n The sender received a new card. = 1
+n The sender has already used the card for rent. = 0
+x Extract the payment. = rent payment
+x Extract when rent is due. = tomorrow
+c What does the sender need? [activate the card|a refund|a flight|a music app] = activate the card
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Señora, el préstamo de la moto dice que el pago es el 20 y the system says overdue, pero I pagué el 18 con el comprobante
+n The sender paid on the 18th. = 1
+n The sender has not paid the loan. = 0
+x Extract the loan type. = préstamo de la moto
+x Extract the due date. = 20
+c What is the complaint about? [a wrong overdue status|a broken bike|a new job|a school trip] = a wrong overdue status
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Banca Digital: Su tarjeta terminada en 9921 tiene un cargo de $120.000 en Rappi. Si no reconoce el cargo responda NO.
+n The message reports a $120.000 charge. = 1
+n The message asks the reader to call a support number. = 0
+x Extract the card digits. = 9921
+x Extrae el comercio del cargo. = Rappi
+c ¿Qué debe hacer el lector? [responder NO si no lo reconoce|pagar el cargo|dar la clave|compartir la tarjeta] = responder NO si no lo reconoce
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = muy urgente
+
+@en Dear customer, your loan application #77-AB19 has been received and is under review. Expect an answer within 10 business days.
+n The application is under review. = 1
+n The application has been rejected. = 0
+x Extract the application number. = 77-AB19
+x Extract the response time. = 10 business days
+c What kind of message is this? [loan status update|vacation deal|gym invoice|recipe] = loan status update
+s How urgent is the message? [low|medium|high] = low
+
+@mix Dios mío, I just got charged 3 times por la misma compra en Amazon, can someone pls reverse 2 of them?
+n The sender was charged three times. = 1
+n The sender was charged only once. = 0
+x Extract the store. = Amazon
+x Extract the number of charges. = 3
+c What does the sender want? [reverse two charges|a gift card|a new cart|a discount for shipping] = reverse two charges
+s How upset is the sender? [calm|a bit annoyed|very upset] = very upset
+
+@es Hola, me atrasé dos cuotas del crédito de vivienda por la enfermedad de mi mamá. ¿Pueden hacer un acuerdo de pago?
+n El cliente se atrasó en dos cuotas. = 1
+n El cliente quiere cancelar el crédito. = 0
+x Extract the loan type. = crédito de vivienda
+x Extrae la razón del atraso. = la enfermedad de mi mamá
+c ¿Qué pide el cliente? [un acuerdo de pago|una tarjeta nueva|un cambio de nombre|un viaje] = un acuerdo de pago
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = muy urgente
+
+@en The ATM ate my card at the Harbor Bank on 5th. Is there a number I can call tonight to get it back?
+n The sender's card is stuck in an ATM. = 1
+n The sender already has the card back. = 0
+x Extract the machine. = ATM
+x Extract the bank name. = Harbor Bank
+x Extract the time of the call. = tonight
+c What is the sender asking for? [a number to call|a loan|a new cafe|a flight] = a number to call
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix ok pero qué pasó con mi reembolso? the agent told me within 3 días y ya van 9, pls escalate this
+n The sender was promised the refund in 3 days. = 1
+n The sender received the refund already. = 0
+x Extract the time promised. = within 3 días
+x Extract the number of days passed. = 9
+c What is the request? [escalate the refund|book a table|renew a passport|buy a ticket] = escalate the refund
+s How upset is the sender? [calm|a bit annoyed|very upset] = very upset
+
+@en Our company card was used for a $2,400 hotel in Cancún we never booked. Please freeze the card and send the transaction details.
+n The company card was used for a hotel. = 1
+n The sender booked the hotel. = 0
+x Extract the amount. = $2,400
+x Extract the place. = Cancún
+c What does the sender want? [freeze the card|a cheaper hotel|a city tour|a credit increase] = freeze the card
+s How serious is this? [minor|moderate|serious] = serious
+
+@es Me bloquearon la cuenta por actividad sospechosa y no me dicen cuál. Llevo 4 días sin poder pagar nada.
+n El cliente tiene la cuenta bloqueada. = 1
+n El cliente puede pagar sin problema. = 0
+x Extract the reason for the block. = actividad sospechosa
+x Extrae cuántos días lleva bloqueado. = 4 días
+c ¿Qué necesita el cliente? [saber por qué lo bloquearon|un nuevo celular|un préstamo|una boleta] = saber por qué lo bloquearon
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@mix Hey Mom, can you co-sign el préstamo para el apartamento? The bank said I need a guarantor by next week, y no tengo a nadie más
+n The sender needs a co-signer for a loan. = 1
+n The bank has already approved the loan. = 0
+x Extract the purpose. = el apartamento
+x Extract the deadline. = next week
+c What is the request? [co-sign a loan|buy a car|cancel a lease|book a trip] = co-sign a loan
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en to do: call the insurer about the leaked pipe claim. Need photos and receipts. Deadline Friday
+n The sender needs to call the insurer. = 1
+n The claim is already closed. = 0
+x Extract the claim subject. = leaked pipe
+x Extract the deadline day. = Friday
+c What kind of message is this? [a to-do note|a bank statement|a dating message|a sports result] = a to-do note
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es chicas, alguien sabe si el banco cobra comisión por transferir a otra cuenta? me cobraron 8 mil y no entiendo
+n The sender was charged 8 mil. = 1
+n The sender knows the bank never charges fees. = 0
+x Extract the amount. = 8 mil
+x Extrae lo que quieren saber. = si el banco cobra comisión por transferir a otra cuenta
+c ¿Qué tipo de mensaje es? [pregunta a un grupo|factura|contrato|receta] = pregunta a un grupo
+s ¿Qué tan molesta está? [nada|algo|mucho] = algo
+
+@en Got a call from someone saying they're from my bank and asking me to confirm my PIN. I hung up. Is that normal?
+n The sender hung up the call. = 1
+n The sender gave their PIN to the caller. = 0
+x Extract the item they were asked for. = PIN
+x Extract the source claimed. = my bank
+c What is the sender asking? [whether the call was normal|a flight time|a gym price|a new pet] = whether the call was normal
+s How suspicious is the sender? [not suspicious|a bit suspicious|very suspicious] = very suspicious
+
+@mix Oigan, el depósito de $200 de la Cámara de Comercio todavía no sale en la cuenta, and the receipt says paid 3 days ago. Qué pasa?
+n The sender says the deposit is not in the account. = 1
+n The receipt says the deposit has not been paid. = 0
+x Extract the amount. = $200
+x Extract the number of days since paid. = 3 days
+c What is the sender asking about? [a missing deposit|a parking ticket|a school grade|a gym class] = a missing deposit
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Gracias al banco por la atención de ayer, el asesor resolvió mi duda sobre la tarjeta en 5 minutos. Muy amable.
+n El remitente agradece al banco. = 1
+n La duda del remitente quedó sin respuesta. = 0
+x Extrae el cargo del empleado. = asesor
+x Extrae el tiempo que tomó. = 5 minutos
+c ¿Qué tipo de mensaje es? [agradecimiento|queja|oferta|alerta] = agradecimiento
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@mix bueno, I'm done with this, el seguro de moto me rechazó la reclamación por falta de documentos pero yo sí los mandé, so now what?
+n The insurer rejected the claim. = 1
+n The sender did not send documents. = 0
+x Extract the reason given. = falta de documentos
+x Extract the product. = seguro de moto
+c What is the sender asking? [what to do next|a new helmet|a holiday|a music album] = what to do next
+s How upset is the sender? [calm|a bit annoyed|very upset] = very upset

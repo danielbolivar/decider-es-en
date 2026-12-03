@@ -1,0 +1,248 @@
+@en Reminder to self: W-2 from the new job should arrive by Jan 31. If it doesn't show up, call HR, don't wait till March.
+n The sender expects a W-2 by January 31. = 1
+n The W-2 has already arrived. = 0
+x Extract the form name. = W-2
+x Extract the employer's phone number. = -
+c Which app should handle this? [reminders|music|weather|maps] = reminders
+s How urgent is this note? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Buenas tardes, le llamo de la oficina de Migración por su expediente número 4471-B. Necesitamos el pasaporte y la foto antes del 9 de marzo.
+n The office needs a passport and a photo. = 1
+n The office is asking for a bank transfer. = 0
+x Extract the officer's name. = -
+x Extrae el nombre del funcionario. = -
+c What kind of message is this? [immigration office request|car dealership|gym reminder|lost pet] = immigration office request
+s How formal is the call? [informal|neutral|formal] = formal
+
+@mix sorry I missed the appointment, el bus se demoró una hora y el DMV ya cerró. Can I reschedule? Dime cuándo hay cupo.
+n The sender wants to reschedule. = 1
+n The sender arrived on time. = 0
+x Extract the bus route number. = -
+x Extract the DMV appointment ID. = -
+c What is the sender asking? [to reschedule|to pay a fine|to sell a car|to cancel a lease] = to reschedule
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@en my tenant emailed about the broken AC again. They said it's 91 degrees in the bedroom. I'm going to schedule HVAC for Friday.
+n The landlord plans a repair visit. = 1
+n The tenant reported a broken fridge. = 0
+x Extract the temperature. = 91 degrees
+x Extract the day of the repair. = Friday
+c What is the email about? [a broken air conditioner|a leaking sink|a broken fridge|a loud dog] = a broken air conditioner
+s How urgent is the repair? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es ¡Buenas noticias! Se aprobó el permiso de trabajo. Ya puede empezar el lunes en la empresa del centro. Felicitaciones.
+n The sender reports that a work permit was approved. = 1
+n The sender says the job starts in March. = 0
+x Extract the job salary. = -
+x Extrae el tipo de permiso. = permiso de trabajo
+c What is the message about? [a work permit|a dentist visit|a car loan|a pet adoption] = a work permit
+s How excited is the tone? [flat|neutral|excited] = excited
+
+@mix okay so the apartment deposit is $800 pero el contrato dice $1,000, which one is right? I'm not paying extra sin preguntar.
+n The sender notices a deposit mismatch. = 1
+n The contract says $800. = 0
+x Extract the amount in the contract. = $1,000
+x Extract the reason for the question. = -
+c What is the sender worried about? [paying extra|a broken oven|a tax refund|a school trip] = paying extra
+s How annoyed is the sender? [not annoyed|a little annoyed|very annoyed] = a little annoyed
+
+@es Te cuento que me citaron de la corte de tránsito para el 2 de abril. Es por la multa de la calle 80. ¿Me acompañas?
+n The sender has a court date in April. = 1
+n The sender got a fine on a highway. = 0
+x Extract the lawyer's phone number. = -
+x Extrae la calle de la multa. = calle 80
+c What is the request? [come along|pay rent|send a photo|cancel a flight] = come along
+s How nervous is the sender? [calm|a little nervous|very nervous] = a little nervous
+
+@en Hi, I'm calling about your 1099-K form. Our records show $14,200 in payments this year. Please reply if this is incorrect.
+n The company reports payments to the sender. = 1
+n The company says the total is $12,000. = 0
+x Extract the form type. = 1099-K
+x Extract the employer's name. = -
+x Extract the website. = -
+c What kind of message is this? [tax form notice|gym promotion|pizza delivery|lease ad] = tax form notice
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ya tengo los papeles del ITIN, pero el banco quiere un social security number. Can you check if I can use the ITIN instead? Thanks!
+n The sender has ITIN papers. = 1
+n The bank requires a passport number. = 0
+x Extract the tax preparer's name. = -
+x Extract the number the bank wants. = social security number
+c What does the sender want to know? [whether an ITIN can replace a social security number|how to bake bread|where to park|when to renew a passport] = whether an ITIN can replace a social security number
+s How formal is the message? [informal|neutral|formal] = informal
+
+@en Congrats!! Your passport renewal was approved, the new one ships in 2-3 weeks. Track it with the number below.
+n The passport renewal was approved. = 1
+n The passport ships in one day. = 0
+x Extract the passport number. = -
+x Extract the tracking code. = -
+c What kind of notice is this? [passport approval|lease renewal|parking ticket|bank fee] = passport approval
+s How happy is the sender? [not happy|mildly happy|very happy] = very happy
+
+@es Mi casera dice que si no pago los $450.000 de la reparación del baño hoy, me corta el servicio de agua. Ya mandé el comprobante de pago, pero ella no contesta.
+n The sender already sent proof of payment. = 1
+n The landlord has confirmed receipt of the payment. = 0
+x Extract the landlord's bank account. = -
+x Extrae la amenaza. = corta el servicio de agua
+c What is the landlord threatening? [cutting the water|raising rent|evicting tonight|calling the police] = cutting the water
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Mi hija tiene que ir al doctor para su vacuna, pero the school form needs a signature de la mamá, do I sign it tomorrow?
+n The sender's daughter needs a vaccine. = 1
+n The form is already signed. = 0
+x Extract the item the form needs. = signature
+x Extract the family member. = mamá
+c What is the sender asking? [whether to sign a form tomorrow|how to fix a car|where to buy a suit|when the bank closes] = whether to sign a form tomorrow
+s How time-sensitive is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en wait the landlord is saying I owe $75 for late rent but I paid on the 1st, Venmo screenshot is right here
+n The sender paid rent on the first. = 1
+n The sender admits owing a late fee. = 0
+x Extract the late fee amount. = $75
+x Extract the payment method. = Venmo
+c What is the sender doing? [disputing a late fee|booking a flight|buying a couch|reporting a theft] = disputing a late fee
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es Vecina, el reguero de agua de su lavadora llegó hasta mi cocina. Tengo el techo manchado. Por favor llame al seguro hoy.
+n The sender's kitchen has water damage. = 1
+n The sender's washing machine leaked. = 0
+x Extract the place affected. = cocina
+x Extrae lo que pide. = llame al seguro hoy
+c What is the sender asking for? [an insurance call today|a new kitchen|a rent discount|a dog walk] = an insurance call today
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Hey, sorry to bug you again but the rent portal keeps saying my payment failed. Can you check if the autopay is on your end?
+n The sender's payment failed in the portal. = 1
+n The sender is asking the reader to pay the rent. = 0
+x Extract the system name. = rent portal
+x Extract the status. = failed
+c What does the sender need? [someone to check autopay|a new fridge|a ride to the airport|tickets to a concert] = someone to check autopay
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix bro my roommate bought a vacuum de 300 dólares y ni la usa, lol. Lo puedo cobrar de la renta or is that too petty?
+n The sender wants to split a cost with a roommate. = 1
+n The sender uses the vacuum every day. = 0
+x Extract the price. = 300 dólares
+x Extract the item. = vacuum
+c What is the sender considering? [charging the vacuum to rent|buying a car|moving out|calling a plumber] = charging the vacuum to rent
+s How serious is the question? [not serious|a bit serious|very serious] = a bit serious
+
+@es Llevo tres meses esperando la respuesta de la visa de trabajo. ¿Cómo sé si el número de caso sigue activo? Lo busqué en la página y dice "en proceso".
+n The sender has waited three months for a visa answer. = 1
+n The sender's case was denied. = 0
+x Extract the status. = en proceso
+x Extrae el tiempo de espera. = tres meses
+c What is the sender asking? [whether the case is still active|how to bake bread|when the bus comes|which pizza is best] = whether the case is still active
+s How anxious is the sender? [calm|somewhat anxious|very anxious] = somewhat anxious
+
+@en New listing alert!! 2BR near the park, $900/mo, no credit check, pay the $300 holding fee on Zelle today to lock it in. Only 1 left!!
+n The listing asks for a holding fee before any visit. = 1
+n The listing is for a 3BR apartment. = 0
+x Extract the agent's name. = -
+x Extract the payment app. = Zelle
+c What category fits best? [rental scam|job offer|tax refund|school trip] = rental scam
+s How suspicious is this message? [not suspicious|a little suspicious|very suspicious] = very suspicious
+
+@mix but I don't know if I can write my name con acento o sin acento. hola, tengo que mandar el I-765. Can you help? thx
+n The sender is unsure about a name format on a form. = 1
+n The sender is asking about a car loan. = 0
+x Extract the lawyer's office address. = -
+x Extract the accent word. = acento
+c What is the sender's concern? [how to write their name|where to get tacos|which bus to take|when to sleep] = how to write their name
+s How polite is the message? [rude|neutral|polite] = polite
+
+@es Hola, le escribo del consulado para avisarle que su cita fue cancelada por el sistema. Debe reagendarla en línea.
+n The appointment was canceled by the system. = 1
+n The sender should go to the appointment today. = 0
+x Extract the entity name. = consulado
+x Extrae la acción que debe hacer. = reagendarla en línea
+c What is the message about? [an appointment cancellation|a bank loan|a tax refund|a pet vaccine] = an appointment cancellation
+s How urgent is the notice? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Kids' bikes are in the garage. Please move the scooter before the trash truck comes Tuesday morning, or it'll get towed by the HOA.
+n The scooter may be towed. = 1
+n The trash truck comes on Monday. = 0
+x Extract the day of the truck. = Tuesday
+x Extract the vehicle that might be towed. = scooter
+c What is the reader being asked to do? [move the scooter|pay the HOA|sell a bike|renew a license] = move the scooter
+s How important is this? [not important|somewhat important|very important] = somewhat important
+
+@mix ufff el vecino de al lado puso una cerca dos metros dentro de mi terreno, sin avisar. ¿Puedo pedir que la quiten? I'm so annoyed, the guy never asks.
+n The neighbor built a fence on the sender's land. = 1
+n The sender asked for the fence to be painted. = 0
+x Extract the distance. = dos metros
+x Extract the object. = cerca
+c What is the sender asking? [whether they can make the neighbor remove the fence|a fence repair quote|a tax refund|a pool party] = whether they can make the neighbor remove the fence
+s How upset is the sender? [calm|a bit upset|very upset] = very upset
+
+@es Por favor no deje el carro en el espacio de la señora del 5C, es el lugar de visitas. Gracias por entender.
+n The sender is asking the reader to move a car. = 1
+n The sender lives in apartment 5C. = 0
+x Extract the apartment. = 5C
+x Extrae el tipo de lugar. = lugar de visitas
+c What is the message about? [a parking spot|a broken pipe|a tax form|a birthday] = a parking spot
+s How polite is the message? [rude|neutral|polite] = polite
+
+@en Your contractor license renewal is due. Pay $50 at the state office. Late fees start Friday.
+n The license renewal is due soon. = 1
+n The renewal has no fee. = 0
+x Extract the fee amount. = $50
+x Extract the start day of late fees. = Friday
+c What is the notice about? [a license renewal|a dog show|a bakery promo|a lease sign] = a license renewal
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix oye, the title transfer del carro necesita the bill of sale and the notarized form. Puedes ir mañana con los papeles?
+n The title transfer needs a notarized form. = 1
+n The sender needs to pay a parking ticket. = 0
+x Extract the paper needed. = bill of sale
+x Extract the day. = mañana
+c Which app should handle this? [documents|music|weather|games] = documents
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Me dijeron que la licencia de conducir aquí se puede sacar con el pasaporte y dos comprobantes de domicilio. ¿Es cierto?
+n The sender is asking about driver license documents. = 1
+n The sender already has a license. = 0
+x Extract the document count. = dos
+x Extrae el documento principal. = pasaporte
+c What is the sender asking? [which documents to bring for a license|where to buy a car|how to file a complaint|when to change jobs] = which documents to bring for a license
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@en Dude I'm stuck in the DMV line since 8am, they said my appointment was yesterday. Can someone at the office check my name???
+n The sender has been waiting since 8am. = 1
+n The sender's appointment is tomorrow. = 0
+x Extract the time they arrived. = 8am
+x Extract the thing they want checked. = name
+c What is the sender doing? [waiting in line|cooking dinner|shopping|sleeping] = waiting in line
+s How frustrated is the sender? [calm|frustrated|furious] = frustrated
+
+@es Muy buenas, se le informa que su renta de octubre no fue recibida y se generó un cargo de mora por $25.000. Favor consignar hoy.
+n The sender's rent payment was not received. = 1
+n The sender is announcing a refund. = 0
+x Extract the late fee amount. = $25.000
+x Extrae la acción pedida. = consignar hoy
+c What is the message mainly about? [a late rent payment|a new car|a dentist note|a travel plan] = a late rent payment
+s How formal is the tone? [informal|neutral|formal] = formal
+
+@mix ok so the landlord said I can keep the dog pero solo si pago $50 extra al mes. ¿Eso es legal? I'm not sure.
+n The landlord allows a dog only with an extra fee. = 1
+n The sender is asking about a car. = 0
+x Extract the monthly extra. = $50
+x Extract the pet. = dog
+c What does the sender want to know? [whether the extra pet fee is legal|how to fix a bike|where to get a loan|what time to wake up] = whether the extra pet fee is legal
+s How unsure is the sender? [sure|a bit unsure|very unsure] = a bit unsure
+
+@en Hi, the State Board of Nursing received your renewal. We need your transcript from 2019 by the end of the month.
+n The Board needs a transcript. = 1
+n The Board already has all documents. = 0
+x Extract the year. = 2019
+x Extract the agency. = State Board of Nursing
+c What is the message about? [a license renewal|a music festival|a car sale|a tax refund] = a license renewal
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ya me llegó la factura de la luz pero the amount is $340 y el mes pasado era $120. ¿Se equivocaron o la cuenta subió? Quiero saber ya, so tell me.
+n The electricity bill is higher than last month. = 1
+n The sender paid last month's bill of $340. = 0
+x Extract the current amount. = $340
+x Extract the service. = la luz
+c What is the sender worried about? [a bill that went up|a lost pet|a stolen phone|a broken window] = a bill that went up
+s How upset is the sender? [calm|a little upset|very upset] = very upset

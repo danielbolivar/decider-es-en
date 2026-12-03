@@ -1,0 +1,247 @@
+@es ¿Alguien sabe si el banco cobra por cheques? Tengo que pagar la matrícula el viernes y no quiero comisiones.
+n The sender asks about check fees. = 1
+n The sender wants to pay with cash. = 0
+x Extract the fee topic. = cobra por cheques
+x Extrae el plazo. = el viernes
+c ¿Qué tipo de mensaje es? [pregunta|queja|oferta|alerta] = pregunta
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@en Thanks for the reminder about my payment. I'll set up autopay today so I don't miss the next one.
+n The sender plans to set up autopay. = 1
+n The sender has already missed a payment. = 0
+x Extract the action. = set up autopay
+x Extract the time. = today
+c What kind of message is this? [a thank you|a complaint|a refund request|a bill] = a thank you
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix okay so the shop sent a text: your order is ready for pickup. But I'm in Quito and the store is in Guayaquil, qué hago?
+n The order is ready for pickup. = 1
+n The sender lives in Guayaquil. = 0
+x Extract the status. = ready for pickup
+x Extract the city of the store. = Guayaquil
+c What is the sender asking? [what to do about the pickup|a new hat|a dinner plan|a sports result] = what to do about the pickup
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@es Hace tres días pedí cita para la revisión de la moto y nadie me ha confirmado. ¿El taller sigue abierto?
+n El cliente pidió cita hace tres días. = 1
+n El taller ya confirmó la cita. = 0
+x Extract the service. = revisión de la moto
+x Extrae el tiempo. = Hace tres días
+c ¿Qué quiere saber el cliente? [si el taller sigue abierto|cómo cantar|dónde está el río|qué día es] = si el taller sigue abierto
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Huge shoutout to our delivery driver Marco who came back twice to make sure the cake arrived safe. Real pro.
+n The driver came back twice. = 1
+n The cake arrived damaged. = 0
+x Extract the driver's name. = Marco
+x Extract the item. = cake
+c What kind of message is this? [a thank you|a bill|a complaint|a warning] = a thank you
+s How positive? [negative|neutral|positive] = positive
+
+@mix ya sé que es tarde, pero quiero saber si my credit card statement ya tiene el reembolso del vuelo, I can't find it
+n The sender cannot find the refund. = 1
+n The sender found the refund on the statement. = 0
+x Extract the thing sought. = el reembolso del vuelo
+x Extract the time remark. = tarde
+c What is the sender asking? [whether the refund is on the statement|a new card|a movie|a pizza] = whether the refund is on the statement
+s How upset? [calm|a bit annoyed|very upset] = calm
+
+@es Lunes: llamar a la EPS por la cita del 15, pedir que confirmen por escrito y revisar la factura nueva.
+n El remitente planea llamar a la EPS el lunes. = 1
+n El remitente ya confirmó la cita por escrito. = 0
+x Extrae el día. = Lunes
+x Extrae la cita. = la cita del 15
+c ¿Qué tipo de nota es? [lista de pendientes|factura|invitación|receta] = lista de pendientes
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = algo urgente
+
+@en Quick question: is the late fee waived if I call before the due date? I'm about to miss it by a day.
+n The sender is about to miss the due date by a day. = 1
+n The sender already paid the late fee. = 0
+x Extract the fee. = late fee
+x Extract the timing. = before the due date
+c What is the question? [whether the late fee can be waived|how to make pizza|where to park|when to vote] = whether the late fee can be waived
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix I think necesito ayuda urgente con el seguro del carro, the accident was yesterday en la autopista, la grúa ya llegó
+n The sender had a car accident. = 1
+n The sender's car is at home. = 0
+x Extract the place. = autopista
+x Extract the timing. = yesterday
+c What does the sender need? [help with the car insurance claim|a new recipe|a bike rental|a movie ticket] = help with the car insurance claim
+s How urgent? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Ojo: el correo que llegó del banco pide actualizar datos en un enlace. Yo no lo hice y no lo voy a hacer. Solo quería avisar.
+n The email asks to update data through a link. = 1
+n The sender clicked the link. = 0
+x Extract the request. = actualizar datos
+x Extrae qué quería hacer. = avisar
+c What is the message? [a scam warning|a birthday card|a sports score|a recipe] = a scam warning
+s ¿Qué tan sospechoso es el correo? [poco sospechoso|algo sospechoso|muy sospechoso] = muy sospechoso
+
+@mix ey, the hotel in Cartagena says the room is already paid, pero yo pagué en otro sitio, ¿cuál es la verdad?
+n The sender paid for the room elsewhere. = 1
+n The hotel says the room is unpaid. = 0
+x Extract the city. = Cartagena
+x Extract the claim. = the room is already paid
+c What is the question? [who is right about the payment|a new bed|a dance class|a taxi] = who is right about the payment
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@es ¿Hay forma de cambiar la fecha de pago de la tarjeta? Me llega el 5 y quiero que sea el 20, si se puede.
+n El cliente quiere cambiar la fecha de pago. = 1
+n El cliente quiere pagar el 5. = 0
+x Extract the current date. = 5
+x Extrae la fecha deseada. = el 20
+c ¿Qué pregunta el cliente? [si puede cambiar la fecha de pago|cómo cocinar|qué día es|dónde está el río] = si puede cambiar la fecha de pago
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = poco urgente
+
+@en Looking for a plan that includes international calls. Do you have a family option for four lines? Thanks!
+n The sender wants international calls. = 1
+n The sender wants a single line. = 0
+x Extract the number of lines. = four
+x Extract the feature. = international calls
+c What is the request? [a family plan with calls|a gym membership|a new laptop|a movie pass] = a family plan with calls
+s How urgent? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix estoy confundido, the bank statement dice "comisión mensual" pero yo no tengo cuenta de nómina, what is that?
+n The sender has no payroll account. = 1
+n The sender has a payroll account. = 0
+x Extract the fee name. = comisión mensual
+x Extract the question. = what is that
+c What is the sender confused about? [a monthly fee|a plane ticket|a dog bite|a cake order] = a monthly fee
+s How confused? [not confused|a bit confused|very confused] = very confused
+
+@es Gracias por resolver tan rápido el problema con mi pedido de libros. Llegó todo completo, perfecto.
+n El remitente agradece por el pedido. = 1
+n El pedido llegó incompleto. = 0
+x Extract the product. = libros
+x Extract the condition. = completo
+c ¿Qué tipo de mensaje es? [agradecimiento|queja|oferta|alerta] = agradecimiento
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@en Hi, can you tell me if my package is still in the warehouse? The tracking hasn't moved in four days.
+n The tracking has not moved in four days. = 1
+n The package has left the warehouse. = 0
+x Extract the place. = warehouse
+x Extract the time. = four days
+c What is the sender asking? [whether the package is still at the warehouse|a dinner reservation|a bank code|a flight time] = whether the package is still at the warehouse
+s How patient? [not patient|a bit impatient|very impatient] = a bit impatient
+
+@mix me cobraron el seguro del celular dos veces, the second charge says duplicado, ¿cómo lo reclamo? I tengo el recibo
+n The sender was charged for the phone insurance twice. = 1
+n The sender has no receipt. = 0
+x Extract the product. = seguro del celular
+x Extract the label. = duplicado
+c What is the question? [how to claim a duplicate charge|a new phone color|a bike sale|a cake order] = how to claim a duplicate charge
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Sigo sin poder entrar a la página del banco desde ayer. Intenté en el celular y en el computador y no funciona.
+n El cliente no puede entrar a la página desde ayer. = 1
+n El cliente entró a la página hoy. = 0
+x Extract the platform. = página del banco
+x Extrae cuánto tiempo lleva. = desde ayer
+c ¿Qué problema tiene el cliente? [no puede entrar a la página|una factura|un perro|un viaje] = no puede entrar a la página
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Our order arrived two days early and everything was packed perfectly. Thank you for the quick service!
+n The order arrived early. = 1
+n The order arrived late. = 0
+x Extract the timing. = two days early
+x Extract the praise. = packed perfectly
+c What kind of message is this? [a thank you|a complaint|a bill|a warning] = a thank you
+s How positive? [negative|neutral|positive] = positive
+
+@mix a ver, el banco me cobró 30 mil de interés y the loan was supposed to be interest-free, pls revisen el contrato
+n The bank charged 30 mil in interest. = 1
+n The loan was supposed to have interest. = 0
+x Extract the amount. = 30 mil
+x Extract the request. = revisen el contrato
+c What is the complaint? [interest charged on an interest-free loan|a broken bike|a lost dog|a bad recipe] = interest charged on an interest-free loan
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Solicité la baja del servicio en octubre y todavía me siguen cobrando. Pido que me devuelvan lo cobrado desde esa fecha.
+n El cliente pidió la baja en octubre. = 1
+n El cliente ya dejó de pagar el servicio. = 0
+x Extract the month. = octubre
+x Extrae lo que pide. = que me devuelvan lo cobrado desde esa fecha
+c ¿Qué pide el cliente? [devolver lo cobrado|un viaje|una cita|una cena] = devolver lo cobrado
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en Can you confirm the discount code works for annual plans? I tried it and it says not valid for this plan.
+n The discount code is not valid for this plan. = 1
+n The sender is buying a monthly plan. = 0
+x Extract the code outcome. = not valid for this plan
+x Extract the plan type. = annual plans
+c What is the request? [confirm the discount code|cancel a plan|upgrade a phone|book a hotel] = confirm the discount code
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@mix qué pena, I forgot to pay the bill de la luz y ahora me cortaron el servicio, ¿cuánto es la reconexión?
+n The sender forgot to pay the electricity bill. = 1
+n The electricity was never cut. = 0
+x Extract the service. = luz
+x Extract what they ask. = cuánto es la reconexión
+c What is the question? [how much the reconnection costs|a new meter|a cake recipe|a bus route] = how much the reconnection costs
+s How upset? [calm|a bit annoyed|very upset] = calm
+
+@es Gracias por avisarme que mi cuenta fue reactivada. Ya pude hacer las transferencias que tenía pendientes.
+n El cliente fue avisado de la reactivación. = 1
+n La cuenta del cliente sigue bloqueada. = 0
+x Extract the status. = reactivada
+x Extrae qué pudo hacer. = hacer las transferencias
+c ¿Qué tipo de mensaje es? [agradecimiento|queja|oferta|alerta] = agradecimiento
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@en Need a receipt for my insurance premium from last year. Where can I download it? My accountant asked for it.
+n The sender's accountant asked for the receipt. = 1
+n The sender already downloaded the receipt. = 0
+x Extract the document. = receipt
+x Extract who asked. = My accountant
+c What is the request? [where to download a receipt|a new car|a holiday|a dinner plan] = where to download a receipt
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix hola, the store cerró la cuenta de crédito que tenía con ellos y now I can't comprar en cuotas, ¿por qué?
+n The store closed the sender's credit account. = 1
+n The sender can buy in installments now. = 0
+x Extract the account. = cuenta de crédito
+x Extract the payment option. = comprar en cuotas
+c What is the question? [why the account was closed|how to cook|where to go|when it rains] = why the account was closed
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Quiero que la señora de la caja me explique por qué me cobraron el combo si yo pedí solo la hamburguesa.
+n El cliente pidió solo la hamburguesa. = 1
+n El cliente pidió el combo. = 0
+x Extract the item. = hamburguesa
+x Extrae lo que cobraron. = el combo
+c ¿Qué quiere el cliente? [una explicación del cobro|una cama|un viaje|un examen] = una explicación del cobro
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en I'm writing to ask whether my warranty covers the new battery. The old one died after 8 months.
+n The battery died after 8 months. = 1
+n The sender is asking about a new laptop. = 0
+x Extract the part. = battery
+x Extract the time before failing. = 8 months
+c What is the sender asking? [whether the warranty covers the battery|a new laptop|a dinner recipe|a bus pass] = whether the warranty covers the battery
+s How upset? [calm|a bit annoyed|very upset] = calm
+
+@mix la compañía no responde, the emails bounce back, and I ya no sé cómo contactar a nadie, por favor ayuda
+n The emails bounce back. = 1
+n The company answers emails quickly. = 0
+x Extract the problem. = the emails bounce back
+x Extract the request. = ayuda
+c What is the sender's complaint? [no working contact channel|a cold dinner|a bad haircut|a late train] = no working contact channel
+s How frustrated? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@es ¿Me pueden decir si el cajero de la sucursal de la 15 todavía acepta depósitos en efectivo? Voy para allá ahora.
+n El cliente va a la sucursal ahora. = 1
+n El cliente ya depositó en la sucursal. = 0
+x Extract the branch. = sucursal de la 15
+x Extrae el momento. = ahora
+c ¿Qué quiere saber el cliente? [si aceptan depósitos en efectivo|cómo cocinar|dónde está el mar|qué hora es] = si aceptan depósitos en efectivo
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = algo urgente
+
+@mix gracias, pero the agent ya resolvió todo, I just wanted to say que fue muy amable y paciente, mil gracias
+n The agent resolved the issue. = 1
+n The sender is still waiting for help. = 0
+x Extract the praised trait. = muy amable
+x Extract the thank-you word. = gracias
+c What kind of message is this? [a thank you|a complaint|a refund request|a bill] = a thank you
+s How positive is the tone? [negative|neutral|positive] = positive

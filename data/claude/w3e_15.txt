@@ -1,0 +1,248 @@
+@en We need to freeze our business account. A payment of $5,000 went to an unknown vendor this morning. Who do we call?
+n A payment went to an unknown vendor. = 1
+n The business account is frozen already. = 0
+x Extract the amount. = $5,000
+x Extract the time. = this morning
+c What is the request? [freeze the account|open a new branch|order office supplies|change the logo] = freeze the account
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Me rechazaron la solicitud de tarjeta por el historial crediticio. ¿Me pueden explicar qué puedo hacer para mejorarlo?
+n La solicitud de tarjeta fue rechazada. = 1
+n El cliente tiene el historial perfecto. = 0
+x Extract the reason for the rejection. = historial crediticio
+x Extrae qué tipo de solicitud hizo. = tarjeta
+x Extrae el número de tarjeta. = -
+c ¿Qué quiere saber el cliente? [cómo mejorar el historial|cómo cocinar|dónde está el mar|qué día es] = cómo mejorar el historial
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@mix Hola, the app me pidió verificar con selfie y I did it 3 veces, pero no me deja entrar, ¿qué pasa con eso?
+n The sender did the selfie verification three times. = 1
+n The app let the sender in. = 0
+x Extract the verification method. = selfie
+x Extract the number of tries. = 3 veces
+c What is the problem? [login blocked after verification|a broken scale|a lost shoe|a bad recipe] = login blocked after verification
+s How frustrated? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@en Your account statement shows a transfer to Mario R. I don't know anyone by that name. Please investigate.
+n The sender does not know the payee. = 1
+n The sender sent the transfer to Mario R. = 0
+x Extract the payee's name. = Mario R.
+x Extract the request. = investigate
+c What kind of issue is this? [an unknown transfer|a broken card|a lost ticket|a late bill] = an unknown transfer
+s How worried? [not worried|a bit worried|very worried] = a bit worried
+
+@mix bro la cuenta conjunta está en cero, pero I didn't take nada, mi novia tampoco. Can someone ver los movimientos?
+n The joint account has a zero balance. = 1
+n The sender took money from the joint account. = 0
+x Extract the account type. = cuenta conjunta
+x Extract the request. = ver los movimientos
+c What is the sender asking for? [a review of the transactions|a new card|a loan|a holiday] = a review of the transactions
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@es Hola, quiero abrir una cuenta de ahorros para mi hijo de 8 años. ¿Qué documentos necesito y desde cuándo puede manejarla?
+n El cliente quiere abrir una cuenta para su hijo. = 1
+n El hijo del cliente tiene 18 años. = 0
+x Extract the age. = 8 años
+x Extrae qué quiere abrir. = una cuenta de ahorros
+c ¿Qué quiere saber el cliente? [qué documentos se necesitan|cómo cantar|dónde venden flores|qué tiempo hace] = qué documentos se necesitan
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = poco urgente
+
+@en Got a push notification that my debit card was used at a gas station in Ohio. I'm in Texas. Is this the bank?
+n The sender is in Texas. = 1
+n The sender was in Ohio. = 0
+x Extract the place of the charge. = a gas station in Ohio
+x Extract the sender's location. = Texas
+c What is the sender asking? [whether the alert is real|a dinner plan|a bus pass|a new car] = whether the alert is real
+s How suspicious? [not suspicious|a bit suspicious|very suspicious] = very suspicious
+
+@mix Ya le escribí al banco y dijeron que el caso está abierto, pero the case number is wrong and no me dan otro. ¿Qué hago?
+n The sender wrote to the bank. = 1
+n The case number is correct. = 0
+x Extract the case status. = abierto
+x Extract the problem. = the case number is wrong
+c What is the sender asking? [what to do about the wrong case number|a new car|a trip|a cake] = what to do about the wrong case number
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Quiero que me quiten el cobro de la póliza de vida. No es lo que contraté. Ya lo reporté dos veces y sigue apareciendo.
+n El cliente reportó el cobro dos veces. = 1
+n El cobro de la póliza ya fue eliminado. = 0
+x Extract the charge. = cobro de la póliza de vida
+x Extrae cuántas veces lo reportó. = dos veces
+c ¿Qué pide el cliente? [quitar el cobro|un viaje|una cita|un perro] = quitar el cobro
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en Shoutout to the bank rep Dana who stayed late to sort out my mortgage paperwork. Honestly the best support I've had.
+n The sender thanks a bank rep. = 1
+n The sender's paperwork was never sorted. = 0
+x Extract the name. = Dana
+x Extract the product. = mortgage
+c What kind of message is this? [a thank you|a complaint|a bill|a warning] = a thank you
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix hola, my transfer to Colombia tardó 5 días hábiles, pero la tabla decía 1 a 2, is that normal? necesito el dinero ya
+n The transfer took five business days. = 1
+n The transfer took one day. = 0
+x Extract the destination. = Colombia
+x Extract the stated time. = 1 a 2
+c What is the question? [whether the delay is normal|a flight time|a new recipe|a dance class] = whether the delay is normal
+s How urgent? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es El cajero automático se tragó mi tarjeta ayer en la sede norte. ¿Me pueden decir a qué número llamo para recuperarla?
+n El cliente perdió la tarjeta en el cajero. = 1
+n El cliente recuperó la tarjeta. = 0
+x Extract the place. = sede norte
+x Extrae cuándo pasó. = ayer
+c ¿Qué quiere saber el cliente? [a qué número llamar|cómo cocinar arroz|dónde está el parque|qué hora es] = a qué número llamar
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = muy urgente
+
+@en Our payroll transfer went through twice this month. HR says it's a duplicate in the system. We need a fix before Friday.
+n The payroll transfer went through twice. = 1
+n The payroll transfer failed. = 0
+x Extract the day. = Friday
+x Extract the problem. = a duplicate in the system
+c What is the request? [fix the duplicate transfer|buy a printer|book a meeting|order lunch] = fix the duplicate transfer
+s How urgent? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix ayer me llegó un correo del banco pidiendo mi número de cuenta, pero the email looks fake, I didn't click, ¿es legal?
+n The email asks for the account number. = 1
+n The sender clicked the email link. = 0
+x Extract the info requested. = número de cuenta
+x Extract the day. = ayer
+c What is the sender asking? [whether the email is legal|a dinner recipe|a bus schedule|a sports score] = whether the email is legal
+s How suspicious? [not suspicious|a bit suspicious|very suspicious] = very suspicious
+
+@es Quiero reportar que el cajero de la sede centro no me dio los 200 mil completos. Me dio 150 mil. Tengo el comprobante.
+n El cajero entregó menos dinero. = 1
+n El cliente recibió los 200 mil. = 0
+x Extract the amount requested. = 200 mil
+x Extrae la sede del cajero. = sede centro
+c ¿Qué quiere el cliente? [reportar una diferencia de dinero|pedir un préstamo|abrir una cuenta|cambiar de tarjeta] = reportar una diferencia de dinero
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en Can I set up an automatic transfer from my checking to my savings each payday? I'd like $200 each time. How long does it take?
+n The sender wants to set up a recurring transfer. = 1
+n The sender wants to close the savings account. = 0
+x Extract the amount. = $200
+x Extract the frequency. = each payday
+c What is the sender asking? [how to set up a transfer|how to bake|where to park|how to sing] = how to set up a transfer
+s How urgent? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Fui a la sucursal y la asesora me dijo que mi cuenta ya está cerrada, pero I still have the card, ¿eso cómo?
+n The sender still has the card. = 1
+n The advisor said the account is open. = 0
+x Extract the place. = la sucursal
+x Extract the status. = cerrada
+c What is the sender confused about? [why the account is closed|a train ticket|a dog|a hat] = why the account is closed
+s How confused? [not confused|a bit confused|very confused] = very confused
+
+@es El banco me cobró una comisión por cerrar la cuenta que abrí hace un mes. Yo sólo la usé para recibir el sueldo.
+n El cliente abrió la cuenta hace un mes. = 1
+n El cliente usó la cuenta para negocios. = 0
+x Extract the fee type. = comisión
+x Extrae el uso de la cuenta. = recibir el sueldo
+c ¿Qué problema tiene el cliente? [una comisión por cerrar la cuenta|un perro perdido|un viaje cancelado|una cita médica] = una comisión por cerrar la cuenta
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en My bank app shows my balance as $0 but I got paid yesterday. The deposit should show. Please look into it.
+n The sender got paid yesterday. = 1
+n The app shows a balance above zero. = 0
+x Extract the balance shown. = $0
+x Extract the thing expected. = The deposit
+c What is the sender asking? [check the missing deposit|a new card|a loan|a travel tip] = check the missing deposit
+s How worried? [not worried|a bit worried|very worried] = a bit worried
+
+@mix buenas, quiero saber si el seguro del préstamo es obligatorio, I think the bank said yes, pero no lo tengo claro
+n The bank said the insurance is required. = 1
+n The sender understands the insurance rule. = 0
+x Extract the product. = seguro del préstamo
+x Extract the uncertainty. = no lo tengo claro
+c What is the question? [whether the loan insurance is required|a travel visa|a new phone|a bike] = whether the loan insurance is required
+s How sure is the sender? [not sure|somewhat sure|very sure] = not sure
+
+@es Me bloquearon la tarjeta en el exterior mientras viajaba. ¿Cómo la desbloqueo sin estar en el país?
+n El cliente viajaba cuando bloquearon la tarjeta. = 1
+n El cliente está en el país ahora. = 0
+x Extract where it was blocked. = en el exterior
+x Extrae la pregunta. = Cómo la desbloqueo
+c ¿Qué quiere el cliente? [desbloquear la tarjeta|un viaje nuevo|un perro|una cena] = desbloquear la tarjeta
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = muy urgente
+
+@en Got declined at the grocery store, I have $300 in checking. The card reader said do not honor. What does that mean?
+n The sender has $300 in checking. = 1
+n The sender's card was accepted. = 0
+x Extract the balance. = $300
+x Extract the message. = do not honor
+c What is the sender asking? [what a decline message means|a bigger grocery bag|a store coupon|a parking spot] = what a decline message means
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@mix ¿y si cancelo la cuenta conjunta? the bank says that I need both signatures, pero mi ex no firma
+n The sender's ex refuses to sign. = 1
+n The bank says one signature is enough. = 0
+x Extract the account. = cuenta conjunta
+x Extract the problem. = mi ex no firma
+c What is the question? [how to close a joint account|how to bake bread|where to watch a movie|when to plant trees] = how to close a joint account
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en Thank you for reversing the fee so quickly. Your team made a stressful week much easier. Keep it up.
+n The sender got a fee reversed. = 1
+n The sender is still waiting for a reversal. = 0
+x Extract the thing reversed. = the fee
+x Extract the week description. = a stressful week
+c What kind of message is this? [a thank you|a complaint|a job offer|a warning] = a thank you
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix el préstamo ya está aprobado, pero the bank wants me to pay la primera cuota antes del martes, ¿pago en efectivo?
+n The loan has been approved. = 1
+n The sender must pay the first installment after Tuesday. = 0
+x Extract the deadline. = antes del martes
+x Extract the payment method asked. = en efectivo
+c What is the question? [whether to pay in cash|a new car|a dinner|a holiday] = whether to pay in cash
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es La cuenta de mi papá fue bloqueada por intentos de clave. Él vive en otra ciudad y no sabe usar la app. ¿Qué hacemos?
+n El padre del cliente vive en otra ciudad. = 1
+n El padre del cliente usa la app sin problemas. = 0
+x Extract the reason for block. = intentos de clave
+x Extrae quién no sabe usar la app. = Él
+c ¿Qué pide el cliente? [desbloquear la cuenta|un viaje|una mascota|una cena] = desbloquear la cuenta
+s ¿Qué tan preocupado está? [nada|algo|mucho] = mucho
+
+@en Quick check: my credit score dropped 60 points after I paid off a card. Is that normal or is there an error?
+n The sender paid off a card. = 1
+n The sender's score rose after paying. = 0
+x Extract the change in score. = 60 points
+x Extract the action. = paid off a card
+c What is the sender asking? [whether the drop is normal|a new car|a music festival|a bike] = whether the drop is normal
+s How concerned? [not concerned|a bit concerned|very concerned] = a bit concerned
+
+@es No me llegó el extracto de este mes. Lo necesito para la declaración de renta, ¿me lo pueden enviar al correo?
+n El cliente no recibió el extracto. = 1
+n El cliente ya tiene el extracto. = 0
+x Extract the document. = extracto
+x Extrae para qué lo necesita. = la declaración de renta
+c ¿Qué pide el cliente? [enviar el extracto|cambiar de banco|abrir un crédito|cancelar la tarjeta] = enviar el extracto
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = algo urgente
+
+@mix hi, the app dice que mi cuota está vencida, pero I paid it yesterday, pls check the payment history
+n The sender paid the installment yesterday. = 1
+n The app says the installment is paid. = 0
+x Extract the status. = vencida
+x Extract the request. = check the payment history
+c What is the complaint? [an installment marked overdue|a lost wallet|a broken oven|a bad haircut] = an installment marked overdue
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Muchas gracias por el apoyo con la deuda. El plan de pagos que me ofrecieron sí me cabe en el presupuesto.
+n El cliente agradece el apoyo con la deuda. = 1
+n El cliente no puede pagar el plan. = 0
+x Extract the thing offered. = plan de pagos
+x Extrae lo que sí le cabe. = plan de pagos
+c ¿Qué tipo de mensaje es? [agradecimiento|queja|oferta|alerta] = agradecimiento
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@mix bro, el cajero me devolvió la tarjeta de mi hermana por error, I'm not gonna keep it, ¿cómo se la devuelvo sin problemas?
+n The sender has the sister's card. = 1
+n The sender wants to keep the card. = 0
+x Extract whose card it is. = mi hermana
+x Extract the problem. = por error
+c What is the question? [how to return the card|how to bake|where to swim|what time it is] = how to return the card
+s How worried? [not worried|a bit worried|very worried] = a bit worried

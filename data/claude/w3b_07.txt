@@ -1,0 +1,255 @@
+@mix hey tía, el vuelo de Cali a Miami is still on, pero my bag is way too heavy, ¿puedes llevar el pernil en tu maleta?
+n The sender's bag is too heavy. = 1
+n The flight to Miami was cancelled. = 0
+x Extract the airline name. = -
+x Extract the food item. = pernil
+c What is the sender asking the aunt? [to carry a ham|to pay a bill|to book a hotel|to renew a visa] = to carry a ham
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Confirmamos su reserva en el hotel de Cartagena del 3 al 8 de enero. The payment will be a la llegada en efectivo.
+n The reservation is for January. = 1
+n The payment must be made online now. = 0
+x Extract the city. = Cartagena
+x Extract the dates. = 3 al 8 de enero
+c What is the message? [a booking confirmation|a visa refusal|a job offer|a bank alert] = a booking confirmation
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Thanks for choosing SkyBlue. Your seat is 17F and your bag tag is 0821. Boarding starts at 5:45.
+n The seat is 17F. = 1
+n Boarding starts at 6:45. = 0
+x Extract the gate. = -
+x Extract the boarding time. = 5:45
+c What kind of message is this? [check-in details|a hotel review|a job application|a loan offer] = check-in details
+s How important is this? [low|medium|high] = high
+
+@mix ya me llegó el mensaje de la aerolínea, the flight to Cancún got moved to Thursday. Ahora sí tengo que cambiar el hotel
+n The flight moved to Thursday. = 1
+n The sender does not need to change the hotel. = 0
+x Extract the destination. = Cancún
+x Extract the new day. = Thursday
+c What does the sender need to change? [the hotel|the bus|the visa|the tickets to a concert] = the hotel
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix Good morning! Nos alegra confirmar your room en Santa Marta para two adults. Early check-in is available si lo pides.
+n The room is for two adults. = 1
+n Early check-in is already included. = 0
+x Extract the hotel name. = -
+x Extract the number of adults. = two adults
+c What kind of message is this? [hotel confirmation|tax notice|bank alert|job offer] = hotel confirmation
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Hola, quería saber si el paquete de la familia ya salió de Bogotá. El señor de la empresa dijo que llegaría el jueves.
+n The package is due on Thursday. = 1
+n The sender already received the package. = 0
+x Extract the city. = Bogotá
+x Extrae el día de llegada. = jueves
+c ¿Qué quiere saber el remitente? [si el paquete salió|cuánto cuesta un tiquete|cuándo llega el bus|cómo se hace una visa] = si el paquete salió
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix I just got back from Medellín, estoy agotado pero feliz. Thanks to everyone who hosted us, la comida was amazing.
+n The sender just came back from Medellín. = 1
+n The sender is unhappy about the trip. = 0
+x Extract the city. = Medellín
+x Extract the food comment. = amazing
+c What is the message? [a thank you note|a bill|a job offer|a bank alert] = a thank you note
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@es ¿Me podés avisar cuando el tren a Cartagena llegue a la estación? Mi mamá viene con las maletas y no tiene celular.
+n The sender is asking for an alert about a train. = 1
+n Mi mamá has a phone with her. = 0
+x Extract the destination. = Cartagena
+x Extrae la persona que viaja. = Mi mamá
+c ¿Qué pide el remitente? [avisar cuando llegue el tren|pagar el hotel|cambiar la visa|comprar un boleto de avión] = avisar cuando llegue el tren
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Heads up: the Mexico City airport taxi stand moved to Level 2. Follow the signs to the purple zone.
+n The taxi stand moved. = 1
+n The taxi stand is on Level 3. = 0
+x Extract the airport city. = Mexico City
+x Extract the level. = 2
+c What is the message about? [a taxi stand change|a hotel review|a visa rule|a grocery store] = a taxi stand change
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Dile a Carlitos que el pasaje para Bucaramanga cuesta 180 mil. Si quiere ir con nosotros, tiene que confirmar hoy antes de las 5.
+n The ticket to Bucaramanga costs 180 mil. = 1
+n Carlitos must confirm by tomorrow. = 0
+x Extract the price. = 180 mil
+x Extrae el destino. = Bucaramanga
+c What is the message asking? [to confirm a seat|to pay a visa fee|to cancel a flight|to buy groceries] = to confirm a seat
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@mix Ya tengo mi Global Entry, so no more lines at customs! Pero the appointment was in Dallas, ¿y ahora qué?
+n The sender has Global Entry. = 1
+n The sender still waits in customs lines. = 0
+x Extract the program name. = Global Entry
+x Extract the city. = Dallas
+c What is the sender asking? [what to do next|a hotel price|a visa fee|a tour guide] = what to do next
+s How happy is the sender? [not happy|a bit happy|very happy] = a bit happy
+
+@en Hi team, the Cartagena trip is confirmed for Nov 14-18. Please send your passport copies to Rosa by Friday.
+n The trip is confirmed for November. = 1
+n Rosa needs the copies by Monday. = 0
+x Extract the airline. = -
+x Extract the person to send to. = Rosa
+c What does the team need to do? [send passport copies|pay a hotel fee|renew a visa|cancel the trip] = send passport copies
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix nos vemos en el hostel de Panamá, pero dile a tu hermano que the room is 12 and no 21, ¡no se confunda!
+n The room is number 12. = 1
+n The meeting is at the Lima hostel. = 0
+x Extract the city. = Panamá
+x Extract the correct room. = 12
+c What is the message asking to do? [tell the brother the room number|cancel the room|buy a ticket|sell a car] = tell the brother the room number
+s How serious is the message? [casual|a bit serious|very serious] = a bit serious
+
+@es Señor Robles, su vuelo a Lima tiene una escala en Panamá de 4 horas. Le recomendamos llegar al aeropuerto con dos horas de anticipación.
+n The flight to Lima has a stop in Panamá. = 1
+n The flight to Lima is direct. = 0
+x Extract the stop length. = 4 horas
+x Extrae el tiempo de anticipación. = dos horas
+c ¿Qué tipo de mensaje es? [aviso de vuelo|oferta de empleo|alerta de robo|recibo de luz] = aviso de vuelo
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Your passport photo for the Brazil visa has been approved. Please print one copy and bring it to the consulate on the 22nd.
+n The passport photo was approved. = 1
+n The consulate visit is on the 12th. = 0
+x Extract the country. = -
+x Extract the consulate date. = 22nd
+c What is the message about? [a visa process|a cooking class|a parking ticket|a gym plan] = a visa process
+s How important is this? [low|medium|high] = high
+
+@es Hola, soy el profe de Mariana. Ella no puede ir al viaje a Medellín por la fiebre. Le mando la tarea para casa.
+n The teacher says Mariana can't go on the trip. = 1
+n Mariana is going to Medellín. = 0
+x Extract the student's name. = Mariana
+x Extract the city. = Medellín
+c ¿Quién escribe el mensaje? [un profesor|un médico|un banco|un vendedor] = un profesor
+s ¿Qué tan preocupante es? [no preocupante|algo preocupante|muy preocupante] = algo preocupante
+
+@mix Honestly the Airbnb en Oaxaca was perfecto, the host was so nice, we're definitely going back. Thanks a mil!
+n The sender wants to return to the Airbnb. = 1
+n The host was rude. = 0
+x Extract the city. = -
+x Extract the host quality. = so nice
+s How positive is the tone? [negative|neutral|positive] = positive
+c What kind of message is this? [a review|a bill|a job offer|a bank alert] = a review
+
+@en Final reminder: check out of the Cancún resort by 11 am on Sunday. Late checkout costs $40 per hour.
+n Checkout is due by 11 am on Sunday. = 1
+n Late checkout is free. = 0
+x Extract the check-out time. = 11 am
+x Extract the late fee. = $40 per hour
+c What is the message reminding? [the checkout time|a flight delay|a bank update|a recipe] = the checkout time
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Te cuento que compré los tiquetes de ida y vuelta para Tegucigalpa. Son 240 dólares por persona, pero el vuelo de vuelta tiene escala.
+n The sender bought round-trip tickets. = 1
+n The return flight is direct. = 0
+x Extract the airline name. = -
+x Extrae el precio. = 240 dólares
+c ¿Qué comunica el remitente? [compra de tiquetes|cancelación de una boda|pago de una multa|pedido de visa] = compra de tiquetes
+s ¿Qué tan emocionado está? [nada|algo|mucho] = algo
+
+@mix Tomás, the bags ya están en el carro. Llegamos al Dulles at 4 pm, pero no te vamos a esperar si el taxi se atrasa.
+n The bags are already in the car. = 1
+n The family will wait for the taxi. = 0
+x Extract the airport. = Dulles
+x Extract the arrival time. = 4 pm
+c What is the message telling Tomás? [the plan to arrive|the cost of the car|the visa|the job] = the plan to arrive
+s How rushed is the message? [relaxed|a bit rushed|very rushed] = a bit rushed
+
+@en So the Iberia flight to Bogotá got canceled and the new one leaves Sunday night. Can someone call the hotel?
+n The Iberia flight was canceled. = 1
+n The new flight leaves Saturday. = 0
+x Extract the airline. = Iberia
+x Extract the new day. = Sunday night
+c What does the sender ask? [someone calls the hotel|someone buys a visa|someone cancels a class|someone changes a bike] = someone calls the hotel
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Buenos días. El hostal de Barichara les cobra 60 mil por noche con desayuno incluido. ¿Confirman para el viernes?
+n The hostal in Barichara charges 60 mil per night. = 1
+n Breakfast is not included. = 0
+x Extract the town. = Barichara
+x Extrae el precio por noche. = 60 mil
+c ¿Qué preguntan? [si confirman para el viernes|si quieren un taxi|si pagan con tarjeta|si llevan mascota] = si confirman para el viernes
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+
+@mix Everything is ready para el viaje a Perú: the tours are booked, the hostel is paid, y tu tren a Machu Picchu is set for 7:40.
+n The tours are booked. = 1
+n The hostel is not paid yet. = 0
+x Extract the hotel name. = -
+x Extract the train time. = 7:40
+c What is the message about? [a trip plan|a phone bill|a cooking class|a job interview] = a trip plan
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix bro, I got la visa de Argentina!! Ya puedo volar en marzo, pero the passport tiene que estar bien, ¡ojo!
+n The sender received the Argentina visa. = 1
+n The sender is flying in May. = 0
+x Extract the country. = Argentina
+x Extract the month. = marzo
+c What is the sender celebrating? [a visa approval|a birthday|a promotion|a wedding] = a visa approval
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@es Hoy tengo que ir al consulado a las 8 am. Llevo fotocopias, el pasaporte original y el recibo de pago. Ojalá no se me olvide nada.
+n The sender is going to the consulate. = 1
+n The sender will go in the afternoon. = 0
+x Extract the time. = 8 am
+x Extrae lo que lleva. = el pasaporte original
+c ¿Qué tipo de mensaje es? [recordatorio personal|factura|oferta de viaje|queja de hotel] = recordatorio personal
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@en Your Airbnb in Playa del Carmen is ready, the key is in the lockbox code 2468. Welcome!
+n The Airbnb is ready for the guest. = 1
+n The key is with the front desk. = 0
+x Extract the lockbox code. = 2468
+x Extract the check-in time. = -
+c What is the message for? [guest check-in|job interview|car sale|bank alert] = guest check-in
+s How friendly is the tone? [cold|neutral|friendly] = friendly
+
+@es Mi hijo perdió el peluche en el avión a Medellín. ¿Podrían revisar el asiento 14D? Es azul y tiene un parche en la oreja.
+n The child lost a toy on a plane. = 1
+n The plush toy is pink. = 0
+x Extract the seat. = 14D
+x Extract the color. = azul
+c What is the sender asking for? [a check of seat 14D|a hotel refund|a taxi|a visa] = a check of seat 14D
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@mix Hey, the Uber from Cartagena airport was 60 mil, pero the app said 45 mil. Lo reporté, tal vez me devuelven la diferencia.
+n The Uber cost more than the app said. = 1
+n The sender has already received a refund. = 0
+x Extract the first price. = 60 mil
+x Extract the second price. = 45 mil
+c What did the sender report? [a price mismatch|a visa denial|a flight cancellation|a lost bag] = a price mismatch
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@en Mom, we landed! The customs guy asked why we came. I said for the wedding, and he said "say hi to the bride" lol
+n The family landed. = 1
+n The customs officer asked about a visa. = 0
+x Extract the event. = wedding
+x Extract the message he said. = say hi to the bride
+c What is the message about? [arrival at customs|a bank fee|a lost pet|a school test] = arrival at customs
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es Llegué a Bogotá. Le escribo para decirle que el hotel de Chapinero tiene wifi muy bueno. Un abrazo, nos vemos mañana.
+n The sender arrived in Bogotá. = 1
+n The hotel in Chapinero has bad wifi. = 0
+x Extract the city. = Bogotá
+x Extrae la zona de la ciudad. = Chapinero
+c ¿Qué comenta el remitente? [el wifi del hotel|el precio del vuelo|una visa rechazada|un examen de salud] = el wifi del hotel
+s ¿Qué tan contento está? [nada|algo|mucho] = mucho
+
+@mix Going to Cartagena on the 5th pero mi casa in Medellín no la voy a dejar sola. ¿Alguien me puede cuidar los gatos?
+n The sender needs someone to watch their cats. = 1
+n The sender is staying in Medellín during the trip. = 0
+x Extract the destination. = Cartagena
+x Extract the number of pets. = -
+c What does the sender ask? [someone to watch cats|a taxi|a visa|a dentist] = someone to watch cats
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Hi, I'm Dr. Rivas from the clinic. Your blood test results are ready. Please call us before you travel on the 20th.
+n The blood test results are ready. = 1
+n The sender is a travel agent. = 0
+x Extract the doctor's name. = Rivas
+x Extract the city. = -
+c What is the message about? [medical results|a flight|a hotel|a car] = medical results
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent

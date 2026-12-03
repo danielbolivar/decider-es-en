@@ -1,0 +1,250 @@
+@en Hi, I ordered a standing desk from Wayfair two weeks ago and the box arrived with a cracked leg. Do I send photos?
+n The sender received a damaged desk. = 1
+n The sender wants to keep the desk without any change. = 0
+x Extract the product. = standing desk
+x Extract the retailer. = Wayfair
+x Extract the defect. = cracked leg
+c What does the sender ask? [how to report damage|how to change a password|a loan rate|a bus schedule] = how to report damage
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Hola, la cuota de mi crédito de consumo subió de 480 mil a 610 mil y nadie me explicó por qué. ¿Me pueden llamar?
+n La cuota del crédito del cliente aumentó. = 1
+n El cliente quiere pagar la deuda completa hoy. = 0
+x Extract the old amount. = 480 mil
+x Extrae el nuevo monto. = 610 mil
+c ¿Qué quiere el cliente? [una explicación|una tarjeta de regalo|un viaje|una receta] = una explicación
+x Extrae el número de crédito. = -
+
+@mix Ey, my Claro plan is charging me 2 líneas más que no pedí, cancelen eso please, I'm so tired of this
+n The sender did not request the extra lines. = 1
+n The sender wants to upgrade their plan. = 0
+x Extract the telecom company. = Claro
+x Extract the number of extra lines. = 2
+s How tired is the sender? [not tired|a bit tired|very tired] = very tired
+c What does the sender want? [remove the extra lines|buy a tablet|move house|change the wifi name] = remove the extra lines
+
+@en Our cloud bill jumped to $2,340 this month and nobody on the team changed anything. Can someone check?
+n The sender's bill increased this month. = 1
+n The sender has reduced their costs. = 0
+x Extract the amount. = $2,340
+x Extract the time frame. = this month
+c Which team should handle this? [billing|kitchen|legal|facilities] = billing
+s How concerned is the sender? [not concerned|a bit concerned|very concerned] = very concerned
+
+@es Llevo dos meses pagando el seguro de vida y ayer me dijeron que la póliza nunca se activó. ¿Qué hago con mi plata?
+n El cliente pagó dos meses de seguro. = 1
+n La póliza del cliente está activa. = 0
+x Extract the product. = seguro de vida
+x Extrae el tiempo que pagó. = dos meses
+x Extrae qué quiere recuperar. = mi plata
+c ¿Qué tipo de mensaje es? [queja|oferta de viaje|receta|alerta de virus] = queja
+
+@mix Hi, Hola, I got charged $19.99 by Adobe but cancelé hace 3 semanas, can you refund it? el ticket es 88412
+n The sender cancelled the subscription three weeks ago. = 1
+n The sender is asking for a new subscription. = 0
+x Extract the amount. = $19.99
+x Extract the ticket number. = 88412
+c What is the request? [a refund|a new plan|a password|a gift card] = a refund
+s How calm is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en The app keeps charging my card even though I deleted my account in October. Please stop the charges.
+n The sender deleted their account in October. = 1
+n The sender wants the charges to continue. = 0
+x Extract the month the account was deleted. = October
+x Extract the action they want. = stop the charges
+c What does the sender want? [stop charges and confirmation|a new card|a discount code|a longer trial] = stop charges and confirmation
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Compré el celular en la tienda y a las dos semanas se apagaba solo. Me dijeron que eso no está en garantía. Qué abuso.
+n The phone turned off on its own after two weeks. = 1
+n La tienda aceptó cambiar el celular. = 0
+x Extract the product. = celular
+x Extrae la queja principal. = se apagaba solo
+x Extrae el número de serie. = -
+c ¿Cuál es el problema? [garantía|música|clima|viajes] = garantía
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@mix Parce, el vuelo se canceló y la aerolínea dice que no hay reembolso, pero I paid for it con tarjeta de crédito
+n The sender paid with a credit card. = 1
+n The airline has agreed to refund. = 0
+x Extract the service. = vuelo
+x Extract the payment method. = tarjeta de crédito
+c What is the sender's main issue? [a refund dispute|a broken shoe|a missing coat|a parking fine] = a refund dispute
+s How upset is the sender? [calm|annoyed|angry] = annoyed
+
+@en I've been on hold with the bank since 9am. The hold music is driving me nuts and no agent has picked up.
+n The sender has been waiting since the morning. = 1
+n The sender has spoken to an agent. = 0
+x Extract the start time. = 9am
+x Extract what annoys the sender. = hold music
+c What is the sender doing? [waiting on hold|booking a flight|shopping online|cooking dinner] = waiting on hold
+s How annoyed is the sender? [calm|annoyed|furious] = annoyed
+
+@es Hola, ya tengo tres meses sin recibir la revista que pagué por un año. Quiero que me devuelvan la plata o que me la envíen.
+n El cliente lleva tres meses sin recibir un producto. = 1
+n El cliente pagó la revista por un mes. = 0
+x Extract the product. = la revista
+x Extrae el tiempo que lleva sin recibirla. = tres meses
+x Extrae el número de la factura. = -
+c ¿Qué quiere el cliente? [recibir la revista o su dinero|cambiar de país|otra suscripción|un descuento en comida] = recibir la revista o su dinero
+
+@mix Hola, mi hijo ordered a PlayStation 5 en Liverpool, the delivery was supposed to be Friday y ahora dicen que es próxima semana
+n The delivery was supposed to be on Friday. = 1
+n The PlayStation has already arrived. = 0
+x Extract the product. = PlayStation 5
+x Extract the store. = Liverpool
+x Extract the new delivery estimate. = próxima semana
+c What kind of problem is this? [a delayed delivery|a stolen bike|a school fee|a dental bill] = a delayed delivery
+
+@en My Vodafone bill has a line for device protection I never signed up for. Can you remove it and credit the last 3 months?
+n The sender never signed up for device protection. = 1
+n The sender wants to upgrade their phone. = 0
+x Extract the company. = Vodafone
+x Extract the number of months to credit. = 3
+c What does the sender ask? [remove a charge and credit it|change the phone color|switch to a new bank|book a flight] = remove a charge and credit it
+s How upset is the sender? [calm|annoyed|furious] = annoyed
+
+@es Me llegó un mensaje de mi banco diciendo que hice una compra de 1.200 dólares en Miami. Yo no estuve ahí, ¿qué hago?
+n El cliente no hizo la compra. = 1
+n El cliente estuvo en Miami. = 0
+x Extract the amount. = 1.200 dólares
+x Extrae el lugar de la compra. = Miami
+c ¿Qué está pasando? [fraude posible|cambio de moneda|regalo|cita médica] = fraude posible
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = muy urgente
+
+@mix Dear support, I'm writing because el cargo de $7.50 en mi estado de cuenta is unknown y no sé qué es. Can you explain?
+n The sender does not recognize a charge. = 1
+n The sender wants to close the account. = 0
+x Extract the amount. = $7.50
+x Extract the word the statement uses. = unknown
+c What is the topic? [an unknown charge|a delayed package|a wedding|a holiday] = an unknown charge
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@en I'd like to know if my bank will refund the overdraft fee from Tuesday. The fee was for $35 and I had no idea.
+n The sender had no idea about the fee. = 1
+n The sender is asking about a credit card. = 0
+x Extract the fee amount. = $35
+x Extract the day of the fee. = Tuesday
+c What is the request? [a fee refund|a card replacement|a new loan|a budget tip] = a fee refund
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@mix oigan, mi pedido de Shein llegó con la talla de otra persona and I think the return label no sirve, qué mal servicio la verdad
+n The sender received the wrong size. = 1
+n The return label works fine. = 0
+x Extract the store. = Shein
+x Extract the problem with the size. = la talla de otra persona
+c What does the sender want? [a working return label|a bigger discount|a new bag|a birthday card] = a working return label
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en Please cancel my Hulu plan effective the 15th. I don't want to be charged for January or February.
+n The sender wants the plan to stop. = 1
+n The sender wants to be charged for January. = 0
+x Extract the service. = Hulu
+x Extract the effective date. = the 15th
+c What is the request? [cancel a plan|upgrade a plan|change a password|dispute a bank fee] = cancel a plan
+
+@es Compré un refrigerador en Éxito y la entrega era el sábado, pero hoy ya es martes y nadie ha llamado. ¿Dónde está?
+n La entrega ya pasó de la fecha prometida. = 1
+n El refrigerador ya llegó. = 0
+x Extract the product. = refrigerador
+x Extrae la tienda. = Éxito
+x Extrae el día que era la entrega. = sábado
+c ¿De qué trata el mensaje? [entrega atrasada|cita médica|receta de cocina|concierto] = entrega atrasada
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix Hey amiga, Netflix raised the price again y ya no me alcanza para el plan standard, should I downgrade?
+n The sender is thinking about a cheaper plan. = 1
+n The sender says the price did not change. = 0
+x Extract the service. = Netflix
+x Extract the plan name. = standard
+c What is the sender asking for? [advice on a plan|a movie recommendation|a bank loan|a parking spot] = advice on a plan
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en We have a shipment that was supposed to arrive by the 4th and the carrier says it's delayed due to weather. Can we get a credit?
+n The shipment was due by the 4th. = 1
+n The carrier says the shipment is on time. = 0
+x Extract the reason for the delay. = weather
+x Extract the request. = a credit
+c What is the sender asking for? [a credit|a new truck|a dinner order|a holiday] = a credit
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Mi mamá firmó un contrato de celular sin entender y ahora le cobran 80 mil cada mes. Queremos anularlo, pero no nos atienden.
+n La mamá del remitente firmó un contrato. = 1
+n El remitente quiere pagar 80 mil más cada mes. = 0
+x Extract the amount charged. = 80 mil
+x Extrae qué quieren hacer con el contrato. = anularlo
+c ¿Qué tipo de problema es? [contrato abusivo|receta|viaje|deporte] = contrato abusivo
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@mix Hi, the Uber charge of $48 in my bank app is for a ride I didn't take. Quiero disputar el cargo, ya.
+n The sender did not take the ride. = 1
+n The sender accepts the charge. = 0
+x Extract the charge amount. = $48
+x Extract the company. = Uber
+c What should the sender do? [dispute the charge|reply with a photo|cancel a flight|share the code] = dispute the charge
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en The electric company charged me a late fee even though I paid on the 2nd. I have the confirmation number here.
+n The sender paid on the 2nd. = 1
+n The sender has not paid the bill. = 0
+x Extract the charge they dispute. = a late fee
+x Extract the day paid. = the 2nd
+x Extract the proof they have. = confirmation number
+c What is the complaint about? [a late fee|a broken oven|a new kitchen|a wrong address] = a late fee
+s How angry is the sender? [calm|annoyed|angry] = annoyed
+
+@mix Buenas, my car insurance se renovó with a 25% increase y no me avisaron. Can you explain por qué?
+n The sender's insurance was renewed with a higher price. = 1
+n The sender asked for a cheaper car. = 0
+x Extract the increase percentage. = 25%
+x Extract the product. = car insurance
+c What is the topic? [insurance price|cooking|pets|travel] = insurance price
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Llamé a Movistar tres veces y cada vez me transfieren. Quiero que alguien me resuelva el problema de la factura doble.
+n El cliente llamó a Movistar tres veces. = 1
+n El cliente ya recibió solución. = 0
+x Extract the company. = Movistar
+x Extrae el problema. = factura doble
+x Extrae el número de llamadas. = tres
+c ¿Qué quiere el cliente? [que resuelvan la factura|una nueva línea|un viaje|una cita] = que resuelvan la factura
+
+@en Hello, my credit card was declined at checkout even though I have plenty of balance. Can you check if there is a hold?
+n The sender's card has enough balance. = 1
+n The sender's card was accepted at checkout. = 0
+x Extract the problem. = declined
+x Extract the place. = checkout
+c What is the sender asking? [to check for a hold|a new card design|travel insurance|a free coffee] = to check for a hold
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@mix ya le escribí to the store 3 veces, me respondieron a bot y nada más, so así no se atiende a nadie, no?
+n The sender wrote to the store three times. = 1
+n The store replied with a human agent. = 0
+x Extract the number of messages. = 3
+x Extract the thing they got back. = a bot
+c What is the complaint about? [a bot-only support|a missing package|a broken chair|a parking fee] = a bot-only support
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@es Vi que me llegó un cobro de 15 dólares por un servicio que no sé qué es. Sale Premium Club en el estado de cuenta.
+n El cliente no reconoce el cobro. = 1
+n El cliente pidió el servicio Premium Club. = 0
+x Extract the amount. = 15 dólares
+x Extrae el nombre del servicio. = Premium Club
+c ¿Qué quiere saber el cliente? [qué es el cobro|cómo llegar al banco|qué día es|cuánto cuesta el pan] = qué es el cobro
+s ¿Qué tan confundido está? [nada|algo|mucho] = algo
+
+@en Hey! Just wanted to say the courier was awesome today, he waited at the door until I got down. Thanks!
+n The sender is praising the courier. = 1
+n The sender is complaining about the courier. = 0
+x Extract the person praised. = the courier
+x Extract the place where he waited. = the door
+c What kind of message is this? [praise|complaint|refund request|invoice] = praise
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix ok ya, me cobraron el envío dos veces y tengo el comprobante, pero the website says no se encontró el pedido. Ayúdenme please
+n The sender was charged for shipping twice. = 1
+n The sender has no proof of payment. = 0
+x Extract the thing charged. = el envío
+x Extract the problem with the website. = no se encontró el pedido
+c What does the sender want? [help with a double charge|a new website|a job|a recipe] = help with a double charge
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed

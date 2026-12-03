@@ -1,0 +1,225 @@
+@en Hi, my new Bose headphones won't turn on after I left them in the car overnight. The little light just blinks once
+n The headphones were left in a car overnight. = 1
+n The headphones turn on right away. = 0
+x Extract the product. = Bose headphones
+x Extract the warranty length. = -
+x Extract the store name. = -
+c What is the message about? [a dead device|a sports score|a bakery|a museum] = a dead device
+
+@es Buenas, el dispositivo de la oficina no reconoce el código de la tarjeta de acceso. Ya lo intentamos con tres personas.
+n El dispositivo no reconoce las tarjetas de acceso. = 1
+n Nadie ha intentado usar la tarjeta. = 0
+x Extrae el objeto que no funciona. = tarjeta de acceso
+x Extrae el modelo del lector. = -
+c ¿Qué tipo de problema es? [lector de tarjetas|cocina|viajes|música] = lector de tarjetas
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@mix ok, the VPN is slow only on Tuesdays, ¿será que hay backups corriendo a esa hora? I'm checking the cron times
+n The VPN is slow mostly on Tuesdays. = 1
+n The sender is not checking any cron times. = 0
+x Extract the day. = Tuesdays
+x Extract the VPN provider name. = -
+c What is the sender asking about? [whether backups slow the VPN|a dinner menu|a bus route|a film review] = whether backups slow the VPN
+
+@en Crazy idea: what if we keep the old login page behind a feature flag for two more weeks? Would reduce the support load
+n The sender suggests keeping the old login page. = 1
+n The sender wants to remove the old login page today. = 0
+x Extract the feature flag's expiry date. = -
+x Extract the page. = old login page
+c What is the proposal about? [a feature flag|a cake recipe|a car|a music album] = a feature flag
+
+@mix my laptop fan is screaming again, todo el día al 100% CPU, I don't think Chrome is the issue, ¿me ayudas a ver qué proceso es?
+n The laptop CPU is at 100% most of the day. = 1
+n The sender thinks Chrome is causing the problem. = 0
+x Extract the percentage. = 100%
+x Extract the process to find. = proceso
+x Extract the browser. = Chrome
+c What is the sender asking for? [help finding a process|a new fan|a laptop bag|a movie title] = help finding a process
+
+@mix ey, mi cuenta de Epic Games me pide el código de 6 dígitos y el correo no llega, the email may be in spam, ¿qué hago?
+n The sender has not received the six-digit code. = 1
+n The sender's account code arrived in the inbox. = 0
+x Extract the code length. = 6 dígitos
+x Extract the phone number on file. = -
+c What is the sender stuck on? [getting a verification code|a travel visa|a gym pass|a lost cat] = getting a verification code
+
+@es Hola, me llegó una notificación de que mi contraseña del correo se filtró en internet. ¿Qué debo hacer primero?
+n El remitente recibió un aviso sobre una contraseña filtrada. = 1
+n El remitente cambió su contraseña ayer. = 0
+x Extrae qué se filtró. = contraseña
+x Extrae el tipo de cuenta afectada. = correo
+c ¿Qué tipo de mensaje es? [aviso de seguridad|receta|invitación|oferta de viaje] = aviso de seguridad
+s ¿Qué tan preocupado está? [nada|algo|bastante] = bastante
+
+@en CRITICAL: payments microservice is returning null for all refunds since 06:10 UTC. On-call please acknowledge
+n Refunds are failing in the payments service. = 1
+n The payments service is returning valid refunds. = 0
+x Extract the service name. = payments microservice
+x Extract the refund amount. = -
+c Which team should respond? [engineering|marketing|travel|catering] = engineering
+s How severe is it? [low|medium|high|critical] = critical
+
+@mix amiga, el Netflix de la tele dice "profile locked" y no sé cuál es el PIN, the kids changed it, I don't know the code, ¿cómo lo recupero?
+n The sender has forgotten the profile PIN. = 1
+n The sender knows the profile PIN. = 0
+x Extract the TV brand. = -
+x Extract the error message. = profile locked
+c What does the sender want to know? [how to recover a locked profile|a movie rating|a ticket price|a pet adoption] = how to recover a locked profile
+
+@en Whoa, our CSV import took 4 hours instead of 20 minutes after the index change. Looks like a missing index on the join key
+n The CSV import got much slower after the index change. = 1
+n The CSV import now takes 20 minutes. = 0
+x Extract the database version. = -
+x Extract the thing that may be missing. = index
+c What kind of bug is this? [performance regression|menu typo|billing error|UI color] = performance regression
+
+@en Got my new Pixel but the fingerprint sensor doesn't register any finger. Did I get a defective one or is it the case?
+n The Pixel's fingerprint sensor does not register fingers. = 1
+n The sender's Pixel has a working fingerprint sensor. = 0
+x Extract the part that fails. = fingerprint sensor
+x Extract the phone's storage size. = -
+c What is the sender asking? [if the phone is defective|a cookie recipe|a book title|a tour guide] = if the phone is defective
+
+@mix bro la Alexa dice "no puedo ayudar con eso" cada vez que pido la lista de compras, the reminder app is fine, I think it's the language setting, ¿tú qué crees?
+n The Alexa cannot help with shopping lists. = 1
+n The reminder app is broken. = 0
+x Extract the assistant. = Alexa
+x Extract the Alexa device location. = -
+c What is the sender asking? [whether the language setting is the problem|a meal plan|a travel visa|a haircut] = whether the language setting is the problem
+
+@es Estimada, el sistema de nómina no me deja cambiar mi cuenta bancaria. Dice "campo bloqueado por RH". ¿Me pueden ayudar?
+n El remitente no puede cambiar su cuenta bancaria en nómina. = 1
+n El sistema de nómina permite cambios sin restricción. = 0
+x Extrae el campo que está bloqueado. = cuenta bancaria
+x Extrae el número de empleado. = -
+c ¿Qué quiere el remitente? [cambiar un dato bancario|un préstamo|un vuelo|una receta] = cambiar un dato bancario
+s ¿Qué tan molesto está? [nada|algo|bastante] = algo
+
+@en Anyone have the 2FA backup codes template? Mine got wiped in the reset and I've been locked out of GitHub for hours
+n The sender is locked out of GitHub. = 1
+n The sender has all their backup codes. = 0
+x Extract the service. = GitHub
+x Extract the duration of the lockout. = hours
+c What does the sender need? [backup codes help|pizza delivery|a camera|a train pass] = backup codes help
+
+@mix por favor, can you check if the VM en la nube ya tiene el parche? the restart failed two times y no sé por qué
+n The cloud VM restart failed twice. = 1
+n The sender is sure the VM has the patch. = 0
+x Extract the machine. = VM
+x Extract the number of failed restarts. = two times
+c What is the sender asking? [if the VM has the patch|a movie|a soup recipe|a bike] = if the VM has the patch
+
+@en Quick note: the iPad Pro in the studio needs its Apple Pencil paired again after the iOS update. Thanks!
+n The iPad Pro needs the Apple Pencil paired again. = 1
+n The iPad Pro in the studio is off. = 0
+x Extract the device. = iPad Pro
+x Extract the Apple Pencil battery level. = -
+c What is the note about? [a pairing task|a dinner|a parking space|a holiday] = a pairing task
+
+@mix Hey, the website redirect loop is happening after the DNS change, ¿tú sabes si el CDN cache se borró? Users see error 310
+n Users are seeing error 310. = 1
+n The redirect loop was fixed already. = 0
+x Extract the error code. = 310
+x Extract the thing that may be deleted. = CDN cache
+c What is the sender asking? [whether the CDN cache was cleared|a holiday plan|a bread recipe|a new couch] = whether the CDN cache was cleared
+
+@mix ¿alguien sabe por qué la impresora del piso 2 sigue en "modo ahorro" aunque la apagué? the display says eco and I still can't print
+n The printer on floor 2 is in power saving mode. = 1
+n The printer on floor 2 is working normally. = 0
+x Extract the floor. = piso 2
+x Extract the printer model. = -
+c What is the sender asking about? [why a printer is stuck in eco mode|a dessert|a bus stop|a sports game] = why a printer is stuck in eco mode
+
+@es Hola, mi hija no puede descargar la app de la escuela en el iPad. Dice que hay que actualizar iOS. ¿Es cierto?
+n El iPad necesita una actualización de iOS. = 1
+n La hija del remitente ya descargó la app. = 0
+x Extrae el nombre de la escuela. = -
+x Extrae quién no puede descargar la app. = mi hija
+c ¿Qué quiere saber el remitente? [si necesita actualizar iOS|qué cenar|dónde estudiar|cuánto cuesta la app] = si necesita actualizar iOS
+
+@en Hi, the Zoom room in B wing won't show up in the calendar picker. Only the ones in A show. Help?
+n The Zoom room in B wing is missing from the picker. = 1
+n The calendar shows all rooms in both wings. = 0
+x Extract the room wing. = B wing
+x Extract the calendar tool. = calendar picker
+c Which app should handle this? [calendar|music|maps|banking] = calendar
+
+@mix ya le actualicé el firmware a la cámara, I checked it twice, but the night mode sigue borroso, ¿es normal?
+n The sender updated the camera firmware. = 1
+n The night mode works fine. = 0
+x Extract the device. = cámara
+x Extract the mode affected. = night mode
+c What is the sender asking about? [whether blurry night mode is normal|a pizza order|a holiday|a book] = whether blurry night mode is normal
+
+@en I've been getting duplicate notifications for every comment since the last app update. Turning off notifications didn't help
+n The sender gets duplicate comment notifications. = 1
+n The sender has never had notification problems. = 0
+x Extract the trigger. = last app update
+x Extract the item that duplicates. = notifications
+c What is the topic? [app notifications|a cooking class|a parking pass|a dental plan] = app notifications
+
+@en Our Fitbit integration sends steps twice to the reporting dashboard. Could you check the webhook dedupe logic?
+n The Fitbit integration sends steps twice. = 1
+n The dashboard shows correct step counts. = 0
+x Extract the integration. = Fitbit integration
+x Extract the thing to check. = webhook dedupe logic
+c Which team should respond? [engineering|catering|travel|finance] = engineering
+
+@mix mano, el Excel se pone lento con la macro de ventas, the loop takes forever, ¿quién la escribió? I need to fix it hoy
+n The sales macro makes Excel slow. = 1
+n The sales macro runs instantly. = 0
+x Extract the file type. = Excel
+x Extract the day. = hoy
+c What is the sender asking? [who wrote the macro|a recipe|a travel tip|a soccer score] = who wrote the macro
+
+@es Señores de soporte, la clave de mi cuenta de facturación caducó y el sistema no me manda el correo de recuperación.
+n El remitente no recibe el correo de recuperación. = 1
+n La clave de facturación nunca caduca. = 0
+x Extrae qué caducó. = la clave de mi cuenta de facturación
+x Extrae qué no llegó. = correo de recuperación
+c ¿Qué tipo de problema es? [recuperación de cuenta|receta|viaje|deportes] = recuperación de cuenta
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = muy urgente
+
+@en Got a notification my payroll direct deposit has changed to a new bank. I did not make that change. Please advise
+n The sender did not change their bank details. = 1
+n The sender changed their payroll bank deposit. = 0
+x Extract the issue. = direct deposit
+x Extract the new bank detail. = a new bank
+c What kind of message is this? [security alert|birthday card|menu|weather] = security alert
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@mix ok so the printer de la oficina ya no imprime en color, the magenta cartridge is empty, ¿cuánto cuesta uno nuevo?
+n The office printer can't print color. = 1
+n The printer's magenta cartridge is full. = 0
+x Extract the color. = magenta
+x Extract the cost question. = cuánto cuesta uno nuevo
+c What is the sender asking? [the price of a new cartridge|a recipe|a museum visit|a flight] = the price of a new cartridge
+
+@en Heads up: the Jenkins plugin update breaks the Slack notifier. Hold off on upgrading until we patch the bot.
+n Upgrading the Jenkins plugin breaks notifications. = 1
+n The Slack notifier works fine after the plugin update. = 0
+x Extract the tool. = Jenkins
+x Extract the chat app. = Slack
+c What is the message warning about? [an update breaking a tool|a lunch menu|a holiday|a new hire] = an update breaking a tool
+
+@es ¿Me puedes ayudar a programar el encendido de la cafetera inteligente? Quiero que prenda a las 6:30 todos los días.
+n El remitente quiere programar la cafetera. = 1
+n La cafetera ya está programada para las 6:30. = 0
+x Extrae la hora deseada. = 6:30
+x Extrae el aparato. = cafetera inteligente
+c ¿Qué pide el remitente? [programar un aparato|un préstamo|una receta|un viaje] = programar un aparato
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = nada urgente
+
+@mix bro, the streaming box lags only when my roommate is on the Xbox, the wifi is the same, ¿será el ancho de banda?
+n The streaming box lags when the roommate is on Xbox. = 1
+n The streaming box never lags. = 0
+x Extract the device. = streaming box
+x Extract the other device. = Xbox
+c What does the sender suspect? [the bandwidth|a broken fridge|a cat|a train delay] = the bandwidth
+
+@en Thanks for the quick fix yesterday! Login works again on Android 13 and iOS. Closing the incident ticket now.
+n The login problem is fixed on both platforms. = 1
+n The incident ticket will stay open. = 0
+x Extract the operating systems. = Android 13 and iOS
+x Extract the time frame. = yesterday
+c What kind of message is this? [incident closure|shopping list|birthday invite|bank alert] = incident closure

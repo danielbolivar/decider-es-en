@@ -1,0 +1,223 @@
+@en Is the Garmin watch supposed to show heart rate during sleep? Mine shows zeros from 1am to 5am and I'm worried
+n The sender's Garmin shows zeros during sleep. = 1
+n The sender's Garmin tracks heart rate perfectly all night. = 0
+x Extract the device. = Garmin
+x Extract the watch's battery percentage. = -
+c What is the sender asking about? [heart rate tracking|a cooking method|a bus fare|a dog's diet] = heart rate tracking
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@mix mi mamá quiere la app del banco en el celular nuevo, pero el código de dos pasos llega al celular viejo, can we move it? ¿cómo le hago?
+n The bank's two-step code goes to the old phone. = 1
+n The sender's mom already uses the new phone for the bank app. = 0
+x Extract the bank's customer service number. = -
+x Extract the device that gets the code. = celular viejo
+c What does the sender need? [moving two-step codes to a new phone|buying a TV|a dentist visit|a weekend trip] = moving two-step codes to a new phone
+
+@es Buenas tardes, el parqueadero del edificio no abre con la tarjeta desde el lunes. ¿Pueden revisar el lector, por favor?
+n El lector del parqueadero falla desde el lunes. = 1
+n El parqueadero abre sin problemas con la tarjeta. = 0
+x Extrae el lugar que no abre. = parqueadero
+x Extrae el número de la torre. = -
+c ¿Qué pide el remitente? [revisar un lector|cambiar de auto|pagar una multa|reservar un salón] = revisar un lector
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Hey, is the bluetooth speaker in the kitchen the same brand as the one in the bedroom? They keep pairing with each other
+n The kitchen and bedroom speakers are the same brand. = 1
+n The sender's speakers never pair with each other. = 0
+x Extract the room of the first speaker. = kitchen
+x Extract the speaker brand. = -
+c What is the topic? [speaker pairing|a dinner plan|a car inspection|a museum] = speaker pairing
+
+@mix uy, el laptop de la escuela se bloquea cada 20 min, the admin said it's the antivirus, what can we do? mi hijo lo necesita hoy
+n The school laptop freezes every 20 minutes. = 1
+n The sender's son does not need the laptop today. = 0
+x Extract the device. = laptop
+x Extract the school's IT ticket number. = -
+c What does the sender ask? [how to stop the freezing|a pizza order|a holiday plan|a bike repair] = how to stop the freezing
+
+@en Hey everyone, please stop committing to main directly. Use feature branches so the CI gate actually works
+n The sender asks the team to use feature branches. = 1
+n The sender says committing to main is recommended. = 0
+x Extract the branch name. = main
+x Extract the pull request number. = -
+c What is the message about? [git practices|a lunch order|a dog park|a dentist] = git practices
+s How firm is the request? [a suggestion|a request|a strict rule] = a request
+
+@en Our mobile app shows the wrong currency in the settings screen for Canadian users. Only seems to affect the CAD label
+n The mobile app shows the wrong currency for Canadian users. = 1
+n The CAD label displays correctly for everyone. = 0
+x Extract the currency. = CAD
+x Extract the app version. = -
+c What kind of issue is this? [display bug|a loan|a hotel reservation|a wedding] = display bug
+
+@mix bro, the Ubereats app me cobró dos veces, I see two charges of 12 dólares each, ¿lo reclamo con el banco o con la app?
+n The Ubereats app charged the sender twice. = 1
+n The sender only got one charge. = 0
+x Extract the amount per charge. = 12 dólares
+x Extract the trip receipt number. = -
+c Who should the sender contact? [the bank or the app|a travel agent|a gym|a doctor] = the bank or the app
+
+@es Estimado equipo, la plataforma de cursos no guarda el progreso de los estudiantes cuando cambian de navegador. Es urgente.
+n La plataforma no guarda el progreso al cambiar de navegador. = 1
+n Los estudiantes nunca cambian de navegador. = 0
+x Extrae el problema. = no guarda el progreso
+x Extrae la urgencia. = Es urgente
+c ¿Qué tipo de mensaje es? [reporte de error|receta|invitación|aviso de viaje] = reporte de error
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = muy urgente
+
+@en Customers in Peru report that the checkout page hangs after they add a coupon. Reproduced on Chrome and Edge
+n Customers in Peru see the checkout hang with coupons. = 1
+n Checkout works fine with coupons in all regions. = 0
+x Extract the region. = Peru
+x Extract the browsers. = Chrome and Edge
+c Which team should respond? [engineering|marketing|HR|catering] = engineering
+
+@mix tío, el micrófono del Zoom no funciona, the audio is fine en el parlante, I restarted and nada, ¿qué pasó?
+n The microphone is not working on Zoom. = 1
+n The speaker in the laptop has no sound. = 0
+x Extract the app. = Zoom
+x Extract the device that works. = parlante
+c What is the sender asking? [what's wrong with the mic|a dinner|a bus route|a hair color] = what's wrong with the mic
+
+@mix Did the migration script drop the timezone column? Soporte dice que algunos timestamps salen en UTC, I need to know, ¿es culpa del script?
+n The migration script may have dropped the timezone column. = 1
+n Timestamps in the export are correct local time. = 0
+x Extract the column. = timezone column
+x Extract the database server name. = -
+c What is the question about? [a database migration|a pizza|a school bus|a train] = a database migration
+
+@en Please confirm the SSO certificate renewal is scheduled. It expires in 12 days, and our partner integration relies on it
+n The SSO certificate expires in 12 days. = 1
+n The partner integration does not depend on the SSO. = 0
+x Extract the number of days. = 12 days
+x Extract the certificate authority name. = -
+c What does the sender want? [confirmation of a renewal|a dinner booking|a car wash|a new pet] = confirmation of a renewal
+
+@mix bro el Google Meet no me deja usar el micrófono del celular, the camera works, pero the mic says in use, I don't know which app ¿tú sabes?
+n The microphone is blocked by another app. = 1
+n The camera on the phone does not work. = 0
+x Extract the phone battery percentage. = -
+x Extract the device part. = micrófono del celular
+c What does the sender want to know? [which app is using the mic|a recipe|a travel tip|a sports score] = which app is using the mic
+
+@es Oye, ¿sabes por qué el reloj de la cocina se atrasa siempre 20 minutos? Lo sincronicé con la app el domingo pero igual.
+n El reloj de la cocina se atrasa. = 1
+n El reloj de la cocina sí está sincronizado. = 0
+x Extrae el objeto que se atrasa. = reloj de la cocina
+x Extrae la marca del reloj. = -
+c ¿Qué quiere saber el remitente? [por qué el reloj se atrasa|cómo hacer pan|qué ver en TV|dónde comprar flores] = por qué el reloj se atrasa
+
+@en Quick heads up that the intranet will be read-only on Saturday for the migration. Save any drafts before Friday night.
+n The intranet will be read-only on Saturday. = 1
+n The intranet will stay editable all weekend. = 0
+x Extract the day of read-only. = Saturday
+x Extract the intranet URL. = -
+c What kind of message is this? [maintenance notice|a lunch menu|a dentist reminder|a movie review] = maintenance notice
+
+@mix ya subí el archivo al portal del gobierno pero me dice "formato no válido", the file is a PDF, ¿qué hago? it's due tonight
+n The government portal rejects the PDF. = 1
+n The sender's file was accepted by the portal. = 0
+x Extract the message. = formato no válido
+x Extract the tax ID number. = -
+x Extract the deadline. = tonight
+c What does the sender want to know? [how to fix a rejected upload|a vacation plan|a recipe|a sports result] = how to fix a rejected upload
+
+@en Can someone sanity check the new cache TTL? I bumped it to 24h but the admin page still shows the old value
+n The sender changed the cache TTL to 24 hours. = 1
+n The admin page shows the new value. = 0
+x Extract the setting. = cache TTL
+x Extract the new value. = 24h
+c Which team should respond? [engineering|catering|finance|legal] = engineering
+
+@es Hola, la aplicación de mi banco me dice que el token de seguridad expiró. ¿Lo tengo que volver a activar en la sucursal?
+n El token de seguridad expiró. = 1
+n El remitente ya activó el token en la sucursal. = 0
+x Extrae qué expiró. = token de seguridad
+x Extrae dónde pregunta si debe hacerlo. = sucursal
+c ¿Qué pregunta el remitente? [si debe reactivar el token en la sucursal|cómo cocinar|qué comprar|a dónde viajar] = si debe reactivar el token en la sucursal
+
+@mix guys the new CSS grid breaks the mobile nav on iPhone SE, the menu is cut off, ¿alguien lo está viendo? I'll open a bug
+n The mobile navigation is cut off on iPhone SE. = 1
+n The iPhone SE displays the menu correctly. = 0
+x Extract the device. = iPhone SE
+x Extract the broken element. = mobile nav
+c What is the sender planning? [opening a bug report|a holiday|buying a phone|cooking dinner] = opening a bug report
+
+@en My tablet's screen rotation is locked and I can't find the toggle. Tried the swipe thing, didn't work for me
+n The sender's tablet screen rotation is locked. = 1
+n The sender found the toggle right away. = 0
+x Extract the device. = tablet
+x Extract the problem. = screen rotation is locked
+c What is the sender trying to fix? [screen rotation|a broken speaker|a cracked case|a battery swap] = screen rotation
+
+@en Anybody got a fix for the Excel export that drops the first column? Happened after our last Office update
+n The sender's Excel export drops a column. = 1
+n The Excel export has never lost a column. = 0
+x Extract the column that drops. = first column
+x Extract the update. = last Office update
+x Extract the software. = Excel
+c What kind of message is this? [tech question|grocery list|event invite|birthday card] = tech question
+
+@mix amor, la impresora otra vez no jala, the paper is stuck en la bandeja, ¿me ayudas a sacarlo? I'm scared to break it
+n The printer's paper is stuck in the tray. = 1
+n The printer works fine with paper. = 0
+x Extract the stuck item. = paper
+x Extract the place. = bandeja
+c What does the sender want? [help removing stuck paper|a new printer|a pizza|a movie] = help removing stuck paper
+
+@es Aló, ¿la tienda virtual ya funciona con el nuevo lector de QR? Mi tía dice que la caja no acepta el código.
+n La tienda virtual usa un lector de QR nuevo. = 1
+n La caja acepta todos los códigos sin problema. = 0
+x Extrae el lector. = lector de QR
+x Extrae quién reporta el problema. = Mi tía
+c ¿Qué pregunta el remitente? [si el lector de QR funciona|cómo cocinar|dónde viajar|cuánto cuesta el pasaje] = si el lector de QR funciona
+
+@en Heads up on the dev laptops: the new OS image is missing VPN client. Tickets are coming in, can we add it back?
+n The new OS image is missing the VPN client. = 1
+n The VPN client is included in the new image. = 0
+x Extract the missing tool. = VPN client
+x Extract the device type. = dev laptops
+c What kind of request is this? [restore a missing tool|order a cake|book a flight|plan a party] = restore a missing tool
+
+@mix pues mi router tiene una luz roja, the instructions say it's a DSL issue, ¿será el cable del teléfono o el módem? 🤔
+n The router has a red light. = 1
+n The sender's router has a green light. = 0
+x Extract the light color. = roja
+x Extract the suspected cause. = DSL issue
+c What is the sender asking? [whether the cable or modem is at fault|a pizza|a concert|a holiday] = whether the cable or modem is at fault
+
+@mix I need the SSO app icon on the home screen again, se borró después del reset, ¿alguien me ayuda a restaurarlo?
+n The SSO app icon disappeared after a reset. = 1
+n The SSO app icon is still on the home screen. = 0
+x Extract the app. = SSO app
+x Extract the event. = reset
+c What is the sender asking for? [restoring an icon|a loan|a travel plan|a meal] = restoring an icon
+
+@en Please remove my old work account from the family tablet. I left the company last week and it still syncs my email
+n The sender left the company last week. = 1
+n The sender still works at the company. = 0
+x Extract the device. = family tablet
+x Extract the time they left. = last week
+c What is the request about? [removing a work account|a holiday booking|a cooking class|a parking pass] = removing a work account
+
+@mix ¿cuánto tiempo va a tardar el arreglo del servidor? the team said "by noon", pero ya son las 2 pm, I need a time estimate
+n The server fix was promised by noon. = 1
+n The server fix is already done. = 0
+x Extract the time promised. = noon
+x Extract the time it is now. = 2 pm
+c What does the sender need? [a time estimate|a sandwich|a bus ticket|a haircut] = a time estimate
+
+@es Mire, el módem no prende la luz verde desde esta mañana. ¿Lo reinicio o llamo al proveedor? Ya lo intenté dos veces.
+n El módem no prende la luz verde desde esta mañana. = 1
+n El remitente ya llamó al proveedor. = 0
+x Extrae el componente. = módem
+x Extrae cuántas veces lo intentó. = dos veces
+c ¿Qué pregunta el remitente? [si reinicia o llama al proveedor|qué comer|cómo viajar|qué regalar] = si reinicia o llama al proveedor
+s ¿Qué tan preocupado está? [nada|algo|bastante] = algo
+
+@en Pretty sure my Kindle went into airplane mode by accident. Wifi is off and the library won't sync. How do I fix?
+n The sender's Kindle is in airplane mode. = 1
+n The sender's Kindle wifi is on. = 0
+x Extract the device. = Kindle
+x Extract the sync issue. = library won't sync
+c What kind of issue is this? [device settings|sports|cooking|fashion] = device settings

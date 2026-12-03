@@ -1,0 +1,255 @@
+@en Reminder: your 2025 estimated tax payment is due Jan 15. You can pay online or by mail. Late payments add a penalty.
+n The estimated tax payment is due in January. = 1
+n The sender already paid the estimate in full. = 0
+x Extract the tax preparer's name. = -
+x Extract the penalty word. = penalty
+c What kind of message is this? [a tax payment reminder|a parking notice|a lease ad|a gym promotion] = a tax payment reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ya me llegó la carta de Hacienda pero dice que el ingreso de mi trabajo no coincide con el 1099. Can you help me check?
+n The sender received a letter from Hacienda. = 1
+n The sender's income matches the 1099. = 0
+x Extract the accountant's phone number. = -
+x Extract the form name. = 1099
+c What does the sender want help with? [checking an income mismatch|buying groceries|a new car|a school form] = checking an income mismatch
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Doña Rosa, la inspección del apartamento quedó para el jueves a las 2. Por favor avise si no puede estar en casa.
+n The apartment inspection is on Thursday. = 1
+n Doña Rosa must come to the office. = 0
+x Extract the time. = 2
+x Extrae el aviso que debe dar. = avise si no puede estar en casa
+c What is the message about? [an apartment inspection|a bank loan|a dog license|a tax form] = an apartment inspection
+s How polite is the message? [rude|neutral|polite] = polite
+
+@mix bro they canceled my DMV appointment otra vez. El sistema dice reagendar, pero no hay cupos hasta marzo. ¿Qué hago?
+n The DMV canceled the appointment. = 1
+n The DMV has openings this week. = 0
+x Extract the DMV office's address. = -
+x Extract the month. = marzo
+c What is the sender asking? [what to do about a canceled appointment|how to bake pie|where to park|when to get a haircut] = what to do about a canceled appointment
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = very annoyed
+
+@en Hi, your complaint about the hallway light has been logged. Maintenance will check it by Wednesday. Thanks for your patience.
+n The complaint was logged. = 1
+n Maintenance already fixed the light. = 0
+x Extract the maintenance worker's name. = -
+x Extract the day. = Wednesday
+c What is the message about? [a maintenance complaint|a rent refund|a school trip|a wedding] = a maintenance complaint
+s How polite is the message? [rude|neutral|polite] = polite
+
+@es Vecino, le pido el favor de no lavar el carro en el parqueo de visitas. Ya llegó la queja de la administración por el agua en el piso.
+n The neighbor is asked not to wash the car in visitor parking. = 1
+n The administration has no complaint. = 0
+x Extract the place. = parqueo de visitas
+x Extract the complaint source. = administración
+c What is the message about? [washing a car in visitor parking|a dog bite|a tax refund|a pool party] = washing a car in visitor parking
+s How firm is the request? [friendly|neutral|firm] = firm
+
+@mix hey, the lease renewal form needs my social security number. ¿Puedo escribirlo a mano o tengo que imprimirlo? Thanks!
+n The lease form needs a social security number. = 1
+n The sender has already filled the form. = 0
+x Extract the document. = lease renewal form
+x Extract the phone number. = -
+c What is the sender asking? [whether handwriting is allowed|how to bake bread|where to buy milk|when to file a return] = whether handwriting is allowed
+s How polite is the message? [rude|neutral|polite] = polite
+
+@en Your visa biometrics appointment is confirmed for Feb 3 at 10:30. Bring your passport and the receipt. No children are allowed in the room.
+n The biometrics appointment is in February. = 1
+n Children may come into the room. = 0
+x Extract the date. = Feb 3
+x Extract the appointment time. = 10:30
+c What is the message about? [a visa appointment|a school trip|a pet vaccine|a sports game] = a visa appointment
+s How formal is the message? [informal|neutral|formal] = formal
+
+@es Mi mamá me pidió que le ayude con la declaración de renta porque no entiende el formulario 210. ¿Me puedes explicar qué es la retención?
+n The sender's mother asked for help with a tax form. = 1
+n The sender's mother already filed her taxes. = 0
+x Extract the form number. = 210
+x Extract the concept to explain. = retención
+c What is the sender asking? [an explanation of a withholding|a new laptop|a travel plan|a cooking tip] = an explanation of a withholding
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@mix okay so the building manager says the rent is due tomorrow, pero yo tengo el pago en la app. Should I send the receipt?
+n The manager says rent is due tomorrow. = 1
+n The sender has not paid the rent. = 0
+x Extract the day. = tomorrow
+x Extract the payment method. = app
+c What does the sender want to know? [whether to send the receipt|how to repair a bike|where to park a truck|when to visit the vet] = whether to send the receipt
+s How relaxed is the sender? [stressed|neutral|relaxed] = neutral
+
+@en We're sorry, the landlord has decided not to renew your lease. You have 60 days to find a new place. Please contact us with questions.
+n The landlord is not renewing the lease. = 1
+n The sender has 90 days to move out. = 0
+x Extract the number of days. = 60
+x Extract the office phone. = -
+c What kind of message is this? [a lease non-renewal|a gym renewal|a tax refund|a school update] = a lease non-renewal
+s How upsetting is this news? [not upsetting|somewhat upsetting|very upsetting] = very upsetting
+
+@es Le recuerdo que tiene hasta el 30 de junio para inscribir a su hijo en el programa de vivienda. Llame al número de la oficina.
+n The sender has until June 30 to enroll the child. = 1
+n The enrollment deadline has passed. = 0
+x Extract the deadline. = 30 de junio
+x Extrae el número de teléfono. = -
+c What is the message about? [a housing program deadline|a car repair|a birthday party|a dental plan] = a housing program deadline
+s How urgent is the reminder? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix yo ya cargué los papeles al portal de la alcaldía, pero the site says "en revisión". ¿Cuánto tiempo se demora? Gracias.
+n The sender uploaded papers to the city portal. = 1
+n The city portal says the papers were approved. = 0
+x Extract the status. = en revisión
+x Extract the city office. = alcaldía
+c What is the sender asking? [how long the review takes|how to cook soup|where to buy a dress|when to change a tire] = how long the review takes
+s How patient is the sender? [patient|a bit impatient|very impatient] = a bit impatient
+
+@en Notice: the unit's air filter has been replaced. Please keep the windows closed for an hour to let the new filter settle in.
+n The air filter was replaced. = 1
+n The sender must open all windows. = 0
+x Extract the item. = air filter
+x Extract the duration. = an hour
+c What is the notice about? [a filter replacement|a rent increase|a bank code|a parking pass] = a filter replacement
+s How important is this? [not important|somewhat important|very important] = not important
+
+@es Hola, le escribo para pedirle el certificado de nacimiento de mi hija. La escuela lo necesita antes del 15 de agosto.
+n The school needs the birth certificate. = 1
+n The school needs a passport copy. = 0
+x Extract the document. = certificado de nacimiento
+x Extract the deadline. = 15 de agosto
+c What is the sender asking for? [a birth certificate|a parking pass|a car title|a lease copy] = a birth certificate
+s How polite is the message? [rude|neutral|polite] = polite
+
+@mix ya sé que es el tercer aviso, but the water is still off. Quiero que venga alguien hoy, porque mi bebé necesita agua caliente.
+n The sender has received a third notice. = 1
+n The water is back on. = 0
+x Extract the item. = agua
+x Extract the reason for urgency. = mi bebé
+c What is the sender asking for? [someone to come today|a lease copy|a bank loan|a car wash] = someone to come today
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Congrats on your new home! The HOA packet is attached. Please read the rules and return the form by Monday. Welcome to the community!
+n The HOA packet is attached. = 1
+n The sender must return the form by Friday. = 0
+x Extract the deadline. = Monday
+x Extract the topic. = HOA packet
+c What kind of message is this? [a welcome message|a tax notice|a dentist reminder|a parking ticket] = a welcome message
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@es Usted tiene una multa por no pagar el peaje. Son $18.000 más recargo. Pague antes de 10 días o se bloqueará su placa.
+n The sender has a toll fine. = 1
+n The fine is waived if paid today. = 0
+x Extract the total amount. = $18.000
+x Extract the number of days. = 10 días
+c What is the notice about? [an unpaid toll|a school fee|a flower delivery|a medical bill] = an unpaid toll
+s How serious is the notice? [minor|moderate|serious] = serious
+
+@mix ok so the appointment for the green card is next Tuesday, pero no tengo el I-94. ¿Lo puedo sacar online? I'm kinda lost.
+n The green card appointment is next Tuesday. = 1
+n The sender has the I-94 already. = 0
+x Extract the form. = I-94
+x Extract the day. = Tuesday
+c What is the sender asking? [whether they can get a form online|how to cook rice|where to buy shoes|when to travel] = whether they can get a form online
+s How lost is the sender? [not lost|a bit lost|very lost] = a bit lost
+
+@en Hi, we've received your application for the scholarship program. The committee will review it next week and send results by email.
+n The scholarship application was received. = 1
+n The results were sent on Monday. = 0
+x Extract the next step. = review it next week
+x Extract the contact method. = email
+c What is the message about? [a scholarship application update|a dentist bill|a rent notice|a car sale] = a scholarship application update
+s How positive is the message? [negative|neutral|positive] = positive
+
+@es Buenos días, somos del departamento de inmigración. Su caso requiere un documento adicional: el certificado de antecedentes penales.
+n The immigration office needs an additional document. = 1
+n The case needs no more documents. = 0
+x Extract the document. = certificado de antecedentes penales
+x Extrae la oficina. = departamento de inmigración
+c What is the message asking for? [an additional document|a bank transfer|a parking ticket|a movie ticket] = an additional document
+s How formal is it? [informal|neutral|formal] = formal
+
+@mix bro the landlord keeps saying "next week" for the repair, pero la cocina sigue rota desde hace un mes. Can we demand something?
+n The kitchen has been broken for a month. = 1
+n The landlord fixed the kitchen this week. = 0
+x Extract the broken room. = cocina
+x Extract the time frame. = desde hace un mes
+c What is the sender asking? [whether they can demand something|how to cook beans|where to buy a cake|when to vote] = whether they can demand something
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = very annoyed
+
+@en Your passport will be ready for pickup on Thursday at the local office. Bring the receipt and your old passport. Thanks!
+n The passport is ready for pickup. = 1
+n The sender must mail the old passport. = 0
+x Extract the pickup day. = Thursday
+x Extract the item to bring. = receipt
+c What kind of message is this? [a passport pickup notice|a rent receipt|a sports ad|a bank statement] = a passport pickup notice
+s How helpful is the message? [unhelpful|neutral|helpful] = helpful
+
+@es Oiga, el señor de la inmobiliaria dijo que la garantía de arriendo se devuelve en 30 días. Yo ya me fui hace 40. ¿Qué hago?
+n The sender moved out 40 days ago. = 1
+n The sender has already gotten the deposit back. = 0
+x Extract the deposit name. = garantía de arriendo
+x Extract the number of days. = 40
+c What is the sender asking? [what to do about a late deposit|how to bake a cake|where to find a bus|when to change jobs] = what to do about a late deposit
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@mix hola, le escribo porque el pago del seguro del carro se rechazó. Cambié la tarjeta, pero the system still says declined. ¿Ayuda?
+n The car insurance payment was declined. = 1
+n The sender changed the card and it worked. = 0
+x Extract the payment item. = seguro del carro
+x Extract the status. = declined
+c What is the sender asking for? [help with a declined payment|a car sale|a lease renewal|a dinner recipe] = help with a declined payment
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@en Hi, your move-out walkthrough is set for Saturday at 11. Please leave the keys on the kitchen counter. The form is in the envelope.
+n The walkthrough is on Saturday. = 1
+n The keys go to the leasing office. = 0
+x Extract the time. = 11
+x Extract the place for the keys. = kitchen counter
+c What is the message about? [a move-out walkthrough|a dental visit|a parking permit|a bank loan] = a move-out walkthrough
+s How clear are the instructions? [unclear|somewhat clear|very clear] = very clear
+
+@es Mi tía dice que la sucesión de la casa todavía no tiene fecha. Mi mamá quiere saber si puede vender antes de firmar.
+n The sender's aunt says the house succession has no date. = 1
+n The mother already signed the sale. = 0
+x Extract the property. = casa
+x Extract the question. = si puede vender antes de firmar
+c What is the sender asking? [whether a house can be sold before signing|how to bake cookies|when to renew a passport|where to buy a bike] = whether a house can be sold before signing
+s How unsure is the family? [sure|a bit unsure|very unsure] = a bit unsure
+
+@mix ay dios, the lawyer's letter came today y dice que tengo 15 días para responder. Me puedes ayudar a leerla? Estoy asustada.
+n The sender has 15 days to respond. = 1
+n The sender has 30 days to respond. = 0
+x Extract the time limit. = 15 días
+x Extract the feeling. = asustada
+c What is the sender asking for? [help reading a letter|a new car|a dinner plan|a plane ticket] = help reading a letter
+s How scared is the sender? [not scared|a bit scared|very scared] = very scared
+
+@en The HOA is repainting the fence next week. Please move any plants or hoses that sit against it. Crews start early Monday.
+n The HOA is repainting the fence. = 1
+n The crews start Monday afternoon. = 0
+x Extract the job. = repainting the fence
+x Extract the item to move. = plants
+c What is the notice about? [a fence repainting|a rent hike|a school trip|a sports event] = a fence repainting
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es ¿Usted sabe cuánto se demora la licencia de conducir para extranjeros? Me dijeron que tengo que presentar el examen teórico.
+n The sender needs to take a theory exam. = 1
+n The sender already passed the theory exam. = 0
+x Extract the exam. = examen teórico
+x Extract the document. = -
+c What is the sender asking? [how long the license takes|how to cook pasta|where to sell a car|when to see a doctor] = how long the license takes
+s How curious is the sender? [not curious|a bit curious|very curious] = a bit curious
+
+@mix oye, el parqueo del edificio está lleno otra vez y my car is blocking nothing, pero me pusieron una nota. ¿Eso es justo?
+n The sender got a parking note. = 1
+n The sender's car is blocking the exit. = 0
+x Extract the place. = parqueo del edificio
+x Extract the item. = nota
+c What is the sender complaining about? [a parking note|a broken elevator|a lost cat|a late bill] = a parking note
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@en Congratulations, your passport photos meet the standards. We'll send your passport to your address in 2 weeks. Thank you for applying.
+n The passport photos meet the standards. = 1
+n The passport will arrive in two days. = 0
+x Extract the waiting time. = 2 weeks
+x Extract the number of photos. = -
+c What is the message about? [a passport approval|a parking fine|a tax refund|a gym bill] = a passport approval
+s How happy is the sender? [not happy|mildly happy|very happy] = very happy

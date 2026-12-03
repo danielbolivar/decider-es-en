@@ -1,0 +1,232 @@
+@mix ey, mi Spotify no carga en el carro, the app just spins and I'm stuck on blank, ¿tú sabes si es la versión vieja?
+n The sender's Spotify is stuck on a blank screen. = 1
+n The Spotify app loads fine in the car. = 0
+x Extract the playlist name. = -
+x Extract where the app does not load. = carro
+c What does the sender want to know? [whether the app version is old|a car price|a recipe|a film list] = whether the app version is old
+s How frustrated? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@en The customer portal login is throwing a 500 since the last deploy. Two enterprise clients have called support already.
+n The customer portal login is broken. = 1
+n No enterprise clients have called support. = 0
+x Extract the portal's uptime percentage. = -
+x Extract the number of clients who called. = Two
+c Which team should respond? [engineering|catering|travel|legal] = engineering
+s How urgent is it? [low|medium|high] = high
+
+@es Hola, ¿cómo puedo quitar la clave del Wi-Fi de mi antiguo celular para que no se conecte más? Me lo robaron.
+n El remitente quiere impedir que el celular robado se conecte. = 1
+n El celular robado está en casa. = 0
+x Extrae qué quiere quitar. = la clave del Wi-Fi
+x Extrae el motivo. = Me lo robaron
+c ¿Qué pregunta el remitente? [cómo bloquear un celular robado|cómo cocinar|qué regalar|cuándo viajar] = cómo bloquear un celular robado
+s ¿Qué tan preocupado está? [nada|algo|bastante] = bastante
+
+@en Sorry for the late reply! The wifi at the warehouse dies whenever the forklift charger is on. Any ideas?
+n The warehouse wifi drops when the forklift charger is on. = 1
+n The warehouse wifi never drops. = 0
+x Extract the forklift model. = -
+x Extract the device causing trouble. = forklift charger
+c What is the topic? [network interference|a lunch menu|holiday plans|a bank review] = network interference
+
+@mix bro la app del gym no me deja ver las clases en vivo, the stream freezes at 0:30, my tablet is on wifi, ¿es el wifi?
+n The gym app freezes at 30 seconds. = 1
+n The sender uses a phone, not a tablet. = 0
+x Extract the time the stream freezes. = 0:30
+x Extract the device. = tablet
+c What is the sender asking? [if the wifi is the problem|gym membership price|a new shirt|a trip] = if the wifi is the problem
+
+@en Quick question: can I use my old Kindle as a second screen for the dashboards? The HDMI port doesn't exist on it.
+n The sender asks about using an old Kindle as a screen. = 1
+n The old Kindle has an HDMI port. = 0
+x Extract the device. = Kindle
+x Extract the Kindle's storage size. = -
+x Extract the cable detail. = HDMI port
+c What is the sender asking about? [using a Kindle as a monitor|buying a car|cooking pasta|a dentist] = using a Kindle as a monitor
+
+@mix ¿a alguien más le pasa que el teclado de la laptop repite las letras? I tried changing settings, nothing works, the keys are weird
+n The keyboard repeats letters. = 1
+n The sender changed all settings and it worked. = 0
+x Extract the device part. = teclado de la laptop
+x Extract the strange behavior. = repite las letras
+c What is the sender asking about? [whether others have the same keyboard issue|a bank statement|a flight number|a dog show] = whether others have the same keyboard issue
+
+@en Thermostat app says "offline" but the unit is blowing air just fine. Did something change with the Wi-Fi bridge?
+n The thermostat is blowing air normally. = 1
+n The thermostat's app says it is online. = 0
+x Extract the app status. = offline
+x Extract the thermostat's room temperature. = -
+c What kind of problem is this? [connection status|paint color|meal kit|tax form] = connection status
+s How concerned is the sender? [not concerned|a bit concerned|very concerned] = a bit concerned
+
+@es Me puedes decir cómo restaurar los mensajes de Telegram que borré por error? Son de mi mamá y los necesito para el trámite.
+n El remitente borró mensajes por error. = 1
+n La mamá del remitente borró los mensajes. = 0
+x Extrae la app. = Telegram
+x Extrae de quién son los mensajes. = mi mamá
+c ¿Qué tipo de tema es? [recuperar datos|recetas|deportes|finanzas personales] = recuperar datos
+
+@mix esto es un desastre, the company server was hacked?? mi jefe ya no responde, ¿qué hago? I'm panicking lol
+n The server may have been hacked. = 1
+n The boss is responding quickly. = 0
+x Extract the attacker's IP address. = -
+x Extract the person not replying. = jefe
+s How panicked is the sender? [calm|a bit worried|very worried] = very worried
+c What does the sender need? [immediate security help|a vacation|a pizza|a new car] = immediate security help
+
+@en Heads up: the staging API key in the repo was committed by accident. Rotating it now, will confirm once done.
+n The key was committed accidentally. = 1
+n The API key was never in the repo. = 0
+x Extract the item committed. = staging API key
+x Extract the environment. = staging
+c What kind of message is this? [security update|grocery list|event invite|weather report] = security update
+
+@es Hola, la app de la biblioteca me dice "autenticación fallida" cada vez que intento entrar con mi correo del colegio. ¿Qué hago?
+n El remitente no puede entrar a la app de la biblioteca. = 1
+n La app de la biblioteca funciona sin errores. = 0
+x Extrae el mensaje de error. = autenticación fallida
+x Extrae el correo que usa. = correo del colegio
+c ¿Qué pide el remitente? [ayuda para entrar a una app|un préstamo|un menú|un pasaje] = ayuda para entrar a una app
+s ¿Qué tan molesto está? [nada|algo|bastante] = algo
+
+@mix oye, el iPad se apaga solo a las 2am, the battery is at 80% and I checked it, mi hijo dice que no lo toca, ¿qué puede ser?
+n The iPad shuts off at 2am on its own. = 1
+n The sender's son says he never touches the iPad. = 1
+x Extract the iPad's model year. = -
+x Extract the battery level. = 80%
+x Extract the person who says they don't touch it. = hijo
+c What is the sender asking? [why the iPad turns off|a pizza order|a school form|a car race] = why the iPad turns off
+
+@en We've been seeing 503s on the payment gateway between 2 and 4pm UTC. Could be the rate limiter, checking now.
+n The payment gateway returns 503 errors. = 1
+n The rate limiter is ruled out. = 0
+x Extract the error code. = 503
+x Extract the window. = between 2 and 4pm UTC
+x Extract the team. = -
+c What is the main topic? [an outage|a recipe|a sports score|a haircut] = an outage
+
+@es Oye, la app del colegio no sincroniza las tareas con el celular, pero sí con la compu. ¿Cómo lo arreglamos?
+n La app del colegio sincroniza las tareas con la computadora. = 1
+n La app del colegio no sincroniza nada. = 0
+x Extrae la fecha de entrega. = -
+x Extrae el equipo que sí funciona. = la compu
+c ¿Qué quiere arreglar el remitente? [la sincronización de tareas|la cena|un viaje|una factura] = la sincronización de tareas
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@mix my sister's Mac no enciende después del update, the chime plays but the screen is black, ¿tú crees que sea la pila?
+n The Mac's screen stays black after the update. = 1
+n The sister's Mac starts up normally. = 0
+x Extract the device. = Mac
+x Extract the sound that plays. = chime
+c What does the sender suspect? [the battery|a cake recipe|a bus ticket|a music playlist] = the battery
+
+@en anybody know if the Nest Protect will work with the old hallway smoke alarm? Want to avoid buying a new one
+n The sender wants to avoid buying a new alarm. = 1
+n The sender already bought a new alarm. = 0
+x Extract the smoke alarm's battery type. = -
+x Extract the old item. = hallway smoke alarm
+c What is the sender asking about? [compatibility of a smoke alarm|a sofa|a car tire|a dinner menu] = compatibility of a smoke alarm
+
+@mix ok, the upload to Drive se quedó en 99% y no avanza, I've restarted twice, ¿me ayudas a ver si es mi internet?
+n The Drive upload is stuck at 99%. = 1
+n The sender's internet is fast. = 0
+x Extract the stuck percentage. = 99%
+x Extract the cloud service. = Drive
+c What does the sender want? [help checking the internet|a new file|a bank card|a plane ticket] = help checking the internet
+
+@en Deploy to prod is blocked until someone approves the security exception. Can a reviewer look today?
+n The deploy to prod is blocked. = 1
+n The deploy went out without approval. = 0
+x Extract the rollback plan. = -
+x Extract the approval needed. = security exception
+c Which team should respond? [engineering|marketing|HR|legal] = engineering
+
+@es Hola, el portal de la EPS no me deja subir la incapacidad. Dice que el archivo es muy grande. ¿Qué hago?
+n El remitente no puede subir un archivo. = 1
+n El archivo del remitente es muy pequeño. = 0
+x Extrae el documento. = incapacidad
+x Extrae el problema del archivo. = muy grande
+c ¿Qué tipo de problema es? [subir un archivo|pagar un servicio|viajar|cocinar] = subir un archivo
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = muy urgente
+
+@mix uff the printer at school scan to email no sirve, it sends blank pdfs, y la maestra ya se enojó, ¿qué hago?
+n The school printer sends blank PDFs. = 1
+n The teacher is happy with the printer. = 0
+x Extract the file type. = pdfs
+x Extract the person who got upset. = maestra
+c What does the sender want to know? [how to fix a scanning problem|a travel budget|the lunch menu|a hair salon] = how to fix a scanning problem
+
+@en Hey team, reminder: please don't push to main on Fridays. Last time we broke checkout for 2 hours
+n The sender is reminding the team about Friday pushes. = 1
+n The checkout was broken for two days. = 0
+x Extract the commit author. = -
+x Extract the day to avoid. = Fridays
+x Extract the length of the outage. = 2 hours
+c What is the message about? [deploy rules|a birthday party|a cooking class|a loan] = deploy rules
+
+@mix tía, el smart speaker ya no entiende a mi abuela, she speaks slow pero the device says "sorry, I didn't get that", ¿hay forma de mejorar?
+n The smart speaker struggles to understand the grandmother. = 1
+n The grandmother is very fast when she speaks. = 0
+x Extract the person who is misunderstood. = abuela
+x Extract the device. = smart speaker
+c What is the sender asking about? [improving voice recognition|a new couch|a bus schedule|a cookie recipe] = improving voice recognition
+
+@en Mobile Safari crashes whenever I open a PDF from the shared drive. Works fine on Chrome though. Any workaround?
+n The sender uses Chrome without trouble. = 1
+n Safari crashes on every website. = 0
+x Extract the iOS version. = -
+x Extract the file type. = PDF
+x Extract where the PDF comes from. = shared drive
+c What kind of message is this? [bug report|game invite|bank alert|job listing] = bug report
+
+@mix a ver, el reloj inteligente no sincroniza con el celular después del update, dice "Bluetooth off" pero the switch is on. ¿Qué hago?
+n The smartwatch's Bluetooth is turned on. = 1
+n The smartwatch has never synced with the phone. = 0
+x Extract the message on the watch. = Bluetooth off
+x Extract the time of the update. = después del update
+c What is the sender asking about? [fixing a watch sync|a train schedule|a recipe|a gym pass] = fixing a watch sync
+
+@en Quick check: are the Android beta testers seeing the crash on the login screen, or is it just iOS? Need to decide by tonight
+n The sender asks if Android testers see the crash. = 1
+n The sender has already decided on the iOS fix. = 0
+x Extract the platform. = Android
+x Extract the deadline. = tonight
+c What is the sender trying to decide? [whether to fix the login crash now|where to eat|which bus to take|a new laptop] = whether to fix the login crash now
+s How urgent is it? [low|medium|high] = high
+
+@es Hola, el banco me pidió una foto del documento por la app, pero la cámara sale negra. ¿Puedo mandarla por correo?
+n El banco pide una foto del documento. = 1
+n La cámara del remitente funciona bien. = 0
+x Extrae el canal de envío. = correo
+x Extrae el número de cuenta. = -
+c ¿Qué quiere saber el remitente? [si puede enviar la foto por correo|cómo cocinar|dónde viajar|qué comprar] = si puede enviar la foto por correo
+
+@mix ok, el tablet de la clase se trabó, the teacher wants it working for the test, ¿alguien me pasa el PIN de admin?
+n The classroom tablet is frozen. = 1
+n The classroom tablet works fine. = 0
+x Extract the device. = tablet
+x Extract the thing the sender wants. = PIN de admin
+c What is the sender asking for? [an admin PIN|a recipe|a travel plan|a cake order] = an admin PIN
+
+@en Our Intercom bot is replying to customers with the wrong refund policy. Need the prompt fixed before the weekend.
+n The bot is giving wrong refund info. = 1
+n The bot is giving correct refund info. = 0
+x Extract the tool. = Intercom
+x Extract the deadline. = before the weekend
+c Which team should respond? [engineering|catering|travel|legal] = engineering
+s How urgent? [low|medium|high] = high
+
+@mix cuando conecto el cable USB al auto, I think the music app dice "device not supported", ¿es el cable o el teléfono?
+n The music app says the device is not supported. = 1
+n The sender is sure the cable is fine. = 0
+x Extract the message text. = device not supported
+x Extract the connection type. = cable USB
+c What does the sender want to know? [whether the cable or the phone is at fault|a movie list|a cake recipe|a bike brand] = whether the cable or the phone is at fault
+
+@en Dropped a file in the wrong Slack channel. Can someone delete it from #general? Sorry it's just the logs
+n The sender posted a file in the wrong channel. = 1
+n The sender wants the logs posted in #general. = 0
+x Extract the Slack workspace name. = -
+x Extract what was posted. = logs
+x Extract the platform. = Slack
+c What does the sender ask for? [deleting a file|a new channel|a lunch invite|a parking pass] = deleting a file

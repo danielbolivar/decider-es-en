@@ -1,0 +1,249 @@
+@es Oye, ¿me recomiendas un buen libro de economía para principiantes? Ya leí el de Piketty y lo encontré muy denso
+n The sender wants a book recommendation. = 1
+n The sender finished the Piketty book easily. = 0
+x Extract the author. = Piketty
+x Extract the genre. = economía
+c What is the request about? [a book recommendation|a bank loan|a flight|a dentist visit] = a book recommendation
+s How positive is the tone? [negativo|neutral|positivo] = neutral
+
+@es Ya llegué a la finca. Hay señal solo en la terraza, pero el wifi funciona bien. Mañana les mando la ubicación exacta
+n The sender has arrived at the farm. = 1
+n The sender has no signal at the farm. = 0
+x Extract the bus company. = -
+x Extract the time they'll send the location. = Mañana
+c What is the message type? [travel update|bank statement|a recipe|a sports score] = travel update
+s How positive is the tone? [negativo|neutral|positivo] = positivo
+
+@mix Hey mom, la plata de la matrícula ya la transferí, the receipt is in my email, can you forward it to the bank? Gracias
+n The sender paid tuition. = 1
+n The sender has not paid tuition yet. = 0
+x Extract the payment type. = matrícula
+x Extract the thing to forward. = receipt
+c What is the message about? [paying tuition|buying a car|booking a hotel|a sports ticket] = paying tuition
+s How polite is the message? [rude|neutral|polite] = polite
+
+@es El tendero del barrio me dijo que el gas sube el lunes. Si quiere llenar el cilindro, hágalo hoy
+n The gas price goes up on Monday. = 1
+n The gas price goes down on Monday. = 0
+x Extract the product. = gas
+x Extract the day. = lunes
+c What kind of message is this? [price warning|job offer|a recipe|a sports score] = price warning
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Doctor Villa, quería confirmar la cita del miércoles a las 2. If I can't make it, le aviso con tiempo, I promise
+n The sender confirms a Wednesday appointment. = 1
+n The sender cancels the appointment. = 0
+x Extract the day. = miércoles
+x Extract the doctor's name. = Villa
+c What is the message about? [confirming an appointment|buying a car|a school trip|a bank fee] = confirming an appointment
+s How polite is the message? [rude|neutral|polite] = polite
+
+@es Compañeros, mañana no habrá parqueo en la carrera 7 por el desfile de la Feria. Dejen el carro en el parqueadero del centro comercial.
+n There will be no parking tomorrow. = 1
+n The parade is in Medellín. = 0
+x Extract the street. = carrera 7
+x Extract the phone number. = -
+c What should drivers do? [park at the mall|sell the car|call a taxi|cancel work] = park at the mall
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Mi vecino cree que su perro no molesta, pero ladra desde las 5 de la mañana. Ya hablé con él dos veces y dice que no es mi problema.
+n The sender talked to the neighbor twice. = 1
+n The neighbor agreed to keep the dog quiet. = 0
+x Extract the animal. = perro
+x Extract the neighbor's name. = -
+c What is the message about? [a noise complaint|a bank fee|a recipe|a wedding] = a noise complaint
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = very frustrated
+
+@en Thanks for the lovely dinner last night! The lamb was perfect, and I'd love the recipe if you have time to send it.
+n The sender enjoyed the dinner. = 1
+n The sender complains about the food. = 0
+x Extract the food. = lamb
+x Extract the restaurant name. = -
+c What is the message about? [thanking a host|a bank loan|a job offer|a car accident] = thanking a host
+s How warm is the tone? [neutral|warm|very warm] = very warm
+
+@es Mija, ¿ya cerraste la cuenta del banco? Yo no sé qué hacer con la tarjeta vieja, la dejé en el cajón. Consulta con el asesor, por fa
+n The sender asks whether the bank account was closed. = 1
+n The sender has the old card on the table. = 0
+x Extract the object. = tarjeta vieja
+x Extract the bank name. = -
+c What is the request about? [closing a bank account|buying a dress|a sports bet|a dentist] = closing a bank account
+s How casual is the message? [formal|neutral|casual] = casual
+
+@es Señores de la inmobiliaria, el contrato del apartamento de Chapinero queda firmado el 10. Favor enviar las llaves ese mismo día
+n The contract is signed on the 10th. = 1
+n The keys will be sent the day before. = 0
+x Extract the neighborhood. = Chapinero
+x Extract the day. = 10
+c What kind of message is this? [real estate update|job offer|a recipe|sports news] = real estate update
+s How formal is the message? [informal|neutral|formal] = formal
+
+@es ¡Gracias a Dios! El examen de sangre salió normal, la doctora dijo que no hay que hacer nada más por ahora
+n The blood test came back normal. = 1
+n The sender is still waiting for the results. = 0
+x Extract the test. = examen de sangre
+x Extract the health outcome. = normal
+c What is the topic? [health results|a car loan|a wedding|a recipe] = health results
+s How relieved is the sender? [not relieved|a bit relieved|very relieved] = very relieved
+
+@mix Dear Mr. Torres, the invoice #4412 is overdue. Please pague el saldo de 1.200.000 antes del 10 de diciembre
+n The invoice is overdue. = 1
+n The invoice was paid in full. = 0
+x Extract the invoice number. = 4412
+x Extract the amount. = 1.200.000
+c What kind of message is this? [payment reminder|family news|a recipe|a sports score] = payment reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Papá, ¿cuánto te cobraron por el arreglo del tejado? Me dijo el de la ferretería que costaba 400 mil pero si fue menos, dime
+n The sender asks about a roof repair price. = 1
+n The sender is paying the roof repair today. = 0
+x Extract the object. = tejado
+x Extract the amount quoted. = 400 mil
+c What is the request about? [a repair price|a flight ticket|a dinner|a bank loan] = a repair price
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Tenemos dos cupos para la clase de cerámica del sábado en Bello. ¿Quién se apunta? Pagan 40 mil cada uno
+n There are two spots for a class. = 1
+n The class is on Sunday. = 0
+x Extract the activity. = cerámica
+x Extract the instructor's name. = -
+x Extract the cost. = 40 mil
+c What is the message about? [a class invitation|a bank fee|a car sale|a recipe] = a class invitation
+s How enthusiastic is the tone? [neutral|eager|very eager] = neutral
+
+@es ¡Acabo de comprar la boleta del partido de la final! Me costó 180 mil en la segunda fila, cuéntale a Luis que vamos a ver el juego juntos
+n The sender bought a ticket for the final. = 1
+n The sender will watch the game alone. = 0
+x Extract the seat row. = segunda fila
+x Extract the stadium gate. = -
+c What is the topic? [a sports final|a school test|a rent contract|a dentist visit] = a sports final
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@es Vecina, perdón por el ruido de anoche. Estábamos celebrando el cumpleaños de mi hijo y se nos pasó la hora. No se repetirá
+n The sender apologizes for noise. = 1
+n The party happened this morning. = 0
+x Extract the event. = cumpleaños de mi hijo
+x Extract the time of the noise. = anoche
+c What kind of message is this? [an apology|a bank alert|a recipe|a job offer] = an apology
+s How formal is the tone? [informal|neutral|formal] = informal
+
+@es Hola, mi pedido de Rappi llegó con dos cosas equivocadas: la gaseosa era de naranja, no de limón, y faltó el pan. Me lo pueden reponer
+n The order had the wrong drink. = 1
+n The order was complete and correct. = 0
+x Extract the missing item. = pan
+x Extract the drink. = gaseosa
+c What does the sender want? [a replacement|a new job|a loan|a flight] = a replacement
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@mix Jefe, the report is ready y ya lo mandé al cliente de Cali. Mañana les digo si responden, but I think está bien
+n The report was sent to the client. = 1
+n The client already responded. = 0
+x Extract the client's name. = -
+x Extract the day. = Mañana
+c What is the message about? [a work update|a sports game|a recipe|a wedding] = a work update
+s How confident is the sender? [not confident|somewhat confident|very confident] = somewhat confident
+
+@es Ahí va la foto de la fachada de la casa de mis papás. Ya quedó pintada de blanco y con las plantas que les regalé
+n The house was painted white. = 1
+n The house is painted blue. = 0
+x Extract the paint brand. = -
+x Extract the gift. = plantas
+c What is the message about? [a home update|a school test|a bank fee|a recipe] = a home update
+s How proud is the sender? [not proud|a bit proud|very proud] = a bit proud
+
+@es Para el lunes necesito que me envíe la hoja de vida actualizada y el certificado de la EPS. El contrato empieza el 2 de enero.
+n The sender needs a resume and health certificate. = 1
+n The contract starts on January 20. = 0
+x Extract the first document. = hoja de vida actualizada
+x Extract the second document. = certificado de la EPS
+c What kind of message is this? [a hiring request|a bank loan|a recipe|a dinner] = a hiring request
+s How formal is the message? [informal|neutral|formal] = formal
+
+@mix Qué pesadilla, the carro se quedó sin batería en el parqueadero. Ya llamé a la grúa but I don't have money pa pagar. ¿Puedes prestarme 100 mil?
+n The car battery died. = 1
+n The sender is asking to borrow 200 mil. = 0
+x Extract the amount. = 100 mil
+x Extract the place. = parqueadero
+c What is the request about? [borrowing money|buying a bike|booking a hotel|a sports bet] = borrowing money
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = very stressed
+
+@es Bienvenidos a la clase de natación de los martes! Hay que traer gorro, toalla y el carné del club. Empezamos a las 7 am en la piscina de la unidad
+n The swimming class is on Tuesdays. = 1
+n The class starts at 9 am. = 0
+x Extract the time. = 7 am
+x Extract the pool price. = -
+x Extract the items to bring. = gorro, toalla y el carné del club
+c What kind of message is this? [class welcome|a bank alert|a job offer|a recipe] = class welcome
+s How friendly is the tone? [cold|neutral|friendly] = friendly
+
+@es ¿Sigue viendo el partido? Nos ganaron 2-0, el árbitro estaba dormido. Mejor vámonos a tomar algo en el barrio
+n The team lost 2-0. = 1
+n The team won the match. = 0
+x Extract the score. = 2-0
+x Extract the place. = el barrio
+c What is the topic? [sports|cooking|banking|travel] = sports
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix Uy I forgot el cumpleaños de mi mamá, ya le compré el regalo but I don't know si lo envuelvo. Qué hago?
+n The sender forgot their mom's birthday. = 1
+n The gift was already wrapped. = 0
+x Extract the person. = mamá
+x Extract the gift status. = -
+c What is the request about? [gift wrapping advice|a bank loan|a flight|a sports game] = gift wrapping advice
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Señorita, el libro que pidió llegó a la biblioteca. Tiene 15 días para recogerlo antes de que se devuelva al proveedor
+n The book arrived at the library. = 1
+n The book was returned to the supplier. = 0
+x Extract the author. = -
+x Extract the library card number. = -
+c What kind of message is this? [library notice|a dating app|a recipe|a sports score] = library notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Ya se me quedó el reloj en la casa de la playa en Santa Marta. Si pueden me lo mandan con la encomienda del domingo
+n The sender left a watch at the beach house. = 1
+n The sender left a wallet at the beach house. = 0
+x Extract the object. = reloj
+x Extract the owner's name. = -
+c What is the request about? [sending a lost item|buying tickets|a bank loan|a recipe] = sending a lost item
+s How casual is the message? [formal|neutral|casual] = casual
+
+@mix El partido de baloncesto del colegio se aplazó por la lluvia. The new date is el viernes 12 a las 3 pm en el coliseo
+n The basketball game was postponed. = 1
+n The basketball game is on Monday. = 0
+x Extract the sport. = baloncesto
+x Extract the place. = coliseo
+c What kind of message is this? [schedule change|bank alert|job offer|recipe] = schedule change
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Comunico que la vacante de cajero fue cubierta. Gracias por su interés y su tiempo en el proceso. Le deseamos mucho éxito
+n The cashier position was filled. = 1
+n The company is still hiring a cashier. = 0
+x Extract the salary. = -
+x Extract the thing they wish. = mucho éxito
+c What kind of message is this? [job rejection|bank alert|family news|a recipe] = job rejection
+s How warm is the tone? [cold|neutral|warm] = neutral
+
+@en Quick one: the wedding invitation says 5pm but the venue closes at 9. Can you confirm if we should arrive at 4 to help?
+n The sender asks someone to confirm an arrival time. = 1
+n The venue closes at 10. = 0
+x Extract the event. = wedding
+x Extract the closing time. = 9
+c What is the topic? [an event schedule|a bank fee|a car loan|a recipe] = an event schedule
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Mamá, ¿me puedes mandar la lista de los útiles de mi hermana? Yo no tengo el correo del colegio. Gracias, te amo
+n The sender asks for a school supplies list. = 1
+n The sender has the school email. = 0
+x Extract the sibling. = hermana
+x Extract the item. = útiles
+c What is the request about? [a school list|a bank statement|a recipe|a flight] = a school list
+s How affectionate is the tone? [neutral|affectionate|very affectionate] = affectionate
+
+@es Hola Pedro, quería decirte que el apartamento de Bello ya se arrendó. Lo siento mucho, sé que estabas contento con el barrio
+n The apartment in Bello was rented. = 1
+n The apartment in Bello is still available. = 0
+x Extract the rent price. = -
+x Extract the emotion. = contento
+c What is the message about? [a rental update|a bank fee|a car sale|a recipe] = a rental update
+s How sympathetic is the tone? [neutral|sympathetic|very sympathetic] = sympathetic

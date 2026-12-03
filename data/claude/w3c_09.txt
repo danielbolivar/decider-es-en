@@ -1,0 +1,226 @@
+@en Do we still need the legacy cron job that exports CSVs every hour? Nobody I asked knows who uses them
+n The sender is asking whether a legacy job is still needed. = 1
+n Every team uses the hourly CSV export. = 0
+x Extract the job type. = cron job
+x Extract the database name. = -
+x Extract how often it runs. = every hour
+c What is the sender asking about? [removing an old job|a birthday gift|a lunch order|a flight] = removing an old job
+
+@mix el ssh a prod no me deja entrar, it says "permission denied (publickey)" and I already uploaded my key today, ¿alguien me ayuda con los permisos?
+n The sender uploaded an SSH key today. = 1
+n The sender can already log into prod. = 0
+x Extract the error text. = permission denied (publickey)
+x Extract the SSH port number. = -
+c What does the sender need? [help with access permissions|a cooking class|a book recommendation|a parking spot] = help with access permissions
+s How urgent? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en So the nightly job ran at 2am but the report table is empty. Did the schema change break the insert or is it the timezone?
+n The nightly job ran but the table is empty. = 1
+n The report table has all the expected rows. = 0
+x Extract the time the job ran. = 2am
+x Extract the number of rows loaded. = -
+c What kind of issue is this? [data pipeline bug|parking fine|school trip|grocery list] = data pipeline bug
+
+@es Ya terminé la integración con el proveedor de pagos, pero las pruebas en staging fallan con el código 402. ¿Lo revisas hoy?
+n El remitente terminó la integración con pagos. = 1
+n Las pruebas en staging pasan sin errores. = 0
+x Extrae el código de error. = 402
+x Extrae el nombre del proveedor de pagos. = -
+c ¿Qué tipo de mensaje es? [aviso técnico|invitación|receta|factura] = aviso técnico
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@mix bro, the React build tarda 15 min en local, pero en CI tarda 3, I'm curious, what's the trick? ¿Tienes algún cache configurado?
+n The local React build takes 15 minutes. = 1
+n The CI build takes longer than the local one. = 0
+x Extract the local build time. = 15 min
+x Extract the Node.js version. = -
+c What is the sender asking about? [why the CI build is faster|a party theme|a bus schedule|a bike ride] = why the CI build is faster
+
+@en Hey mate, my Postgres local db refuses connections after I upgraded Docker Desktop. Port 5432 is taken by something
+n The sender's local database refuses connections. = 1
+n The sender downgraded Docker Desktop. = 0
+x Extract the database type. = Postgres
+x Extract the port number. = 5432
+c What is the topic? [local database setup|a gym plan|a bread recipe|a car part] = local database setup
+
+@en Thanks for the review! I've fixed the nil check and added a test. Mind taking another look when you have a sec?
+n The sender fixed the nil check. = 1
+n The sender has not added any test. = 0
+x Extract the bug fixed. = nil check
+x Extract the reviewer's name. = -
+c What is the sender asking for? [another code review|a lunch order|a flight change|a parking pass] = another code review
+s How polite is the message? [rude|neutral|polite] = polite
+
+@mix sí, el deploy de anoche salió, pero the rollback button is broken, I tested it, ¿alguien lo arregla?
+n The deploy from last night went out. = 1
+n The rollback button works correctly. = 0
+x Extract the broken button. = rollback button
+x Extract the release version number. = -
+c What is the sender reporting? [a broken rollback|a dinner plan|a parking ticket|a sports injury] = a broken rollback
+
+@es Hola, quería saber si me pueden dar acceso de lectura al repositorio de contabilidad. Soy practicante desde el lunes.
+n El remitente pide acceso de lectura a un repositorio. = 1
+n El remitente ya tiene acceso de escritura. = 0
+x Extrae el tipo de acceso. = lectura
+x Extrae el día en que empezó. = lunes
+x Extrae el número de empleado. = -
+c ¿Qué pide el remitente? [acceso a un repositorio|un préstamo|una receta|un boleto de avión] = acceso a un repositorio
+
+@en Lunch order got messed up again, the app sends the wrong modifiers. Pls let the kitchen team know?
+n The sender reports an app bug with orders. = 1
+n The kitchen team has already fixed the app. = 0
+x Extract the restaurant's phone number. = -
+x Extract the team to inform. = kitchen team
+c Which team should respond? [kitchen team|finance|legal|travel] = kitchen team
+
+@mix a ver, the test suite pasa en local pero falla en GitHub Actions, the runner says timeout after 10m, I think I'll bump it to 20 min, ¿lo subo?
+n The tests pass locally but fail on GitHub Actions. = 1
+n The runner timeout is 20 minutes. = 0
+x Extract the timeout limit. = 10m
+x Extract the CI service. = GitHub Actions
+c What is the sender asking? [whether to raise the timeout|a train ticket|a sweater color|a music playlist] = whether to raise the timeout
+
+@en We need a feature flag to hide the new checkout for internal staff only. Can you add it before Monday's demo?
+n The sender wants a feature flag added. = 1
+n The checkout is already hidden for staff. = 0
+x Extract the checkout button color. = -
+x Extract the deadline. = Monday's demo
+c Which team should respond? [engineering|marketing|HR|catering] = engineering
+s How urgent? [low|medium|high] = high
+
+@mix oye, the endpoint /v2/orders returns 500 when the cart is empty, is that intended or a bug? necesito saber para el release
+n The orders endpoint returns 500 for an empty cart. = 1
+n The sender knows the 500 error is intended. = 0
+x Extract the endpoint. = /v2/orders
+x Extract the status code. = 500
+c What kind of message is this? [bug question|meal plan|bus schedule|bank notice] = bug question
+
+@en Please rotate the production DB password ASAP. The one in the old wiki page leaked during the demo.
+n The production DB password leaked. = 1
+n The old wiki page has no passwords. = 0
+x Extract the system. = production DB
+x Extract the wiki's author. = -
+c What kind of request is this? [urgent security task|cooking help|travel advice|party planning] = urgent security task
+s How urgent is it? [low|medium|high|critical] = critical
+
+@es Hola, no puedo ingresar al portal de facturación electrónica. Me sale "token vencido" desde ayer. ¿Qué hago?
+n El remitente no puede entrar al portal. = 1
+n El token del portal está vigente. = 0
+x Extrae el mensaje de error. = token vencido
+x Extrae el número de RFC. = -
+c ¿Qué pide el remitente? [ayuda para entrar al portal|un préstamo|una pizza|un viaje] = ayuda para entrar al portal
+
+@mix guys we have a memory leak in the worker, the RSS goes up 200MB per hour, ¿alguien ya lo investigó? I can help tomorrow
+n The worker's memory grows about 200MB per hour. = 1
+n The sender already fixed the memory leak. = 0
+x Extract the memory growth rate. = 200MB per hour
+x Extract the server's region. = -
+x Extract the offer of help. = I can help tomorrow
+c What does the sender propose? [investigating a leak together|a bake sale|a hiking trip|a movie night] = investigating a leak together
+
+@en Quick reminder that the design review moved from Wednesday to Thursday at 10. Bring mockups for the login flow
+n The design review is now on Thursday. = 1
+n The design review is still on Wednesday. = 0
+x Extract the new day. = Thursday
+x Extract the meeting room number. = -
+c What kind of message is this? [meeting update|grocery list|medical reminder|sports result] = meeting update
+
+@en Thermostat schedule keeps resetting every time the power blips. Is there a setting to keep it sticky?
+n The thermostat resets when the power blips. = 1
+n The thermostat keeps its schedule through power blips. = 0
+x Extract the device. = Thermostat
+x Extract the thermostat's firmware version. = -
+c What is the sender asking about? [a sticky setting|a new oven|a rug|a dinner menu] = a sticky setting
+
+@mix ojo, el script de limpieza borró los logs de ayer, the retention was set to 1 day by mistake, ¿quién lo cambió?
+n The cleanup script deleted yesterday's logs. = 1
+n The retention was set correctly to 30 days. = 0
+x Extract the setting. = retention
+x Extract the number of days. = 1 day
+c Who should be asked? [whoever changed the setting|the bank|a dentist|a cousin] = whoever changed the setting
+
+@es Oigan, ¿me pueden decir por qué el cerebro de la casa no me deja poner la alarma desde el celular? Dice "error 17".
+n El remitente no puede poner la alarma desde el celular. = 1
+n La alarma se pone sin problemas desde el celular. = 0
+x Extrae el código de error. = error 17
+x Extrae el dispositivo central. = cerebro de la casa
+c ¿De qué trata el mensaje? [sistema de alarma|recetas|vacaciones|fútbol] = sistema de alarma
+
+@en Hey, the Hue lights in the hallway flicker every time the fridge kicks on. Electrical issue or the bridge?
+n The hallway lights flicker when the fridge starts. = 1
+n The Hue bridge has been replaced. = 0
+x Extract the lights. = Hue lights
+x Extract the room. = hallway
+x Extract the appliance. = fridge
+c Which category fits best? [smart home|laundry|sports|travel] = smart home
+
+@mix ya me llegó el mail de bienvenida al proyecto pero el acceso a Jira no funciona, I'm the new QA, can you give me permission?
+n The sender is new to the QA team. = 1
+n The sender already has Jira access. = 0
+x Extract the tool. = Jira
+x Extract the role. = QA
+c What is the sender asking for? [access to Jira|a car|a flight|a cake] = access to Jira
+
+@en Anyone else seeing timeouts on the Stripe webhook since 3am? Looks like our endpoint is slow to ack
+n The sender sees webhook timeouts since 3am. = 1
+n The webhook endpoint acknowledges instantly. = 0
+x Extract the service. = Stripe
+x Extract the start time. = 3am
+c What kind of message is this? [bug report|menu|travel plan|sports result] = bug report
+
+@mix our cloud credits are about to run out, necesitamos decidir by Friday si movemos el analytics job al tier más barato
+n The cloud credits are running low. = 1
+n The sender says the credits are unlimited. = 0
+x Extract the decision deadline. = Friday
+x Extract the job name. = analytics job
+c What is the decision about? [moving a job to a cheaper tier|buying a car|booking a hotel|cooking dinner] = moving a job to a cheaper tier
+
+@mix I have a question: ¿el token de la API se renueva solo cada 24 h or do I need a cron? the docs are unclear
+n The sender asks if the API token renews automatically. = 1
+n The docs explain token renewal clearly. = 0
+x Extract the token renewal interval. = 24 h
+x Extract the tool suggested. = cron
+c What is the question about? [token renewal|a movie|dinner|a bike] = token renewal
+
+@es Mi hermana me pidió que le instale el antivirus en la compu del trabajo, pero no sé si mi jefe lo permite. ¿Usted qué opina?
+n El remitente duda si puede instalar el antivirus. = 1
+n El jefe ya aprobó el antivirus. = 0
+x Extrae quién pidió el antivirus. = Mi hermana
+x Extrae el lugar donde instalarlo. = compu del trabajo
+c ¿Qué duda tiene el remitente? [si puede instalar el antivirus en el trabajo|cómo cocinar|dónde viajar|qué comprar] = si puede instalar el antivirus en el trabajo
+
+@en New repo is up: github.com/team/infra-scripts. Let me know if anything's missing in the README before I merge the docs PR
+n The sender wants feedback on the README. = 1
+n The docs PR was already merged. = 0
+x Extract the repo name. = infra-scripts
+x Extract the PR type. = docs PR
+c What is the message? [a repo announcement|a bank alert|a birthday card|a parking fine] = a repo announcement
+
+@mix ok el app de Zoom ya no se abre en mi Mac, it bounces in the dock and then closes, ¿será un permiso de seguridad?
+n The Zoom app closes right after opening on a Mac. = 1
+n The Zoom app opens fine on the sender's Mac. = 0
+x Extract the app. = Zoom
+x Extract the device. = Mac
+c What does the sender suspect? [a security permission issue|a bad cup of coffee|a late bus|a flat tire] = a security permission issue
+
+@en Need an estimate: how long to move our logins from SMS 2FA to authenticator apps? Two sprints?
+n The sender wants an estimate for a 2FA change. = 1
+n The sender says the SMS 2FA is already gone. = 0
+x Extract the current method. = SMS 2FA
+x Extract the new method. = authenticator apps
+c Which team should respond? [engineering|catering|legal|facilities] = engineering
+
+@es Buenas, necesito que me manden de nuevo el manual del sistema de control de acceso. El que tengo no abre el PDF.
+n El remitente no puede abrir el PDF del manual. = 1
+n El remitente tiene el manual sin problemas. = 0
+x Extrae el documento que necesita. = manual del sistema de control de acceso
+x Extrae el formato del archivo. = PDF
+c ¿Qué quiere el remitente? [que le reenvíen el manual|un préstamo|una receta|un pasaje] = que le reenvíen el manual
+
+@mix tengo el nuevo iPhone pero el chip eSIM no me activa, the carrier says "contact support", ¿y ahora qué? I need it for work mañana
+n The eSIM on the new iPhone won't activate. = 1
+n The sender's iPhone is activated already. = 0
+x Extract the device. = iPhone
+x Extract the day they need it. = mañana
+x Extract the activation method. = eSIM
+c What is the sender asking? [how to activate an eSIM|a pizza|a beach towel|a theater ticket] = how to activate an eSIM

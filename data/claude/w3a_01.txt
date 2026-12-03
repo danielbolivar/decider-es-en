@@ -1,0 +1,232 @@
+@mix doc me dijo que la presión está alta, need to check it again el lunes, pero ya dejé la sal
+n The sender got a blood pressure result. = 1
+n The sender wants to cancel an appointment. = 0
+x Extract the day of the follow-up. = lunes
+x Extrae qué dejó de comer. = la sal
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Cita con la Dra. Rojas confirmada para el jueves a las 9:30 am. Llegue 15 min antes con la cédula.
+n El mensaje confirma una cita médica. = 1
+n La cita es el viernes. = 0
+x Extract the time. = 9:30 am
+x Extrae el documento que debe llevar. = la cédula
+c What kind of message is this? [appointment confirmation|pharmacy promo|insurance claim|gym invoice] = appointment confirmation
+
+@en Walgreens: your refill for Lisinopril 10mg is ready for pickup. Pick it up by Friday or it goes back to stock.
+n The message is a pharmacy notification. = 1
+n The medicine has to be paid for online first. = 0
+x Extract the medicine name. = Lisinopril 10mg
+x Extract the deadline. = Friday
+c Which app should handle this? [reminders|music|maps|notes] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Sofi, ya salí del gym pero my knee is killing me, creo que me rompí algo jaja. Mañana no voy.
+n The sender went to the gym today. = 1
+n The sender plans to go to the gym tomorrow. = 0
+x Extract the body part. = knee
+x Extrae el nombre del gimnasio. = -
+s How much pain is the sender in? [not much|some|a lot] = a lot
+
+@es Ya llevo tres semanas tomando el jarabe y la tos no se quita. Mañana voy al centro de salud.
+n El remitente sigue con tos. = 1
+n La tos ya se quitó. = 0
+x Extract the symptom. = tos
+x Extrae cuánto tiempo lleva con el jarabe. = tres semanas
+c What is the sender planning? [visit a clinic|buy a flight|cancel insurance|start a diet] = visit a clinic
+
+@en my insurance denied the MRI claim again. Reason code 47, "not medically necessary". Calling them tomorrow at 9.
+n The sender is disputing an insurance decision. = 1
+n The MRI was approved. = 0
+x Extract the reason code. = 47
+x Extract the time of the call. = 9
+c What is the sender's next step? [call the insurer|pay the bill|book a gym class|cancel the gym] = call the insurer
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = very frustrated
+
+@es Hola, quería saber si el plan de la EPS cubre la fisioterapia después de la operación de rodilla. Gracias.
+n El mensaje es una pregunta. = 1
+n El remitente ya tiene autorizada la fisioterapia. = 0
+x Extract the procedure after surgery. = fisioterapia
+x Extrae la parte del cuerpo operada. = rodilla
+c What does the sender want? [an answer about coverage|a refund|a new doctor|a gym membership] = an answer about coverage
+
+@en Reminder: your yearly physical is on the 3rd. Fasting not needed, just bring your ID and card.
+n The message is a medical reminder. = 1
+n The physical requires fasting. = 0
+x Extract the date. = the 3rd
+x Extract the document to bring. = ID
+s How important is this reminder? [not important|somewhat important|very important] = somewhat important
+
+@mix Ok bro, la dieta de keto me está matando, I'm so hungry all day y ya no aguanto el café sin azúcar
+n The sender is following a keto diet. = 1
+n The sender is happy with the diet. = 0
+x Extract the diet name. = keto
+x Extrae lo que ya no aguanta. = el café sin azúcar
+s How does the sender feel about the diet? [very happy|mixed|very unhappy] = very unhappy
+
+@en Hey it's Dana. Can you ask the pharmacy if the amoxicillin is covered? My copay last time was $30 and I'm not sure.
+n The sender is asking about a drug cost. = 1
+n Dana is the pharmacist. = 0
+x Extract the medicine. = amoxicillin
+x Extract the amount of the last copay. = $30
+c What should the reader do? [ask the pharmacy|pay the copay|cancel the prescription|book a flight] = ask the pharmacy
+
+@es Doctor, me salió una ronchita roja en el brazo desde ayer y pica bastante. ¿Es grave?
+n El remitente tiene un síntoma en la piel. = 1
+n El remitente tiene fiebre alta. = 0
+x Extract the symptom. = ronchita roja
+x Extrae la parte del cuerpo afectada. = brazo
+s How serious does the sender think it is? [not serious|a little serious|serious] = a little serious
+c What is the sender most likely asking for? [medical advice|a loan|a gym plan|a recipe] = medical advice
+
+@en Just finished 5k in 27:40, new personal best!! Thanks coach for the plan
+n The sender ran a race. = 1
+n The sender ran a marathon. = 0
+x Extract the race distance. = 5k
+x Extract the finish time. = 27:40
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@mix Recordatorio: mañana a las 8 am es la cita de laboratorio, no coma nada desde la noche, solo agua, so don't forget it, thanks!
+n The lab visit is tomorrow. = 1
+n The patient can eat breakfast before the test. = 0
+x Extract the time. = 8 am
+x Extrae lo que sí puede tomar. = agua
+c Which app should handle this? [reminders|music|weather|photos] = reminders
+
+@es Oye, ya bajé 4 kilos con la dieta de la nutrióloga pero el hambre de la noche me mata. ¿Qué puedo comer?
+n El remitente bajó peso. = 1
+n El remitente quiere dejar la dieta. = 0
+x Extract the weight lost. = 4 kilos
+x Extrae el momento del día con hambre. = la noche
+c What is the main request? [meal ideas|a flight|a loan|a car service] = meal ideas
+s How discouraged is the sender? [not discouraged|a bit discouraged|very discouraged] = a bit discouraged
+
+@en PSA: the clinic on 5th changed its hours. Now closes at 5pm on Saturdays, not 2pm. Update your calendar.
+n The clinic changed its hours. = 1
+n The clinic is closed on Sundays. = 0
+x Extract the street. = 5th
+x Extract the new closing time. = 5pm
+c What should the reader do with this? [update the calendar|pay a bill|send a photo|call a bank] = update the calendar
+s How important is this change? [not important|somewhat important|very important] = somewhat important
+
+@mix bro the pharmacy had sales, I bought vitamina C y creatina por 80k, pero no sé si la creatina es buena para mí
+n The sender bought supplements. = 1
+n The sender bought a laptop. = 0
+x Extract the price. = 80k
+x Extrae el suplemento que dudó. = creatina
+c What kind of message is this? [personal shopping chat|bank alert|work request|scam warning] = personal shopping chat
+x Extract the store name. = -
+
+@es Señora Gómez, su póliza de salud vence el 30 de junio. Renueve antes de esa fecha para mantener la cobertura.
+n Este mensaje es un aviso de la aseguradora. = 1
+n La póliza ya fue renovada. = 0
+x Extract the expiry date. = 30 de junio
+x Extrae el nombre de la titular. = Señora Gómez
+c What is the reader being asked to do? [renew the policy|cancel the policy|file a claim|sell the car] = renew the policy
+
+@en Do not forget to take your blood thinner tonight at 9. Missing a dose raises your stroke risk. -Dr Patel
+n The message warns about a medication. = 1
+n The sender is Dr Patel's nurse. = 0
+x Extract the medicine type. = blood thinner
+x Extract the time for the dose. = 9
+s How urgent is this reminder? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Ya subí la foto del plato de hoy al grupo, lunch was a quinoa bowl con pollo, low carb as usual, no es la pizza de ayer
+n The sender posted about lunch. = 1
+n The sender ate pizza for lunch today. = 0
+x Extract the main food. = quinoa bowl
+x Extrae el ingrediente de proteína. = pollo
+s How proud is the sender of the meal? [not proud|a bit proud|very proud] = very proud
+
+@es Su cita con el dermatólogo fue cancelada por la clínica. Comuníquese para reprogramar. No responda este mensaje.
+n El mensaje informa que una cita fue cancelada. = 1
+n El mensaje pide pagar la consulta. = 0
+x Extract the specialist. = dermatólogo
+x Extrae el número de teléfono. = -
+c What should the reader do? [call to reschedule|pay now|reply here|share a code] = call to reschedule
+
+@en ok so my therapist said I should walk 30 min a day, I did it today!! 🙌
+n The sender followed a health advice. = 1
+n The sender skipped the walk today. = 0
+x Extract the walking length. = 30 min
+x Extract the activity. = walk
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@mix Oye, el dentista dice que tengo caries pero me da miedo ir, pq the last time the drill hurt a lot
+n The sender is scared of the dentist. = 1
+n The sender had a dental cleaning today. = 0
+x Extract the problem found. = caries
+x Extrae lo que duele. = -
+c What is the sender's main concern? [fear of the visit|the price of a flight|a new car|a salary raise] = fear of the visit
+
+@es Ojo: el medicamento para la presión cambió de caja. Es el mismo principio activo, solo cambió el color.
+n El mensaje habla de un cambio de medicamento. = 0.8
+n El principio activo es diferente. = 0
+x Extract what changed. = de caja
+x Extrae el color nuevo. = -
+s How important is this to the patient? [not important|somewhat important|very important] = somewhat important
+
+@en Heads up: the flu shot clinic at Main St is free this weekend, no insurance needed. Walk-ins welcome
+n The clinic offers free service. = 1
+n The clinic requires an appointment only. = 0
+x Extract the location. = Main St
+x Extract the type of shot. = flu shot
+c Which app should handle this? [reminders|maps|music|banking] = reminders
+
+@mix Mamá, ya te compré las pastillas del colesterol at the farmacia de la esquina, they said to come back el mes que viene, so no te preocupes
+n The sender bought cholesterol pills for mom. = 1
+n The pills must be taken after a meal. = 0
+x Extract the medicine. = pastillas del colesterol
+x Extrae cuándo deben volver. = el mes que viene
+s How urgent is this message? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es No puedo ir al gimnasio hoy, me duele la espalda desde el lunes. Mañana veo si mejora.
+n El remitente no irá al gimnasio hoy. = 1
+n El remitente se lesionó en el gimnasio el sábado. = 0
+x Extract the body part. = espalda
+x Extrae cuándo empezó el dolor. = el lunes
+c What is the sender most likely doing next? [waiting to see if it improves|booking surgery|buying a bike|moving house] = waiting to see if it improves
+
+@en Lab results are in. Your glucose is slightly high. Please log in to the patient portal to see the full report.
+n The lab results are available. = 1
+n The results show a serious infection. = 0
+x Extract where to see the report. = patient portal
+x Extract the test type. = -
+s How serious are the results? [normal|slightly off|serious] = slightly off
+
+@mix Hice la fila en la EPS desde las 6am, but the system se cayó y me tocó volver, so I have to come back tomorrow
+n The sender waited in line at the insurer. = 1
+n The sender got the service done today. = 0
+x Extract the time they arrived. = 6am
+x Extrae qué le pasó al sistema. = se cayó
+c What kind of message is this? [complaint|recipe|promotion|travel plan] = complaint
+s How frustrated is the sender? [not frustrated|a little frustrated|very frustrated] = very frustrated
+
+@es Curso de yoga gratis los martes y jueves en el parque central. Trae tu esterilla. Cupo limitado.
+n El mensaje es una promoción de clases. = 1
+n El curso es de pago. = 0
+x Extract the day. = martes
+x Extrae el objeto que hay que traer. = esterilla
+c What is this message offering? [a free class|a loan|a car|a vacation] = a free class
+s How appealing is this offer? [not appealing|somewhat appealing|very appealing] = somewhat appealing
+
+@en I keep forgetting my vitamin D. Set an alarm for 8am every day please
+n The sender wants a daily reminder. = 1
+n The sender is asking about a flight. = 0
+x Extract the vitamin. = vitamin D
+x Extract the time for the alarm. = 8am
+c Which app should handle this? [reminders|music|maps|photos] = reminders
+
+@es Mi hijo tiene fiebre de 38.5 desde anoche y no quiere comer. ¿Lo llevo a urgencias o espero a la pediatra mañana?
+n El remitente pregunta por la salud de su hijo. = 1
+n El niño tiene fiebre de 37 grados. = 0
+x Extract the fever temperature. = 38.5
+x Extrae el nombre de la clínica. = -
+c What is the sender deciding? [urgent care or wait|buy a car|change schools|cancel gym] = urgent care or wait
+s How urgent is the situation? [low|medium|high] = high
+
+@mix Ugh my dentist cancelled la cita de mañana, so now I have to wait until el 15 de marzo para la limpieza
+n The sender's dentist visit was cancelled. = 1
+n The sender has a cleaning scheduled for tomorrow. = 0
+x Extract the cancelled event. = cita de mañana
+x Extract the new date. = 15 de marzo
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed

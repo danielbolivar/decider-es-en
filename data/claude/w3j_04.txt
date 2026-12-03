@@ -1,0 +1,247 @@
+@es Banco Pichincha: se realizó una compra de 320.000 pesos en Falabella con su tarjeta terminada en 4471. Si no fue usted, bloquee la tarjeta desde la app o llame al 018000 123 456 de inmediato. No responda este mensaje.
+n This message is a bank security alert. = 1
+n The purchase was made with a card ending in 4417. = 0
+x Extract the merchant's phone number. = -
+x Extrae el nombre del comercio. = Falabella
+c What should the reader do if it was not them? [block the card|reply with a photo|send a transfer|sign a lease] = block the card
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Hi, this is Mark from Lincoln Credit Union. Your auto loan payment of $412.80 is scheduled for the 5th, and your account balance is currently $180. Please transfer at least $240 before the 4th to avoid an overdraft fee. Call 800-555-0190 if you have questions.
+n The auto loan payment is due on the 5th. = 1
+n The account balance is above $400. = 0
+x Extract the branch address. = -
+x Extract the name of the credit union's employee. = Mark
+c What is the message mainly about? [a loan payment|a new credit card|a tax refund|an insurance quote] = a loan payment
+s How urgent is the transfer? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Ey, el sueldo llegó tarde otra vez, so I can't pay the rent until Friday. Puedes prestarme 600 mil hasta el viernes? Te lo devuelvo el mismo día, I swear. Y que no sea como la última vez jaja.
+n The sender's pay arrived late. = 1
+n The sender already paid the rent. = 0
+x Extract the name of the lender. = -
+x Extrae la fecha de devolución. = el mismo día
+c What is the request? [a short loan|a salary raise|a new card|a tax form] = a short loan
+s How embarrassed is the sender? [not at all|a bit|very] = a bit
+
+@es Hola, le informamos que su declaración de renta fue aceptada. El saldo a favor es de 1.245.000 pesos y se girará a la cuenta registrada en un plazo de 30 días hábiles. Conserve este número de radicado: 2026-88421.
+n The tax return was accepted. = 1
+n The refund will be sent in 5 days. = 0
+x Extrae el nombre del funcionario. = -
+x Extrae el monto a favor. = 1.245.000 pesos
+c What kind of message is this? [tax update|gym promotion|travel alert|lottery win] = tax update
+s How important is this message? [not important|somewhat important|very important] = somewhat important
+
+@en Hey babe, the Venmo from Jess came through for the concert tickets. Did you pay the Airbnb deposit yet? If not, can you do it tonight so it's locked in? The host said there's another couple interested. Also grab cash for tips, the taxi driver never takes cards.
+n The sender wants a deposit paid tonight. = 1
+n The Airbnb deposit has already been paid. = 0
+x Extract the amount of the deposit. = -
+x Extract the day the sender wants it done. = tonight
+c What is the message about? [a shared trip budget|a car sale|a medical bill|a job application] = a shared trip budget
+s How urgent is the deposit? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Señora Gómez, le recordamos que el seguro del carro vence el 28 de este mes. Si desea renovarlo, puede pagar en línea con el código SG-40219 o acercarse a la sucursal de la calle 72. El valor es de 890.000 pesos.
+n The car insurance expires on the 28th. = 1
+n The insurance can be renewed at a branch on Carrera 7. = 0
+x Extract the code. = SG-40219
+x Extrae el nombre del asegurador. = -
+c What is this reminder for? [car insurance|a gym|a phone plan|a bank loan] = car insurance
+s How urgent is the renewal? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Dad, the card was declined again at the gas station, pero el saldo sí está. ¿Puedes llamar al banco? Dicen que hay un bloqueo de seguridad desde ayer, and I need gas to get to work tomorrow. Gracias, te quiero.
+n The sender's card was declined. = 1
+n The bank says there is no security block. = 0
+x Extract where the card was declined. = gas station
+x Extrae a quién debe llamar el padre. = banco
+c What does the sender want? [a call to the bank|a new job|a dinner date|a bike] = a call to the bank
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@en Your order #90417 has shipped. Estimated delivery is Thursday between 2 and 6 pm. Total charged: $54.29, including $4.99 shipping. Track your package at parcelhub.co/track or reply STOP to stop texts.
+n The order has shipped. = 1
+n The shipping cost was $9.99. = 0
+x Extract the shipping carrier. = -
+x Extract the delivery day. = Thursday
+c What is the message about? [a shipment update|a dental appointment|a rent bill|a school fee] = a shipment update
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Bro ya me llegó la factura de la luz, 186 mil, it's higher than last month. ¿Tú también la tienes tan alta? Maybe el aire acondicionado estaba prendido todo el día. Lo pago el 15, por si acaso I'll check the meter.
+n The sender's electricity bill is higher than last month. = 1
+n The sender has already paid the electricity bill. = 0
+x Extract the name of the utility company. = -
+x Extrae el día de pago. = 15
+c What is the sender concerned about? [a high electricity bill|a lost wallet|a broken tooth|a school test] = a high electricity bill
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Hi, you've been pre-approved for a $5,000 personal loan at 4.9% APR. Click the link to claim today and get funds in 24 hours. No credit check needed! Reply YES with your SSN and bank login to speed things up.
+n This message asks for personal banking details. = 1
+n The loan is real and comes from the sender's bank. = 0
+x Extract the loan amount. = $5,000
+x Extract the link domain. = -
+c What should the reader do? [delete it|reply YES|send the SSN|click the link] = delete it
+s How risky is this message? [harmless|somewhat risky|very risky] = very risky
+
+@es Recuerde que el pago de la cuota del crédito de vivienda es el 10 de cada mes. Este mes ya se descontó de su cuenta de ahorros, así que no tiene que hacer nada más. Gracias por preferirnos.
+n The housing loan payment was already taken this month. = 1
+n The sender must pay the housing loan again this month. = 0
+x Extrae el número de la sucursal. = -
+x Extrae el tipo de crédito. = vivienda
+c What is the message about? [a loan payment|a shopping spree|a dentist bill|a flight] = a loan payment
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Quick one: the Venmo request for $38 from Dan is for last weekend's brunch, but I think you already covered it. Can you check your history? If you did, I'll cancel it. Otherwise just pay and we're good. Thanks!!
+n The sender asks the reader to check a payment. = 1
+n Dan's request is for the weekend's dinner. = 0
+x Extract the amount requested. = $38
+x Extract the bank name. = -
+c What is the message about? [a payment request|a cooking class|a parking ticket|a song] = a payment request
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Hola, I got a letter from DIAN about my IVA form, pero no entiendo el número de radicado. Can you help me read it? Dice que tengo que responder antes del 30 de junio, or they'll fine me. Mañana te mando la foto del documento.
+n The sender received a letter from the tax agency. = 1
+n The sender already answered the letter. = 0
+x Extract the name of the accountant. = -
+x Extrae la fecha límite. = 30 de junio
+c What does the sender want? [help reading a letter|a new phone|a dinner plan|a car loan] = help reading a letter
+s How confused is the sender? [not at all|a bit|very] = very
+
+@en Your monthly budget report: groceries $612 (over by $62), dining out $240, transport $130. You're on track for savings. Tip: cut back dining out by $50 next month to hit your goal. Reply STOP to unsubscribe.
+n Groceries went over the budget this month. = 1
+n The sender is saving less than planned. = 0
+x Extract the category that was over budget. = groceries
+x Extract the transport amount. = $130
+c What kind of message is this? [a budget report|a wedding invite|a recipe|a travel alert] = a budget report
+s How well is the budget going? [over budget|on track|well ahead] = on track
+
+@es Ay no, el Nequi me descontó dos veces el mismo pago de 75 mil a la tienda de ropa. ¿Me pueden devolver el segundo? Ya llamé pero me dijeron que escriba aquí. Gracias, espero respuesta pronto porque es mucha plata.
+n The sender was charged twice for the same purchase. = 1
+n The sender wants to keep both charges. = 0
+x Extract the store name. = -
+x Extrae el nombre de la app de pagos. = Nequi
+c What does the sender want? [a refund of the duplicate|a new shirt|a loan|a visa] = a refund of the duplicate
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix Hi, the crypto app says my wallet is 'locked' and I need to verify it. Dice que mande mi frase semilla en el chat, pero no lo voy a hacer. ¿Esto es real? Can you check? Avísame si es un scam.
+n The message asks for a seed phrase. = 1
+n The sender plans to share the seed phrase. = 0
+x Extract the app name. = -
+x Extrae qué quieren que envíe el remitente. = frase semilla
+c What is the sender asking? [whether it is a scam|a loan|a recipe|a flight] = whether it is a scam
+s How suspicious is the message? [not at all|somewhat|very] = somewhat
+
+@es Señor Pérez, su cuenta de ahorros quedó con saldo en cero por el pago de la hipoteca. Por favor haga un depósito antes de las 6 pm para evitar que la cuenta se bloquee. Puede consignar en cualquier oficina o hacer una transferencia.
+n The reader can deposit at any branch. = 1
+n The account is already locked. = 0
+x Extract the branch name. = -
+x Extrae el nombre del titular. = Pérez
+c What should the reader do? [make a deposit|close the account|buy a car|report a theft] = make a deposit
+s How urgent is the deposit? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Hey, I just got paid! Splitting the bill for Sunday's dinner, the total was $126. Sending my part now via Zelle. You owe me $42 from the Costco run, so no rush but can you square up this week? Thanks for the fun night!
+n The sender just got paid. = 1
+n The sender owes money to someone. = 0
+x Extract the total for dinner. = $126
+x Extract the payment app. = Zelle
+c What is the message about? [splitting a bill|a job offer|a car rental|a school trip] = splitting a bill
+s How urgent is the repayment? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Ya pagué el predial en línea, the receipt is in my email. Son 1 millón 20 mil. Mañana lo llevo a la oficina de la alcaldía para que quede registrado, pero creo que ya está. ¿Tú sabes si necesitan el original?
+n The sender has paid the property tax. = 1
+n The sender will go to the mayor's office today. = 0
+x Extract the amount paid. = 1 millón 20 mil
+x Extrae dónde está el recibo. = in my email
+c What is the tax? [property tax|income tax|car tax|sales tax] = property tax
+s How sure is the sender that it's done? [not sure|fairly sure|certain] = fairly sure
+
+@es Sobrino, ¿me ayudas a abrir una cuenta en el banco digital? Dicen que te dan 50 mil de bono si la abres con código. Es el código REFERIDO22. Yo ya me registré pero me pide un selfie y no me sale. ¿Qué hago?
+n The sender needs help opening an account. = 1
+n The sender already completed the selfie step. = 0
+x Extract the app name. = -
+x Extrae el bono ofrecido. = 50 mil
+c What does the sender ask? [how to finish the sign-up|a loan|a flight|a recipe] = how to finish the sign-up
+s How stuck is the sender? [not stuck|a bit stuck|very stuck] = a bit stuck
+
+@en Heads up: your Spotify Premium renewal failed because the card on file expired. Update it in settings within 7 days or your account moves to the free plan. Your playlists stay safe either way. Thanks for being a subscriber!
+n The subscription renewal failed. = 1
+n The sender's playlists will be deleted. = 0
+x Extract the time frame. = 7 days
+x Extract the bank that issued the card. = -
+c What is the message about? [a subscription issue|a lost wallet|a flight delay|a job interview] = a subscription issue
+s How urgent is updating the card? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix I need the W-2 from my job by Friday pero RRHH no me lo manda. Can you ask Sofi if she can send it to my email? Si no, me toca ir a la oficina el lunes, que flojera. Thanks in advance, ya te debo una.
+n The sender needs a tax form from work. = 1
+n The sender already has the W-2. = 0
+x Extract the form name. = W-2
+x Extrae el nombre de la persona a contactar. = Sofi
+c What is the sender asking? [send a tax form|cancel a loan|buy a laptop|book a hotel] = send a tax form
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Lisa, the wire transfer to the contractor went out this morning, $7,400 for the kitchen remodel. They said it could take 2 to 3 days to show up. Can you save the confirmation PDF to the shared folder? Thanks.
+n The transfer was sent this morning. = 1
+n The kitchen remodel is done. = 0
+x Extract the amount. = $7,400
+x Extract the name of the contractor. = -
+c What should Lisa do? [save the confirmation|buy paint|call a plumber|sign a lease] = save the confirmation
+s How long until it arrives? [same day|2 to 3 days|weeks] = 2 to 3 days
+
+@es ¡Felicidades! Usted fue seleccionado para la tarjeta Platino con cupo de 20 millones. Llene el formulario en nuestro sitio y envíe una foto de su cédula y de su tarjeta actual. Oferta válida hasta hoy a medianoche.
+n The sender is offering a new card. = 1
+n The message is from a government office. = 0
+x Extract the card's expiry date. = -
+x Extrae el plazo de la oferta. = hoy a medianoche
+c What is the message about? [a credit card offer|a school fee|a dentist bill|a holiday] = a credit card offer
+s How suspicious is this offer? [not at all|a bit|very] = very
+
+@mix Hola, the rent for March is 1.200 dólares, pero el pago se atrasó. Mi cuenta de Zelle está en 0 hoy, lo siento. Can I pay you on Monday instead? Ya tengo el dinero para el viernes, te lo juro.
+n The sender wants to delay the rent payment. = 1
+n The sender has money in the account today. = 0
+x Extract the amount of rent. = 1.200 dólares
+x Extrae el día que propone para pagar. = Monday
+c What is the request? [postpone a rent payment|buy a sofa|cancel a flight|join a gym] = postpone a rent payment
+s How apologetic is the sender? [not at all|a bit|very] = a bit
+
+@en Reminder: your annual property insurance renews on September 2. Premium goes up from $1,140 to $1,310 unless you shop around by August 25. Compare quotes on the app, and call us at 555-0140 if you need help.
+n The insurance renews on September 2. = 1
+n The premium is going down next year. = 0
+x Extract the new premium. = $1,310
+x Extract the policy number. = -
+c What is the message about? [an insurance renewal|a school bill|a grocery delivery|a dog adoption] = an insurance renewal
+s How soon should the reader act? [not soon|within a few weeks|right away] = within a few weeks
+
+@es Hola, le confirmamos la transferencia por 2.500 dólares a Juan Camilo Restrepo para la compra del apartamento en Envigado. El número de transacción es TR-99012. Por favor guarde este recibo para el notario el día 12.
+n The transfer was sent to Juan Camilo Restrepo. = 1
+n The apartment is in Bogotá. = 0
+x Extract the transaction number. = TR-99012
+x Extrae el día que necesita el recibo. = 12
+c What does the message ask the reader to keep? [the receipt|the keys|a passport|a dog] = the receipt
+s How important is the receipt? [not important|important|very important] = very important
+
+@mix Lo que tú necesitas es ahorrar 15% de cada sueldo, bro. Yo lo tengo en un CDT y the bank pays 9% anual. Mañana te paso el link, pero no lo pongas en cripto, that's too risky. Ya sabes.
+n The sender suggests saving 15 percent of each paycheck. = 1
+n The sender suggests putting money in crypto. = 0
+x Extract the bank rate. = 9%
+x Extrae el tipo de inversión. = CDT
+c What is the advice about? [saving money|buying a car|renting a room|studying abroad] = saving money
+s How strongly does the sender advise? [mildly|moderately|strongly] = moderately
+
+@en Team reminder: expense reports for March are due Friday at 5. Attach all receipts over $25 and mark the project code clearly. Late submissions will roll to next month's reimbursement cycle. Questions go to accounting@brightco.example.
+n Expense reports are due on Friday. = 1
+n Receipts under $25 must be attached. = 0
+x Extract the email address. = accounting@brightco.example
+x Extract the reimbursement cycle month. = -
+c What is the message mostly about? [expense reports|a holiday schedule|a new hire|a parking plan] = expense reports
+s How firm is the Friday deadline? [flexible|firm|strict] = firm
+
+@mix Pa, the car loan payment is 1.380.000 pesos, pero me quedan 900 mil este mes. Can you cover 480 mil until I get paid on the 15? Si no, I'll ask Tía Rosa, pero ella siempre pregunta para qué es.
+n The sender needs help with a loan payment. = 1
+n The sender has enough money this month. = 0
+x Extract the bank name. = -
+x Extrae el día del pago de nómina. = 15
+c What is the request? [help cover a loan payment|plan a party|renew a passport|buy a bike] = help cover a loan payment
+s How tight is money for the sender? [comfortable|tight|very tight] = very tight
+
+@es Alerta: su tarjeta de débito fue usada en una tienda en Madrid por 84,99 euros. Si usted no está en España, responda 1 para bloquear la tarjeta. Responda 2 si la compra sí fue suya. Mensaje automático, no responder a este número.
+n The purchase was made in Madrid. = 1
+n The message asks the reader to call the bank. = 0
+x Extract the amount. = 84,99 euros
+x Extrae la respuesta para bloquear. = 1
+c What should the reader do if not in Spain? [reply 1 to block the card|reply 2|ignore it|send a photo] = reply 1 to block the card
+s How urgent is this alert? [not urgent|somewhat urgent|very urgent] = very urgent

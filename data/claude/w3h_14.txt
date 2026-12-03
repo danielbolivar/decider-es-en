@@ -1,0 +1,263 @@
+@mix ya cuadré con mi jefe pa' salir a las 4 el viernes, so I can make it al partido de la selección, ¿alguien me guarda un puesto cerca de la puerta 2?
+n The sender can leave work early on Friday. = 1
+n The sender cannot attend the match. = 0
+x Extract the day. = viernes
+x Extract the time they leave. = 4
+x Extract the team. = selección
+x Extract the seat request. = un puesto cerca de la puerta 2
+c What is the sender asking for? [a saved seat|a loan|a ride|a recipe] = a saved seat
+
+@es Vamos a la fiesta de la banda este fin de semana en la casa de Jaime. Lleven algo de tomar, que hay cumbia hasta las 3 de la mañana.
+n The sender invites people to a band party. = 1
+n La fiesta es en un salón de eventos. = 0
+x Extract the host. = Jaime
+x Extract the music genre. = cumbia
+x Extrae hasta qué hora. = las 3 de la mañana
+c What kind of message is this? [party invite|bank alert|job offer|recipe] = party invite
+
+@en Subject: Final ticket confirmation, Section 108, Row 19, Seats 3-4. Show starts 8:30pm. Doors open 7:15. No re-entry.
+n This is a ticket confirmation. = 1
+n Re-entry is allowed. = 0
+x Extract the section. = 108
+x Extract the row. = 19
+x Extract the doors time. = 7:15
+x Extract the cancellation policy. = -
+c What kind of message is this? [ticket confirmation|bank alert|job offer|recipe] = ticket confirmation
+
+@mix ya llegó la camiseta del equipo, pero the number is wrong, dice el 9 y yo quiero el 10, ¿me la cambian en la tienda?
+n The sender received a team shirt. = 1
+n The shirt number is correct. = 0
+x Extract the item. = camiseta
+x Extract the number wanted. = 10
+x Extract the number received. = 9
+c What does the sender want? [a shirt exchange|a ticket refund|a ride|a playlist] = a shirt exchange
+
+@es Ojo, el partido del sábado se juega a las 6 y no a las 4. Cambien la hora en sus calendarios. Nos vemos en el campo de siempre.
+n The match was moved to 6 pm. = 1
+n El partido se jugará a las 4. = 0
+x Extract the day. = sábado
+x Extract the new time. = 6
+x Extract the place. = campo de siempre
+c Which app should handle this? [calendar|maps|banking|recipes] = calendar
+
+@en Honestly my favorite part of the festival was the sunset set. The lights, the crowd, the one guy dancing in the mud. 10/10
+n The sender enjoyed a festival set. = 1
+n The sender disliked the festival. = 0
+x Extract the favorite part. = sunset set
+x Extract the rating. = 10/10
+x Extract the thing the guy did. = dancing in the mud
+c What is the message about? [a festival review|a bank statement|a job offer|a recipe] = a festival review
+s How positive is the review? [negative|mixed|positive] = positive
+
+@mix nos vemos en la cancha pa' el picadito, I'll bring the balón y tú el chaleco, pero llegá temprano que el cielo está oscuro
+n The sender will bring the ball. = 1
+n The other person will bring the ball. = 0
+x Extract the item the sender brings. = balón
+x Extract the item for the other person. = chaleco
+x Extract the place. = cancha
+x Extract the warning about the weather. = el cielo está oscuro
+c What is the sender suggesting? [a pickup game|a family dinner|a bank visit|a movie night] = a pickup game
+
+@es Señora Lucía, le recordamos que su palco en el estadio se renueva el 1 de diciembre. Puede pagar en línea o en la taquilla principal.
+n The stadium box is up for renewal. = 1
+n El palco se renueva en enero. = 0
+x Extract the person. = Lucía
+x Extract the renewal date. = 1 de diciembre
+x Extract the payment place. = taquilla principal
+c What kind of message is this? [renewal notice|bank alert|job offer|a recipe] = renewal notice
+
+@en Who's bringing the grill to the lake on Monday? I have the cooler and the speaker, and Jen says she can handle the chairs
+n The sender is bringing a cooler. = 1
+n Jen is bringing the speaker. = 0
+x Extract the place. = the lake
+x Extract the day. = Monday
+x Extract the item Jen handles. = chairs
+x Extract the grill owner. = -
+c What is the message about? [a lake outing|a bank loan|a job offer|a recipe] = a lake outing
+
+@mix oye, ¿te acuerdas que me prestaste el parlante? I'm going to the parque el domingo, ¿me lo puedes devolver el sábado?
+n The sender borrowed a speaker. = 1
+n The sender lent a speaker. = 0
+x Extract the item. = parlante
+x Extract the day of the park trip. = domingo
+x Extract the return day. = sábado
+c What is the sender asking? [to return a speaker|to buy a ticket|to cancel a trip|to sell a car] = to return a speaker
+
+@es Mijo, ¿sí vas a ir a la final de la liga de básquet? Te reservé un puesto con tu tío en la tribuna norte, pero necesito que confirmes hoy.
+n The sender reserved a seat for someone. = 1
+n La final es el próximo mes. = 0
+x Extract the sport. = básquet
+x Extract the stand. = tribuna norte
+x Extract the deadline. = hoy
+c What is the sender asking? [confirm attendance|pay a bill|book a flight|cancel a loan] = confirm attendance
+
+@en Okay the Phillies tickets came through. Section 210, Row 4, two seats. Mike wants to join, I told him to split the Uber
+n The sender got Phillies tickets. = 1
+n Mike has already bought his own tickets. = 0
+x Extract the team. = Phillies
+x Extract the row. = 4
+x Extract the person who wants to join. = Mike
+x Extract the transport plan. = split the Uber
+c What is the message about? [game tickets|a bank statement|a job offer|a recipe] = game tickets
+
+@mix tengo la idea del asado pa' el domingo, pero el asador está roto y necesito uno prestado, can you ask around en el grupo?
+n The sender needs to borrow a grill. = 1
+n The grill is working fine. = 0
+x Extract the day. = domingo
+x Extract the item needed. = asador
+x Extract the place to ask. = el grupo
+c What is the sender asking for? [a borrowed grill|a playlist|a ride|a recipe] = a borrowed grill
+
+@es Oye, ya vi el capítulo nuevo de la serie. El final es un golpe duro, no te cuento más pa' que lo veas sin spoilers.
+n The sender has watched the new episode. = 1
+n El remitente todavía no ha visto el capítulo. = 0
+x Extract the show. = -
+x Extract the moment. = El final
+c What does the sender want to avoid? [spoilers|rain|traffic|a bank fee] = spoilers
+
+@en Ran into the drummer from last night's show at the coffee shop. He said the next album drops in March and they're touring in July
+n The sender met a drummer. = 1
+n The album drops in June. = 0
+x Extract the month. = March
+x Extract the tour month. = July
+x Extract the instrument. = drummer
+c What kind of message is this? [a music update|a bank alert|a job offer|a recipe] = a music update
+
+@mix ya casi está el juego, pero el wifi del estadio no sirve, so I can't check the score, ¿me mandas un mensaje cuando anoten?
+n The sender cannot check the score online. = 1
+n The sender has internet at the stadium. = 0
+x Extract the event. = juego
+x Extract the problem. = el wifi del estadio no sirve
+x Extract the request. = un mensaje cuando anoten
+c What does the sender ask? [a text when a goal is scored|a loan|a ride|a recipe] = a text when a goal is scored
+
+@es ¡Felicitaciones al equipo de baloncesto! Ganamos el campeonato intercolegiado 78 a 65. Pronto les mandamos las medallas.
+n The basketball team won the championship. = 1
+n El equipo perdió la final 78 a 65. = 0
+x Extract the sport. = baloncesto
+x Extract the score. = 78 a 65
+x Extract the award. = medallas
+x Extract the sponsor. = -
+c What is the message about? [a team win|a bank statement|a job offer|a recipe] = a team win
+
+@en Concert of the year tonight!!! Tell me you're at the front, I'm already in line, the ground is wet but I don't care
+n The sender is in line for a concert. = 1
+n The sender is at home. = 0
+x Extract the time frame. = tonight
+x Extract the place in the venue. = the front
+x Extract the weather. = wet
+c What is the sender's mood? [excited|sad|bored|angry] = excited
+s How eager is the sender? [not eager|somewhat eager|very eager] = very eager
+
+@mix bro, el fútbol del martes se canceló, la cancha está en reparación, but el sábado sí hay, so no te quedes sin jugar
+n The Tuesday match was cancelled. = 1
+n The Saturday match was cancelled too. = 0
+x Extract the day cancelled. = martes
+x Extract the day still on. = sábado
+x Extract the reason. = la cancha está en reparación
+c What is the sender telling the other person? [the Saturday match is on|the bank is closed|the bus is late|the job is over] = the Saturday match is on
+
+@es Me acaban de avisar que el equipo femenino ganó la semifinal. Mañana es la final en el coliseo a las 4. ¡Vamos todos!
+n The women's team reached the final. = 1
+n La final es en el coliseo a las 8. = 0
+x Extract the team. = equipo femenino
+x Extract the day. = Mañana
+x Extract the time. = 4
+c What is the message about? [a sports result|a bank alert|a job offer|a recipe] = a sports result
+
+@en Moving your concert reservation: the venue got a new booking system. New code is LAKE23, your old one still works until Friday
+n The concert reservation was moved. = 1
+n The old code stops working tomorrow. = 0
+x Extract the code. = LAKE23
+x Extract the deadline. = until Friday
+c What kind of message is this? [reservation update|bank alert|job offer|recipe] = reservation update
+
+@mix hice el mejor pase del partido, the crowd went crazy, pero el árbitro no lo vio, so no sirvió pa' nada
+n The sender made a great pass in a match. = 1
+n The referee saw the pass. = 0
+x Extract the action. = pase
+x Extract the reaction. = the crowd went crazy
+x Extract the official. = árbitro
+c What is the sender's mood? [frustrated|thrilled|bored|calm] = frustrated
+
+@es Hola, te escribo para saber si el grupo de la liga de bolos sigue activo. Quiero inscribirme en el torneo de fin de año.
+n The sender wants to join a bowling league. = 1
+n El grupo de bolos ya se cerró. = 0
+x Extract the sport. = bolos
+x Extract the event. = torneo de fin de año
+x Extract the price. = -
+c What is the sender asking? [whether a group is active|the weather|a loan|a recipe] = whether a group is active
+
+@en A bunch of us are going to the Phish show in Atlanta next month. Who has a car? I'll pay for gas and the hotel's on me
+n The sender is going to a concert next month. = 1
+n The sender is paying for the car. = 0
+x Extract the band. = Phish
+x Extract the city. = Atlanta
+x Extract the cost the sender covers. = the hotel
+c What is the sender asking for? [someone with a car|a bank loan|a playlist|a recipe] = someone with a car
+
+@mix pues la cena del sábado ya quedó, the restaurant is by the stadium, pero ¿alguien trae el vino?
+n The sender booked the dinner. = 1
+n The restaurant is far from the stadium. = 0
+x Extract the day. = sábado
+x Extract the place. = the restaurant
+x Extract the item. = vino
+c What is the sender's question? [who brings the wine|where to buy shoes|when to leave|how much rent is] = who brings the wine
+
+@es Bienvenidos al club de lectura de series. Este mes vemos la primera temporada de Dark, el encuentro es el miércoles a las 7 en la biblioteca.
+n The club is watching a series this month. = 1
+n El club lee un libro este mes. = 0
+x Extract the show. = Dark
+x Extract the day. = miércoles
+x Extract the place. = la biblioteca
+c What kind of message is this? [group invite|a bank statement|a job offer|a recipe] = group invite
+
+@mix ya tengo los boletos del festival, the weekend pass cuesta 900 mil, pero el camping es aparte, ¿tú vas a reservar el lote?
+n The sender has festival tickets. = 1
+n The camping is included in the pass. = 0
+x Extract the price. = 900 mil
+x Extract the camping cost. = aparte
+x Extract the item to reserve. = el lote
+c What is the sender asking? [whether the other person will book a spot|whether to buy a car|whether to cook|whether to move] = whether the other person will book a spot
+
+@es El domingo a las 10 am salimos del parque para la caminata de cinco kilómetros. Traigan agua, gorra y buena actitud. Confirmen al grupo.
+n The walk is on Sunday. = 1
+n La caminata es de diez kilómetros. = 0
+x Extract the day. = domingo
+x Extract the time. = 10 am
+x Extract the distance. = cinco kilómetros
+x Extract the place. = el parque
+c What kind of message is this? [event reminder|bank alert|job offer|a recipe] = event reminder
+
+@en Subject: Your refund for the canceled Jonas Brothers show. Processing takes 5 to 7 business days to your card ending 4421
+n The sender got a refund notice. = 1
+n The show was not canceled. = 0
+x Extract the band. = Jonas Brothers
+x Extract the processing time. = 5 to 7 business days
+x Extract the card digits. = 4421
+c What kind of message is this? [refund notice|tax form|job offer|recipe] = refund notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix ojo: se vendió el último palco, the other one is on the upper deck, y yo ya no tengo el dinero pa' pagarlo
+n The last box seat was sold. = 1
+n The sender has the money for the box. = 0
+x Extract the item. = palco
+x Extract the other option. = upper deck
+c What is the sender's problem? [no money for a seat|a broken tooth|a lost dog|a flat tire] = no money for a seat
+s How upset is the sender? [a little|somewhat|very] = somewhat
+
+@es Nos vemos a las 8 en la estación del metro para ir a la marcha de la banda. Llevaremos los tambores y las banderas.
+n The group meets at 8 at the metro station. = 1
+n El grupo se reúne en el aeropuerto. = 0
+x Extract the time. = 8
+x Extract the place. = la estación del metro
+x Extract the items. = los tambores
+c What kind of event is it? [a band march|a bank visit|a job interview|a recipe] = a band march
+
+@en Missed you at the Sunday brunch! We ate all the pancakes, but the mimosas were on point. Next one is the 14th, same spot
+n The sender missed the brunch on Sunday. = 0
+n The next brunch is on the 14th. = 1
+x Extract the day. = Sunday
+x Extract the date of the next brunch. = 14th
+x Extract the food. = pancakes
+c What is the message about? [a brunch recap|a bank statement|a job offer|a recipe] = a brunch recap

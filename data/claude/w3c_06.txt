@@ -1,0 +1,229 @@
+@en Did the Windows update break the printer again? Mine only prints blank pages since Tuesday. Please say it isn't just me
+n The sender's printer prints blank pages. = 1
+n The sender says the printer works perfectly. = 0
+x Extract the day the problem started. = Tuesday
+x Extract the printer's output problem. = blank pages
+x Extract the printer model. = -
+c What is the topic? [printer driver issue|vacation planning|pet grooming|jewelry] = printer driver issue
+
+@mix jaja ya le di reset al celular y el de mi hermana sigue igual, the screen is still black and it won't turn on, ¿será el cargador o qué?
+n The sender already reset their own phone. = 1
+n The sender's phone turns on without a problem. = 0
+x Extract the screen state. = still black
+x Extract the action taken. = reset
+c What does the sender suspect? [the charger|a bank fee|a delayed flight|a broken chair] = the charger
+
+@es Buenos días. Le solicito el cambio de contraseña del correo institucional, la última no me funciona desde el lunes. Gracias.
+n El remitente pide un cambio de contraseña. = 1
+n La contraseña nueva funciona bien desde el lunes. = 0
+x Extrae el tipo de correo. = institucional
+x Extrae el día en que dejó de funcionar. = lunes
+c ¿Qué tipo de solicitud es? [cambio de contraseña|reembolso|viaje|cita médica] = cambio de contraseña
+s ¿Qué tan formal es el mensaje? [informal|neutral|formal] = formal
+
+@en Need a quick hand: our staging VPN drops every 15 min for the contractors. Could you raise the idle timeout?
+n The sender asks for a timeout change. = 1
+n The contractors never lose their VPN. = 0
+x Extract the interval of drops. = 15 min
+x Extract the VPN provider name. = -
+c Who is the request for? [contractors|the CEO|customers|the bank] = contractors
+
+@mix oye, ¿el sync de Google Calendar está roto? the events from my work account are not showing on my phone, pero en la laptop sí.
+n The work calendar events do not show on the phone. = 1
+n The laptop does not show the events either. = 0
+x Extract the calendar app. = Google Calendar
+x Extract the calendar's time zone. = -
+c Which app should handle this? [calendar|music|photos|banking] = calendar
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Anyone know how to get rid of the duplicate contacts in iCloud? I've merged them three times and they keep coming back
+n The sender merged duplicate contacts three times. = 1
+n The sender's contacts are all unique. = 0
+x Extract the cloud service. = iCloud
+x Extract how many times they merged. = three times
+c What does the sender want? [remove duplicate contacts|buy a new phone|book a dentist|plan a wedding] = remove duplicate contacts
+
+@mix aquí en la oficina el monitor se pone negro después de 10 minutos, the cable is fine, I already changed it, ¿será el adaptador de HDMI?
+n The monitor goes black after ten minutes. = 1
+n The sender already changed the cable. = 1
+x Extract the monitor's brand. = -
+x Extract the suspected part. = adaptador de HDMI
+c What is the sender trying to find out? [whether the adapter is at fault|the best cafe|the bus time|a gym rate] = whether the adapter is at fault
+
+@es Mi computadora dice que no hay conexión a internet pero los otros aparatos sí tienen. Reinicié el router dos veces.
+n El remitente reinició el router. = 1
+n Los otros aparatos no tienen internet. = 0
+x Extrae cuántas veces reinició el router. = dos veces
+x Extrae el aparato que sí tiene internet. = -
+c ¿De qué problema se trata? [sin conexión en una computadora|cocina|moda|jardinería] = sin conexión en una computadora
+s ¿Qué tan molesto está? [nada|algo|bastante] = algo
+
+@en Hey, got an email saying my Netflix account will be suspended. I'm pretty sure I paid. Can you check?
+n The sender thinks they paid. = 1
+n The sender's account is suspended right now. = 0
+x Extract the service. = Netflix
+x Extract the payment status the sender claims. = paid
+c What is the sender asking for? [check an account warning|book a flight|order pizza|cancel a bank loan] = check an account warning
+
+@mix ok bro, the phone sale price en la app is different y en la web, can you check which one is right? I'm not paying double
+n The sender sees two prices for the same phone. = 1
+n The sender is paying double on purpose. = 0
+x Extract the first place where the price shows. = la app
+x Extract the second place. = la web
+c What is the sender asking for? [check the correct price|a phone case|a warranty|a delivery date] = check the correct price
+
+@en New intern here. How do I get VPN access to the dev server? I got a 403 when I tried the setup guide.
+n The intern cannot reach the dev server yet. = 1
+n The intern already has VPN access. = 0
+x Extract the error code. = 403
+x Extract the intern's start date. = -
+c Which team should respond? [IT|catering|travel|legal] = IT
+
+@es Oye, la pantalla del portátil tiene una línea horizontal desde el lunes. ¿Lo llevo al técnico o lo cubre la garantía?
+n El portátil tiene una línea en la pantalla. = 1
+n El remitente quiere comprar un portátil nuevo. = 0
+x Extrae el tipo de equipo. = portátil
+x Extrae el día que empezó la falla. = lunes
+x Extrae el número de serie. = -
+c ¿Qué quiere saber el remitente? [si la garantía lo cubre|dónde cenar|qué ver en TV|cuándo viajar] = si la garantía lo cubre
+
+@mix bro my drone won't connect to the controller, the light blinks red, ¿qué significa ese color? ¿es normal?
+n The drone's light blinks red. = 1
+n The sender's drone connects fine. = 0
+x Extract the color of the light. = red
+x Extract the device that won't connect. = drone
+c What is the sender asking? [what a blinking light means|a drone recipe|a pizza order|a bike repair] = what a blinking light means
+
+@en Dear support, the mobile app crashes when I upload profile pics larger than 5 MB. Please fix it soon, thanks.
+n The sender reports a crash on upload. = 1
+n The mobile app works with large photos. = 0
+x Extract the phone's storage capacity. = -
+x Extract the feature that crashes. = upload profile pics
+c What kind of message is this? [bug report|lost cat|job offer|dinner invite] = bug report
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix compa, la app de delivery dice "order failed" cada que pago con tarjeta, I tried with the other card too, no funciona
+n The delivery app fails on card payments. = 1
+n The sender's delivery payments always succeed. = 0
+x Extract the error message. = order failed
+x Extract the payment method. = tarjeta
+c What is the problem? [payments failing|a late pizza|a noisy neighbor|a bad haircut] = payments failing
+
+@en Yo what's the best way to back up WhatsApp chats to Google Drive before switching to a new phone?
+n The sender is switching phones. = 1
+n The sender already switched phones. = 0
+x Extract the iPhone model. = -
+x Extract the app being backed up. = WhatsApp
+c What is the topic? [phone backup|weather app|train tickets|beauty tips] = phone backup
+
+@es Hola, me dicen que la clave del Wi-Fi del consultorio debe cambiarse cada 90 días. ¿Me puede mandar cómo hacerlo?
+n El remitente pregunta cómo cambiar una clave del Wi-Fi. = 1
+n La clave del Wi-Fi nunca debe cambiarse. = 0
+x Extrae el intervalo de cambio. = 90 días
+x Extrae el lugar donde está el Wi-Fi. = consultorio
+c ¿Qué pide el remitente? [instrucciones para cambiar la clave|un préstamo|una receta|un permiso de viaje] = instrucciones para cambiar la clave
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = nada urgente
+
+@mix hola, the ring camera pidió que me registre otra vez, I think the account got reset, ¿puedo usar el mismo correo to be safe?
+n The Ring camera wants the sender to register again. = 1
+n The Ring account was never reset. = 0
+x Extract the device. = ring camera
+x Extract the email option asked. = el mismo correo
+c What is the sender asking about? [re-registering a camera account|a tea recipe|a car wash|a train ticket] = re-registering a camera account
+
+@en Scheduled maintenance tonight 11pm to 1am. Services may be unavailable. Sorry for the trouble in advance.
+n The maintenance is scheduled for tonight. = 1
+n The maintenance was cancelled. = 0
+x Extract the maintenance ticket number. = -
+x Extract the end time. = 1am
+c What kind of message is this? [maintenance notice|wedding invite|bank scam|lost dog] = maintenance notice
+
+@mix necesito un link para el zoom de mañana, the old one doesn't open y ya cambió la sala, I need the new one, ¿me pasas?
+n The sender needs a new Zoom link. = 1
+n The old Zoom link opens fine. = 0
+x Extract the day. = mañana
+x Extract what changed. = la sala
+c What does the sender need? [a new meeting link|a new phone|a weather update|a parking pass] = a new meeting link
+
+@es Acabo de recibir un SMS que dice "tu cuenta de nómina está en revisión, ingresa aquí para confirmar". ¿Es legítimo?
+n El SMS parece sospechoso. = 1
+n El remitente ya confirmó su cuenta de nómina. = 0
+x Extrae la acción que pide el mensaje. = ingresa aquí para confirmar
+x Extrae el nombre del banco. = -
+c ¿Qué tipo de mensaje es? [posible estafa|receta|invitación a boda|aviso de vacaciones] = posible estafa
+s ¿Qué tan preocupado está el remitente? [nada|algo|bastante] = algo
+
+@en Had a terrible day: my laptop died during the client demo and the backup is 3 weeks old. Need recovery ideas
+n The sender's laptop died during a client demo. = 1
+n The sender's backup is up to date. = 0
+x Extract how old the backup is. = 3 weeks
+x Extract the meeting type. = client demo
+c What does the sender need? [recovery ideas for a broken laptop|a new job|a taxi|a dinner recipe] = recovery ideas for a broken laptop
+s How upset is the sender? [calm|a bit upset|very upset] = very upset
+
+@mix ¿sabes si el Chromebook de la escuela puede instalar Zoom? Mi hijo dice que no le deja, the admin says not allowed, I want to know why
+n The school Chromebook is blocking Zoom. = 1
+n The son's Chromebook already has Zoom installed. = 0
+x Extract the app the family wants. = Zoom
+x Extract the device. = Chromebook
+x Extract who says the app is blocked. = admin
+c What does the sender want to know? [whether a school device can install Zoom|a fried chicken recipe|a hotel price|a lost cat] = whether a school device can install Zoom
+
+@en I think my kids' tablet is sending location data to some app they never use. Can you check the permissions?
+n The sender thinks a tablet shares location data. = 1
+n The sender's kids use the tablet constantly for that app. = 0
+x Extract the tablet's battery level. = -
+x Extract the device. = tablet
+c What is the sender worried about? [privacy settings|a flight delay|dinner cost|a mortgage] = privacy settings
+
+@mix Ok, the dashboard muestra conteos dobles desde el import, I'm sure it's the new job, ¿alguien ve el query que cambió?
+n The dashboard shows double counts. = 1
+n The sender says the counts are correct. = 0
+x Extract the cause the sender suspects. = new job
+x Extract the thing that changed. = query
+c What kind of message is this? [data bug report|grocery order|flight search|music request] = data bug report
+
+@es Por favor, me pueden decir si el servidor de correo de la oficina sigue funcionando? Mi jefe dice que no le llegan los mensajes.
+n El remitente pregunta si el correo funciona. = 1
+n Al jefe sí le llegan los mensajes. = 0
+x Extrae el número de teléfono. = -
+x Extrae quién no recibe los mensajes. = jefe
+c ¿Qué quiere saber el remitente? [si el correo sigue funcionando|cómo hacer pasta|dónde pagar|cuál es el clima] = si el correo sigue funcionando
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = muy urgente
+
+@en Got the bill for the satellite internet. It says $89 but my plan is $59 since April. Please fix this
+n The bill is higher than the plan price. = 1
+n The sender's plan is $89 since April. = 0
+x Extract the bill amount. = $89
+x Extract the plan price. = $59
+x Extract the internet provider. = -
+c What kind of message is this? [billing complaint|travel plan|dinner invite|sports update] = billing complaint
+
+@mix Chamo, el router de la oficina se cae cada 2 horas, the ISP says is our side, ¿qué hacemos?
+n The router drops every two hours. = 1
+n The ISP says the problem is on their side. = 0
+x Extract the router's firmware version. = -
+x Extract who the ISP blames. = our side
+c What does the sender want to know? [what to do about a dropping router|a dinner recipe|a bus schedule|a hair appointment] = what to do about a dropping router
+
+@en Our Jenkins build server needs a restart. It's been stuck on the deploy stage for 40 minutes. Can anyone reboot it?
+n The build server is stuck. = 1
+n The deploy stage finished fast. = 0
+x Extract the Jenkins plugin version. = -
+x Extract the stuck duration. = 40 minutes
+c Which team should respond? [engineering|marketing|HR|sales] = engineering
+s How urgent is the restart? [low|medium|high] = high
+
+@es Hola, mi cuenta de correo me dice que está bloqueada por demasiados intentos. Sólo intenté dos veces, ¿qué hago?
+n El remitente intentó entrar dos veces. = 1
+n El remitente nunca intentó entrar. = 0
+x Extrae cuántos intentos hizo. = dos veces
+x Extrae el correo de recuperación. = -
+c ¿Qué pide el remitente? [desbloquear la cuenta|un carro|un préstamo|un vuelo] = desbloquear la cuenta
+
+@mix uy, mi celular ya no reconoce la SIM, it says no SIM card, I tried it in the other phone, ¿será que la SIM ya murió?
+n The sender thinks the SIM might be dead. = 1
+n The sender's phone reads the SIM fine. = 0
+x Extract the error. = no SIM card
+x Extract the SIM carrier name. = -
+c What is the sender worried about? [a dead SIM card|a late bill|a broken laptop|a missing key] = a dead SIM card

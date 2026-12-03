@@ -1,0 +1,288 @@
+@es ¿Oye, cuánto cuesta el mofongo de camarones en Bahía Bar? Lo quiero para llevar, pero que venga con caldo.
+n The sender asks about the price of shrimp mofongo. = 1
+n The sender wants to eat at the restaurant. = 0
+x Extract the dish. = mofongo de camarones
+x Extract the place. = Bahía Bar
+x Extract the request. = caldo
+c ¿Qué quiere saber el remitente? [el precio del plato|el clima|la hora del vuelo|el nombre del perro] = el precio del plato
+s ¿Qué tan interesado está? [poco|algo|muy] = algo
+
+@en Heads up from the Dominican spot in Washington Heights: the chicharrón is sold out on Sundays now. Mangú still available though
+n The chicharrón is sold out on Sundays. = 1
+n The mangú is sold out. = 0
+x Extract the cuisine. = Dominican
+x Extract the neighborhood. = Washington Heights
+x Extract the item still available. = Mangú
+c What kind of message is this? [a food update|a bank alert|a job offer|a flight] = a food update
+s How important is it? [not important|somewhat important|very important] = somewhat important
+
+@mix Ey bro, the coquito de Doña Ofelia is the best, pero I think le falta canela. Pregúntale qué le echa, porfa
+n The coquito is the best. = 1
+n The coquito has enough cinnamon. = 0
+n The sender asks someone to ask about the recipe. = 1
+x Extract the drink. = coquito
+x Extract the person. = Doña Ofelia
+x Extract the ingredient. = canela
+c What is the request? [ask about an ingredient|pay the rent|book a flight|cancel the gym] = ask about an ingredient
+s How polite is the request? [rude|neutral|polite] = neutral
+
+@es Señor Pepe, la pizza de anchoas que pedí vino con más queso del que pedí. ¿Puede corregir la cuenta de $32.000?
+n The customer ordered anchovy pizza. = 1
+n The bill is 23.000 pesos. = 0
+x Extract the dish. = pizza de anchoas
+x Extract the amount. = $32.000
+x Extrae a quién le hablan. = Señor Pepe
+c ¿Qué pide el cliente? [corregir la cuenta|cambiar la fecha|reservar un vuelo|vender la pizza] = corregir la cuenta
+s ¿Qué tan molesto está? [nada|algo|muy] = algo
+
+@en Dear Sam, the catering for the Friday retreat is confirmed at 40 guests. Please send the final headcount by Wednesday.
+n The catering is for 40 guests. = 1
+n The headcount is due Friday. = 0
+x Extract the day. = Friday
+x Extract the guest count. = 40
+x Extract the due day. = Wednesday
+c What should Sam do? [send the headcount|book a flight|renew a card|sell a car] = send the headcount
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Esta noche hay bachata en el Cibao and the chef is making sancocho, así que voy con mi prima. Vienes o qué?
+n The sender is going out tonight. = 1
+n The sender is going alone. = 0
+n The chef is making sancocho. = 1
+x Extract the place. = Cibao
+x Extract the dish. = sancocho
+x Extract the person. = mi prima
+c What is the question? [whether they're coming|where to park|what time it is|how to fix a sink] = whether they're coming
+s How casual is the message? [formal|neutral|casual] = casual
+
+@es Tengo tres pollos de corral en el congelador, ¿los descongelo para el domingo o los vendo en la feria del barrio?
+n The sender has chickens in the freezer. = 1
+n The sender plans to sell the chickens on Sunday. = 0
+x Extract the animal. = pollos de corral
+x Extract the location. = congelador
+x Extract the day option. = domingo
+c ¿Qué pregunta el remitente? [si descongela o vende|dónde está el banco|cuánto cuesta el vuelo|qué hora es] = si descongela o vende
+s ¿Qué tan indeciso está? [nada|algo|muy] = algo
+
+@mix Party time at Lolita's! Pizza, wings, and the mojitos are on the house until 9. Llegan a tiempo, ¿ok?
+n The mojitos are free until 9. = 1
+n The wings are free. = 0
+x Extract the restaurant. = Lolita's
+x Extract the deadline. = 9
+x Extract the drink. = mojitos
+c What kind of message is this? [a party invite|a bank alert|a job offer|a tax form] = a party invite
+s How excited is the sender? [calm|a bit excited|very excited] = very excited
+
+@es Pasa por el Rappi de la esquina y compra una caja de jugos de mango, dos pizzas de jamón y queso. Gracias, cariño.
+n The sender asks for mango juice. = 1
+n The sender asks for pepperoni pizza. = 0
+x Extract the drink. = jugos de mango
+x Extract the food. = pizzas de jamón y queso
+x Extract the place. = Rappi de la esquina
+c ¿Qué tipo de mensaje es? [lista de pedidos|alerta bancaria|oferta de empleo|aviso de vuelo] = lista de pedidos
+s ¿Qué tan urgente es? [nada|algo|muy] = nada
+
+@en Mom's coconut bread recipe, finally got it: 3 cups flour, 1 cup coconut milk, 2 tbsp sugar. Bake 40 min at 350
+n The recipe uses coconut milk. = 1
+n The recipe bakes for one hour. = 0
+x Extract the first ingredient amount. = 3 cups
+x Extract the baking time. = 40 min
+x Extract the temperature. = 350
+c What is the message? [recipe note|bank statement|job offer|flight change] = recipe note
+s How complete is the recipe? [partial|mostly complete|complete] = complete
+
+@mix Ojo, the pastelito truck no pasa por Santurce hoy. Tendrás que buscar en Plaza Las Américas, but I think they have the mallorcas
+n The pastelito truck is not in Santurce today. = 1
+n The pastelito truck is in Santurce today. = 0
+x Extract the vendor. = pastelito truck
+x Extract the stop. = Plaza Las Américas
+x Extract the item. = mallorcas
+c What is the advice? [look for it at the plaza|buy a car|cancel the trip|call a taxi] = look for it at the plaza
+s How big is the change? [small|medium|big] = medium
+
+@es Abuelita, el sofrito que me enseñaste me sale perfecto ahora. Solo le pongo un poco más de ajo y eso es todo el secreto.
+n The sender's sofrito turns out well now. = 1
+n The sender says the secret is more onion. = 0
+x Extract the dish. = sofrito
+x Extract the extra ingredient. = ajo
+x Extract who taught the recipe. = Abuelita
+c ¿Qué tipo de mensaje es? [agradecimiento de cocina|alerta de seguridad|oferta de viaje|aviso de tarjeta] = agradecimiento de cocina
+s ¿Qué tan emocionada está? [poco|algo|muy] = muy
+
+@mix Ayer pedí el combo de Rappi, pero the drink llegó caliente y the burger was cold. Lo reporté en la app, ok?
+n The sender ordered a combo from Rappi. = 1
+n The drink arrived cold. = 0
+n The sender reported the problem in the app. = 1
+x Extract the app. = Rappi
+x Extract the complaint. = cold
+x Extract the item. = burger
+c What is the sender talking about? [a delivery issue|a bank loan|a flight|a haircut] = a delivery issue
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@es La carne de res está en la marinada desde ayer. Hoy la ponemos en la parrilla a las 6, y la yuca que la hierva Juanita.
+n The beef has been marinating since yesterday. = 1
+n The beef goes on the grill at 8. = 0
+x Extract the meat. = carne de res
+x Extract the time. = 6
+x Extract who boils the yuca. = Juanita
+c ¿Qué tipo de mensaje es? [plan de cocina|alerta bancaria|oferta de trabajo|aviso de vuelo] = plan de cocina
+s ¿Qué tan organizado es? [poco|algo|muy] = muy
+
+@en Found the spot for pasteles near Calle Ocho, the lady sells out by 11. Anyone want to split a dozen? Venmo me
+n The sender found a spot for pasteles. = 1
+n The lady sells out by 1pm. = 0
+x Extract the place. = Calle Ocho
+x Extract the time. = 11
+x Extract the quantity. = a dozen
+c What is the request? [split a dozen|cancel a flight|renew a card|pay a fine] = split a dozen
+s How excited is the sender? [not excited|somewhat excited|very excited] = somewhat excited
+
+@mix Mamá dijo que hay que llevar the bread para la comida del domingo. Yo traigo el dulce, I already bought the tres leches
+n The sender already bought tres leches. = 1
+n Mamá says to bring bread. = 1
+n The sender brings the bread. = 0
+x Extract the dessert. = tres leches
+x Extract the person. = Mamá
+x Extract the day. = domingo
+c What is the message about? [who brings what food|a bank alert|a flight|a haircut] = who brings what food
+s How organized is the plan? [loose|somewhat organized|very organized] = somewhat organized
+
+@es Llegó la carne de cerdo del Western Meat. El lechón lo vamos a dejar para el viernes en la noche, que ya está marinado.
+n The pork arrived from Western Meat. = 1
+n The pork will be eaten on Saturday. = 0
+x Extract the meat. = carne de cerdo
+x Extract the supplier. = Western Meat
+x Extract the day. = viernes
+c ¿Qué tipo de mensaje es? [aviso de entrega|oferta de viaje|alerta de salud|recibo de tarjeta] = aviso de entrega
+s ¿Qué tan formal es? [informal|neutral|formal] = neutral
+
+@mix The fish market on 79th is open today, so vamos temprano. Pero the lobster is expensive, so let's just get el snapper
+n The fish market on 79th is open today. = 1
+n The sender wants lobster. = 0
+n The sender prefers snapper. = 1
+x Extract the place. = fish market on 79th
+x Extract the cheaper fish. = snapper
+x Extract the time. = temprano
+c What did the sender decide? [buy snapper|buy lobster|cancel the trip|sell the boat] = buy snapper
+s How expensive is the lobster? [cheap|fair|expensive] = expensive
+
+@es Pa' la fiesta de la Pelota del sábado: 3 bandejas de arroz con pollo, dos paquetes de tostones y una caja de Malta. Cuenten conmigo.
+n The sender is bringing rice with chicken. = 1
+n The sender is bringing beer. = 0
+x Extract the first dish. = arroz con pollo
+x Extract the second dish. = tostones
+x Extract the drink. = Malta
+c ¿Qué tipo de mensaje es? [lista de comida|alerta bancaria|oferta de empleo|aviso de vuelo] = lista de comida
+s ¿Qué tan comprometido está? [poco|algo|muy] = muy
+
+@en Anyone else going to the Cuban food festival this weekend? Free arepas?? I'll be at the Miami booth at 2pm if you want to say hi
+n The sender will be at a booth. = 1
+n The festival is in Orlando. = 0
+x Extract the event. = Cuban food festival
+x Extract the city. = Miami
+x Extract the time. = 2pm
+c What kind of message is this? [event note|bank alert|job offer|tax form] = event note
+s How eager is the sender to meet people? [not eager|somewhat eager|very eager] = somewhat eager
+
+@mix Nena, ¿qué tal el café de Cafecito? Mi hermano dice que the espresso is too bitter, pero yo lo encuentro perfecto
+n The brother says the espresso is too bitter. = 1
+n The sender finds the coffee perfect. = 1
+n The café is called Cafe Cito. = 0
+x Extract the cafe. = Cafecito
+x Extract the person. = Mi hermano
+x Extract the drink. = espresso
+c What is the question? [how the coffee is|where to park|what time it is|how to fix a bike] = how the coffee is
+s How does the sender feel about the coffee? [negative|mixed|positive] = positive
+
+@es Mami, la comida de la boda de Lili fue en el salón de la iglesia. Pidieron el arroz blanco con bistec y dos tipos de ensalada.
+n The wedding food was at a church hall. = 1
+n The menu had only one salad. = 0
+x Extract the event. = boda de Lili
+x Extract the main dish. = arroz blanco con bistec
+x Extract the place. = salón de la iglesia
+c ¿Qué tipo de mensaje es? [reporte de evento|alerta de tarjeta|oferta de empleo|aviso de vuelo] = reporte de evento
+s ¿Qué tan emocionada está? [poco|algo|muy] = algo
+
+@mix Ya tengo the lasagna lista para la cena, but I'm waiting for the bread de la panadería. Llegas a las 7?
+n The lasagna is ready for dinner. = 1
+n The sender is waiting for the wine. = 0
+n The sender asks if the other person arrives at 7. = 1
+x Extract the dish. = lasagna
+x Extract the item they're waiting for. = bread
+x Extract the time. = 7
+c What is the question? [whether they arrive at 7|where to park|what time it is|how to fix a bike] = whether they arrive at 7
+s How relaxed is the sender? [stressed|neutral|relaxed] = neutral
+
+@es Compa, en la carnicería de la 8 tienen chuletas de cerdo en oferta, 15 mil la libra. Yo paso mañana temprano, ¿vas?
+n The chuletas de cerdo are on sale. = 1
+n The sender will go to the store tonight. = 0
+x Extract the store. = carnicería de la 8
+x Extract the price. = 15 mil
+x Extract the day. = mañana
+c ¿Qué quiere el remitente? [ir juntos a comprar|cancelar el pedido|vender la moto|pagar la luz] = ir juntos a comprar
+s ¿Qué tan entusiasmado está? [poco|algo|muy] = algo
+
+@en Did the taqueria on Figueroa reopen? The sign says Closed but the fan says they're baking tortillas in the back
+n The taqueria on Figueroa is closed. = 0.8
+n The sender is asking whether the taqueria reopened. = 1
+x Extract the place. = taqueria on Figueroa
+x Extract the item. = tortillas
+x Extract the sign. = Closed
+c What is the question? [whether it reopened|where to park|what time it is|how to fix a bike] = whether it reopened
+s How curious is the sender? [not curious|somewhat curious|very curious] = somewhat curious
+
+@mix Hola, ¿tienen las croquetas de jamón? the lady at the counter said que sí, pero the small batch ya se acabó. Llevo 6
+n The sender is asking about ham croquetas. = 1
+n The small batch is still available. = 0
+n The sender wants 6 croquetas. = 1
+x Extract the item. = croquetas de jamón
+x Extract the quantity. = 6
+x Extract the batch. = small batch
+c What is the question? [whether the croquetas are available|where to park|what time it is|how to pay] = whether the croquetas are available
+s How patient is the sender? [impatient|neutral|patient] = neutral
+
+@es Doña Mirta, mañana le llevo el pastel de guayaba para la cena del jueves. Le pongo queso crema encima, como le gusta a su esposo.
+n The sender will bring guava cake tomorrow. = 1
+n The cake has cream cheese on top. = 1
+n The cake is for Sunday dinner. = 0
+x Extract the dessert. = pastel de guayaba
+x Extract the day. = jueves
+x Extract the topping. = queso crema
+c ¿Qué tipo de mensaje es? [plan de comida|alerta de salud|oferta de trabajo|aviso de vuelo] = plan de comida
+s ¿Qué tan cariñoso es el tono? [frío|neutral|cariñoso] = cariñoso
+
+@mix Recordatorio: you need to buy the cilantro y el culantro for the sopa. Sin cilantro, la sopa de pollo sabe a nada
+n The sender reminds someone to buy cilantro. = 1
+n The sopa de pollo does not need cilantro. = 0
+x Extract the first herb. = cilantro
+x Extract the second herb. = culantro
+x Extract the dish. = sopa de pollo
+c What is the message about? [shopping for soup|a bank alert|a flight|a haircut] = shopping for soup
+s How important is the reminder? [not important|somewhat important|very important] = somewhat important
+
+@en Cooking class Saturday 10am at the community center, we're making pernil and maduros. Bring an apron and your appetite!
+n The cooking class is on Saturday. = 1
+n The class is making flan. = 0
+x Extract the day. = Saturday
+x Extract the time. = 10am
+x Extract the dish. = pernil
+c What kind of message is this? [class invite|bank alert|job offer|tax form] = class invite
+s How excited is the message? [neutral|friendly|very enthusiastic] = friendly
+
+@es Vecina, ¿tiene usted la receta del arroz con coco? Se la pedí a su hija, pero no me la mandó. ¿Me la puede dictar?
+n The sender asks for a coconut rice recipe. = 1
+n The daughter already sent the recipe. = 0
+x Extract the dish. = arroz con coco
+x Extract the person. = su hija
+x Extract the request. = dictar
+c ¿Qué pide la remitente? [que le dicte la receta|que le preste dinero|que le venda un carro|que le cuide al perro] = que le dicte la receta
+s ¿Qué tan insistente es? [nada|algo|muy] = algo
+
+@mix Ya I know, the recipe is in the cabinet. Pero, ¿dónde está el pan de agua que compré? Lo busco en la cocina
+n The sender bought pan de agua. = 1
+n The sender already found the bread. = 0
+n The recipe is in the cabinet. = 1
+x Extract the item. = pan de agua
+x Extract the place. = cocina
+x Extract the object. = recipe
+c What is the sender looking for? [the bread|the car keys|a phone charger|a jacket] = the bread
+s How lost is the sender? [not lost|a little lost|very lost] = a little lost

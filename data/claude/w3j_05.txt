@@ -1,0 +1,247 @@
+@en Flight UA 1842 to Denver is delayed by 90 minutes, new departure 7:40pm. Gate changed from B12 to C4. Your connection in Chicago may be missed, so we've rebooked you on the 9:15 to Denver with no extra charge. Check the app for your new boarding pass.
+n The flight to Denver has been delayed. = 1
+n The sender will connect in Atlanta. = 0
+x Extract the airline's baggage policy. = -
+x Extract the new gate. = C4
+c What is the message about? [a flight change|a hotel review|a car rental|a museum ticket] = a flight change
+s How urgent is it for the traveler? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola, ya llegamos a Cartagena pero el Airbnb no tiene agua caliente y el dueño no contesta. Llamé dos veces. ¿Pueden buscarnos otro sitio para esta noche? Tenemos seis personas y el presupuesto es de 900 mil. Gracias, estamos cansados.
+n The sender arrived in Cartagena. = 1
+n The sender has four people in the group. = 0
+x Extract the host's phone number. = -
+x Extrae el nombre del dueño. = -
+c What do they need? [a new place to stay|a taxi|a boat ticket|a dentist] = a new place to stay
+s How frustrated are they? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix Ya estamos en el hotel de Lisboa, the view es increíble. Mañana we're doing the tram 28 y después un pastel de nata, pero no tenemos mucho tiempo. Mándame los tickets del museo, the reservation is under Carla.
+n The group is at a hotel in Lisbon. = 1
+n The group has lots of time tomorrow. = 0
+x Extract the tram number. = 28
+x Extrae el nombre de la reserva. = Carla
+c What is the message mainly about? [a trip update|a bank fee|a school exam|a car sale] = a trip update
+s How excited are they? [calm|a little excited|very excited] = very excited
+
+@en Hi Mr. Tanaka, this is the front desk at Hotel Sakura. Your room is ready for early check-in at 12, and we've upgraded you to a suite for free. Breakfast is served from 6:30 to 10 on the 7th floor. Please bring your ID at check-in.
+n The sender's room is ready at 12. = 1
+n Breakfast is served on the ground floor. = 0
+x Extract the room number. = -
+x Extract the name of the hotel. = Hotel Sakura
+c What is the message about? [a hotel check-in|a bus ticket|a doctor's note|a school fee] = a hotel check-in
+s How much of a perk is this? [minor|moderate|major] = major
+
+@es Papá, el vuelo a Bogotá cambió. Ahora sale el jueves a las 6:20 am desde el aeropuerto de Rionegro. Tienes que estar allá a las 4:30 por el tráfico, y el taxi cuesta 90 mil. ¿Me confirmas si tú pagas? Yo pongo el resto.
+n The flight to Bogotá was moved. = 1
+n The flight leaves on Friday. = 0
+x Extract the airline name. = -
+x Extrae el aeropuerto de salida. = Rionegro
+c What does the sender want? [confirm who pays|book a hotel|buy a shirt|cancel the trip] = confirm who pays
+s How urgent is the confirmation? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Passport check: yours expires in 4 months, and many countries need six months validity. Renew through the online portal before your Japan trip in November. Fee is $130 plus photos. Add two photos to the envelope if you mail it in.
+n The passport expires in four months. = 1
+n The Japan trip is in December. = 0
+x Extract the trip destination. = Japan
+x Extract the travel agency name. = -
+c What is the message about? [passport renewal|car insurance|a grocery list|a wedding] = passport renewal
+s How urgent is renewal? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Oye, el hostal dice que el check-out es a las 11 pero yo tengo el tren a las 12, can we ask for a late checkout? Pregúntale al de recepción si podemos dejar las maletas, pero dime hoy porque mañana me voy.
+n The sender needs a late checkout. = 1
+n The sender's train leaves at 11. = 0
+x Extract the hostel name. = -
+x Extrae la hora del tren. = 12
+c What does the sender want the reader to do? [ask the front desk|buy train tickets|cancel the hostel|pay a fine] = ask the front desk
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Your Uber from the airport is arriving in 4 minutes. Driver is Marcus in a silver Honda Civic, plate ends in 77. The fare is estimated at $38. Tip is in the app after the ride. Have a great day!
+n The driver arrives in four minutes. = 1
+n The driver is driving a black car. = 0
+x Extract the driver's phone number. = -
+x Extract the driver's name. = Marcus
+c What is the message about? [a ride pickup|a hotel booking|a museum closing|a sports game] = a ride pickup
+s How soon is the car arriving? [later|soon|right now] = soon
+
+@mix Carnales, I booked the cabin in Villa de Leyva for the 14th to 16th. Son 4 personas, the cost is 1,2 millones total, split it. Confirm before Friday, pero si no pagan no reservo. Ya estoy en el chat del Airbnb, I'm waiting.
+n The cabin is booked for the 14th to 16th. = 1
+n The cabin costs 2 millones total. = 0
+x Extract the cabin's name. = -
+x Extrae cuántas personas van. = 4 personas
+c What is the message about? [a cabin trip|a job interview|a medical test|a rent bill] = a cabin trip
+s How firm is the payment deadline? [flexible|firm|strict] = firm
+
+@en Flight attendants here: just a reminder that seats 22A through 22F are reserved for families with kids under 5. Please move if your boarding pass shows otherwise. We appreciate your cooperation, and we'll be serving drinks in 15 minutes.
+n Seats 22A through 22F are for families. = 1
+n Drinks will be served in 30 minutes. = 0
+x Extract the airline's name. = -
+x Extract the age limit. = 5
+c What is the message about? [seating rules|a food order|a tax form|a parking ticket] = seating rules
+s How strict is the seat rule? [flexible|firm|strict] = firm
+
+@es Mi amor, ya está todo listo para el viaje a Mendoza. Las maletas están en el carro, el seguro del carro está vigente y yo ya reservé el hotel por tres noches. Lo que falta es que me digas si quieres ir al viñedo el sábado o el domingo.
+n The hotel is booked for three nights. = 1
+n The car insurance has expired. = 0
+x Extract the destination. = Mendoza
+x Extrae la fecha de salida del hotel. = -
+c What is the partner asked to decide? [which day to visit the vineyard|which car to buy|which bank to use|which doctor to see] = which day to visit the vineyard
+s How ready is the trip? [not ready|almost ready|fully ready] = almost ready
+
+@en Hi, I'm the host of the Airbnb in Austin. The lock code for check-in is 4815#. Trash goes out Tuesday, please leave the spare key on the counter. Parking spot 3 is yours. Text me if the Wi-Fi goes down, the router is in the closet.
+n The Wi-Fi router is in the closet. = 1
+n The trash goes out on Friday. = 0
+x Extract the Wi-Fi password. = -
+x Extract the parking spot number. = 3
+c What is the message about? [house rules|a car sale|a bank alert|a school test] = house rules
+s How important is the check-in code? [not important|somewhat important|very important] = very important
+
+@mix Mom, the train from Madrid to Sevilla is 40 euros, pero no hay sitio en primera. Can you check if they have second class on Saturday? Si no, I'll take the bus, que tarda seis horas. Thanks!
+n The sender wants to check second class seats. = 1
+n The train costs 4 euros. = 0
+x Extract the travel day. = Saturday
+x Extrae cuánto tarda el bus. = seis horas
+c What is the sender asking? [check train seats|cancel the trip|buy shoes|book a dentist] = check train seats
+s How flexible is the sender about transport? [not flexible|a little flexible|very flexible] = a little flexible
+
+@en Hotel reminder: checkout is at 11 am, and the late checkout fee is $30 per hour after 1pm. Keep your key card with you and drop it at the desk. Reservation number is HX-20931.
+n Checkout is at 11 am. = 1
+n The late checkout fee is $20 per hour. = 0
+x Extract the hotel name. = -
+x Extract the time the fee starts. = 1pm
+c What kind of notice is this? [hotel checkout|flight refund|car wash|concert ticket] = hotel checkout
+s How costly is staying late? [minor|moderate|costly] = moderate
+
+@es Señor Ortega, el tour al Caño Cristales queda confirmado para el 3 de febrero. Salimos desde Villavicencio a las 5 am, así que llegue a la oficina de la agencia a las 4:45. Traiga repelente, bloqueador y dinero en efectivo.
+n The tour leaves from Villavicencio. = 1
+n The tour departs at 6 am. = 0
+x Extract the departure date. = 3 de febrero
+x Extrae a qué hora debe llegar. = 4:45
+c What should Ortega bring? [repellent and cash|a laptop|a tent|a helmet] = repellent and cash
+s How important is arriving early? [not important|important|very important] = very important
+
+@mix Honey, the train tickets for Venice are booked, pero la estación cambió. Now it's Venezia Mestre, not Santa Lucia. Mira el app de Trenitalia, I sent you the QR code. Llega a las 7:10, ok?
+n The train station changed. = 1
+n The train tickets are not booked yet. = 0
+x Extract the ticket price. = -
+x Extrae la hora de llegada. = 7:10
+c What is the message about? [a train change|a dinner menu|a doctor visit|a school fee] = a train change
+s How urgent is the change? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Bienvenido a Hotel Cumbres. Su habitación es la 507 y el wifi es 'Cumbres_Guest' con la clave 'bienvenido24'. El desayuno es de 6 a 10 en el restaurante del lobby. Si necesita taxi, llame a recepción marcando el 0.
+n The guest's room is number 507. = 1
+n Breakfast is served until noon. = 0
+x Extract the wifi name. = Cumbres_Guest
+x Extrae el nombre del gerente. = -
+c What is the message about? [hotel welcome|car repair|job offer|school fee] = hotel welcome
+s How formal is the message? [informal|neutral|formal] = neutral
+
+@en Our Airbnb in Lisbon has no hot water for the third day. Host says a plumber comes Monday. Can you check whether we can get a refund for two nights? Also remind them the fridge is broken. Thanks, Kim.
+n The Airbnb has had no hot water for three days. = 1
+n The plumber comes on Tuesday. = 0
+x Extract the day the plumber comes. = Monday
+x Extract the host's name. = -
+c What is the request? [request a refund|book a flight|buy a fridge|cancel insurance] = request a refund
+s How serious is the issue? [minor|moderate|serious] = moderate
+
+@mix Hola, I'm looking for un vuelo a Quito para el 20 de diciembre, ida y vuelta, pero con maleta. Mi presupuesto es 350 dólares. Puedes buscar algo directo? Gracias, te pago la comisión.
+n The sender wants a round-trip flight. = 1
+n The sender is looking for a flight to Lima. = 0
+x Extract the airline name. = -
+x Extrae la fecha del viaje. = 20 de diciembre
+c What is the request? [search for a flight|cancel a hotel|sell a ticket|renew a passport] = search for a flight
+s How flexible is the budget? [strict|somewhat flexible|flexible] = strict
+
+@en Ferry to Santorini cancelled due to wind. The next option is Thursday at 2 pm from Piraeus. Please confirm your seat in the app by Wednesday or we'll release it. Refunds are automatic within 3 business days.
+n The ferry service was cancelled. = 1
+n Refunds will take two weeks. = 0
+x Extract the departure port. = Piraeus
+x Extract the refund time frame. = 3 business days
+c What is the message about? [a ferry change|a museum tour|a bus schedule|a hotel refund] = a ferry change
+s How urgent is confirming the seat? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Ojo, vecino, el parqueadero del aeropuerto cobra 15 mil por día. Si va a dejar el carro más de tres días, mejor pida el parqueadero en el hotel. Yo lo dejé allá la semana pasada y me salió por 40 mil en total.
+n The parking at the airport costs 15 mil per day. = 1
+n The sender paid 15 mil in total last week. = 0
+x Extract the parking lot's name. = -
+x Extrae el número de días recomendado. = tres días
+c What is the advice about? [parking choices|a flight refund|a food order|a bank loan] = parking choices
+s How strong is the advice? [mild|moderate|strong] = moderate
+
+@mix Pa, the hostel in Medellín es muy barato pero no tiene aire acondicionado. Is it a problem? Mi mamá dice que no, pero yo sé que el calor es fuerte. Te paso el link y you decide, ¿sí?
+n The hostel has no air conditioning. = 1
+n The hostel is very expensive. = 0
+x Extract the city. = Medellín
+x Extrae el precio por noche. = -
+c What is the message about? [a hostel choice|a flight delay|a car loan|a school test] = a hostel choice
+s How much does the sender worry about heat? [not much|some|a lot] = a lot
+
+@en Thanks for booking with us! Your trip to Orlando is confirmed for Feb 3-7. Pick up your rental car at Terminal B, the reservation is under Lee. The insurance is included. Reply HELP for changes, or call 800-555-0123.
+n The trip to Orlando is confirmed. = 1
+n The rental car pickup is at Terminal A. = 0
+x Extract the rental company name. = -
+x Extract the phone number. = 800-555-0123
+c What is the message about? [a booking confirmation|a job offer|a tax refund|a recipe] = a booking confirmation
+s How clear are the instructions? [unclear|mostly clear|very clear] = very clear
+
+@mix Chicos, el tour de la Ciudad Perdida es el sábado 8, but the guide says we need to be at the trailhead at 6am. Lleven agua y pantalón largo. The price is 350 mil per person, Maria ya pagó la mitad.
+n The tour is on the 8th. = 1
+n Maria has paid nothing yet. = 0
+x Extract the meeting time. = 6am
+x Extrae qué deben llevar. = agua y pantalón largo
+c What should the group bring? [water and long pants|a helmet|a laptop|a drone] = water and long pants
+s How expensive is the tour? [cheap|moderate|expensive] = moderate
+
+@es Doctor, el vuelo a Panamá sale de madrugada, a las 4 am. ¿Puedo viajar con las pastillas para la presión? Tengo la receta en el celular, pero prefiero tener papel. Gracias, me dice si hay problema.
+n The sender wants to travel with medication. = 1
+n The sender's prescription is on paper. = 0
+x Extract the destination. = Panamá
+x Extrae la hora de salida. = 4 am
+c What is the question about? [travel with medicine|flight booking|car repair|job advice] = travel with medicine
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Pilot here: we're expecting heavy turbulence around Denver for the next 20 minutes. Please remain seated with seatbelts fastened. Flight attendants will suspend service until we're through it. Thanks for your patience!
+n The pilot expects turbulence near Denver. = 1
+n Flight attendants will continue serving drinks. = 0
+x Extract the time frame of turbulence. = 20 minutes
+x Extract the airline name. = -
+c What should passengers do? [stay seated|walk to the back|open the exit|get off the plane] = stay seated
+s How serious is the turbulence? [light|moderate|heavy] = heavy
+
+@es Vamos a Cali el fin de semana? Mi tío tiene una finca cerca de Jamundí, puede quedarnos con la piscina. Salimos el viernes a las 2 pm, pero si hay trancón, llegamos de noche. Yo llevo la carne.
+n The group already booked the farm. = 0
+n The group leaves on Monday. = 0
+x Extract the departure time. = 2 pm
+x Extrae el lugar donde se queda. = finca cerca de Jamundí
+c What is the message about? [a weekend trip|a school test|a car sale|a medical visit] = a weekend trip
+s How likely does the trip seem? [unsure|likely|certain] = likely
+
+@mix Ma, the hotel in Cancún cobra 40 dólares de resort fee, so the total is 260 dólares a noche. Sí, es caro, pero el mar es hermoso. ¿Lo reservamos ya o esperamos a diciembre? Te tengo que decir hoy.
+n The hotel charges a resort fee. = 1
+n The total is 200 dólares a night. = 0
+x Extract the resort fee. = 40 dólares
+x Extrae cuándo deben decidir. = hoy
+c What is the question? [book now or wait|buy shoes|sell a car|cancel a gym] = book now or wait
+s How expensive is the hotel? [cheap|fair|expensive] = expensive
+
+@en Sent the itinerary to the group. Day 1 is Lisbon arrival and dinner in Alfama. Day 2 is the Sintra day trip, start at 8am. Day 3 flight home at 5:15 from Lisbon. Keep your passports handy at the border control, it can be slow.
+n The group is going to Lisbon. = 1
+n The Sintra trip starts at 9am. = 0
+x Extract the flight time on day 3. = 5:15
+x Extract the place for day 1 dinner. = Alfama
+c What is the message mostly about? [a trip itinerary|a job offer|a sports game|a grocery list] = a trip itinerary
+s How tightly planned is the trip? [loose|moderate|tight] = tight
+
+@mix Papi, el micro que te dije se cancela, the company said the bus is in repairs. Mejor llamo a Uber, pero me cobran más de 80 mil. Te aviso cuando llegue a la terminal, ya salí.
+n The bus was cancelled. = 1
+n The sender is taking a bus now. = 0
+x Extract the price of the Uber. = 80 mil
+x Extrae dónde estará el remitente. = terminal
+c What will the sender do? [call an Uber|take the bus|walk home|cancel the trip] = call an Uber
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@es Recuerden que el crucero zarpa el domingo a las 4 pm del puerto de Cartagena. Pasaporte y tarjeta de embarque el día anterior. Quien no esté a bordo antes de las 3:30 se queda. Sin excepciones, se los digo porque el año pasado pasó.
+n The cruise leaves on Sunday. = 1
+n Passengers can board until 4 pm. = 0
+x Extract the departure port. = Cartagena
+x Extrae la hora de abordaje límite. = 3:30
+c What should passengers bring the day before? [passport and boarding card|a tent|a bike|a guitar] = passport and boarding card
+s How strict is the boarding time? [flexible|firm|strict] = strict

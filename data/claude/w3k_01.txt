@@ -1,0 +1,219 @@
+@mix remind me que el dentista es el jueves a las 3, don't forget the insurance card
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to do something] = request to do something
+n The sender wants a reminder set. = 1
+x Extract the day. = jueves
+x Extrae qué debe llevar. = the insurance card
+n The sender is asking about the dentist's price. = 0
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en idea for the blog: write a post about why my grandma's arroz con leche beats any bakery dessert
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant] = note to save
+n The sender wants a reply right now. = 0
+x Extract the dish. = arroz con leche
+n The message is an idea for a blog post. = 1
+x Extract the target audience. = -
+s How important is this to act on? [not important|somewhat important|very important] = somewhat important
+
+@es ¿cuántos días faltan para el cumple de mi mamá?
+n The sender asks for a count of days. = 1
+x Extrae de quién es el cumpleaños. = mi mamá
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant] = question for the assistant
+n The sender wants a reminder to buy a cake. = 0
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en remember that the wifi password at the Airbnb is casa2025 and the router is under the TV
+n This is information to keep. = 1
+x Extract the password. = casa2025
+x Extract where the router is. = under the TV
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant] = note to save
+n The sender asks the assistant what the password is. = 0
+x Extract the check-out time. = -
+
+@mix ok so the Q3 numbers are off, can you tell me qué pasó con el margen de ventas?
+n The sender is asking a question. = 1
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to do something] = question for the assistant
+x Extract the quarter. = Q3
+x Extrae el indicador. = margen de ventas
+n The sender wants to add a to-do for later. = 0
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Idea: hacer una app que le recuerde a la gente tomar agua cada hora, la llamo Sorbo
+n The message describes a product idea. = 1
+x Extract the app name. = Sorbo
+x Extrae con qué frecuencia. = cada hora
+c Which category fits best? [idea|reminder|question|receipt] = idea
+n The sender wants the assistant to build it now. = 0
+
+@mix tengo que mandarle el deck a Felipe antes del lunes, pero I think I'll wait for the numbers
+n The sender has a to-do with a deadline. = 1
+x Extract the person. = Felipe
+x Extract the deadline. = antes del lunes
+c What does the sender decide? [send it now|wait for the numbers|cancel the deck|ask a lawyer] = wait for the numbers
+s How sure is the sender about waiting? [not sure|somewhat sure|very sure] = somewhat sure
+
+@en what did I say about the Lima trip last week? I think I mentioned hotels near Miraflores
+n The sender is asking the assistant to recall a past note. = 1
+x Extract the city of the trip. = Lima
+x Extract the neighborhood. = Miraflores
+c What does the sender want? [save a note|recall an earlier note|book a flight|cancel a hotel] = recall an earlier note
+n The sender already booked the hotel. = 0
+
+@es Nota: el código del candado de la bici es 4471, no lo vayas a olvidar
+x Extrae el código. = 4471
+n El mensaje es una nota para guardar. = 1
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant] = note to save
+n El remitente pide el código del candado. = 0
+x Extrae la dirección de la tienda. = -
+
+@mix Hey, I have a quick idea: un newsletter para the cafe que se llame "Taza Lenta", every monday
+x Extract the name. = Taza Lenta
+x Extrae el día de envío. = monday
+n The sender wants to start a newsletter. = 1
+c Which category fits best? [idea|receipt|reminder|complaint] = idea
+s How excited is the sender? [not excited|a bit excited|very excited] = a bit excited
+
+@en Ugh, don't let me forget to cancel the Spotify trial before the 15th or they charge me $11.99
+n The sender wants a reminder to cancel a subscription. = 1
+x Extract the amount. = $11.99
+x Extract the date. = 15th
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+c Which app should handle this? [reminders|music|banking|weather] = reminders
+
+@mix oye, what was the name of the restaurant que me recomendó Ana en Medellín? I should save it
+n The sender asks the assistant to recall a name. = 1
+x Extract the city. = Medellín
+x Extrae quién lo recomendó. = Ana
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant] = question for the assistant
+n The sender wants to save a restaurant. = 0.6
+
+@es Ojo: el jueves a las 10 hay que pagar la cuota del carro, no se vale que se pase otra vez
+x Extrae el nombre del banco. = -
+x Extrae qué hay que pagar. = la cuota del carro
+n The message is a reminder about a payment. = 1
+c Which app should handle this? [banking|music|weather|recipes] = banking
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Note to self: ask Marco about the freelance rate, I want to propose 45 an hour
+x Extract the person. = Marco
+x Extract the rate. = 45 an hour
+n The sender plans to ask Marco about pricing. = 1
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to do something] = note to save
+n The sender already talked to Marco. = 0
+
+@mix the podcast idea is cool, pero I need a co-host que sepa de finanzas, tal vez Juli?
+n The sender needs a co-host for a podcast. = 1
+x Extract the field. = finanzas
+x Extract the name of the possible co-host. = Juli
+c What kind of message is this? [idea|receipt|complaint|invoice] = idea
+s How excited is the sender? [not excited|a bit excited|very excited] = a bit excited
+
+@es Recordatorio para mí: llamar a la aseguradora antes de que cierre el caso, número de reclamo 88213
+x Extrae el número de reclamo. = 88213
+n The message is a reminder for the sender. = 1
+x Extrae a quién llamar. = la aseguradora
+c What does the sender need to do? [call the insurer|pay the bill|book a flight|write a poem] = call the insurer
+s How time-sensitive is it? [not time-sensitive|somewhat time-sensitive|very time-sensitive] = very time-sensitive
+
+@en what's the difference between a Roth IRA and a traditional one again? I keep mixing them up
+n The sender wants an explanation. = 1
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant] = question for the assistant
+n The sender wants to open a traditional IRA today. = 0
+x Extract the interest rate mentioned. = -
+
+@mix esto es para luego: the Golden Gate is in San Francisco, I'll go in octubre con Paola
+n The sender plans a trip with Paola. = 1
+x Extract the city. = San Francisco
+x Extract the hotel name. = -
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to do something] = note to save
+n The sender is going to the city in September. = 0
+
+@en Wait I just got a text from my landlord, rent goes up to 1,450 starting January
+x Extract the new rent. = 1,450
+x Extract the landlord's name. = -
+n The sender is upset about the rent increase. = 0.4
+c What does the message describe? [a bill change|a gift|a meeting|a game score] = a bill change
+s How surprised is the sender? [not surprised|a bit surprised|very surprised] = very surprised
+
+@es Me pregunto si el perro de los vecinos sigue enfermo, ¿me puedes buscar la dirección del veterinario que vimos ayer?
+n El remitente pide que busquen una dirección. = 1
+x Extrae qué animal está enfermo. = perro
+x Extract the time frame. = ayer
+c What kind of request is this? [find information|send a message|set a timer|play music] = find information
+n El mensaje dice que el perro de los vecinos ya está sano. = 0
+
+@mix ok so the new Lulu lemon jacket is 189 usd pero I'll wait for the sale, avísame si el precio baja
+n The sender wants to be notified about a price drop. = 1
+x Extract the price. = 189 usd
+x Extrae la marca. = Lulu lemon
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+c What should the assistant do? [watch the price|buy it now|return it|cancel the order] = watch the price
+
+@en Remember that Ana is allergic to peanuts, so no snacks with peanut butter at the party
+n This is information to save. = 1
+x Extract the person. = Ana
+x Extract the allergy. = peanuts
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant] = note to save
+n The sender wants the assistant to plan the party menu. = 0
+
+@es Tip de cocina que escuché: el arroz se cocina mejor con la tapa bien cerrada y fuego bajo, lo anoto
+n El mensaje es una nota para guardar. = 1
+x Extrae el ingrediente. = arroz
+c ¿Qué tipo de mensaje es? [idea o consejo|recordatorio|pregunta|queja] = idea o consejo
+n El remitente pide la receta completa del arroz. = 0
+s ¿Qué tan importante es? [poco|algo|muy] = algo
+
+@mix recuérdame que el 14 de febrero tengo que comprar flores, but I also need chocolates pa' Clara
+x Extract the date. = 14 de febrero
+x Extrae el regalo principal. = flores
+n The sender wants a reminder about a gift. = 1
+c Which app should handle this? [reminders|music|maps|banking] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en lol my boss just said "let's circle back on the deck" which means I'm not sending the deck today
+n The sender thinks the deck will not be sent today. = 1
+x Extract the meeting time. = -
+c What is the message tone? [joking|angry|sad|excited] = joking
+n The boss has approved the deck. = 0
+s How serious is the message? [not serious|somewhat serious|very serious] = not serious
+
+@es ¿Me das la lista de cosas para el campamento que te dije en el chat de familia? la de ayer
+n El remitente pide una lista que ya existe. = 1
+x Extrae la fecha del campamento. = -
+c ¿Qué quiere la persona? [recuperar una lista|pagar una cuenta|comprar boletos|cancelar un viaje] = recuperar una lista
+n La persona quiere una lista nueva de compras. = 0
+x Extrae dónde estaba la lista. = chat de familia
+
+@mix I keep forgetting the password for the gym app, ¿puedes guardarla? es gymfit2024, pero no la compartas
+n The sender wants the assistant to store a password. = 1
+x Extract the password. = gymfit2024
+x Extract the monthly fee. = -
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to do something] = note to save
+n The sender asks the assistant to share the password with others. = 0
+
+@es Ideas para el cumpleaños de Pepe: parrillada en casa, karaoke o cine. Lo decido después.
+x Extrae el nombre de la persona que cumple años. = Pepe
+x Extrae la primera opción. = parrillada en casa
+c ¿Qué tipo de mensaje es? [idea|queja|factura|saludo] = idea
+n El remitente ya decidió el plan. = 0
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = nada urgente
+
+@en Quick one: the wifi at the office is down again, can you tell IT? Ticket number is 4420
+x Extract the ticket number. = 4420
+x Extract the budget for the fix. = -
+n The sender asks the assistant to notify IT. = 1
+c What should the assistant do? [message IT|book a meeting|order coffee|play music] = message IT
+s How urgent is the problem? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ya sé, ya sé, pero: remember que mañana tengo que ir al gym and I also need to pick up the dry cleaning
+n The sender wants to be reminded of two tasks. = 1
+x Extract the first task. = ir al gym
+x Extract the day. = mañana
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to do something] = request to do something
+n The sender already went to the gym today. = 0
+
+@es Anota por favor: el proveedor de telas cambió su correo a ventas@telasnorte.co
+x Extrae el correo. = ventas@telasnorte.co
+x Extrae el nombre del proveedor. = -
+n El mensaje es una nota para guardar. = 1
+c ¿Qué quiere la persona? [guardar un dato|cancelar una orden|pagar una factura|enviar un correo] = guardar un dato
+n El proveedor se cambió de ciudad. = 0

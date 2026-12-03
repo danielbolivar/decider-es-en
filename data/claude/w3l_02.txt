@@ -1,0 +1,295 @@
+@es Ay no, la pizza llegó fría y sin queso. Pedí la de cuatro quesos a las 8 y son las 9 y media. Quiero que me devuelvan la plata.
+n The sender wants money back. = 1
+n The pizza arrived hot with cheese. = 0
+n The order was placed at 9:30. = 0
+x Extract the pizza type. = cuatro quesos
+x Extrae la hora del pedido. = 8
+c What does the sender want? [a refund|a new pizza|a recipe|a playlist] = a refund
+s ¿Qué tan molesto está? [nada|algo|muy] = muy
+
+@mix Shake Shack messed up mi orden AGAIN. Tercera vez en este mes, anyone else having this issue?
+n The sender has had repeated problems with the same place. = 1
+n The sender asks others about the issue. = 1
+n The sender is happy with the order. = 0
+x Extract the restaurant. = Shake Shack
+x Extract the frequency of the problem. = Tercera vez
+x Extract the time frame. = este mes
+c What kind of message is this? [restaurant complaint|bank alert|job offer|tax form] = restaurant complaint
+s How frustrated is the sender? [not frustrated|a little frustrated|very frustrated] = very frustrated
+
+@mix ya llegó el pedido de Glovo pero le faltan las papas, can you tell the driver que regrese? I'm not waiting another 30 min
+n The sender wants the driver to come back. = 1
+n The order was complete with fries. = 0
+n The sender plans to wait another 30 minutes. = 0
+x Extract the delivery app. = Glovo
+x Extrae qué falta en el pedido. = las papas
+x Extract the wait time. = 30 min
+c Which app should handle this? [delivery|music|maps|calendar] = delivery
+
+@es Doña Mercedes, la receta del mofongo que me pasó está buenísima. Yo le agregué un poco de cilantro y quedó mejor.
+n The sender is praising a recipe. = 1
+n The sender says the recipe is bad. = 0
+n The sender added cilantro. = 1
+x Extract the dish. = mofongo
+x Extract the herb added. = cilantro
+x Extrae quién dio la receta. = Doña Mercedes
+c ¿De qué tema es? [cocina|deportes|política|viajes] = cocina
+s ¿Qué tan contento está? [nada|algo|muy] = muy
+
+@mix Abuelo's bakery opens at 6 on Saturdays so vamos a pasar por los pan de agua, bring your own bag pa' que no gaste plástico
+n The sender plans to buy bread on Saturday. = 1
+n The bakery is closed on Saturdays. = 0
+n The sender asks someone to bring a bag. = 1
+x Extract the opening time. = 6
+x Extrae el pan. = pan de agua
+x Extract the day. = Saturdays
+c What is the message about? [a shopping trip|a flight|a doctor visit|a loan] = a shopping trip
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Hey, I left mis AirPods at the Chipotle on 5th street. Can you ask si alguien los entregó?
+n The sender lost something. = 1
+n The sender is asking for a new order. = 0
+x Extract the lost item. = AirPods
+x Extract the place. = Chipotle
+x Extract the street. = 5th street
+c Who should the sender ask? [the restaurant|the bank|a dentist|the landlord] = the restaurant
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hay que pedir el pollo guisado pa' la reunión del domingo, la tía Tere dice que el locrio le queda mejor si se cocina en olla
+n The sender is planning a meeting on Sunday. = 1
+n The locrio should be cooked in a pan. = 0
+x Extrae el segundo plato. = locrio
+x Extrae quién lo recomienda. = la tía Tere
+x Extrae el día. = domingo
+c ¿Qué tipo de mensaje es? [plan de comida|alerta bancaria|oferta de trabajo|aviso médico] = plan de comida
+n The message says to cook in a pot. = 1
+
+@mix ok Rappi guy is at the door, pero no hay nadie. Can you tell mi hermana to bajar? she has the keys
+n The sender wants the sister to come down. = 1
+n Nobody is at the door. = 0
+n The sister has the keys. = 1
+x Extract the delivery app. = Rappi
+x Extrae a quién avisar. = mi hermana
+c Which app should handle this? [reminders|music|maps|banking] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Cuba: el guarapo de caña en la esquina de Prado está rico pero cuesta 50 pesos. ¿Te llevo un vaso cuando salga del trabajo?
+n The sender offers to bring a drink. = 1
+n The drink costs 500 pesos. = 0
+x Extract the drink. = guarapo de caña
+x Extract the place. = la esquina de Prado
+x Extract the cost. = 50 pesos
+c What does the sender offer? [bring a drink|pay a bill|send a file|cancel a trip] = bring a drink
+s How friendly is the offer? [not friendly|friendly|very friendly] = friendly
+
+@mix I'm trying to get the salmon bowl from Sweetgreen pero the app keeps saying out of stock. ¿Y si pido la otra?
+n The sender wants a different order. = 1
+n The sender can buy the salmon bowl now. = 0
+x Extract the restaurant. = Sweetgreen
+x Extrae el plato. = salmon bowl
+x Extract the reason. = out of stock
+c What is the message about? [a food order problem|a flight|a bank loan|a dentist] = a food order problem
+s How annoyed is the sender? [calm|a little annoyed|very annoyed] = a little annoyed
+
+@es Ayer comimos bistec de palomilla en Nueva York con los primos. Chévere, pero la yuca estaba fría.
+n The sender ate steak. = 1
+n The yuca was warm. = 0
+n The meal was in Puerto Rico. = 0
+x Extract the dish. = bistec de palomilla
+x Extrae el acompañamiento. = la yuca
+x Extrae la ciudad. = Nueva York
+c ¿Qué tipo de mensaje es? [reseña de comida|oferta de empleo|alerta bancaria|recordatorio] = reseña de comida
+s ¿Qué tan positivo es? [negativo|mixto|positivo] = mixto
+
+@mix Pedí el tres leches de Dolce but they gave me chocolate instead. Can I get the right one? sin prisa, pero dulce
+n The sender ordered tres leches. = 1
+n The sender got the tres leches they wanted. = 0
+n The sender is in a hurry. = 0
+x Extract the dessert ordered. = tres leches
+x Extract the wrong item. = chocolate
+x Extract the restaurant. = Dolce
+c What does the sender want? [the correct dessert|a new phone|a bank refund|a haircut] = the correct dessert
+s How annoyed is the sender? [not annoyed|a little annoyed|very annoyed] = a little annoyed
+
+@es ¿Alguien tiene la receta del flan de queso de Hilda? La mía sale aguada y no sé por qué.
+n The sender is asking the group for help. = 1
+n The sender's flan turned out perfect. = 0
+x Extract the dessert. = flan de queso
+x Extract the person who has the recipe. = Hilda
+x Extrae el problema. = aguada
+c ¿Qué tipo de mensaje es? [pedido de receta|alerta de seguridad|oferta de trabajo|invitación a viaje] = pedido de receta
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@mix oye, the Thai place de la Calle 8 has the best pad thai, I need to try it. Can you check si delivery a Coral Gables?
+n The sender wants to try a restaurant. = 1
+n The sender is sure the place does not deliver. = 0
+x Extract the cuisine. = Thai
+x Extract the street. = Calle 8
+x Extract the neighborhood. = Coral Gables
+c What should happen next? [check delivery|pay a bill|book a flight|renew insurance] = check delivery
+s How strongly does the sender want it? [low|medium|high] = high
+
+@en Our Chick-fil-A order came with the wrong sauce. Could you tell the manager we'd like a refund for the fries?
+n The sender wants a refund. = 1
+n The order was correct. = 0
+x Extract the restaurant. = Chick-fil-A
+x Extract the item for refund. = fries
+x Extract the wrong item. = sauce
+c What should the user do? [ask for a refund|buy a new car|share a recipe|cancel a trip] = ask for a refund
+s How angry is the sender? [calm|a bit upset|very angry] = a bit upset
+
+@es Guarda esta receta: 1 kilo de yuca, 2 dientes de ajo, aceite de oliva y sal. Se hierve la yuca y después se fríe con el ajo.
+n This is a recipe to keep. = 1
+n The message asks the reader to buy a car. = 0
+x Extract the main ingredient. = yuca
+x Extract the first cooking step. = hierve
+x Extract the garlic amount. = 2 dientes de ajo
+c ¿Dónde debe ir? [notas|calendario|contactos|banco] = notas
+s How complicated is the recipe? [simple|medium|hard] = simple
+
+@mix Morning! Me encanta el café de Juan Valdez but the price went up, a whopping $2 more. Hay que ahorrar.
+n The price of the coffee went up. = 1
+n The sender loves the coffee. = 1
+x Extract the coffee brand. = Juan Valdez
+x Extract the price increase. = $2
+x Extract the city. = -
+c What is the main topic? [coffee price|sports score|flight delay|job interview] = coffee price
+s How upset is the sender about the price? [not upset|a bit upset|very upset] = a bit upset
+
+@es Esa chica del Uber Eats se perdió tres veces, mi comida llegó en 50 minutos y el calor la arruinó. Denme algo de crédito, please.
+n The sender wants a credit. = 1
+n The food arrived in 20 minutes. = 0
+x Extract the delivery service. = Uber Eats
+x Extrae cuánto tardó la comida. = 50 minutos
+x Extrae qué arruinó la comida. = el calor
+c ¿Qué quiere el cliente? [crédito|una cita médica|una canción|una ruta] = crédito
+s ¿Qué tan molesto está? [nada|algo|muy] = muy
+
+@en Meal prep sunday: chicken thighs, rice, broccoli, and a big pot of black beans. Stored in 5 containers.
+n The message lists a meal prep plan. = 1
+n The meal prep uses fish. = 0
+x Extract the protein. = chicken thighs
+x Extract the number of containers. = 5
+x Extract the day. = sunday
+c What kind of message is this? [meal prep plan|bank alert|job offer|travel itinerary] = meal prep plan
+s How much food is planned? [a little|some|a lot] = a lot
+
+@mix Esta semana the grocery bill llegó a $180 y eso es mucho pa' una familia de 2, and I'm not happy about it
+n The grocery bill was $180. = 1
+n The sender is happy about the bill. = 0
+x Extract the amount. = $180
+x Extrae cuántas personas hay. = 2
+x Extract the store. = -
+c What is the message about? [a grocery bill|a bank loan|a flight|a dentist visit] = a grocery bill
+s How unhappy is the sender? [not unhappy|a bit unhappy|very unhappy] = a bit unhappy
+
+@es Bajé al malecón de Ponce a buscar tembleque y piragua, pero ya estaban cerradas. Mañana vuelvo temprano.
+n The sender went looking for dessert. = 1
+n The sender found the tembleque. = 0
+n The sender plans to return tomorrow. = 1
+x Extract the first dessert. = tembleque
+x Extrae el segundo postre. = piragua
+x Extrae la ciudad. = Ponce
+c ¿Qué tipo de mensaje es? [plan de viaje|pedido de delivery|alerta bancaria|reclamo de factura] = plan de viaje
+
+@en Did the order for Maggie's Bakery get pushed to tomorrow? The app says ready 8am but I see nothing
+n The sender is asking about an order's status. = 1
+n The order is ready now. = 0
+n The app shows the order at 8am. = 1
+x Extract the bakery. = Maggie's Bakery
+x Extract the time. = 8am
+c Which app should handle this? [delivery|music|maps|photos] = delivery
+s How confused is the sender? [not confused|a little confused|very confused] = a little confused
+
+@mix No me gusta la cebolla in the salsa, por favor pídelo sin cebolla. Gracias! Ponlo aparte de la carne también.
+n The sender wants no onion. = 1
+n The sender wants the sauce with onion. = 0
+x Extract the ingredient to skip. = cebolla
+x Extract what to put separate. = la carne
+x Extract the sauce. = salsa
+c What does the sender want? [a dish without onion|a new car|a flight|a bank loan] = a dish without onion
+s How polite is the request? [rude|neutral|polite] = polite
+
+@es ¡Qué rico! Acabo de probar el pastelón de plátano maduro de la señora de la esquina. Lo pido siempre, 10 de 10.
+n The sender liked the food. = 1
+n The sender is complaining about a restaurant. = 0
+x Extract the dish. = pastelón de plátano maduro
+x Extrae la calificación. = 10 de 10
+x Extrae quién lo prepara. = la señora de la esquina
+c ¿Qué tipo de mensaje es? [reseña positiva|queja|alerta de banco|oferta de empleo] = reseña positiva
+s ¿Qué tan entusiasmado está? [poco|algo|muy] = muy
+
+@mix Mija, can you bring the arroz con pollo to the party el sábado? I'll handle the drinks, pero no lo calientes mucho
+n The sender asks someone to bring rice with chicken. = 1
+n The sender will bring the drinks. = 1
+n The party is on Sunday. = 0
+x Extract the dish. = arroz con pollo
+x Extract the day. = sábado
+x Extract the item the sender will bring. = drinks
+c What is the main request? [bring a dish|send a file|renew a card|cancel a meeting] = bring a dish
+s How formal is the message? [informal|neutral|formal] = informal
+
+@es Hola, quería saber si ya llegó mi pedido de bebidas. Son dos Coca Colas y un jugo de tamarindo.
+n The sender is asking about a drink order. = 1
+n The sender ordered beer. = 0
+x Extract the first drink. = Coca Colas
+x Extract the second drink. = jugo de tamarindo
+x Extract the quantity of cokes. = dos
+c What is the question? [whether the order arrived|how to cook rice|where to park|what time is it] = whether the order arrived
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Pepinillos aparte por favor, y una doble carne sin cebolla. Gracias, Ray!
+n The sender wants pickles on the side. = 1
+n The sender wants onions. = 0
+x Extract the name. = Ray
+x Extract the item on the side. = Pepinillos
+x Extract the ingredient to leave out. = cebolla
+c What is the message? [food order note|bank letter|job offer|flight change] = food order note
+s How polite is the message? [rude|neutral|polite] = polite
+
+@mix Mi abuela's recipe de arroz blanco: aceite, ajo, cebolla, agua y sal. Lo hago en la olla y it always comes out perfect, every time
+n The message has a rice recipe. = 1
+n The rice recipe needs chocolate. = 0
+n The sender's rice always turns out well. = 1
+x Extract the dish. = arroz blanco
+x Extract the first ingredient. = aceite
+x Extract the pot type. = olla
+c What is the main topic? [cooking|sports|banking|travel] = cooking
+s How confident is the sender? [not sure|somewhat sure|very sure] = very sure
+
+@en Okay so the oven broke and the cake for Maria's birthday is at a bakery. Pick it up at 4 and take it to the party, thanks!
+n The sender asks someone to pick up a cake. = 1
+n The cake is being baked at home. = 0
+x Extract the item to pick up. = cake
+x Extract the person's name. = Maria
+x Extract the pickup time. = 4
+c Which app should handle this? [reminders|music|weather|banking] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ojo que la tienda de la esquina cerró para remodelar. Ahora toca ir al Pricesmart, queda como 20 minutos.
+n The corner store closed for renovations. = 1
+n The sender will go to Pricesmart. = 1
+n The Pricesmart is 2 hours away. = 0
+x Extract the store that closed. = la tienda de la esquina
+x Extract the new store. = Pricesmart
+x Extrae el tiempo de viaje. = 20 minutos
+c What is the sender sharing? [a store change|a bank code|a song|a tax form] = a store change
+s How important is it? [not important|mildly important|very important] = mildly important
+
+@mix hey ya gracias por el pedido, the food was hot and the flan was perfecto! I'll order from them again next week
+n The sender liked the food. = 1
+n The sender is unhappy with the flan. = 0
+n The sender plans to order again next week. = 1
+x Extract the dessert. = flan
+x Extract the time frame. = next week
+c What kind of message is this? [thanks and feedback|bank alert|job offer|sports update] = thanks and feedback
+s How happy is the sender? [neutral|happy|very happy] = happy
+
+@es Mi mamá dice que no le eche tanta sal al sancocho, que el caldo de gallina ya va bien. Cuando llegues tráeme el pan.
+n The message is a request to bring bread. = 1
+n The message says to add more salt to the sancocho. = 0
+x Extract the bread request. = pan
+x Extract the dish. = sancocho
+x Extract the broth. = caldo de gallina
+c What does the message ask for? [to bring bread|a new TV|a car ride to work|a bank code] = to bring bread
+s How strict is the tone? [relaxed|neutral|firm] = relaxed

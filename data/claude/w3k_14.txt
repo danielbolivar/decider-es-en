@@ -1,0 +1,287 @@
+@en Note to self: when Sarah gets back from Toronto, ask about the conference slides, she mentioned a new chart layout
+n This is a note to self. = 1
+x Extract the person. = Sarah
+x Extract the city. = Toronto
+x Extract the topic. = conference slides
+c Is this a note to save or a question for the assistant? [note to save|question for the assistant|request to do something] = note to save
+n Sarah has already returned from Toronto. = 0
+s How important is this follow-up? [not important|somewhat important|very important] = somewhat important
+
+@mix ya salí del dentista, the tooth is ok pero me dieron antibiótico, can you remind me to take it at 8 y 8?
+n The sender needs a reminder to take medicine. = 1
+x Extract the medicine. = antibiótico
+x Extract the time. = at 8
+x Extract the clinic name. = -
+c Which app should handle this? [reminders|music|maps|banking] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+n The sender already took the antibiotic. = 0
+
+@es Cuando visites a la abuela, lleva las pastillas azules, no las blancas, que ella se confunde
+x Extrae a quién visitar. = la abuela
+x Extrae qué debes llevar. = las pastillas azules
+x Extrae cuáles no llevar. = las blancas
+n El mensaje pide llevar medicamentos a la abuela. = 1
+c ¿Qué tipo de mensaje es? [instrucción|factura|oferta|chiste] = instrucción
+n La abuela toma las pastillas blancas. = 0
+s ¿Qué tan importante es? [poco|algo|muy] = muy
+
+@en Hey, the Gmail filter sends everything from "newsletter@" to spam now, can you fix it? I'm missing the Figma digests
+n The sender asks the assistant to fix an email filter. = 1
+x Extract the tool. = Gmail
+x Extract the missing emails. = Figma digests
+x Extract the sender prefix. = newsletter@
+c What should the assistant do? [fix the filter|cancel the subscription|buy an email plan|delete the inbox] = fix the filter
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+n The filter sends Figma digests to the inbox. = 0
+
+@mix ya llené el formulario de la beca, pero the recommendation letter aún no llega, so I'll call the profesora mañana
+n The sender still needs a recommendation letter. = 1
+x Extract the form. = formulario de la beca
+x Extrae qué no ha llegado. = the recommendation letter
+x Extract the person to call. = profesora
+c What should the assistant remind? [call the professor tomorrow|cancel the scholarship|buy a book|book a flight] = call the professor tomorrow
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+n The recommendation letter has arrived. = 0
+
+@es Papá dice que el carro hace un ruido raro cuando frena, ¿será la pastilla de freno? Llevo el carro el lunes
+n El remitente quiere saber el problema del carro. = 1
+x Extrae el ruido. = ruido raro
+x Extrae el día de la cita. = el lunes
+x Extrae la marca del carro. = -
+c ¿Qué quiere la persona? [entender un problema|pagar una multa|reservar un vuelo|comprar un seguro] = entender un problema
+n El carro no hace ningún ruido. = 0
+s ¿Qué tan preocupado está? [nada|algo|muy] = algo
+
+@en okay so the photographer sent 340 pics from the wedding, can you pick the top 40 for the album by Friday?
+n The sender asks the assistant to pick photos. = 1
+x Extract the number of photos. = 340
+x Extract the number to pick. = 40
+x Extract the deadline. = Friday
+c What does the sender want? [pick the best photos|send money|cancel the album|book a flight] = pick the best photos
+s How big is the task? [small|medium|large] = large
+n The photographer sent 30 pictures. = 0
+
+@mix bro, soy el de mantenimiento, the AC en la sala de juntas is dripping, I sent a ticket pero nadie responde
+n The sender reports a dripping AC unit in a meeting room. = 1
+x Extract the location. = sala de juntas
+x Extract the appliance. = AC
+x Extract the problem. = dripping
+c What should the assistant do? [follow up on the ticket|order food|book a room|cancel the ticket] = follow up on the ticket
+s How urgent is the leak? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+n The AC in the meeting room is working fine. = 0
+x Extract the ticket number. = -
+
+@es ¿Cuál es el horario del museo los domingos? Quiero llevar a los niños, pero no sé si cierran temprano
+n El remitente pregunta por el horario de un museo. = 1
+x Extrae el día. = domingos
+x Extrae a quién llevará. = los niños
+x Extrae el precio de la entrada. = -
+c ¿Qué tipo de mensaje es? [pregunta|factura|oferta|queja] = pregunta
+n El museo cierra los domingos. = 0
+s ¿Qué tan seguro está del horario? [nada seguro|algo seguro|muy seguro] = nada seguro
+
+@mix I forgot to pay el Netflix otra vez, pero the app ya me cobró, can u check si es un doble cobro?
+n The sender thinks they may have been charged twice. = 1
+x Extract the service. = Netflix
+x Extrae qué debe revisar. = doble cobro
+x Extract the amount. = -
+c What should the assistant do? [check for a double charge|cancel Netflix|buy a gift card|send money] = check for a double charge
+s How upset is the sender? [not upset|a bit upset|very upset] = a bit upset
+n The app did not charge the sender at all. = 0
+
+@en Listen, I'm moving the Thursday call to 4 because of the flight, can you tell Brandon? Thanks!
+n The sender wants Brandon informed about a call move. = 1
+x Extract the new time. = 4
+x Extract the person to tell. = Brandon
+x Extract the reason. = the flight
+c What should the assistant send? [a message to Brandon|a bank transfer|a hotel booking|a playlist] = a message to Brandon
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+n The call is still at 3 on Thursday. = 0
+
+@mix es la tercera vez esta semana que el wifi se cae, I'm going to switch providers if it keeps doing it
+n The sender plans to switch internet providers. = 1
+x Extract how many times. = tercera
+x Extrae cuándo ocurrió. = esta semana
+x Extract the router brand. = -
+c What is the sender's plan? [switch providers|buy a router|cancel the bill|call the bank] = switch providers
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = very frustrated
+n The wifi has worked fine this week. = 0
+
+@en Okay, got the tickets for the Dolphins game, section 210 row 8, seats 5 and 6, parking is $25
+n The sender bought game tickets. = 1
+x Extract the team. = Dolphins
+x Extract the section. = 210
+x Extract the parking cost. = $25
+c What kind of message is this? [receipt|greeting|invoice|reminder] = receipt
+s How excited is the sender? [not excited|a bit excited|very excited] = a bit excited
+n The sender bought tickets for a concert. = 0
+
+@es Hoy me robaron el celular en la estación, ya puse la denuncia pero no sé cómo bloquear la línea
+n El remitente quiere bloquear su línea. = 1
+x Extrae qué le robaron. = el celular
+x Extrae dónde pasó. = la estación
+x Extrae el número de la denuncia. = -
+c ¿Qué quiere la persona? [bloquear una línea|pagar una factura|reservar un vuelo|cancelar una cita] = bloquear una línea
+n El celular no fue robado. = 0
+s ¿Qué tan afectado está? [nada|algo|muy] = muy
+
+@mix pa' la fiesta de Vale traigo el ponche, pero I need to saber si hay hielo, can you check with Vale?
+n The sender asks someone to check about ice. = 1
+x Extract the host. = Vale
+x Extrae qué lleva. = el ponche
+x Extract the time. = -
+c What does the sender want the assistant to do? [check with the host|buy ice|cancel the party|book a bus] = check with the host
+s How sure is the sender about the ice? [not sure|somewhat sure|very sure] = not sure
+n Vale already confirmed there is ice. = 0
+
+@en Ticket update: we got a second complaint about the login page on Safari, same bug, please prioritize the fix
+n The sender asks for a bug fix to be prioritized. = 1
+x Extract the page. = login page
+x Extract the browser. = Safari
+x Extract the number of complaints. = second
+c What kind of message is this? [bug report|invoice|birthday|greeting] = bug report
+s How urgent is the bug? [not urgent|somewhat urgent|very urgent] = very urgent
+n The login bug has been fixed. = 0
+
+@mix hoy hay que pagar el agua, pero I already did, así que ya no es necesario, I think
+n The sender already paid the water bill. = 1
+x Extract the bill. = agua
+x Extrae qué ya hizo. = I already did
+x Extract the due date. = -
+c Which app should handle this? [payments|music|maps|recipes] = payments
+s How sure is the sender about the payment? [not sure|somewhat sure|very sure] = somewhat sure
+n The water bill still needs to be paid today. = 0
+
+@es Mi jefa nos pidió que trajéramos comida para el lunes, ¿tú qué crees que sea buena idea?
+n El remitente pide una sugerencia de comida. = 1
+x Extrae cuándo es. = el lunes
+x Extrae quién lo pidió. = Mi jefa
+x Extrae el tipo de comida. = -
+c ¿Qué quiere la persona? [sugerencia de comida|pagar una cuenta|cancelar una reunión|comprar un boleto] = sugerencia de comida
+n La jefa pidió traer bebidas. = 0
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Coworking reminder: the printer on floor 3 is out of toner, please order a new cartridge before Thursday
+n The sender asks for a cartridge order. = 1
+x Extract the floor. = 3
+x Extract the item. = cartridge
+x Extract the deadline. = Thursday
+c Which app should handle this? [tasks|music|maps|recipes] = tasks
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+n The printer on floor 3 has plenty of toner. = 0
+
+@mix hey, la presentación del proyecto Helios es el 9, I need the final numbers antes de eso, can u ask Mati?
+n The sender needs final numbers before the presentation. = 1
+x Extract the project name. = Helios
+x Extrae a quién pedir algo. = Mati
+x Extract the day. = el 9
+c What does the sender need? [the final numbers|a new laptop|a flight|a movie ticket] = the final numbers
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+n The numbers are already final. = 0
+
+@es Oye, ¿me recuerdas cuánto dinero le debo a Johanna por el viaje? Creo que son 120 mil
+n El remitente pregunta cuánto debe. = 1
+x Extrae a quién le debe. = Johanna
+x Extrae el monto que cree. = 120 mil
+x Extrae el motivo de la deuda. = el viaje
+c ¿Qué quiere la persona? [recordar una deuda|pagar una multa|cancelar un viaje|comprar un boleto] = recordar una deuda
+n El remitente ya le pagó a Johanna. = 0
+s ¿Qué tan seguro está? [nada seguro|algo seguro|muy seguro] = algo seguro
+
+@mix bro the fridge is making a weird noise, mañana llamo al técnico, but si no arranca, let me know
+n The sender plans to call a technician tomorrow. = 1
+x Extract the appliance. = fridge
+x Extrae cuándo llamará. = mañana
+x Extract the technician's name. = -
+c What should the assistant do? [remind to call the technician|buy a fridge|cancel the order|book a flight] = remind to call the technician
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+n The fridge is quiet and fine. = 0
+
+@es Acabo de ver que la nueva serie de ciencia ficción se estrena el 3, ¿la guardas en mi lista?
+n El remitente quiere guardar algo en una lista. = 1
+x Extrae el tipo de contenido. = serie
+x Extrae la fecha de estreno. = el 3
+x Extrae el nombre de la plataforma. = -
+c ¿Qué debe hacer el asistente? [guardar en la lista|pagar una suscripción|cancelar una cita|enviar un mensaje] = guardar en la lista
+n La serie ya se estrenó. = 0
+s ¿Qué tan interesado está? [nada|algo|muy] = muy
+
+@mix Nice!!! el proyecto ganó el premio, pero I didn't expect it, we should celebrate el viernes con el equipo
+n The sender's project won an award. = 1
+x Extract the event. = premio
+x Extrae el día de celebrar. = el viernes
+x Extract the award's name. = -
+c What is the message tone? [joyful|angry|bored|sad] = joyful
+s How surprised is the sender? [not surprised|a bit surprised|very surprised] = very surprised
+n The team will not celebrate. = 0
+
+@en Quick question: is the Costco membership worth it if we only go once a month? Or should we just buy at Target
+n The sender asks whether a membership is worth it. = 1
+x Extract the store. = Costco
+x Extract the frequency. = once a month
+x Extract the alternative store. = Target
+c What kind of request is this? [find information|send money|set an alarm|book a trip] = find information
+s How sure is the sender? [not sure|somewhat sure|very sure] = not sure
+n The sender already bought a Costco membership. = 0
+
+@es Me dijeron en la oficina que el correo nuevo se activa el lunes, ¿lo configuro hoy o espero?
+n El remitente pregunta cuándo configurar un correo. = 1
+x Extrae qué se activa. = el correo nuevo
+x Extrae cuándo se activa. = el lunes
+x Extrae el nombre de la oficina. = -
+c ¿Qué quiere la persona? [saber cuándo configurar|pagar una cuenta|cancelar una cita|comprar un carro] = saber cuándo configurar
+n El correo nuevo ya fue configurado. = 0
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@mix mañana sale el vuelo a Miami, but the flight said 7 am, so tengo que salir de casa a las 4:30, no olvides el pasaporte
+n The sender must leave home at 4:30. = 1
+x Extract the destination. = Miami
+x Extrae la hora del vuelo. = 7 am
+x Extrae qué no se debe olvidar. = el pasaporte
+c Which app should handle this? [reminders|music|weather|recipes] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+n The flight leaves at 4 am. = 0
+
+@en Hi, I'm the new tenant in 4B, the water is off and the building says it's on Friday, can you tell me when it's back?
+n The sender asks when water will be back. = 1
+x Extract the apartment. = 4B
+x Extract the day. = Friday
+x Extract the utility. = water
+c What does the sender want? [know when water returns|pay rent|cancel the lease|book a plumber] = know when water returns
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+n The water is on today. = 0
+
+@mix ey, ¿tienes el enlace del contrato del local? I need it para la reunión del martes, it's in the shared folder
+n The sender asks for the lease link. = 1
+x Extract the document. = contrato del local
+x Extrae para qué lo necesita. = la reunión del martes
+x Extract the folder type. = shared folder
+c What does the sender want? [a document link|a plane ticket|a meal plan|a loan] = a document link
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+n The contract is in a paper folder. = 0
+
+@es Gracias por avisar, mañana paso por el paquete a eso de las 10, si está listo, por favor
+x Extrae la hora. = a eso de las 10
+x Extrae qué debe recoger. = el paquete
+x Extrae el número del paquete. = -
+n El remitente va a recoger un paquete. = 1
+c ¿Qué tipo de mensaje es? [confirmación|factura|oferta|queja] = confirmación
+n El remitente no irá a recoger nada. = 0
+s ¿Qué tan seguro está de ir? [nada seguro|algo seguro|muy seguro] = muy seguro
+
+@mix yo sé que es tarde pero I just need the file hoy, mándamelo cuando puedas, thanks in advance
+n The sender asks for a file today. = 1
+x Extract the item. = the file
+x Extrae cuándo lo necesita. = hoy
+c What does the sender want? [a file sent|a plane ticket|a new phone|a dinner menu] = a file sent
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = very urgent
+n The sender does not need the file today. = 0
+
+@en Just a reminder that the reunion of the parents is at 6, bring the sign-up sheet and the kids' art
+n The message reminds the reader of a meeting. = 1
+x Extract the meeting. = reunion of the parents
+x Extract the time. = 6
+x Extract the item to bring. = sign-up sheet
+c Which app should handle this? [reminders|music|maps|banking] = reminders
+s How important is it? [not important|somewhat important|very important] = very important
+n The meeting is at 7. = 0

@@ -1,0 +1,247 @@
+@en Hi Dr. Patel, following up on the blood work from last Tuesday. The cholesterol came back at 242 and my triglycerides are high too. I've been walking every morning and cut out soda, but should I start the statin now or wait another three months? Also my pharmacy says the refill is due the 20th.
+n The sender's cholesterol is high. = 1
+n The sender has been drinking soda every day. = 0
+x Extract the triglyceride level. = -
+x Extract the name of the pharmacy. = -
+c What is the sender asking about? [whether to start a medicine|a flight|a car loan|a new job] = whether to start a medicine
+s How worried does the sender sound? [not worried|a bit worried|very worried] = a bit worried
+
+@es Hola, cuando me tomo el jarabe para la tos me da mucho sueño y me siento mareada. ¿Puedo manejar al trabajo mañana? Tengo una reunión a las 9 y me da miedo quedarme dormida en el carro. Mi hijo también tiene tos desde ayer.
+n The sender feels dizzy after the syrup. = 1
+n The sender's child has had no cough. = 0
+x Extrae el síntoma del jarabe. = mucho sueño
+x Extrae a quién más le da tos. = hijo
+c What is the sender asking? [if it is safe to drive|how to cook rice|where to buy shoes|when to file taxes] = if it is safe to drive
+s How sleepy is the sender? [not sleepy|a bit sleepy|very sleepy] = very sleepy
+
+@mix Doc, I've had this headache for 4 days, pero el ibuprofeno ya no me sirve. Is it normal to feel the pain behind the eyes? Mi mamá tuvo migraña también. Puedo ir mañana a la consulta o necesito urgencias?
+n The sender has had a headache for four days. = 1
+n The sender's mother never had migraines. = 0
+x Extract the doctor's name. = -
+x Extrae el medicamento que no funciona. = ibuprofeno
+c What does the sender want to know? [whether to go to urgent care|how to bake bread|how to change a tire|where to park] = whether to go to urgent care
+s How severe is the pain? [mild|moderate|severe] = moderate
+
+@en Please confirm my appointment for the MRI on Thursday at 8:30am at St. Luke's imaging center. I need to fast after midnight, and I can't drive myself, so my sister will pick me up. Let me know if the paperwork is ready before I come in.
+n The sender has an MRI scheduled. = 1
+n The sender will drive themselves to the appointment. = 0
+x Extract the appointment time. = 8:30am
+x Extract the name of the imaging center. = St. Luke's imaging center
+c What does the sender want? [confirm the appointment|pay a bill|book a flight|cancel a gym] = confirm the appointment
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Mi abuela necesita que le recojan las pastillas de la presión en la farmacia de la esquina. La receta ya está en el celular y la farmacia cierra a las 8 pm. Si pueden ir hoy, les agradezco mucho. Ella dice que no tiene prisa, pero yo sé que se le acaban mañana.
+n The grandmother needs her blood pressure pills picked up. = 1
+n The pharmacy closes at 9 pm. = 0
+x Extract the grandmother's name. = -
+x Extrae cuándo se le acaban las pastillas. = mañana
+c What is the request? [pick up medicine|book a dentist|buy a car|paint a room] = pick up medicine
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Hey, I got my bloodwork back and the vitamin D is low, 12 ng/mL. Doctor says take 2000 IU daily, pero no quiero comprar más pastillas. Can I get it from the sun instead? Si no, I'll get the gummies, son más baratos.
+n The sender's vitamin D is low. = 1
+n The doctor said to stop taking vitamin D. = 0
+x Extract the brand of gummies. = -
+x Extrae la dosis diaria. = 2000 IU
+c What is the sender deciding? [whether to use gummies or sun|whether to sell a car|where to vacation|what to name a dog] = whether to use gummies or sun
+s How worried is the sender about it? [not worried|a bit worried|very worried] = not worried
+
+@en My son threw up twice last night and has a fever of 102. He's drinking water but won't eat much. Should I keep him home from school tomorrow? The pediatrician's after-hours line said to call back if he has a rash or can't keep fluids down.
+n The son has a fever. = 1
+n The son has been eating normally. = 0
+x Extract the medicine name. = -
+x Extract the doctor's name. = -
+c What is the parent asking? [whether to keep him home|how to cook rice|where to buy a bike|when to renew a passport] = whether to keep him home
+s How serious does this sound? [mild|moderate|serious] = moderate
+
+@es Hola, le escribo para avisarle que no voy a poder asistir a la cita de mañana a las 3 pm. Tuve un problema con el carro. ¿Me puede dar otra fecha por favor? Prefiero en la semana del 18 por la tarde. Gracias, disculpe la molestia.
+n The sender will attend tomorrow's appointment. = 0
+n The sender asks for a new date. = 1
+x Extract the original appointment time. = 3 pm
+x Extrae la semana que propone. = semana del 18
+c What is the sender asking? [reschedule an appointment|buy a ticket|pay a bill|send a photo] = reschedule an appointment
+s How apologetic is the tone? [not at all|a bit|very] = a bit
+
+@en Hi, this is Lauren at Riverside Physio. Your session on Monday at 10 is confirmed. Please wear loose clothes and bring the referral form from your doctor. Late cancellations within 24 hours are charged $45. Reply C to cancel or reschedule.
+n The physio session is confirmed for Monday. = 1
+n The sender has already cancelled the session. = 0
+x Extract the clinic's address. = -
+x Extract the late cancellation fee. = $45
+c What is the message about? [a therapy appointment|a grocery order|a car lease|a school trip] = a therapy appointment
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Ay, I can't sleep, 3 noches seguidas. Mi mente no para. ¿Qué hago? I tried chamomile tea, pero no sirvió. Tal vez debo hablar con alguien, I think I need a therapist o algo. ¿Tú qué opinas?
+n The sender has trouble sleeping. = 1
+n The sender has tried chamomile tea successfully. = 0
+x Extract the name of the therapist. = -
+x Extrae el nombre del médico. = -
+c What is the sender considering? [talking to a therapist|buying a car|moving abroad|taking a trip] = talking to a therapist
+s How tired is the sender? [not tired|a bit tired|very tired] = very tired
+
+@en Got the lab results. Everything looks normal except the iron, which is a little low. Keep taking the iron pills with orange juice, not with coffee. Recheck in six weeks. Feel free to call the office if you feel dizzy or super tired before then.
+n The iron level is a little low. = 1
+n The lab results were completely normal. = 0
+x Extract the recheck time. = six weeks
+x Extract the drink to take pills with. = orange juice
+c What kind of message is this? [a lab result|a flight ticket|a gym invoice|a sale flyer] = a lab result
+s How serious are the results? [mild|moderate|serious] = mild
+
+@es Tengo dolor en la rodilla desde que corrí la maratón del domingo. Se me inflama por la noche y no puedo subir escaleras sin dolor. Me puso hielo y reposo, pero ¿cree que necesito una resonancia? Cuando me llamen de la clínica, les digo.
+n The sender ran a marathon on Sunday. = 1
+n The knee pain started after the marathon in March. = 0
+x Extract the name of the clinic. = -
+x Extrae cuándo se inflama. = por la noche
+c What does the sender ask? [whether an MRI is needed|how to cook a soup|where to park|what to buy] = whether an MRI is needed
+s How much pain is there? [a little|moderate|a lot] = a lot
+
+@mix Mamá, ya tomé la primera dosis de la vacuna, pero me duele el brazo y tengo un poco de fiebre. Is it normal? La enfermera dijo que es normal, pero I'm still scared. ¿Me pongo compresa fría?
+n The sender got a vaccine dose. = 1
+n The sender has no fever. = 0
+x Extract the body part that hurts. = brazo
+x Extrae el síntoma adicional. = fiebre
+c What does the sender want to know? [whether it is normal|how to paint a fence|where to buy bread|when to change tires] = whether it is normal
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en The pharmacy app says my insulin refill is ready for pickup. I can pick it up Wednesday after 5pm. Do I need to bring the prescription slip, or will my ID be enough? Also please tell the pharmacist I'm switching to the pen.
+n The insulin refill is ready. = 1
+n The sender is switching to tablets. = 0
+x Extract the pharmacy name. = -
+x Extract the pickup day. = Wednesday
+c What is the message about? [a pharmacy pickup|a car inspection|a dinner party|a school test] = a pharmacy pickup
+s How urgent is the pickup? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Buenos días, le informamos que su resultado del examen de sangre está disponible en el portal. Los valores están dentro del rango normal. Si tiene preguntas, agende una cita con el médico de cabecera. Gracias por confiar en nosotros.
+n The blood test results are in the portal. = 1
+n The blood test values are outside the normal range. = 0
+x Extract the place to see results. = portal
+x Extrae el tipo de examen. = examen de sangre
+c What is the message about? [test results|a loan|a car sale|a recipe] = test results
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Ya no aguanto el dolor de estómago, I've been throwing up since Monday. Mi hermana dice que es un virus pero llevo cinco días. Estoy tomando suero, pero no sirve. Tengo que ir a urgencias?
+n The sender has been sick for five days. = 1
+n The sender's sister thinks it's a cold. = 0
+x Extract how long the sender has been sick. = cinco días
+x Extrae qué está tomando. = suero
+c What is the sender asking? [whether to go to the ER|a new phone|a loan|a recipe] = whether to go to the ER
+s How bad is the sickness? [mild|moderate|severe] = severe
+
+@en Reminder: your flu shot is available at any CVS this week. Walk-ins are welcome Monday through Friday until 7 pm. Bring your insurance card. Covered at no cost for members. Schedule a time on the app for faster service.
+n The flu shot is available this week. = 1
+n The flu shot costs $40 for members. = 0
+x Extract the clinic's phone number. = -
+x Extract the store chain. = CVS
+c What is the message about? [a vaccine reminder|a car service|a school fee|a dinner menu] = a vaccine reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Hi, the nurse said my blood pressure is 150/95, which is high. Me pidió que tome la pastilla todos los días y que vuelva en 2 semanas. Can I skip coffee for now? Lo dejo porque me pone nerviosa, so I'll try.
+n The sender's blood pressure is high. = 1
+n The nurse told the sender to return in two months. = 0
+x Extract the blood pressure reading. = 150/95
+x Extrae cuándo debe volver. = en 2 semanas
+c What is the sender trying to do? [cut back on coffee|buy a house|learn to dance|plan a wedding] = cut back on coffee
+s How nervous is the sender about the reading? [not nervous|a bit nervous|very nervous] = a bit nervous
+
+@es Señor López, le recordamos que el ayuno para el examen de glucosa empieza a las 10 de la noche. Solo agua, nada de café ni de dulces. Llegue a las 7 am al laboratorio de la carrera 15, con la orden impresa.
+n The reader must fast before the glucose test. = 1
+n The reader can drink coffee during the fast. = 0
+x Extract the lab address. = carrera 15
+x Extrae la hora de llegada. = 7 am
+c What should the reader bring? [the printed order|a laptop|a bicycle|a tent] = the printed order
+s How strict is the fasting rule? [flexible|firm|strict] = strict
+
+@en Hey, the doc says the rash is probably contact dermatitis from the new soap. Stop using it for two weeks, and use the cream twice a day. If it's not better by Friday, call the clinic and we'll schedule a visit.
+n The rash may come from a new soap. = 1
+n The doctor recommends using the soap twice a day. = 0
+x Extract the soap brand. = -
+x Extract the day to call back. = Friday
+c What is the advice about? [a rash treatment|a car repair|a dinner recipe|a bank fee] = a rash treatment
+s How concerned is the sender? [not concerned|a bit concerned|very concerned] = a bit concerned
+
+@mix Oye, the dentist said I need a root canal, pero cuesta 1.800 dólares. My insurance covers half, so I'd pay 900. Creo que lo hago en octubre. ¿Tú crees que puedo esperar un mes sin problema?
+n The dentist recommended a root canal. = 1
+n The insurance covers the whole cost. = 0
+x Extract the total cost. = 1.800 dólares
+x Extrae cuánto pagaría el paciente. = 900
+c What is the sender trying to decide? [when to get the procedure|what car to buy|which school to pick|where to live] = when to get the procedure
+s How worried is the sender about the cost? [not worried|a bit worried|very worried] = a bit worried
+
+@en Our daughter's allergy test came back positive for peanuts. The school nurse needs the epi pen form signed by Thursday. Please update the lunch menu list and tell the teacher. Thank you for being so careful with snacks.
+n The daughter tested positive for a peanut allergy. = 1
+n The school nurse needs the form by Monday. = 0
+x Extract the school's name. = -
+x Extract the deadline. = Thursday
+c What is the message mainly about? [a food allergy|a school trip|a car sale|a sports game] = a food allergy
+s How urgent is the form? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola, quería preguntarle si el tratamiento para la ansiedad puede tomarse junto con el café. Ya empecé con 10 mg de la pastilla, pero siento un poco de mareo. ¿Es normal o debo llamar a la clínica? Gracias por su ayuda.
+n The sender is taking a pill for anxiety. = 1
+n The sender has never felt dizzy. = 0
+x Extract the dose. = 10 mg
+x Extrae el síntoma nuevo. = mareo
+c What does the sender ask? [whether coffee is safe with the pill|how to cook rice|where to vacation|how to fix a bike] = whether coffee is safe with the pill
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Hey, the doctor's note says I can't lift more than 10 pounds for six weeks after the surgery. My boss wants me back Monday, but I'm not sure I can carry my laptop bag. Can you tell him I'll start with two days from home?
+n The sender had surgery recently. = 1
+n The sender can lift 20 pounds now. = 0
+x Extract the weight limit. = 10 pounds
+x Extract how long the restriction lasts. = six weeks
+c What is the message mainly about? [a medical restriction|a flight refund|a rent increase|a dinner menu] = a medical restriction
+s How nervous is the sender about returning? [not nervous|a bit nervous|very nervous] = a bit nervous
+
+@mix Doctora, soy yo otra vez, la de la rodilla. El dolor bajó un poco con el ibuprofeno pero sigo cojeando. Puedo ir a fisioterapia the same week or do I wait? Dígame si necesito la radiografía antes.
+n The sender's knee pain has improved a little. = 1
+n The sender is walking without limping. = 0
+x Extract the body part. = rodilla
+x Extrae el medicamento que tomó. = ibuprofeno
+c What is the question? [whether to start physical therapy|whether to buy a car|where to buy paint|how to bake a cake] = whether to start physical therapy
+s How much is the pain still bothering the sender? [a little|moderately|a lot] = moderately
+
+@en Hi, this is the Quest Lab with your results. Your A1C is 5.7, which is in the prediabetes range. Schedule a follow-up with your primary doctor within three months. Diet and walking can help. Thank you for choosing Quest.
+n The results show prediabetes range. = 1
+n The sender's A1C is above 7. = 0
+x Extract the patient's name. = -
+x Extract the lab name. = Quest Lab
+c What should the patient do? [schedule a follow-up|buy a new phone|cancel a gym|book a trip] = schedule a follow-up
+s How urgent is the follow-up? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Dr. Mejía, la vacuna de la hepatitis B de mi hijo es el 15 de julio. Tiene que ir con el carnet de vacunación y un abrigo porque hace frío en la sala de espera. ¿Podemos hacerlo a las 9 am? Mi esposo no puede ir.
+n The vaccine is on the 15th of July. = 1
+n The husband will go to the appointment. = 0
+x Extract the vaccine name. = hepatitis B
+x Extrae el documento que debe llevar. = carnet de vacunación
+c What is the request? [book a vaccine appointment|buy a dog|rent a car|cancel a flight] = book a vaccine appointment
+s How flexible is the date? [flexible|firm|strict] = flexible
+
+@mix Ay, the scale says I gained 3 kilos in a month, and my pants don't fit. Creo que son los antojos de la noche. ¿Tú crees que el ejercicio de 30 minutos me alcanza? Mañana empiezo, pero no me digas que es fácil.
+n The sender gained weight this month. = 1
+n The sender has been exercising 30 minutes daily. = 0
+x Extract how many kilos. = 3 kilos
+x Extrae qué problema tienen los pantalones. = don't fit
+c What does the sender want to know? [whether 30 minutes of exercise is enough|how to fix a car|where to fly|what to cook for dinner] = whether 30 minutes of exercise is enough
+s How discouraged is the sender? [not discouraged|a bit discouraged|very discouraged] = a bit discouraged
+
+@en Your prescription for amoxicillin is ready at the Walgreens on Main. The copay is $8. Take one pill every 8 hours with food until all are gone, even if you feel better. Call the clinic if you get hives or swelling.
+n The amoxicillin prescription is ready. = 1
+n The sender should stop the pills once they feel better. = 0
+x Extract the doctor's name. = -
+x Extract the pharmacy location. = Walgreens on Main
+c What is the message about? [a prescription pickup|a car rental|a school fee|a dinner party] = a prescription pickup
+s How strict is the dosing rule? [flexible|firm|strict] = strict
+
+@mix Hola, the nurse left a voicemail. Dice que los resultados del Pap están listos, pero no pudo decirme más. Llamé a la oficina y me dijeron que vuelva a llamar mañana. Puede ser normal o no, no sé.
+n The nurse left a voicemail about results. = 1
+n The office already told the sender the results. = 0
+x Extract the test name. = Pap
+x Extrae cuándo debe volver a llamar. = mañana
+c What is the sender unsure about? [whether the results are normal|where to park|what to wear|when to travel] = whether the results are normal
+s How anxious is the sender? [calm|a bit anxious|very anxious] = a bit anxious
+
+@es Hola, soy Rosa, la vecina del tercer piso. Su perro se metió en mi jardín otra vez y me ladró toda la noche. Ya le he dicho que lo lleve al veterinario, pero quiero saber si ya lo vacunó. Gracias, por favor cuídelo.
+n The neighbor's dog barked all night. = 1
+n The dog is vaccinated already. = 0
+x Extract the floor. = tercer piso
+x Extrae el nombre de la vecina. = Rosa
+c What is the message mainly about? [a barking dog|a broken pipe|a car crash|a school note] = a barking dog
+s How upset is the neighbor? [calm|a bit upset|very upset] = very upset

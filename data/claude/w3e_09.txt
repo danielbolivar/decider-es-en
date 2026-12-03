@@ -1,0 +1,255 @@
+@es Técnico de Enel no llegó a la cita de las 2. Llamé dos veces y dicen que reprogramaron pero nadie me avisó.
+n El técnico no llegó a la cita. = 1
+n El cliente recibió aviso del cambio. = 0
+x Extract the company. = Enel
+x Extract the time of the appointment. = las 2
+c What kind of problem is this? [missed appointment|a new fridge|a traffic ticket|a bad haircut] = missed appointment
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en Hi, the plumber charged me $180 for a 20-minute visit and didn't fix the leak. Can I get my money back?
+n The sender paid the plumber $180. = 1
+n The plumber fixed the leak. = 0
+x Extract the amount. = $180
+x Extract the job length. = 20-minute
+c What is the sender asking? [a refund|a new kitchen|a loan|a holiday] = a refund
+s How upset? [calm|a bit annoyed|very upset] = very upset
+
+@mix la empresa de agua hizo una obra en la calle y dejó un hueco, my car got a flat tire, ahora quién paga?
+n The sender's car got a flat tire. = 1
+n The water company paid for the car. = 0
+x Extract the company. = empresa de agua
+x Extract the damage. = flat tire
+c What does the sender want to know? [who pays for the damage|where to buy a tire|what time to park|how to bake] = who pays for the damage
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Señores de Claro, el mismo problema de internet desde hace un mes. Pido un técnico que venga esta semana, por favor.
+n El cliente tiene un problema de internet hace un mes. = 1
+n El problema de internet ya fue resuelto. = 0
+x Extract the company. = Claro
+x Extrae cuánto tiempo lleva el problema. = desde hace un mes
+c ¿Qué pide el cliente? [un técnico esta semana|un viaje|una receta|un celular nuevo] = un técnico esta semana
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = algo urgente
+
+@en My electricity bill spiked after the new meter was installed. Can someone check if the reading was correct before I pay?
+n The sender's bill rose after the meter change. = 1
+n The sender has already paid the bill. = 0
+x Extract the item. = new meter
+x Extract the request. = check if the reading was correct
+c What is the request? [check the meter reading|buy a new meter|cancel the power|order pizza] = check the meter reading
+s How worried? [not worried|a bit worried|very worried] = a bit worried
+
+@mix Acabo de recibir la factura del gas and the amount is double, pero I think el consumo fue igual, qué pasó con el medidor?
+n The sender received the gas bill. = 1
+n The gas consumption doubled. = 0
+x Extract the utility. = gas
+x Extract what doubled. = the amount
+c What is the question? [why the bill doubled|where to park|who won the match|what to cook] = why the bill doubled
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Hola, cancelé el servicio de cable en julio, pero siguen llegando facturas. ¿Me pueden confirmar que ya no debo nada?
+n El cliente canceló el cable en julio. = 1
+n El cliente debe pagar hoy el cable. = 0
+x Extract the service. = servicio de cable
+x Extrae el mes de cancelación. = julio
+c ¿Qué quiere el cliente? [confirmar que no debe nada|un viaje|un perro|una cocina nueva] = confirmar que no debe nada
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Dear Water Board, we've had no water pressure for 3 days in Building B. Several tenants have called. When will this be fixed?
+n The building has had low pressure for three days. = 1
+n The tenants are happy with the water. = 0
+x Extract the building. = Building B
+x Extract the number of days. = 3 days
+c What is the question? [when it will be fixed|what the rent is|where to park|how to cook] = when it will be fixed
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix ey, el técnico de internet vino, the guy said it's fixed, pero el wifi sigue igual, I'm so done
+n The internet technician came. = 1
+n The wifi is working now. = 0
+x Extract the service. = internet
+x Extract the complaint. = el wifi sigue igual
+c What is the sender's main problem? [wifi still broken|a broken chair|a new bike|a lost wallet] = wifi still broken
+s How frustrated? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@es Llevamos tres semanas sin agua en el apartamento 302. La administración dice que es un tema de la red municipal.
+n El apartamento 302 lleva tres semanas sin agua. = 1
+n La administración resolvió el problema. = 0
+x Extract the apartment. = 302
+x Extrae el tiempo sin agua. = tres semanas
+c ¿Qué tipo de queja es? [servicio de agua|mal vecino|ruido|parqueadero] = servicio de agua
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en Cable company is charging a technician fee even though the tech never came in person, only called. Who approves that?
+n The tech never came in person. = 1
+n The tech visited the home. = 0
+x Extract the fee name. = technician fee
+x Extract the visit type. = called
+c What is the sender asking? [who approved the fee|how to cook|when to vote|where to buy] = who approved the fee
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Quiero que me expliquen el cobro por instalación de $59.900 en mi factura de internet. Yo no lo solicité.
+n El cliente no solicitó la instalación. = 1
+n El cliente pidió una instalación nueva. = 0
+x Extract the amount. = $59.900
+x Extrae el tipo de cobro. = instalación
+c ¿Qué quiere el cliente? [una explicación del cobro|una tarjeta|un viaje|una cita] = una explicación del cobro
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix bro my landlord me cobró el mantenimiento 2 veces en el mismo mes, no way, and I don't have the receipt pero yo pagué
+n The landlord charged maintenance twice. = 1
+n The sender has a receipt for the payment. = 0
+x Extract the charge. = mantenimiento
+x Extract how many times. = 2 veces
+c What is the sender complaining about? [a double charge|a broken oven|a loud dog|a noisy car] = a double charge
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en Got a notice that my apartment insurance is due. The amount is $260. The letter has no deadline. Why?
+n The letter has no deadline. = 1
+n The insurance is $160 per month. = 0
+x Extract the amount. = $260
+x Extract the document type. = letter
+c What is the sender asking? [why there is no deadline|a new flat|a pet fee|a holiday] = why there is no deadline
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@mix Le escribo porque el colegio cobró la mensualidad de noviembre dos veces, and the school says it's a system error, qué pena
+n The school charged the November fee twice. = 1
+n The school says it's not an error. = 0
+x Extract the month. = noviembre
+x Extract the school's explanation. = system error
+c What is the message about? [a double school fee|a sports result|a dentist visit|a weather report] = a double school fee
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Se quemó el calentador y el técnico que vino cobró 150 mil por cambiar una pieza. ¿Eso es normal?
+n El técnico cobró 150 mil. = 1
+n La pieza fue cambiada gratis. = 0
+x Extract the appliance. = calentador
+x Extrae el monto. = 150 mil
+c ¿Qué pregunta hace? [si el precio es normal|cómo se cocina|dónde está el mar|qué día es] = si el precio es normal
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Shoutout to the plumber who came at 6am on a Sunday. Fixed the pipe in 20 minutes and didn't charge extra. 10/10.
+n The plumber came on a Sunday. = 1
+n The plumber charged extra. = 0
+x Extract the time. = 6am
+x Extract the length of the fix. = 20 minutes
+c What kind of post is this? [a thank you|a complaint|a job offer|a warning] = a thank you
+s How positive? [negative|neutral|positive] = positive
+
+@mix hola, I think the internet guy dijo que si pago el plan premium me quitan la tarifa de instalación, pero no lo pusieron por escrito
+n The sender was told the fee would be removed with a premium plan. = 1
+n The sender has a written promise of the removal. = 0
+x Extract the plan. = premium
+x Extract the fee to remove. = tarifa de instalación
+c What is the complaint? [a promise not in writing|a broken door|a loud party|a lost card] = a promise not in writing
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en My home insurance company wants me to pay a higher deductible. I didn't agree to that. What are my options?
+n The sender did not agree to the deductible. = 1
+n The sender agreed to the higher deductible. = 0
+x Extract the product. = home insurance
+x Extract the change. = higher deductible
+c What is the sender asking? [what options they have|a pizza|a new flat|a car wash] = what options they have
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Hola, mi hijo tiene una deuda de 50 mil en la biblioteca del colegio. ¿Ya pagó o tengo que hacerlo yo?
+n El hijo del remitente tiene una deuda. = 1
+n El remitente ya pagó la deuda. = 0
+x Extract the debt amount. = 50 mil
+x Extrae el lugar de la deuda. = biblioteca del colegio
+c ¿Qué quiere saber el remitente? [si debe pagar él|cómo pintar una casa|dónde comprar libros|qué comer] = si debe pagar él
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@mix my cousin told me the electricity provider cobró la reconexión aunque yo nunca desconecté el servicio, is that normal?
+n The sender never disconnected the service. = 1
+n The sender asked for a reconnection. = 0
+x Extract the fee. = reconexión
+x Extract the service. = electricity
+c What is the question? [whether the fee is normal|a new bike|a dog walk|a movie] = whether the fee is normal
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es El plomero dejó un charco en el baño y se fue sin limpiar. Le pedí que volviera mañana y no contestó el celular.
+n El plomero dejó un charco. = 1
+n El plomero volvió y limpió. = 0
+x Extract the place. = el baño
+x Extrae cuándo pidió que volviera. = mañana
+c ¿Qué problema tiene el cliente? [el plomero no limpió|el vecino ruidoso|el perro perdido|la factura alta] = el plomero no limpió
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en Our flat was painted by the contractor last week, but the color is wrong and he won't come back until next month.
+n The contractor painted the flat last week. = 1
+n The contractor will come back this week. = 0
+x Extract the problem. = the color is wrong
+x Extract when the contractor returns. = next month
+c What is the sender complaining about? [the wrong color|a broken door|a loud party|a stolen bike] = the wrong color
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix Hi, the seguro de vida me pide un certificado médico y I can't get an appointment till March, esto es un problema
+n The insurer asked for a medical certificate. = 1
+n The sender has an appointment this month. = 0
+x Extract the product. = seguro de vida
+x Extract the timeline. = till March
+c What is the problem? [no medical appointment soon|a bad dinner|a flat tire|a lost key] = no medical appointment soon
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Me quitaron la luz por una deuda de 120 mil que dicen que es de hace 3 años. Yo me mudé hace 2. ¿Es posible?
+n El cliente se mudó hace dos años. = 1
+n El cliente admite la deuda de 120 mil. = 0
+x Extract the amount. = 120 mil
+x Extrae el tiempo de la deuda según la empresa. = hace 3 años
+c ¿Qué pregunta el cliente? [si es posible que le corten la luz|cómo volar un avión|qué ver en la tele|cuál es su color favorito] = si es posible que le corten la luz
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en Sent the building manager 3 emails about the leak. No reply. Should I escalate to the city or call the owner?
+n The sender emailed the manager three times. = 1
+n The manager replied to every email. = 0
+x Extract the number of emails. = 3
+x Extract the options. = the city or call the owner
+c What is the sender asking? [who to contact next|a new plant|a recipe|a sports score] = who to contact next
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix la clínica me dijo que la consulta no está cubierta, pero my plan says it is covered, ¿quién tiene la razón?
+n The clinic says the visit is not covered. = 1
+n The clinic says the visit is covered. = 0
+x Extract the place. = la clínica
+x Extract the coverage claim. = it is covered
+c What is the question? [who is right about coverage|a bus route|a new car|a party menu] = who is right about coverage
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@es Vi tu mensaje en el grupo del edificio: el ascensor queda fuera de servicio hasta el 15. Avísenme si alguien sabe más.
+n El ascensor estará fuera de servicio hasta el 15. = 1
+n El ascensor ya funciona. = 0
+x Extract the thing out of service. = el ascensor
+x Extrae la fecha. = 15
+c ¿Qué tipo de mensaje es? [aviso de edificio|oferta de viaje|receta|alerta médica] = aviso de edificio
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = algo urgente
+
+@mix uf, the dentist charged me 300 mil por una limpieza, I thought it was included en el seguro, pero no
+n The dentist charged for a cleaning. = 1
+n The sender knew the cleaning was not covered. = 0
+x Extract the amount. = 300 mil
+x Extract the service. = limpieza
+c What is the complaint? [an unexpected dental charge|a bad hair day|a broken chair|a parking fine] = an unexpected dental charge
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en We're being charged for a support plan we never bought. Please remove it from our account and confirm in writing.
+n The sender never bought the support plan. = 1
+n The sender bought the support plan last month. = 0
+x Extract the plan. = support plan
+x Extract the request. = remove it from our account
+c What is the request? [remove a charge|add a plan|buy a car|book a room] = remove a charge
+s How firm is the request? [a suggestion|a request|a demand] = a demand
+
+@mix Ayer se cayó la página de la aseguradora and the claim form no cargó, I'm losing time, ¿hay otra forma de hacerlo?
+n The insurer's website went down yesterday. = 1
+n The claim form loaded correctly. = 0
+x Extract the day. = Ayer
+x Extract the issue. = no cargó
+c What is the sender asking? [another way to file a claim|a new bike|a dinner date|a bank loan] = another way to file a claim
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en Our building manager keeps saying the elevator is fixed, but it breaks down every other day. Residents are getting really tired of it.
+n The elevator breaks down often. = 1
+n The manager says the elevator is broken. = 0
+x Extract the frequency. = every other day
+x Extract who is tired. = Residents
+c What is the complaint? [a repeated elevator breakdown|a loud party|a stolen bike|a bad recipe] = a repeated elevator breakdown
+s How frustrated? [calm|a bit frustrated|very frustrated] = very frustrated

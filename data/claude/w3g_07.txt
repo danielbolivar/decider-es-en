@@ -1,0 +1,247 @@
+@en landlord wants keys by friday
+n The landlord wants the keys by Thursday. = 0
+n The sender must return the keys. = 1
+x Extract the tenant's unit number. = -
+x Extract the number of keys. = -
+c Which app should handle this? [reminders|music|weather|photos] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es ojo, el pago del predial vence hoy, si no alcanzo lo hago mañana con recargo
+n The property tax is due today. = 1
+n The sender will pay with no late fee. = 0
+x Extrae el tipo de pago. = predial
+x Extract the bank name. = -
+c ¿Qué tipo de mensaje es? [recordatorio de pago|oferta de trabajo|invitación|receta] = recordatorio de pago
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@mix I got the lease from the lawyer, pero la cláusula 7 me parece rara. Can you read it with me on Zoom tonight?
+n The sender wants help reading a clause. = 1
+n The lease has no clauses. = 0
+x Extract the lawyer's office address. = -
+x Extract the lease copy count. = -
+c What is the sender asking? [a video call to review a clause|a bank transfer|a haircut|a lunch order] = a video call to review a clause
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@en Dear tenant, the fire alarm test happens Monday 10am. You do not need to be home, but please keep hallways clear.
+n The alarm test is Monday. = 1
+n Tenants must be home during the test. = 0
+x Extract the fire inspector's name. = -
+x Extract the thing to keep clear. = hallways
+c What is the notice about? [a fire alarm test|a new tenant|a parking ticket|a car show] = a fire alarm test
+s How important is this? [not important|somewhat important|very important] = somewhat important
+
+@es Buenas, le informo que el aire acondicionado de la oficina de vivienda está en reparación y volverá el miércoles. Gracias.
+n The air conditioner is being repaired. = 1
+n The office will reopen on Monday. = 0
+x Extract the day it returns. = miércoles
+x Extrae el número de teléfono. = -
+c What is the message about? [an AC repair|a tax audit|a school fee|a new lease] = an AC repair
+s How polite is the message? [rude|neutral|polite] = polite
+
+@mix mom said la casera quiere subir la renta a 1.200 dólares, but the lease says 1.050. Shouldn't she follow the contract?
+n The landlord wants to raise rent to $1,200. = 1
+n The lease states $1,200. = 0
+x Extract the rent in the lease. = 1.050
+x Extract the person quoted. = mom
+c What does the sender argue? [the landlord should follow the contract|the tenant should pay more|the lease should be longer|the rent is too low] = the landlord should follow the contract
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@es Esta semana no hay agua los martes en el barrio San José. Guarden agua por si acaso. Atentamente, Acueducto.
+n The water will be off on Tuesdays this week. = 1
+n The water is being cut on Fridays. = 0
+x Extract the water meter reading. = -
+x Extrae la empresa que avisa. = Acueducto
+c What is the notice about? [water service|a bank promo|a tax form|a bus route] = water service
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Got the email. I'll be at the leasing office at 4:30 to sign. Can you bring a copy of your ID? thanks!
+n The sender wants the reader to bring an ID copy. = 1
+n The sender will sign at 5:30. = 0
+x Extract the time. = 4:30
+x Extract the office. = leasing office
+c What is the sender asking the reader to do? [bring a copy of the ID|pay the rent|paint the hall|feed the cat] = bring a copy of the ID
+s How polite is the message? [rude|neutral|polite] = polite
+
+@es ¿Me puede confirmar si la solicitud de asilo ya tiene número de caso? No he recibido nada desde octubre.
+n The sender has not received news since October. = 1
+n The sender has received a letter this month. = 0
+x Extract the month. = octubre
+x Extrae el tipo de solicitud. = asilo
+c What is the sender asking? [whether a case has a number|how to cook rice|where to rent a bike|when to buy a suit] = whether a case has a number
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@mix ok the scam call dijo que debo $3,000 al IRS, and I have to pay con gift cards. lol no. Bloqueando.
+n The sender thinks the call is a scam. = 1
+n The sender plans to buy gift cards. = 0
+x Extract the IRS agent's name. = -
+x Extract the payment method asked. = gift cards
+c What is the sender going to do? [block the caller|pay the IRS|book a flight|renew a lease] = block the caller
+s How suspicious is the call? [not suspicious|somewhat suspicious|very suspicious] = very suspicious
+
+@en Thanks for applying to Sunset Rentals! We have a 1-bed at $1,300 available June 1. Schedule a tour by replying to this email.
+n The rental is a one-bedroom. = 1
+n The rental costs $1,500. = 0
+x Extract the monthly rent. = $1,300
+x Extract the pet policy. = -
+c What kind of message is this? [rental offer|tax bill|car recall|job offer] = rental offer
+s How enthusiastic is the tone? [flat|neutral|enthusiastic] = enthusiastic
+
+@es jajaja mi vecino me pidió que le firme la petición contra el parqueo nuevo. Yo no firmo nada sin leer, ¿tú sí?
+n The sender's neighbor asked for a signature. = 1
+n The sender has signed the petition. = 0
+x Extract the topic of the petition. = parqueo nuevo
+x Extrae la persona que pidió la firma. = mi vecino
+c What is the sender asking? [whether the other person signed|how to make tea|when to renew a car|which movie to see] = whether the other person signed
+s How amused is the sender? [not amused|a little amused|very amused] = very amused
+
+@mix Dr. Ruiz says the blood test is ready, pero the results are in the portal. Necesito el password de nuevo, can you send it?
+n The sender needs a password for the portal. = 1
+n The blood test results are in the mail. = 0
+x Extract the doctor's name. = Ruiz
+x Extract the thing that is ready. = blood test
+c What is the sender missing? [the portal password|a bank card|a car key|a parking pass] = the portal password
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Hey neighbor, quick heads up: your trash bin was in the street overnight and the cat got into it. Can you move it in tonight?
+n The trash bin was left in the street. = 1
+n The cat was not involved. = 0
+x Extract the neighbor's phone number. = -
+x Extract the bin's color. = -
+c What kind of message is this? [a neighbor note|a rent receipt|a court notice|a flight alert] = a neighbor note
+s How serious is the note? [not serious|a little serious|very serious] = a little serious
+
+@es El carro del vecino está bloqueando mi garaje otra vez. Ya llamé a la grúa, pero dicen que tardan dos horas.
+n The sender called a tow truck. = 1
+n The neighbor's car is in the sender's garage. = 0
+x Extract the time they quoted. = dos horas
+x Extrae el objeto bloqueado. = garaje
+c What is the sender most upset about? [a blocked garage|a late bill|a stolen bike|a broken oven] = a blocked garage
+s How angry is the sender? [calm|a bit angry|very angry] = very angry
+
+@mix Okay, ya firmé el WARN notice, pero necesito a copy para el HR. Can you give me the original?
+n The sender signed a WARN notice. = 1
+n The sender has a copy for HR. = 0
+x Extract the notice name. = WARN notice
+x Extract the person being asked. = -
+c What does the sender need? [a copy of a document|a car|a new job|a flight] = a copy of a document
+s How rushed is the message? [calm|a bit rushed|very rushed] = a bit rushed
+
+@en Lease is up at the end of the year. I'd like to stay, but rent should not go up more than 3%. Can we talk next week?
+n The sender wants to renew the lease. = 1
+n The sender wants rent increased by 10%. = 0
+x Extract the maximum increase. = 3%
+x Extract the timeline. = next week
+c What is the sender proposing? [a renewal with a capped increase|moving out now|a new car|a pet adoption] = a renewal with a capped increase
+s How firm is the tone? [flexible|neutral|firm] = neutral
+
+@es Hola vecino, ¿sabes si el señor del 2A ya se fue? Escuché un camión de mudanza ayer. Queremos saber si el parqueadero queda libre.
+n The sender heard a moving truck. = 1
+n The moving truck came today. = 0
+x Extract the building's street. = -
+x Extrae el espacio que quieren saber. = parqueadero
+c What is the sender asking? [whether a parking spot is free|how to bake bread|when to see a doctor|what movie to watch] = whether a parking spot is free
+s How curious is the sender? [not curious|a bit curious|very curious] = a bit curious
+
+@en FYI the rent increase letter was signed by the old manager. The new office says it doesn't count. Do you know if that's true?
+n The new office says the increase letter is invalid. = 1
+n The letter was signed by the new manager. = 0
+x Extract the role who signed. = old manager
+x Extract the city. = -
+c What is the sender trying to confirm? [whether the rent increase letter counts|the best pizza place|a flight number|a parking schedule] = whether the rent increase letter counts
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@mix ya, the agency lost my file, so I need to send it again. ¿Me pueden enviar un link para subirlo?
+n The sender needs to resend a file. = 1
+n The agency has the sender's file. = 0
+x Extract the link request. = link
+x Extract the agency state. = -
+c What does the sender want? [an upload link|a plane ticket|a dinner reservation|a music playlist] = an upload link
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@en Notice of violation: unpermitted fence on your property line. Remove or permit within 30 days. Inspection on Oct 2.
+n The notice is about a fence. = 1
+n The sender's fence has a permit. = 0
+x Extract the number of days. = 30
+x Extract the inspection date. = Oct 2
+c What is the notice about? [an unpermitted fence|a bank error|a lost passport|a late bus] = an unpermitted fence
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Lo que pasó es que el banco no reconoce la firma del cheque del arriendo. Llevo dos días llamando. ¿Qué hago?
+n The bank does not recognize the rent check signature. = 1
+n The sender has been calling for one week. = 0
+x Extract the payment type. = cheque del arriendo
+x Extrae el tiempo que lleva llamando. = dos días
+c What is the sender asking? [what to do about a bank problem|how to make soup|where to park|when to nap] = what to do about a bank problem
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = very stressed
+
+@mix the landlord refunded my deposit! pero me descontó $80 por la pared. Is that legal? ¿Me pueden cobrar eso?
+n The landlord kept $80 from the deposit. = 1
+n The landlord refunded the full deposit. = 0
+x Extract the deducted amount. = $80
+x Extract the reason for deduction. = pared
+c What is the sender questioning? [whether the deduction is legal|a tax form|a lost ring|a new job] = whether the deduction is legal
+s How happy is the sender? [not happy|mixed|very happy] = mixed
+
+@en Your ITIN application is missing page 2 of Form W-7. Please mail the missing page within 60 days to avoid rejection.
+n The ITIN application is missing a page. = 1
+n The sender should send the form in 90 days. = 0
+x Extract the form number. = W-7
+x Extract the number of days. = 60
+c What is the notice about? [a tax form error|a parking fine|a school trip|a sale] = a tax form error
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Gracias por aplicar al programa de viviendas. Por favor suba su comprobante de ingresos antes del 30 de julio en el portal.
+n The sender must upload income proof. = 1
+n The program has closed applications. = 0
+x Extract the due date. = 30 de julio
+x Extrae el número de cuenta. = -
+c What kind of notice is this? [housing program request|car sale|gym promo|dentist alert] = housing program request
+s How polite is the message? [rude|neutral|polite] = polite
+
+@mix ya llamé a la inmobiliaria pero no contestan. Mandé un mail también, but I got nothing yet. Qué hago con el apartamento que me quieren quitar?
+n The sender contacted the real estate office by phone and email. = 1
+n The real estate office has responded already. = 0
+x Extract the item at risk. = apartamento
+x Extract the channel tried second. = mail
+c What is the sender worried about? [losing an apartment|a car crash|a stolen phone|a missing cat] = losing an apartment
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@en Water heater's making a loud banging noise. Can someone come before the weekend? It's been like this for a while.
+n The sender reports a water heater noise. = 1
+n The water heater is silent. = 0
+x Extract the item. = Water heater
+x Extract the time requested. = before the weekend
+c What is the sender asking? [a repair visit|a bank statement|a dinner reservation|a music lesson] = a repair visit
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Le escribo para decirle que sí puedo pagar la renta el día 10, no el 1. Es que me llega la plata después del 5.
+n The sender wants to pay on the 10th. = 1
+n The sender will pay on the 1st. = 0
+x Extract the day. = 10
+x Extrae el motivo del cambio. = me llega la plata después del 5
+c What is the sender proposing? [a later payment date|a lower rent|a new lease|a move-out] = a later payment date
+s How polite is the tone? [rude|neutral|polite] = polite
+
+@mix Hi, this is the DMV, your license renewal is ready. Pick it up at window 4, pero necesitas traer el sobre con el sello. Thanks!
+n The license renewal is ready. = 1
+n The sender must go to window 2. = 0
+x Extract the license plate number. = -
+x Extract the item to bring. = sobre con el sello
+c What kind of message is this? [a DMV pickup notice|a dentist reminder|a store coupon|a bus schedule] = a DMV pickup notice
+s How polite is the message? [rude|neutral|polite] = polite
+
+@en Ok, got it. Moving day is Saturday at 7. The truck is booked, the keys are with the agent, and the cat carrier is ready.
+n The move is on Saturday. = 1
+n The keys are with the sender. = 0
+x Extract the time. = 7
+x Extract the cat item. = cat carrier
+c What is the message about? [moving day plans|a tax form|a gym visit|a sports game] = moving day plans
+s How organized does the sender sound? [not organized|somewhat organized|very organized] = very organized
+
+@mix ufff, se me olvidó pagar el condominio de noviembre. Pago hoy, but the online portal is down. ¿Puedo ir a la oficina?
+n The sender forgot to pay the condo fee. = 1
+n The sender already paid November's condo fee. = 0
+x Extract the month. = noviembre
+x Extract the place to go. = oficina
+c What is the sender asking? [whether they can go to the office|how to bake a cake|when to file taxes|where to buy paint] = whether they can go to the office
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed

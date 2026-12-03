@@ -1,0 +1,256 @@
+@es Hola, quiero migrar mi plan prepago a pospago con Tigo, ¿qué papeles necesito y cuánto cuesta la activación?
+n El cliente quiere cambiar su plan prepago. = 1
+n El cliente quiere cancelar su línea. = 0
+x Extract the operator. = Tigo
+x Extrae el tipo de plan actual. = prepago
+x Extrae el costo de la activación. = -
+c ¿Qué quiere el cliente? [cambiar a pospago|cancelar la línea|un celular nuevo|una factura doble] = cambiar a pospago
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = poco urgente
+
+@en My phone plan says I'm getting 50GB but I'm only getting 20GB on the speed test. Is the carrier throttling me?
+n The sender thinks the carrier may be throttling them. = 1
+n The sender is happy with the speed. = 0
+x Extract the promised amount. = 50GB
+x Extract the measured amount. = 20GB
+c What is the sender asking? [whether they are throttled|a new phone|a movie|a recipe] = whether they are throttled
+s How concerned is the sender? [not concerned|a bit concerned|very concerned] = a bit concerned
+
+@mix ya pagué mi factura de Tigo pero the portal sigue diciendo pendiente, can you check it? tengo el pdf
+n The sender already paid the bill. = 1
+n The sender has not paid the bill. = 0
+x Extract the portal status. = pendiente
+x Extract the company. = Tigo
+c What is the request? [check the payment|cancel the plan|buy a router|change a name] = check the payment
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es Cliente: el internet se cae cada noche a las 11. Agente: lo sentimos, ¿reinició el módem? Cliente: sí, tres veces ya.
+n The customer restarted the modem. = 1
+n The internet works fine at night. = 0
+x Extract the time of the drops. = a las 11
+x Extrae la pregunta del agente. = ¿reinició el módem?
+c ¿Qué tipo de conversación es? [soporte técnico|receta|viaje|boda] = soporte técnico
+s ¿Qué tan molesto está el cliente? [nada|algo|mucho] = algo
+
+@en Netflix, Spotify, and Disney+ all auto-renewed this week. I only use two of them. How do I stop the extra one?
+n The sender uses all three services. = 0
+n The sender wants to stop one service. = 1
+x Extract the services that renewed. = Netflix, Spotify, and Disney+
+x Extract the number of services used. = two
+c What is the sender asking? [how to cancel one service|how to watch movies|how to pay for food|how to book a flight] = how to cancel one service
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix Hola, el Wi-Fi de la oficina está lento y the IT team says it's fixed pero no es cierto, I'm still stuck en Zoom
+n The sender is stuck on Zoom. = 1
+n The sender agrees the Wi-Fi is fixed. = 0
+x Extract the place. = la oficina
+x Extract the app. = Zoom
+c What kind of issue is this? [slow internet|a broken printer|an expired license|a lost badge] = slow internet
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es ¡Felicidades! Ganaste un iPhone. Haz clic en el enlace y paga 15 mil de envío para reclamarlo hoy.
+n The message says the reader won a phone. = 1
+n The message is from the phone company. = 0
+x Extract the prize. = iPhone
+x Extract the fee. = 15 mil
+c What is the best label for this message? [scam|bank statement|sports news|a recipe] = scam
+s How risky is the message? [harmless|somewhat risky|very risky] = very risky
+
+@en Just got home and my packages from Amazon were left in the rain. Two boxes are soaked. Honestly, why can't they bring them inside?
+n The packages were left outside. = 1
+n The packages arrived dry. = 0
+x Extract the store. = Amazon
+x Extract the number of boxes soaked. = Two
+c What is the sender complaining about? [wet packages|loud neighbors|slow internet|a dinner bill] = wet packages
+s How annoyed is the sender? [calm|annoyed|furious] = annoyed
+
+@mix bro la mudanza llegó tarde, los muebles tienen rayones y the company says it's normal wear, pero no es normal
+n The sender says the furniture is scratched. = 1
+n The company says the scratches are damage. = 0
+x Extract the service. = mudanza
+x Extract the company's excuse. = normal wear
+c What kind of complaint is this? [moving damage|a broken window|a parking fine|a bank fee] = moving damage
+s How upset is the sender? [calm|a bit annoyed|very upset] = very upset
+
+@es Llevo 4 años con esta aseguradora y nunca me habían cobrado tanto. Me subieron la prima 60% sin decirme nada.
+n El cliente lleva 4 años con la aseguradora. = 1
+n El cliente recibió aviso del aumento. = 0
+x Extract the increase. = 60%
+x Extrae el tiempo con la aseguradora. = 4 años
+c ¿Qué tipo de mensaje es? [queja|saludo|oferta|receta] = queja
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@mix Quiero cancelar mi gym, pero the membership contract dice 12 meses y I only went 2 times, qué hago?
+n The sender went to the gym twice. = 1
+n The contract says six months. = 0
+x Extract the length in the contract. = 12 meses
+x Extract the number of visits. = 2 times
+c What does the sender want? [cancel the membership|buy gym shoes|hire a trainer|find a parking spot] = cancel the membership
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en Attention: your car warranty expires in 30 days. Schedule a free inspection before then to keep your coverage.
+n The warranty expires soon. = 1
+n The inspection is already scheduled. = 0
+x Extract the time left. = 30 days
+x Extract the service offered. = free inspection
+c What kind of message is this? [a warranty reminder|a movie review|a bank statement|a travel quiz] = a warranty reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Mami no te preocupes, ya hablé con Claro y me van a quitar el cargo de 45 mil del mes pasado. Te aviso.
+n El remitente habló con la compañía. = 1
+n El cargo de 45 mil se mantiene. = 0
+x Extract the company. = Claro
+x Extrae el monto del cargo. = 45 mil
+c ¿Qué tipo de mensaje es? [un mensaje a un familiar|oferta de trabajo|alerta de banco|reseña] = un mensaje a un familiar
+s ¿Qué tono tiene el mensaje? [preocupado|neutral|tranquilo] = tranquilo
+
+@en The return center says my laptop was refurbished, not new, and I paid for new. I want the difference back.
+n The sender paid for a new laptop. = 1
+n The sender received a new laptop. = 0
+x Extract the product. = laptop
+x Extract what the sender wants. = the difference back
+c What is the sender asking for? [a refund for the difference|a new phone|a loan|a boat ride] = a refund for the difference
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix Me llegaron DOS facturas de la luz, una de noviembre y otra de noviembre también, the same amount. Cómo así??
+n The sender received two bills. = 1
+n The sender received only one bill. = 0
+x Extract the month. = noviembre
+x Extract the number of bills. = DOS
+c What is the complaint? [duplicate bill|broken meter|slow internet|lost keys] = duplicate bill
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@en Hello, my vet bill was $450 after insurance paid. The insurance letter says they covered $900 of it. Please check.
+n The sender's insurance paid part of the bill. = 1
+n The insurance letter says they covered nothing. = 0
+x Extract the bill amount. = $450
+x Extract the amount the letter says. = $900
+c What does the sender want? [a check of the bill|a pet adoption|a dog walk|a vacation] = a check of the bill
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es ¡Hola! Te escribo para decirte que la tarjeta de tu hermana fue bloqueada por el banco. Llámalos mañana a las 9.
+n The sender is telling someone about a blocked card. = 1
+n The bank unblocked the card today. = 0
+x Extract the person. = tu hermana
+x Extrae la hora para llamar. = a las 9
+c ¿Qué tipo de mensaje es? [aviso a un familiar|oferta de viaje|factura|cita médica] = aviso a un familiar
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = algo urgente
+
+@mix hi, I'm trying to reach support pero la línea dice call back later y no tengo ni idea de cuándo, bro this is annoying
+n The sender is trying to reach support. = 1
+n The support line gave the sender an answer. = 0
+x Extract what the line says. = call back later
+x Extract the feeling. = annoying
+c What is the sender trying to do? [reach support|book a movie|buy a bike|cancel a wedding] = reach support
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@en Anyone else's bank app freeze after the update? Mine froze twice today and now I can't see my balance.
+n The sender cannot see the balance. = 1
+n The sender's app works without freezing. = 0
+x Extract the thing that froze. = bank app
+x Extract how many times. = twice
+c What kind of post is this? [a tech complaint|a recipe|a birthday|a movie review] = a tech complaint
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix Mi Uber Eats cobró el delivery fee 2 veces on the mismo pedido, hola??? I'm not paying twice, por favor ayuda
+n The sender was charged a delivery fee twice. = 1
+n The sender wants to pay twice. = 0
+x Extract the service. = Uber Eats
+x Extract how many times charged. = 2 veces
+c What is the sender asking for? [a refund|a bigger meal|a new driver|a coupon book] = a refund
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Tengo que pagar la matrícula del colegio antes del 30 de enero o pierdo el cupo. ¿El banco me puede dar un crédito rápido?
+n La matrícula debe pagarse antes del 30 de enero. = 1
+n El cliente ya pagó la matrícula. = 0
+x Extract the deadline. = 30 de enero
+x Extrae qué se paga. = la matrícula
+c ¿Qué quiere el cliente? [un crédito rápido|un viaje|una cita|una dieta] = un crédito rápido
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = muy urgente
+
+@en Our shipment of 40 chairs was supposed to arrive Monday. The driver just texted that it's stuck at the port. Any ETA?
+n The shipment was due Monday. = 1
+n The shipment reached the store. = 0
+x Extract the quantity. = 40
+x Extract the place it's stuck. = the port
+c What is the sender asking? [an estimated arrival time|a new chair design|a holiday|a bank loan] = an estimated arrival time
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix el viaje a Cancún se canceló y the hotel says que no hay reembolso porque reservé con tarifa no reembolsable, pero I didn't see that
+n The sender's trip was cancelled. = 1
+n The sender knew the booking was non refundable. = 0
+x Extract the destination. = Cancún
+x Extract the hotel's reply. = no hay reembolso
+c What is the complaint about? [a hotel refund|a broken suitcase|a noisy bar|a parking ticket] = a hotel refund
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es No he recibido el cheque de la devolución de impuestos. Llevo 2 meses esperando, ¿qué trámite tengo que hacer?
+n El cliente lleva dos meses esperando un cheque. = 1
+n El cliente ya recibió el cheque. = 0
+x Extract the item. = cheque
+x Extrae el tiempo de espera. = 2 meses
+c ¿Qué quiere saber? [qué trámite hacer|cómo cocinar arroz|dónde está el parque|qué hora es] = qué trámite hacer
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix Hola, the Netflix subscription of my mom is still charging, she cancelé hace un mes pero no le llega el mensaje, can you help?
+n The sender's mom cancelled a month ago. = 1
+n The sender's mom receives cancellation messages. = 0
+x Extract the service. = Netflix
+x Extract the timing. = hace un mes
+c What is the request? [stop the charges|buy a TV|book a hotel|change a password] = stop the charges
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en I'm so confused by my statement. There are three different charges from the same merchant, all under $10. Is that normal?
+n The sender sees three charges from one merchant. = 1
+n The sender says the charges are all over $10. = 0
+x Extract the number of charges. = three
+x Extract the amount limit. = $10
+c What is the sender asking? [whether charges are normal|a new hat|a dentist visit|a birthday gift] = whether charges are normal
+s How confused? [not confused|a bit confused|very confused] = very confused
+
+@es No me llega la factura del agua hace 3 meses y ahora dicen que debo 300 mil. Qué absurdo.
+n La empresa dice que el cliente debe 300 mil. = 1
+n El cliente pagó todas las facturas. = 0
+x Extract the service. = agua
+x Extrae el monto. = 300 mil
+c ¿Qué tipo de mensaje es? [queja por facturación|receta|oferta de viaje|alerta de clima] = queja por facturación
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en Hi, I bought the premium plan by mistake. Can you refund the first month since I haven't used it yet?
+n The sender bought the plan by mistake. = 1
+n The sender has used the plan many times. = 0
+x Extract the plan. = premium plan
+x Extract the time frame. = first month
+c What does the sender want? [a refund|a longer trial|a new password|a gift card] = a refund
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ey, my Rappi dice que el pedido llegó, but there's nothing en mi puerta. Ni comida ni nada, ¿tú sabes qué pasó?
+n The sender says the order was delivered. = 1
+n The sender has the food at home. = 0
+x Extract the app. = Rappi
+x Extract the thing missing. = comida
+c What is the problem? [a missing delivery|a wrong bank code|a flat tire|a broken fence] = a missing delivery
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Llamé para cancelar el seguro de celular y me ofrecieron un descuento. Acepté, pero ahora me cobran igual.
+n El cliente aceptó el descuento. = 1
+n El cliente canceló el seguro. = 0
+x Extract the product. = seguro de celular
+x Extrae la oferta. = un descuento
+c ¿Qué problema tiene? [sigue cobrando|se perdió el celular|hay un viaje|falta leche] = sigue cobrando
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en Thanks to the team at the Cincinnati branch for fixing my overdraft in 10 minutes. Really appreciate the help!
+n The sender thanks the bank's staff. = 1
+n The sender is still waiting for the overdraft fix. = 0
+x Extract the branch city. = Cincinnati
+x Extract the time it took. = 10 minutes
+c What kind of message is this? [a thank you|a complaint|a job offer|a spam ad] = a thank you
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es Me cobraron un cargo de 35 mil en la tienda de la esquina y yo ni compré ahí esa semana. Quiero saber de dónde salió.
+n El cliente no compró en la tienda esa semana. = 1
+n El cliente compró varias cosas en la tienda. = 0
+x Extract the amount. = 35 mil
+x Extrae el lugar del cargo. = la tienda de la esquina
+c ¿Qué quiere saber el cliente? [de dónde salió el cargo|cómo cocinar huevos|dónde está el parque|qué hora es] = de dónde salió el cargo
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo

@@ -1,0 +1,224 @@
+@en Hey, the smart fridge's touchscreen is unresponsive on the top half. Pressing the buttons does nothing. Warranty?
+n The fridge's touchscreen fails on the top half. = 1
+n The fridge touchscreen works fine on every part. = 0
+x Extract the appliance. = smart fridge
+x Extract the fridge's door count. = -
+x Extract the appliance's age. = -
+c What is the sender asking about? [warranty coverage|a pasta recipe|a weather alert|a bike rental] = warranty coverage
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix ayy, la compu del trabajo se reinicia cada 30 min, the logs show kernel panic and I think it's RAM, ¿tú sabes? mi jefe está furioso
+n The work computer restarts every 30 minutes. = 1
+n The boss is calm about the computer problem. = 0
+x Extract the restart interval. = cada 30 min
+x Extract the computer's serial number. = -
+c What is the sender asking? [what's causing the restarts|a restaurant|a travel plan|a book] = what's causing the restarts
+
+@es Señora Rocío, ya pedí el cambio de batería para el portátil del cliente. Llega mañana en la mañana. Gracias por esperar.
+n El portátil del cliente necesita cambio de batería. = 1
+n El cambio de batería ya llegó hoy. = 0
+x Extrae el equipo. = portátil del cliente
+x Extrae el número de pedido. = -
+c ¿Qué tipo de mensaje es? [aviso de pedido|cita médica|receta|invitación] = aviso de pedido
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+
+@en Customer complaint: the shared printer in accounting prints the wrong department name on invoices. Can't fix it from here
+n The accounting printer prints the wrong department name. = 1
+n The accounting printer prints perfect invoices. = 0
+x Extract the invoice number. = -
+x Extract what is printed wrong. = department name
+c Which team should respond? [IT support|catering|travel|legal] = IT support
+
+@mix mamá, la tablet nueva ya no reconoce la tarjeta SIM, it says no service and I turned it off and on, ¿será la SIM o el chip?
+n The new tablet cannot read the SIM card. = 1
+n The sender turned the tablet off and on. = 1
+x Extract the device. = tablet
+x Extract the message on screen. = no service
+c What is the sender asking? [whether the SIM or the chip is the problem|a dinner menu|a bus route|a pet name] = whether the SIM or the chip is the problem
+
+@en Our mobile team needs test devices: 2 Samsung Galaxy phones and an iPad mini, all running last month's OS
+n The sender wants devices for testing. = 1
+n The test devices already run the newest OS. = 0
+x Extract the number of phones. = 2
+x Extract the tablet model. = iPad mini
+x Extract the OS detail. = last month's OS
+c What is the request about? [test devices|a sofa|a trip|a concert] = test devices
+
+@en Our Terraform apply failed halfway and left two load balancers half-created. What's the safe way to roll back?
+n The Terraform apply failed halfway. = 1
+n The load balancers were created without errors. = 0
+x Extract the cloud provider name. = -
+x Extract the resource type. = load balancers
+c What kind of question is this? [infrastructure recovery|a dinner date|a car service|a ski trip] = infrastructure recovery
+
+@mix ok so el ticket #9002 está en "waiting customer" desde hace 2 semanas, the customer never replied, ¿lo cerramos ya? I'll do it if you say yes
+n The ticket has been waiting for the customer for two weeks. = 1
+n The customer already replied on the ticket. = 0
+x Extract the ticket number. = #9002
+x Extract the customer's email address. = -
+c What does the sender want? [close a ticket|book a flight|buy food|cancel a membership] = close a ticket
+
+@es Hola, el portal del seguro tiene un error cuando subo el informe del choque. Dice "archivo no soportado". ¿Me ayudan?
+n El remitente no puede subir el informe del choque. = 1
+n El portal del seguro acepta todos los archivos. = 0
+x Extrae el mensaje de error. = archivo no soportado
+x Extrae el número de póliza. = -
+c ¿Qué pide el remitente? [ayuda para subir un archivo|un préstamo|una receta|un pasaje] = ayuda para subir un archivo
+
+@en Alright, so the dev DB backup restored fine on the first try. Great work everyone, let's retro on Thursday
+n The dev DB backup restored on the first try. = 1
+n The dev DB backup failed on the first try. = 0
+x Extract the day of the retro. = Thursday
+x Extract the system. = dev DB
+c What kind of message is this? [team update|a grocery list|a bank alert|a sports result] = team update
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@mix la pantalla del Mac está en blanco pero se oye el ventilador, the login window never appears, ¿será el disco? ya lo revisé, I think it's dead
+n The Mac screen is blank but the fan can be heard. = 1
+n The Mac's fan is silent. = 0
+x Extract the Mac's model year. = -
+x Extract the part that is suspected. = disco
+c What is the sender worried about? [a dead disk|a missing wallet|a late dinner|a torn shirt] = a dead disk
+
+@en We are seeing timeouts on the reporting API from the EU region. p95 jumped from 200ms to 3s since Tuesday's deploy
+n The reporting API shows timeouts in the EU. = 1
+n The p95 latency has stayed at 200ms. = 0
+x Extract the region. = EU region
+x Extract the API key owner. = -
+x Extract the deployment day. = Tuesday's deploy
+c What is the message about? [a performance issue|a birthday party|a recipe|a museum visit] = a performance issue
+
+@en Anyone else's Zoom crashing when they share a window from Chrome? Happens only on Macs with Sonoma
+n Other users may see Zoom crash when sharing a Chrome window. = 1
+n Zoom never crashes on Macs. = 0
+x Extract the app. = Zoom
+x Extract the Zoom build number. = -
+c What is the topic? [screen sharing crash|car wash|food truck|hair color] = screen sharing crash
+
+@mix uy, mi hija tiene la app de la escuela pero no puede ver las notas, I tried logging out and in, the page says "session expired" a cada rato, ¿qué hago?
+n The daughter cannot see the grades in the app. = 1
+n The sender's daughter sees the grades fine. = 0
+x Extract the app. = app de la escuela
+x Extract the student's grade level. = -
+c What does the sender need? [help with a school app login|a grocery delivery|a bank loan|a garden tool] = help with a school app login
+
+@es Oigan, el timbre del cuarto piso sonó toda la noche sin que nadie tocara. ¿Puede ser la app del intercomunicador?
+n El timbre sonó de noche sin que nadie lo tocara. = 1
+n El timbre del cuarto piso nunca ha sonado. = 0
+x Extrae el nombre del edificio. = -
+x Extrae el momento en que sonó. = toda la noche
+c ¿Qué quiere saber el remitente? [si la app del intercomunicador causó el sonido|cómo hacer pan|qué ver en TV|cuánto cuesta un taxi] = si la app del intercomunicador causó el sonido
+
+@en Staging keeps 502-ing right after the Redis restart. I think the health check is too strict. Thoughts?
+n The health check may be too strict. = 1
+n Staging returns 200 for every request. = 0
+x Extract the error code. = 502
+x Extract the load balancer name. = -
+c What is the sender asking for? [an opinion on a health check|a restaurant|a movie|a concert] = an opinion on a health check
+
+@mix vecino, tu wifi se mete en mi red, the password was "casa1234" and I changed it, ¿cómo le hago para que no se conecte?
+n The neighbor's device is on the sender's wifi. = 1
+n The sender still uses the old password. = 0
+x Extract the old password. = casa1234
+x Extract the action taken. = changed it
+c What is the sender asking? [how to block a neighbor's device|a bread recipe|a car part|a bus ticket] = how to block a neighbor's device
+
+@en Please make sure the leave request form on the HR portal is updated before payroll closes on Wednesday
+n The sender wants the HR form updated before payroll closes. = 1
+n The payroll closes on Friday. = 0
+x Extract the employee ID number. = -
+x Extract the closing day. = Wednesday
+c What kind of message is this? [a deadline reminder|a birthday wish|a restaurant menu|a travel guide] = a deadline reminder
+
+@mix ¿por qué el watch me dice "low battery" a las 10am? the battery was full at 7am, la pila debe estar mal, I think
+n The watch battery was full at 7am. = 1
+n The watch battery is fine at 10am. = 0
+x Extract the warning. = low battery
+x Extract the time it warned. = 10am
+c What is the sender asking? [why the watch battery drains fast|a recipe|a travel tip|a music list] = why the watch battery drains fast
+
+@es Hola, mi cuenta de Netflix dice que el perfil de mi mamá está en uso en otra ciudad. Yo no comparto la clave, ¿será un hackeo?
+n El remitente cree que alguien usa su cuenta. = 1
+n El remitente comparte la clave con su mamá en otra ciudad. = 0
+x Extrae el servicio. = Netflix
+x Extrae la ciudad donde está el perfil. = otra ciudad
+c ¿Qué tipo de mensaje es? [alerta de seguridad|oferta de viaje|receta|cita médica] = alerta de seguridad
+
+@en Guys, the new hire's laptop has no admin rights and she can't install the design tools. Can someone raise an exception?
+n The new hire can't install design tools. = 1
+n The new hire has admin rights already. = 0
+x Extract the role. = new hire
+x Extract the tool. = design tools
+c What is the request? [an admin exception|a catering order|a bus ticket|a haircut] = an admin exception
+
+@mix ¿alguien sabe si el TV de la sala se puede conectar a la Alexa? the TV has no HDMI-CEC, I think, ¿hay algo más? a little help please
+n The TV may not work with HDMI-CEC. = 1
+n The TV in the living room is connected to Alexa already. = 0
+x Extract the device. = TV
+x Extract the assistant. = Alexa
+c What is the sender asking about? [connecting a TV to a voice assistant|a sofa|a bathroom|a bicycle] = connecting a TV to a voice assistant
+
+@en Ask: please turn on 2FA for all admin accounts on the Okta tenant before the audit next week. Reply with status.
+n The sender asks for 2FA on admin accounts. = 1
+n The audit already passed. = 0
+x Extract the service. = Okta
+x Extract the time of the audit. = next week
+c Which team should respond? [security|catering|travel|sales] = security
+
+@en The firmware on the thermostats in building B bricked 12 units overnight. Pulling the update until we know the cause
+n The firmware update bricked 12 thermostats. = 1
+n The firmware update is still rolling out fine everywhere. = 0
+x Extract the number of units. = 12
+x Extract the building. = building B
+c What kind of issue is this? [device failure|a dinner plan|a parking issue|a hotel booking] = device failure
+s How severe is it? [minor|moderate|severe] = severe
+
+@mix bro la contraseña del Wi-Fi de la oficina no sirve desde ayer, the router is on and the lights are green, ¿qué pasó?
+n The office Wi-Fi password stopped working yesterday. = 1
+n The router's lights are red. = 0
+x Extract the item. = contraseña del Wi-Fi
+x Extract the time it stopped. = ayer
+c What is the sender trying to figure out? [why the wifi password failed|a book title|a lunch plan|a car model] = why the wifi password failed
+
+@es Buenas tardes, el sistema de inventario no cuadra con el conteo físico. Faltan 14 cajas según el lector. ¿Me revisan?
+n El inventario no cuadra con el conteo físico. = 1
+n El sistema de inventario cuadra perfectamente. = 0
+x Extrae la cantidad faltante. = 14 cajas
+x Extrae el sistema. = sistema de inventario
+c ¿Qué tipo de problema es? [diferencia de inventario|receta|viaje|deportes] = diferencia de inventario
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Heads up! The Slack workspace will be locked for maintenance from 8 to 9pm tonight. Save your drafts.
+n The Slack workspace will be locked tonight. = 1
+n The workspace will be open all evening. = 0
+x Extract the start time. = 8
+x Extract the end time. = 9pm
+c What kind of message is this? [maintenance notice|dinner invite|sports result|a sale] = maintenance notice
+
+@mix guys, the Kubernetes pod keeps restarting, CrashLoopBackOff, ya revisé los logs pero no encuentro nada, I checked the logs and nothing, ¿alguien me ayuda?
+n The Kubernetes pod keeps restarting. = 1
+n The sender found the cause in the logs. = 0
+x Extract the error name. = CrashLoopBackOff
+x Extract the resource. = pod
+c What kind of issue is this? [a cluster problem|a music album|a grocery run|a lost phone] = a cluster problem
+
+@mix Team, the new onboarding app is slow on Android, pero el iOS va perfecto, can someone look at the image sizes?
+n The onboarding app is slow on Android. = 1
+n The onboarding app is slow on iOS too. = 0
+x Extract the platform that is slow. = Android
+x Extract the thing to check. = image sizes
+c What is the request? [checking image sizes|a dinner menu|a bus map|a dentist] = checking image sizes
+
+@mix I'm stuck, ¿alguien tiene el driver del escáner para Windows 11? the old one says not compatible y ya lo busqué en la web
+n The scanner driver is not compatible with Windows 11. = 1
+n The sender already found a working scanner driver. = 0
+x Extract the device. = escáner
+x Extract the OS. = Windows 11
+c What is the sender asking for? [a scanner driver|a lunch invite|a parking pass|a sofa] = a scanner driver
+
+@es Buenos días, el técnico dijo que el módem se cambia el martes. ¿Me confirma la hora de llegada para estar en casa?
+n El módem se cambia el martes. = 1
+n El técnico ya cambió el módem. = 0
+x Extrae el día del cambio. = martes
+x Extrae qué quiere confirmar. = la hora de llegada
+c ¿Qué pide el remitente? [confirmar la hora del técnico|un préstamo|una receta|un viaje] = confirmar la hora del técnico

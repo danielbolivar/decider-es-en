@@ -1,0 +1,249 @@
+@es Compré una licuadora en la tienda y no funciona. Traigo la factura. ¿Me devuelven la plata o solo cambio?
+n El cliente tiene la factura. = 1
+n El cliente quiere un descuento. = 0
+x Extract the product. = licuadora
+x Extract the defect. = no funciona
+x Extrae lo que quiere recibir. = la plata
+c ¿Qué pide el cliente? [devolver el dinero o cambiar|una tarjeta nueva|una boda|un pasaporte] = devolver el dinero o cambiar
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@en I'd like to return these boots. They're too small and I still have the tags on. Do I need the original receipt?
+n The boots are too small. = 1
+n The boots have been worn outside. = 0
+x Extract the item. = boots
+x Extract the problem. = too small
+c What is the question? [whether the receipt is needed|how to bake a cake|where to buy a tent|when to call a doctor] = whether the receipt is needed
+s How upset? [calm|a bit annoyed|very upset] = calm
+
+@mix Ayer intenté devolver un abrigo, pero I think the store says que es final sale y no se puede, pero la etiqueta dice rebajado ¿?
+n The store says the coat is final sale. = 1
+n The label says the coat is final sale. = 0
+x Extract the item. = abrigo
+x Extract what the tag says. = rebajado
+c What is the sender questioning? [whether a final sale return is allowed|a bank loan|a dog walk|a holiday] = whether a final sale return is allowed
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@es Quiero devolver el juguete que compré para mi sobrino. Lo abrió y ya lo usó, pero la caja dice sin uso. ¿Qué opciones hay?
+n El juguete ya fue usado. = 1
+n El juguete nunca se usó. = 0
+x Extract the gift recipient. = sobrino
+x Extrae la etiqueta de la caja. = sin uso
+c ¿Qué quiere saber el cliente? [qué opciones tiene para devolverlo|cuál es su signo|dónde está la luna|cómo se cocina el arroz] = qué opciones tiene para devolverlo
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@en Hi, I was charged a restocking fee for returning a TV that arrived broken. Shouldn't this be free? Photos attached.
+n The TV arrived broken. = 1
+n The sender wants to keep the TV. = 0
+x Extract the fee type. = restocking fee
+x Extract the item. = TV
+c What is the sender asking? [waive the restocking fee|a new hat|a cheaper flight|a bank loan] = waive the restocking fee
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix me hicieron pagar 25 dólares de cargo por cancelar mi hotel, I think the booking said free cancellation hasta el 5 de diciembre
+n The sender paid no cancellation fee. = 0
+n The booking allowed free cancellation. = 1
+x Extract the fee. = 25 dólares
+x Extract the free cancellation deadline. = 5 de diciembre
+c What is the complaint about? [a cancellation fee|a broken chair|a parking ticket|a missed train] = a cancellation fee
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Me devolvieron el dinero del vuelo pero en forma de bono. Yo quería el dinero a la tarjeta, no un bono que vence en 6 meses.
+n El cliente recibió un bono. = 1
+n El cliente recibió el dinero en la tarjeta. = 0
+x Extract the form of refund. = bono
+x Extrae cuándo vence el bono. = 6 meses
+c ¿Qué quiere el cliente? [el dinero en la tarjeta|un viaje|otro bono|una cita] = el dinero en la tarjeta
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en Bought a sweater online in size M. Received size S. The return portal says I have 14 days. Can I get a size M sent?
+n The sender received size S. = 1
+n The return window is 30 days. = 0
+x Extract the item. = sweater
+x Extract the return window. = 14 days
+c What is the sender asking for? [a size M sweater|a bank loan|a new coat|a parking pass] = a size M sweater
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix Ya devolví la camisa hace 2 semanas, ¿por qué no me llega el reembolso? the store said un par de días jaja, but I haven't seen nada
+n The sender returned the shirt two weeks ago. = 1
+n The sender has already received the refund. = 0
+x Extract the item returned. = camisa
+x Extract the time promised. = un par de días
+c What is the request? [an update on the refund|a new shirt|a free drink|a bus card] = an update on the refund
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es El hotel nos cobró una noche extra que no pedimos. Llamamos desde el aeropuerto y no nos atendieron. Necesitamos ayuda ya.
+n El hotel cobró una noche extra. = 1
+n El cliente pidió la noche extra. = 0
+x Extract the charge. = una noche extra
+x Extrae dónde estaban al llamar. = el aeropuerto
+c ¿Qué tipo de problema es? [cobro no pedido|un examen|un partido|un perro perdido] = cobro no pedido
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = muy urgente
+
+@en They sent me a return label but it expired last month. Now I'm stuck with a box in my closet. Can you reissue it?
+n The return label expired last month. = 1
+n The sender has already shipped the box. = 0
+x Extract the problem. = it expired last month
+x Extract the request. = reissue it
+c What does the sender want? [a new return label|a dinner reservation|a bank loan|a birthday card] = a new return label
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix oye, la tienda me dio store credit en vez del reembolso, and I don't want credit, quiero mi plata de vuelta, ¿qué hago?
+n The store gave the sender store credit. = 1
+n The sender wants store credit. = 0
+x Extract what the sender refuses. = store credit
+x Extract the money they want back. = mi plata
+c What does the sender want? [a cash refund|more store credit|a new bag|a dinner] = a cash refund
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Hola, habla Carmen. Estoy llamando porque la devolución del pasaje de avión todavía no aparece. Ya pasaron 30 días.
+n La devolución del pasaje no aparece. = 1
+n La devolución ya llegó. = 0
+x Extrae el nombre de quien llama. = Carmen
+x Extrae el tiempo que pasó. = 30 días
+c ¿Qué tipo de mensaje es? [queja por reembolso|oferta de crédito|receta|saludo navideño] = queja por reembolso
+s ¿Qué tan molesta está? [nada|algo|mucho] = mucho
+
+@en The store gave me a voucher for $50 for a return but I wanted cash. Their policy says vouchers only. Is that legal?
+n The sender wanted cash for a return. = 1
+n The store gave cash for the return. = 0
+x Extract the amount of the voucher. = $50
+x Extract the policy. = vouchers only
+c What is the sender asking? [whether the policy is legal|a bigger voucher|a new store|a movie ticket] = whether the policy is legal
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@mix nos vendieron un combo de viaje con 3 noches y the resort cobró 2 más, pero la agencia dice que está bien, is that right?
+n The resort charged for two extra nights. = 1
+n The travel agency says the charge is wrong. = 0
+x Extract the number of nights. = 3
+x Extract the number of extra nights charged. = 2
+c What does the sender want to know? [whether the extra charge is right|the weather|a dinner menu|a bus route] = whether the extra charge is right
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Mi suscripción de revista venció y me llegó el aviso de renovación automática. No quiero renovar, por favor cancélenla.
+n El cliente no quiere renovar. = 1
+n El cliente pidió renovar la revista. = 0
+x Extract the product. = revista
+x Extrae la acción que pide. = cancélenla
+c ¿Qué pide el cliente? [cancelar la suscripción|un viaje|una cita médica|un auto nuevo] = cancelar la suscripción
+s ¿Qué tan firme es la petición? [sugerencia|petición|exigencia] = petición
+
+@en Just got an email saying my flight refund is on its way, but my bank says nothing has come in yet. Can you check?
+n The sender got an email about a refund. = 1
+n The bank has received the refund. = 0
+x Extract the refund type. = flight refund
+x Extract the bank's answer. = nothing has come in yet
+c What is the request? [check the refund|book a hotel|order food|renew a license] = check the refund
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@mix I was told the seller said envío gratis cuando pedí el sofá, pero ahora me cobran 80 mil de flete, ¿eso es legal?
+n The seller promised free shipping. = 1
+n The shipping was included in the price. = 0
+x Extract the product. = sofá
+x Extract the fee. = 80 mil
+c What is the sender asking? [whether the fee is legal|the best sofa color|a bank loan|a sports score] = whether the fee is legal
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en Got a refund confirmation from my airline for the cancelled flight. Amount is $310. Thanks, that was quick!
+n The sender received a refund confirmation. = 1
+n The sender is still waiting for the refund. = 0
+x Extract the amount. = $310
+x Extract the reason. = cancelled flight
+c What kind of message is this? [a thank you|a complaint|a job offer|a warning] = a thank you
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es ¿Me pueden explicar por qué el cargo de la tienda sigue pendiente hace 20 días? Ya devolví el producto, tengo el número de guía.
+n El cliente devolvió el producto. = 1
+n El cargo ya fue anulado. = 0
+x Extract the status. = pendiente
+x Extrae cuántos días lleva. = 20 días
+x Extrae el número de guía. = -
+c ¿Qué quiere saber? [por qué sigue el cargo|dónde está el cine|qué hora es|cómo se hace un flan] = por qué sigue el cargo
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix hola, the coffee machine I bought from Amazon llegó roto, pero the box says fragile y no lo trataron así, can I get a replacement?
+n The coffee machine arrived broken. = 1
+n The box was handled carefully. = 0
+x Extract the item. = coffee machine
+x Extract the store. = Amazon
+c What is the sender asking for? [a replacement|a coffee cup|a bank transfer|a movie] = a replacement
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Me llegó el mismo producto dos veces. ¿Pueden recoger uno sin costo? Pago con tarjeta de débito.
+n El cliente recibió el producto dos veces. = 1
+n El cliente pagó en efectivo. = 0
+x Extrae el método de pago. = tarjeta de débito
+x Extrae cuántas veces llegó. = dos veces
+c ¿Qué pide el cliente? [recoger uno sin costo|un viaje|más productos|un descuento de cine] = recoger uno sin costo
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix Ey, quiero cancelar mi preventa del concierto, pero the ticket system dice no refundable y I'm not ok con eso
+n The sender wants to cancel a concert presale. = 1
+n The sender accepts the no refund rule. = 0
+x Extract the event type. = concierto
+x Extract the system message. = no refundable
+c What is the request? [cancel the presale|buy more tickets|book a hotel|change a flight] = cancel the presale
+s How upset is the sender? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en Returned my dress on Monday, the tracking shows it's delivered to the warehouse. When do I get my money back?
+n The sender returned a dress on Monday. = 1
+n The sender has already got the money. = 0
+x Extract the item. = dress
+x Extract the place it was delivered. = the warehouse
+c What does the sender ask? [when they get the money|how to cook pasta|where to rent a car|what time it is] = when they get the money
+s How urgent? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Solicito la anulación de la compra de anoche. Usé la tarjeta equivocada, la de mi mamá. Por favor anulen.
+n El cliente quiere anular la compra de anoche. = 1
+n La tarjeta usada es la del cliente. = 0
+x Extract the time of the purchase. = anoche
+x Extrae la tarjeta usada. = la de mi mamá
+c ¿Qué pide el cliente? [anular la compra|pedir un préstamo|cambiar de número|reservar un vuelo] = anular la compra
+s ¿Qué tan urgente es? [poco urgente|algo urgente|muy urgente] = algo urgente
+
+@mix bro la app de rides me cobró una tarifa de cancelación cuando el driver nunca llegó, I waited 20 min, it's not fair
+n The sender waited twenty minutes. = 1
+n The driver arrived on time. = 0
+x Extract the fee type. = tarifa de cancelación
+x Extract the waiting time. = 20 min
+c What does the sender think? [the fee is unfair|the driver is great|the app is free|the weather is bad] = the fee is unfair
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@en No refunds for digital goods, they said. But I never got the download link. Please help me get the money back.
+n The sender never got the download link. = 1
+n The sender downloaded the goods. = 0
+x Extract the product type. = digital goods
+x Extract what they want. = get the money back
+c What is the sender's complaint? [no download link|a broken door|a wrong size|a late train] = no download link
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed
+
+@es Hola, mi reserva de hotel se canceló sin avisar y ahora no hay cuartos en la ciudad. ¿Qué opciones me ofrecen?
+n La reserva del hotel se canceló. = 1
+n El cliente ya tiene un cuarto confirmado. = 0
+x Extract the thing cancelled. = reserva de hotel
+x Extrae la ciudad afectada. = -
+c ¿Qué quiere el cliente? [una opción de alojamiento|un banco|un libro|una factura] = una opción de alojamiento
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@mix Pedí un reembolso en Amazon hace 3 días y the status says processing, ya no sé qué pasa, can someone help?
+n The sender asked for a refund three days ago. = 1
+n The refund has been completed. = 0
+x Extract the store. = Amazon
+x Extract the status. = processing
+c What is the sender asking? [help with the refund status|a new tablet|a bus schedule|a flight change] = help with the refund status
+s How confused? [not confused|a bit confused|very confused] = a bit confused
+
+@en Thanks for the quick refund on my last order. Took less than 24 hours. You made my week easier.
+n The sender got a refund quickly. = 1
+n The sender is still waiting for a refund. = 0
+x Extract the time it took. = less than 24 hours
+x Extract the product. = -
+c What kind of message is this? [a thank you|a complaint|a bill|a warning] = a thank you
+s How positive? [negative|neutral|positive] = positive
+
+@mix mi tía me pidió que devolviera el regalo, pero I think the gift card ya se usó and the store says no se puede, qué feo
+n The sender's aunt asked for a return. = 1
+n The gift card has not been used. = 0
+x Extract the item. = gift card
+x Extract the store's answer. = no se puede
+c What is the complaint? [a gift card can't be returned|a late bus|a broken window|a parking ticket] = a gift card can't be returned
+s How upset? [calm|a bit annoyed|very upset] = a bit annoyed

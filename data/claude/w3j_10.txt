@@ -1,0 +1,247 @@
+@en Traffic alert: I-95 northbound is closed near exit 14 after a crash. Expect 45 minutes of delay. If you're headed to the airport, leave now or take the Route 1 detour. Stay safe and keep your distance.
+n The highway is closed near exit 14. = 1
+n The delay will be over an hour. = 0
+x Extract the exit number. = 14
+x Extract the expected delay. = 45 minutes
+c What is the message about? [a traffic alert|a bank fee|a dental visit|a school fee] = a traffic alert
+s How serious is the situation? [minor|moderate|serious] = moderate
+
+@es Hola, el carro hace un ruido raro cuando freno. Ya lo llevé al taller de la 45 y dicen que son las pastillas de freno. El presupuesto es de 420 mil con mano de obra. ¿Lo autorizo hoy o espero? Me da miedo seguir manejando así.
+n The car makes a strange noise when braking. = 1
+n The mechanic already fixed the brakes. = 0
+x Extract the mechanic's name. = -
+x Extrae qué pieza necesita el carro. = pastillas de freno
+c What is the sender deciding? [whether to approve the repair|which car to buy|where to vacation|what to cook] = whether to approve the repair
+s How worried is the sender about driving? [not worried|a bit worried|very worried] = very worried
+
+@mix Hey, I'm running late, the Transmilenio was packed otra vez. Llego en 15 minutes, pero si no estás en la estación, I'll take a taxi. Espérame en la puerta del café, ¿sí? Sorry!
+n The sender will arrive in 15 minutes. = 1
+n The sender is already at the station. = 0
+x Extract the transit system. = Transmilenio
+x Extrae dónde debe esperar la otra persona. = la puerta del café
+c What is the sender asking? [wait at the café door|buy a bus pass|cancel the meeting|fix a tire] = wait at the café door
+s How late is the sender? [on time|a little late|very late] = a little late
+
+@en Your car's service is due in 500 miles. Book now and get 10 percent off an oil change plus tire rotation. Appointments fill up fast, so reserve a slot by Friday. Reply STOP to opt out.
+n The car needs service within 500 miles. = 1
+n The discount is 20 percent off. = 0
+x Extract the service center's address. = -
+x Extract the reservation deadline. = Friday
+c What is the message about? [a service reminder|a school bill|a lost pet|a food sale] = a service reminder
+s How urgent is booking? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Mija, ya tengo el carro listo para la semana. El seguro vence el 10 de agosto, así que renuévalo antes. La llanta de atrás está un poco baja, la pueden revisar en la gasolinera de la esquina. Gracias, te amo.
+n The car's insurance expires on the 10th of August. = 1
+n The rear tire is completely flat. = 0
+x Extract the expiration date. = 10 de agosto
+x Extrae dónde está la llanta baja. = atrás
+c What is the message about? [car insurance|a wedding|a bank loan|a recipe] = car insurance
+s How urgent is the insurance renewal? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Can you pick me up at the airport? My flight lands at 9:40 at Terminal 2. I'll text when my bags are out. Parking at the curb is $5 for 10 minutes, so just wait by the pillar near door 4. Thanks!!
+n The sender needs a ride from the airport. = 1
+n The sender's flight lands at 10:40. = 0
+x Extract the airline name. = -
+x Extract the terminal number. = 2
+c What is the request? [a ride from the airport|a hotel booking|a car sale|a dentist visit] = a ride from the airport
+s How urgent is the pickup? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ya llegué al parqueadero, the spot is 42B. El carro está en el nivel dos, pero the elevator is broken. Necesito que me digas si bajo por la escalera o espero aquí. Llevo las bolsas, my hands are full.
+n The sender is in the parking garage. = 1
+n The elevator in the garage works fine. = 0
+x Extract the garage name. = -
+x Extrae en qué nivel está el carro. = dos
+c What does the sender need? [advice on which way to go|a car wash|a new tire|a loan] = advice on which way to go
+s How stuck is the sender? [not stuck|a bit stuck|very stuck] = a bit stuck
+
+@en Reminder: your inspection sticker expires at the end of the month. Bring the car to any certified station with your registration and proof of insurance. The fee is $25. Late inspection can mean a ticket, so schedule soon.
+n The inspection sticker expires this month. = 1
+n The inspection fee is $52. = 0
+x Extract the fee. = $25
+x Extract the documents needed. = registration and proof of insurance
+c What is the reminder about? [car inspection|a dentist visit|a school fee|a restaurant opening] = car inspection
+s How serious is a late inspection? [minor|moderate|serious] = moderate
+
+@es Hola, usted reservó el parqueadero del centro comercial para el sábado de 9 a 3. El valor es de 12 mil la hora. Puede cancelar sin costo hasta el viernes a las 6 pm. Gracias por preferirnos.
+n The parking was reserved for Saturday. = 1
+n Cancelling after Friday at 6 pm is free. = 0
+x Extract the shopping mall name. = -
+x Extrae la hora límite para cancelar. = 6 pm
+c What is the message about? [a parking reservation|a bank loan|a school test|a wedding] = a parking reservation
+s How urgent is the reply? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Bro, the Uber driver me canceló dos veces. Ya pedí otro, pero I'm paying 30 mil extra por el surge. ¿Tú sabes si me devuelven algo? Esto es un robo, hermano.
+n The sender paid extra for a surge fare. = 1
+n The driver cancelled three times. = 0
+x Extract the extra amount. = 30 mil
+x Extrae qué app usó. = Uber
+c What does the sender want to know? [if a refund is possible|how to fly|where to buy shoes|what to cook] = if a refund is possible
+s How angry is the sender? [a little|upset|very angry] = very angry
+
+@en Hi, I'm Alex from the carpool group. I can drive Monday, Wednesday, and Friday at 7:15 from Elm Street to the office. Can someone take Tuesdays and Thursdays? Please send your address by Sunday so we can plan the route.
+n The sender can drive three days a week. = 1
+n The sender needs a ride every day. = 0
+x Extract the carpool's name. = -
+x Extract the departure time. = 7:15
+c What is the message about? [a carpool plan|a bank statement|a dentist visit|a dinner menu] = a carpool plan
+s How urgent is the plan? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Oiga, ¿el taxi del aeropuerto cobra por maleta? Llevamos cuatro maletas grandes y un bebé. ¿Cuánto nos saldría hasta la casa en Chapinero? Si es mucho, tomamos un bus. Gracias.
+n The group has four large suitcases. = 1
+n The group has no baby with them. = 0
+x Extract the destination neighborhood. = Chapinero
+x Extrae cuántas maletas llevan. = cuatro maletas
+c What is the question about? [taxi fare|a hotel room|a plane ticket|a cooking class] = taxi fare
+s How worried is the group about the cost? [not worried|a bit worried|very worried] = a bit worried
+
+@mix Ya llegué al taller, the mechanic says it's the battery. Dice que cuesta 350 mil con garantía. Lo puedo hacer hoy, pero no sé si me conviene o compro una nueva. Let me know what you think, ¿sí?
+n The mechanic says the battery needs replacing. = 1
+n The battery repair costs 500 mil. = 0
+x Extract the mechanic's name. = -
+x Extrae qué parte del carro falla. = battery
+c What is the sender deciding? [repair or buy a new battery|buy a bike|move cities|sell a dog] = repair or buy a new battery
+s How sure is the sender about the choice? [not sure|a bit sure|very sure] = not sure
+
+@en Motorcycle club ride is Saturday at 7am from the Shell station on Route 9. Helmets and gloves are required. Gas up before you leave. Bring cash for the coffee stop. Ride safe, and text Jake if you're running late.
+n The motorcycle ride is on Saturday. = 1
+n Helmets are optional for the ride. = 0
+x Extract the start time. = 7am
+x Extract the meeting station. = Shell station
+c What is the message about? [a group ride|a car sale|a school test|a grocery list] = a group ride
+s How strict is the helmet rule? [flexible|firm|strict] = strict
+
+@es Hijo, cuando salgas del colegio no te subas al bus del Jaime, ese conductor maneja muy rápido. Mejor espérame en la puerta que yo paso por ti a las 2:30. Si me demoro, llama a tu tía. Besos.
+n The son should wait at the school door. = 1
+n The son should take the Jaime bus. = 0
+x Extract the school name. = -
+x Extrae a quién debe llamar si se demora. = tu tía
+c What is the instruction? [wait at the school door|get on the bus|go home alone|skip school] = wait at the school door
+s How firm is the instruction? [suggestion|firm|strict] = firm
+
+@mix Dude, the bike lane on Carrera 7 es un desastre. Hay huecos everywhere, y hoy casi me caigo. Creo que la alcaldía debe arreglarla, but I'm not optimistic. Puedes mandar la queja por la app?
+n The bike lane has potholes. = 1
+n The sender fell off the bike today. = 0
+x Extract the street name. = Carrera 7
+x Extrae a quién debe reclamar. = alcaldía
+c What is the sender asking? [send a complaint through the app|buy a helmet|cancel a race|sell the bike] = send a complaint through the app
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es Su vehículo fue reportado en la zona azul sin pago. La multa es de 75 mil. Puede pagar en el portal antes del 20 de este mes para tener descuento del 50 por ciento. Tenga a la mano la placa del carro.
+n The car was reported in the blue zone without payment. = 1
+n The fine is 150 mil. = 0
+x Extract the officer's name. = -
+x Extrae la fecha límite de descuento. = 20 de este mes
+c What is the message about? [a parking fine|a wedding invite|a bank loan|a school trip] = a parking fine
+s How urgent is paying? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Hi, quick check: is it okay to leave my car in the driveway for three weeks while I'm in Europe? The street parking is permit only. Also, can you water the plant near the door? Thanks so much.
+n The sender will be away for three weeks. = 1
+n The sender will park on the street. = 0
+x Extract the length of the trip. = three weeks
+x Extract the plant location. = near the door
+c What is the question? [whether the car can stay in the driveway|how to cook rice|where to find a doctor|when to file taxes] = whether the car can stay in the driveway
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Pa, the wipers no funcionan y va a llover mañana. Puedes llevar el carro al taller antes de las 8? Yo lo necesito para ir a la reunión a las 9. Si no, the bus takes forever.
+n The wipers are broken. = 1
+n The meeting is at 10 am. = 0
+x Extract the time the car needs to be at the shop. = 8
+x Extrae el día del pronóstico. = mañana
+c What is the request? [take the car to the shop|buy an umbrella|cancel the meeting|sell the car] = take the car to the shop
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Oye, el carro de tu hermana quedó con un rayón en la puerta del lado derecho. Ella dice que no fue culpa suya, pero el garaje ya llamó. Por favor llámala antes de las 5, que ella no sabe qué pasó.
+n The car has a scratch on the right door. = 1
+n The sister says she is to blame. = 0
+x Extract the car's plate. = -
+x Extrae a qué hora hay que llamar. = 5
+c What should the reader do? [call the sister before 5|sell the car|paint the house|buy a ticket] = call the sister before 5
+s How serious is the damage? [minor|moderate|serious] = minor
+
+@en Due to the strike, the subway is running every 20 minutes instead of 6. Buses are still on schedule. Plan extra time for your commute and check the transit app for updates. Sorry for the trouble.
+n The subway is running less often. = 1
+n Buses are delayed by the strike. = 0
+x Extract the new interval. = 20 minutes
+x Extract the transit type that is on schedule. = Buses
+c What is the message about? [transit changes|a food festival|a car sale|a dentist visit] = transit changes
+s How big is the disruption? [minor|moderate|major] = moderate
+
+@mix Hi! Te cuento que me robaron la bici en la estación de Calle 26. Era una roja, con cadena y todo. ¿Tienes una foto de la que tienes tú? Puede que la hayan vendido. Ya puse la denuncia, pero I need to get the insurance.
+n The sender's bike was stolen. = 1
+n The sender still has the bike. = 0
+x Extract the bike brand. = -
+x Extrae el color de la bici. = roja
+c What is the sender asking the reader for? [a photo of their bike|a car ride|a loan|a dinner] = a photo of their bike
+s How upset is the sender? [calm|a bit upset|very upset] = very upset
+
+@en Hello, your rental car is due back Sunday by 10am at the downtown branch. Fuel level must match pickup or you'll be charged $8 per gallon. Please return the keys to the drop box if we're closed. Thanks for renting with us.
+n The rental car is due back on Sunday. = 1
+n The rental is due on Monday. = 0
+x Extract the return time. = 10am
+x Extract the fuel charge per gallon. = $8
+c What is the message about? [a car rental return|a dentist visit|a flight delay|a school fee] = a car rental return
+s How strict is the fuel rule? [flexible|firm|strict] = firm
+
+@es Señor Gutiérrez, le informamos que el seguro del taxi se venció el 3 de marzo. Por favor pase a renovarlo antes de salir a trabajar, la policía hace controles en la 30. El costo es de 260 mil.
+n The taxi insurance expired on March 3. = 1
+n The taxi insurance is still valid. = 0
+x Extract the policy number. = -
+x Extrae el lugar donde hay controles. = la 30
+c What is the notice about? [taxi insurance|a restaurant opening|a school test|a dog show] = taxi insurance
+s How urgent is the renewal? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Mamá, the car is at the mechanic's, pero necesitas esperar hasta el viernes. Me dijeron que cambian el aceite y la correa. Puedes usar el carro del vecino para llevar a Valentina al colegio? Gracias.
+n The car is at the mechanic's shop. = 1
+n The car will be ready by Monday. = 0
+x Extract the day the car will be ready. = viernes
+x Extrae a quién deben llevar al colegio. = Valentina
+c What is the request? [borrow the neighbor's car|buy a new car|sell the old car|rent a bike] = borrow the neighbor's car
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en The parking garage on 4th will be closed for repairs from June 1 to June 15. Please use the lot on Maple Street instead. Monthly permit holders can park at the Westside garage for free during this time.
+n The garage on 4th is closed for repairs. = 1
+n Monthly permit holders must pay at Westside. = 0
+x Extract the closure start date. = June 1
+x Extract the alternate lot street. = Maple Street
+c What is the notice about? [a garage closure|a school fee|a bakery opening|a bird sanctuary] = a garage closure
+s How much does this affect drivers? [little|some|a lot] = some
+
+@es Ojo con el peaje de la autopista del sur, ahora cuesta 18 mil en hora pico. Si puede salir antes de las 6, se ahorra la diferencia. Yo ya lo hice el lunes y me funcionó bien. Feliz viaje.
+n The toll costs more during rush hour. = 1
+n The toll costs 12 mil at rush hour. = 0
+x Extract the toll booth's location. = -
+x Extrae a qué hora conviene salir. = antes de las 6
+c What is the advice? [leave before 6 to save money|buy a new car|skip the highway|book a flight] = leave before 6 to save money
+s How useful is the tip? [a little|somewhat|very] = somewhat
+
+@mix Hey man, the rental van is ready, pero la licencia de conducir tiene que estar vigente. Tengo mi pasaporte, I think that works. Puedo recoger la camioneta el jueves a las 8 am? Es para la mudanza de mi hermana.
+n The sender wants to pick up a van on Thursday. = 1
+n The van is for the sender's own move. = 0
+x Extract the day of pickup. = jueves
+x Extrae para qué es la camioneta. = la mudanza de mi hermana
+c What is the sender asking? [to pick up a van|to buy a car|to sell a van|to cancel a rental] = to pick up a van
+s How sure is the sender that the ID works? [not sure|a bit sure|very sure] = a bit sure
+
+@en Rideshare pickup for Mr. Lee is at the north gate, not the main lobby. Driver Jamal will wait 5 minutes. Please have your ID ready and confirm the car plate before you get in. Enjoy your ride.
+n The pickup is at the north gate. = 1
+n The driver will wait 15 minutes. = 0
+x Extract the rideshare app name. = -
+x Extract the waiting time. = 5 minutes
+c What is the message about? [a rideshare pickup|a parking ticket|a school notice|a fishing trip] = a rideshare pickup
+s How important is confirming the plate? [not important|somewhat important|very important] = very important
+
+@mix Oigan, the speed bump en la entrada del conjunto está roto. Los carros están pasando a toda velocidad. Hay que avisar al administrador antes de que alguien se lastime. Gracias, ojo con los niños.
+n The speed bump at the entrance is broken. = 1
+n The cars are driving slowly over the bump. = 0
+x Extract the location. = entrada del conjunto
+x Extrae a quién avisar. = administrador
+c What is the message about? [a broken speed bump|a yard sale|a school trip|a dog license] = a broken speed bump
+s How dangerous is it? [minor|moderate|dangerous] = dangerous
+
+@es Buenas, le escribo porque el parqueadero de la oficina no tiene cupo para mi carro desde el lunes. Me dijeron que pida el cupo al jefe de seguridad. ¿Me puede ayudar a conseguir un puesto? Trabajo en el piso 6.
+n The sender cannot park in the office lot. = 1
+n The sender works on the floor 8. = 0
+x Extract the floor. = 6
+x Extrae a quién debe pedirle el cupo. = jefe de seguridad
+c What is the request? [get a parking spot|buy a new car|cancel an insurance|book a flight] = get a parking spot
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent

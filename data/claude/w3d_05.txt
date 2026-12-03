@@ -1,0 +1,248 @@
+@es Cuñado, ¿me prestas la camioneta el sábado? Necesito llevar los muebles de la abuela a la finca en Girardot
+n The sender asks to borrow a truck. = 1
+n The sender is selling the furniture. = 0
+x Extract the vehicle. = camioneta
+x Extract the destination. = Girardot
+c What is the request about? [borrowing a vehicle|buying furniture|booking a hotel|paying a bill] = borrowing a vehicle
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Hola, the Rappi order llegó frío y el domicilio nunca llegó a la hora, can I get a refund por favor?
+n The sender wants a refund. = 1
+n The sender is happy with the delivery time. = 0
+x Extract the app. = Rappi
+x Extract the problem. = llegó frío
+c What does the sender want? [a refund|a new job|a haircut|a concert ticket] = a refund
+s How upset is the sender? [not upset|a bit upset|very upset] = a bit upset
+
+@es Mami, no me esperes para almorzar, salgo tarde del trabajo y después paso por el banco a pagar el arriendo
+n The sender will be late for lunch. = 1
+n The sender is cooking lunch at home. = 0
+x Extract the place to pay. = banco
+x Extract the bill. = arriendo
+c What is the message about? [a late lunch|a car crash|a school test|a sports game] = a late lunch
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@es ¿Cuánto cobra usted por la limpieza de un apartamento de 70 metros? Quisiera el servicio el martes en la mañana
+n The sender asks for a price. = 1
+n The sender is offering cleaning services. = 0
+x Extract the size. = 70 metros
+x Extract the day. = martes
+c What kind of request is this? [service quote|bank loan|job reference|music request] = service quote
+s How polite is the message? [rude|neutral|polite] = polite
+
+@en Your order #448921 has shipped. Estimated delivery is Wednesday, track it with the link in the app.
+n The order has shipped. = 1
+n The order was cancelled. = 0
+x Extract the order number. = 448921
+x Extract the day of delivery. = Wednesday
+c What kind of message is this? [shipping update|bank loan|family news|sports score] = shipping update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Bienvenidos al edificio! El wifi es Torre_Sol y la clave es 2026casa. El basurero sale los lunes y jueves a las 7 pm
+n The building has a waste pickup schedule. = 1
+n The building has no wifi. = 0
+x Extract the network name. = Torre_Sol
+x Extract the pickup days. = lunes y jueves
+c What kind of message is this? [welcome note|bank alert|job offer|recipe] = welcome note
+s How friendly is the tone? [cold|neutral|friendly] = friendly
+
+@es Mi hijo tiene fiebre desde anoche, 38,5. ¿Qué le doy? ¿Llevo al urgencias o espero a que el pediatra abra?
+n The sender's child has a fever. = 1
+n The child has been healthy all week. = 0
+x Extract the symptom. = fiebre
+x Extract the temperature. = 38,5
+c What is the message about? [a sick child|a broken car|a job offer|a wedding] = a sick child
+s How urgent is the situation? [low|medium|high] = high
+
+@es ¡Qué rabia! Me multaron por pasarme el semáforo en rojo en la 13, la multa es de 480 mil
+n The sender got a traffic fine. = 1
+n The fine is for parking. = 0
+x Extract the license plate. = -
+x Extract the street. = la 13
+c What kind of message is this? [a traffic ticket|a birthday invite|a job offer|a bank alert] = a traffic ticket
+s How angry is the sender? [calm|irritated|furious] = irritated
+
+@mix Ay no, the group chat is super loud otra vez, ¿me pueden callar un ratico? I'm trying to study pa mi examen de biología
+n The sender wants the group chat quieter. = 1
+n The sender's exam is in history. = 0
+x Extract the subject. = biología
+x Extract the activity. = study
+c What does the sender want? [less noise|a new phone|a refund|a dinner] = less noise
+s How annoyed is the sender? [not annoyed|a little|very annoyed] = a little
+
+@es Doña Ligia, usted sabe si la tienda de la esquina todavía vende el gas en cilindro? Es que necesito uno para hoy
+n The sender needs gas today. = 1
+n The sender is selling gas. = 0
+x Extract the item. = gas en cilindro
+x Extract the time frame. = hoy
+c What is the request about? [buying gas|booking a hotel|paying a fine|a job interview] = buying gas
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ojo con esto: si le llega un mensaje de Nequi pidiendo su clave, no la comparta con nadie. Nequi nunca pide claves por WhatsApp.
+n This is a security warning. = 1
+n The message asks the reader to send their password. = 0
+x Extract the thing not to share. = clave
+x Extract the app. = Nequi
+c What kind of message is this? [security warning|job offer|recipe|sports news] = security warning
+s How serious is the warning? [not serious|somewhat serious|very serious] = very serious
+
+@es ¿Me pasan el número de la vacante del hotel? Llevo la hoja de vida impresa, pero me dijeron que hay entrevista el viernes
+n The sender is looking for a job. = 1
+n The sender already got the job. = 0
+x Extract the hotel's phone number. = -
+x Extract the day of the interview. = viernes
+c What is the topic? [job search|cooking class|a bank loan|a gym membership] = job search
+s How formal is the tone? [informal|neutral|formal] = formal
+
+@es Hermana, te cuento que el perro se comió el chocolate de la nevera. Está bien pero el veterinario dice que lo vigilemos esta noche
+n The dog ate chocolate. = 1
+n The dog is at the vet right now. = 0
+x Extract the animal. = perro
+x Extract the food eaten. = chocolate
+c What kind of message is this? [pet update|bank notice|job offer|sports score] = pet update
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Tu reserva en el hotel de Cartagena fue confirmada: check-in 15 de enero, check-out 19 de enero, 2 adultos.
+n The hotel booking is confirmed. = 1
+n The check-out date is 20 de enero. = 0
+x Extract the hotel name. = -
+x Extract the check-in date. = 15 de enero
+c What kind of message is this? [booking confirmation|job offer|parking ticket|sports news] = booking confirmation
+s How formal is the message? [informal|neutral|formal] = neutral
+
+@mix Oye, la pasantía starts el lunes, you need to bring the ID y el carné de la EPS para el onboarding
+n The internship starts on Monday. = 1
+n The sender needs to bring a passport. = 0
+x Extract the start day. = lunes
+x Extract the document. = carné de la EPS
+c What is the topic? [an internship start|a cooking class|a gym plan|a music festival] = an internship start
+s How formal is the message? [informal|neutral|formal] = informal
+
+@es ¿Vas a ir a la protesta del jueves? Dicen que va a haber mucha gente en el centro de Bogotá, toca llevar agua
+n The sender asks about a protest. = 1
+n The protest is in Cali. = 0
+x Extract the day. = jueves
+x Extract the protest organizer. = -
+c What is the message about? [a protest|a birthday|a wedding|a trip to the beach] = a protest
+s How concerned is the sender? [not concerned|a bit concerned|very concerned] = a bit concerned
+
+@es Hola Diego, quería confirmar que mañana no hay clase de inglés porque el profe está enfermo. Nos vemos el jueves.
+n The English class is cancelled tomorrow. = 1
+n The English class is cancelled on Thursday. = 0
+x Extract the subject. = inglés
+x Extract the reason. = el profe está enfermo
+c What kind of message is this? [class update|bank alert|a recipe|job offer] = class update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Mijo, el de la tienda dice que el arroz subió a 4.800 el kilo. ¿Qué hacemos? Ya no me alcanza para el mercado completo
+n The rice price went up. = 1
+n The rice price went down. = 0
+x Extract the product. = arroz
+x Extract the new price. = 4.800
+c What is the message about? [rising food prices|a sports bet|a car dealer|a wedding] = rising food prices
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Hi! Your flight to Medellin has been rescheduled to 7:15 pm on December 9. Please check in online 24 hours before.
+n The flight time changed. = 1
+n The flight is to Cali. = 0
+x Extract the airline. = -
+x Extract the new time. = 7:15 pm
+c What kind of message is this? [travel alert|job offer|recipe|sports score] = travel alert
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es ¡Mañana cumple años el Miguelito! Les recuerdo que cada quien pone 20 mil para el regalo. Me lo pasan por Daviplata
+n The group collects money for a gift. = 1
+n The birthday is today. = 0
+x Extract the person. = Miguelito
+x Extract the payment app. = Daviplata
+x Extract the amount each person gives. = 20 mil
+c What is the topic? [a birthday collection|a car sale|a bank fee|a music tour] = a birthday collection
+s How excited is the sender? [not excited|a bit excited|very excited] = a bit excited
+
+@es Carolina, no pude subir la foto del paseo al grupo, ¿me la reenvías? Está en el correo con el asunto Cerro Monserrate
+n The sender cannot upload a photo. = 1
+n The sender took the photo in Medellín. = 0
+x Extract the place. = Cerro Monserrate
+x Extract the thing they want. = la foto
+c What does the sender want? [a forwarded photo|a loan|a new phone|a refund] = a forwarded photo
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Parce, my car insurance expired ayer y la policía me paró, the officer said que tengo que pagar 200 mil de multa
+n The sender got a fine from the police. = 1
+n The sender's insurance is still valid. = 0
+x Extract the amount. = 200 mil
+x Extract the expired item. = car insurance
+c What kind of message is this? [a traffic problem|a birthday invite|a recipe|a sports score] = a traffic problem
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = very stressed
+
+@es Hija, ¿ya te fijaste si el colegio mandó la lista de útiles? Yo no la he visto en el correo. Creo que se la pidieron a las hermanas
+n The sender asks about a school list. = 1
+n The sender has already seen the list. = 0
+x Extract the price of the supplies. = -
+x Extract who got the list. = las hermanas
+c What is the topic? [school supplies|a bank card|a wedding|a car fix] = school supplies
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@es ¿Tú ya sabes qué vas a hacer con las vacaciones de diciembre? Yo pensaba ir a Mompox pero los pasajes están muy caros.
+n The sender is planning a December trip. = 1
+n The sender already bought the tickets. = 0
+x Extract the destination. = Mompox
+x Extract the issue. = los pasajes están muy caros
+c What is the topic? [travel plans|a bank loan|a recipe|a car sale] = travel plans
+s How positive is the tone? [negativo|neutral|positivo] = neutral
+
+@es Doctor, ya tomé el jarabe tres veces al día como me dijo. Pero la tos sigue igual de fuerte en la noche.
+n The sender is taking the medicine as told. = 1
+n The cough got better. = 0
+x Extract the medicine. = jarabe
+x Extract the symptom. = la tos
+c What is the message about? [a cough|a broken leg|a car accident|a diet] = a cough
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es La clave del Wi-Fi de la oficina cambió a Chispa2026! Y no la compartan en el grupo público, por favor
+n The Wi-Fi password changed. = 1
+n The Wi-Fi is public and everyone should share the password. = 0
+x Extract the place. = oficina
+x Extract the new password. = Chispa2026!
+c What kind of message is this? [IT notice|a recipe|a travel plan|a dating app] = IT notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Acabo de llegar a la sede de Barranquilla para la capacitación. El hotel queda a tres cuadras del centro comercial
+n The sender arrived in Barranquilla. = 1
+n The training is in Cali. = 0
+x Extract the city. = Barranquilla
+x Extract the distance. = tres cuadras
+c What is the topic? [work training|a dentist visit|a bank loan|a movie] = work training
+s How positive is the tone? [negativo|neutral|positivo] = neutral
+
+@mix Hey mamá, I'm at the mall con las niñas, we're gonna eat helado y regresamos a las 7. Don't wait up
+n The sender will return at 7. = 1
+n The sender is at home now. = 0
+x Extract the place. = mall
+x Extract the food. = helado
+c What is the message about? [a family outing|a bank loan|a job offer|a car sale] = a family outing
+s How casual is the message? [formal|neutral|casual] = casual
+
+@es Por favor, el paquete del seguro de vida llegó a nombre de mi esposo. ¿Me lo puede mandar a la dirección de la calle 9 con carrera 15?
+n The sender asks for a package to be redirected. = 1
+n The package is addressed to the sender. = 0
+x Extract the postal code. = -
+x Extract the person. = mi esposo
+c What does the sender want? [a redirected package|a loan|a refund|a new job] = a redirected package
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Lo del concierto quedó aplazado. Los boletos sirven para la nueva fecha, 14 de febrero en el Movistar Arena. ¿Te sirve?
+n The concert was postponed. = 1
+n The tickets are no longer valid. = 0
+x Extract the venue. = Movistar Arena
+x Extract the new date. = 14 de febrero
+c What is the message about? [a concert change|a bank fee|a job offer|a recipe] = a concert change
+s How positive is the news? [negative|neutral|positive] = neutral
+
+@es Estimado Juan, su trámite de visa fue radicado en el consulado de Caracas. Revise su correo en las próximas 48 horas para la cita.
+n The visa application was submitted. = 1
+n The visa application was rejected. = 0
+x Extract the consulate city. = Caracas
+x Extract the time window. = 48 horas
+c What kind of message is this? [visa update|cooking tip|sports news|a loan offer] = visa update
+s How formal is the message? [informal|neutral|formal] = formal

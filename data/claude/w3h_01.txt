@@ -1,0 +1,238 @@
+@mix ya salió la lista del setlist? I really want to know si tocan Ojitos Lindos, el concierto es el viernes
+n The sender is asking about a concert setlist. = 1
+n The concert already happened. = 0
+x Extract the song name. = Ojitos Lindos
+x Extrae el día del concierto. = viernes
+c Which app should handle this? [music|maps|banking|weather] = music
+
+@es Vamos a la cancha este domingo a ver el clásico, llevemos las banderas y no se olviden de la cerveza fría
+n The sender invites friends to a game. = 1
+n El mensaje habla de un partido ya jugado. = 0
+x Extract the day. = domingo
+x Extrae qué van a ver. = el clásico
+c What kind of message is this? [sports plan|work request|bank alert|recipe] = sports plan
+x Extract what to bring. = las banderas
+
+@en Anyone down to binge the new season of Severance this weekend? I'm free Saturday night, we can do pizza and watch at my place
+n The sender is proposing a weekend plan. = 1
+n The sender wants to cancel a plan. = 0
+x Extract the show name. = Severance
+x Extract the day. = Saturday night
+s How eager is the sender? [not eager|somewhat eager|very eager] = somewhat eager
+x Extract the food. = pizza
+
+@mix Bro the Lakers game was insane, pero el árbitro robó the last 2 minutes, ni modo
+n The sender is talking about a basketball game. = 1
+n The sender is complaining about a food delivery. = 0
+x Extract the team. = Lakers
+x Extrae el tiempo que faltaba. = 2 minutes
+c What is the topic? [sports|cooking|banking|travel] = sports
+x Extract the stadium name. = -
+
+@es Oye te acuerdas que me debes las boletas del partido de Nacional? Me las pagas por Nequi cuando puedas porfa
+n The sender wants money back for tickets. = 1
+n El mensaje es una invitación a un concierto. = 0
+x Extract the team. = Nacional
+x Extrae el medio de pago. = Nequi
+c Which app should handle this? [payments|music|maps|recipes] = payments
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Festival tickets go on sale Friday at 10am. Set a reminder, they sell out in minutes last time
+n The message is a reminder about a sale. = 1
+n Tickets are already sold out. = 0
+x Extract the time. = 10am
+x Extract the price. = -
+c What should the assistant do? [set a reminder|play music|book a flight|send money] = set a reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Mañana we're going to Tulum pa' ver el partido de la Selección? I'm so ready, pero el vuelo sale a las 6
+n The sender plans to travel. = 1
+n The sender is leaving today. = 0
+x Extract the destination. = Tulum
+x Extrae la hora del vuelo. = 6
+c Which app should handle this? [travel|music|notes|banking] = travel
+x Extract the team. = Selección
+
+@es Ya tengo las entradas para Maluma en el Movistar Arena, quedamos en la puerta 4 a las 7 y nada de llegar tarde
+x Extract the artist. = Maluma
+x Extrae el lugar del concierto. = Movistar Arena
+n The sender already has tickets. = 1
+n El mensaje pide dinero para entradas. = 0
+c What kind of message is this? [concert plan|job offer|scam|recipe] = concert plan
+x Extract the meeting door. = puerta 4
+
+@en Heads up, the Netflix season finale drops Thursday at midnight. No spoilers in the group chat pls!!
+n The message warns about spoilers. = 1
+n The finale has already aired. = 0
+x Extract the day. = Thursday
+x Extract the platform. = Netflix
+s How strongly does the sender feel about spoilers? [not at all|a little|strongly] = strongly
+
+@mix hey, quedamos en el parque el sábado para el picnic? llevo la guitarra y tú traes los snacks, ok?
+n The sender proposes a picnic. = 1
+n The sender needs a ride to the park. = 0
+x Extract the place. = el parque
+x Extrae qué lleva el remitente. = la guitarra
+c What does the sender want? [confirm plans|buy a ticket|cancel a trip|renew insurance] = confirm plans
+x Extract the item the other person brings. = snacks
+
+@es Qué bueno que ganó Colombia!!! 🇨🇴 Me quedé afónico gritando. Mañana repetimos en la casa de Lucho
+n The sender is celebrating a win. = 1
+n El remitente se queja de la derrota. = 0
+x Extract the team. = Colombia
+x Extrae dónde será la reunión. = la casa de Lucho
+s How excited is the sender? [not excited|somewhat excited|very excited] = very excited
+
+@en ok the Coachella lineup dropped and I'm not okay. Can we split the Airbnb 4 ways? Zoe says she's in.
+n The sender needs help splitting costs. = 1
+n Zoe has said no. = 0
+x Extract the festival. = Coachella
+x Extract the number of people sharing. = 4
+c What kind of message is this? [group plan|bank alert|job offer|newsletter] = group plan
+x Extract the name of the person who agreed. = Zoe
+
+@mix el domingo hay carrera en el Parque Simón Bolívar, ¿te anotas? I need someone to run with me, la cuota son 50 mil
+n The sender is inviting someone to a race. = 1
+n The race is on Monday. = 0
+x Extract the place. = Parque Simón Bolívar
+x Extrae el precio de la inscripción. = 50 mil
+c What does the sender ask? [join a run|sell a bike|cancel a trip|pay a bill] = join a run
+
+@mix Ya vi el trailer de la nueva peli de Spider-Man, pero honestly the cinema ticket is too expensive, we should go al cine el domingo con la familia
+n The sender suggests going to the movies. = 1
+n The sender is buying a ticket now. = 0
+x Extract the day. = domingo
+x Extrae quién va a ir. = la familia
+s How much does the sender dislike the ticket price? [not at all|a little|a lot] = a lot
+
+@es Hola, soy Andrea de la boletería del Estadio, tu boleta para el partido del 14 de marzo quedó cancelada por un error. Llámanos al 3104567890.
+n This is from a ticket office. = 1
+n El mensaje confirma una compra exitosa. = 0
+x Extract the phone number. = 3104567890
+x Extrae la fecha del partido. = 14 de marzo
+c What is the sender's likely intent? [report a cancelled ticket|share a playlist|plan a trip|ask for a recipe] = report a cancelled ticket
+x Extract the name of the sender. = Andrea
+
+@en The Spotify Wrapped is out! Top artist: Bad Bunny, top song "Monaco", 84 hours. Honestly embarrassing.
+n The sender shares their listening stats. = 1
+n The sender is booking a concert. = 0
+x Extract the top artist. = Bad Bunny
+x Extract the number of hours. = 84
+s How does the sender feel about their stats? [embarrassed|neutral|proud] = embarrassed
+x Extract the top song. = Monaco
+
+@mix bro the Real Madrid vs Barça is on tonight, mi hermano says he's coming al bar con los pelados, you in?
+n The sender invites someone to watch a match. = 1
+n The match takes place next week. = 0
+x Extract the teams. = Real Madrid vs Barça
+x Extrae con quién va el remitente. = los pelados
+c What does the sender want? [a reply to a plan|a bank transfer|a weather update|a playlist] = a reply to a plan
+
+@es Llevo tres horas en la fila para la boletería del concierto de Shakira y nada, se agotaron las de pie. Sistema de mierda.
+n The sender is waiting in line. = 1
+n El remitente ya tiene boletas de pie. = 0
+x Extract the artist. = Shakira
+x Extrae cuánto tiempo lleva esperando. = tres horas
+s How frustrated is the sender? [a little|somewhat|very] = very
+
+@en need to return the gym-bag and the signed Pearl Jam vinyl to Marco before Sunday, can you remind me tomorrow morning?
+n The sender wants a reminder. = 1
+n The vinyl belongs to the sender. = 0
+x Extract the person to return to. = Marco
+x Extract the deadline. = Sunday
+c Which app should handle this? [reminders|music|maps|photos] = reminders
+x Extract the band. = Pearl Jam
+
+@mix No puedo creer que Peso Pluma canceló el show en Medellín, ya compré the ticket, quiero mi plata de vuelta
+n The sender is angry about a cancelled show. = 1
+n The sender is happy about the concert. = 0
+x Extract the artist. = Peso Pluma
+x Extrae la ciudad. = Medellín
+c What does the sender want? [a refund|a playlist|a weather update|a recipe] = a refund
+s How upset is the sender? [a little|somewhat|very] = very
+
+@es Termino la temporada de La Casa de Papel esta noche, no me digan nada que estoy al día!!
+n The sender has finished a series season. = 1
+n El remitente pide que le cuenten el final. = 0
+x Extract the series. = La Casa de Papel
+x Extrae cuándo lo termina. = esta noche
+c What is the main point? [finished a show|bought a ticket|cancelled a trip|lost a game] = finished a show
+
+@en Hey Sam, the band's soundcheck is at 4 but the doors open at 7. Bring your own earplugs, the venue won't sell them.
+n The venue sells earplugs. = 0
+n The sender mentions a soundcheck. = 1
+x Extract the soundcheck time. = 4
+x Extract the door time. = 7
+c What kind of message is this? [concert logistics|tax form|medical appointment|job interview] = concert logistics
+x Extract the name of the person addressed. = Sam
+
+@mix pues ya terminé el curso de guitarra, so now I wanna play "Wonderwall" en el karaoke del viernes
+n The sender finished a guitar course. = 1
+n The karaoke is on Saturday. = 0
+x Extract the song. = Wonderwall
+x Extrae el día. = viernes
+s How confident is the sender? [not confident|somewhat confident|very confident] = somewhat confident
+
+@es Vamos a ir a los Juegos Olímpicos del barrio el sábado? El domingo no puedo, tengo que ir a la boda de mi prima en Pereira.
+n The sender cannot go on Sunday. = 1
+n El remitente quiere ir a los juegos el domingo. = 0
+x Extract the city. = Pereira
+x Extrae el día que propone. = sábado
+c What does the sender propose? [a sports outing|a bank loan|a trip abroad|a cooking class] = a sports outing
+x Extract the family event. = la boda de mi prima
+
+@en Just got my Ticketmaster confirmation for Taylor's show. Row 14, seat 7, section 205. Don't forget we have to be there by 6:30!
+n The sender received a ticket confirmation. = 1
+n Ticketmaster refunded the ticket. = 0
+x Extract the row number. = 14
+x Extract the section. = 205
+x Extract the arrival time. = 6:30
+c Which app should handle this? [calendar|music|banking|recipes] = calendar
+x Extract the artist. = Taylor
+
+@mix Esta noche no puedo salir, estoy full cansado de tanto gym pero el fin de semana sí, ya quiero ir a la playa con mis panas
+n The sender is too tired to go out tonight. = 1
+n The sender is going to the beach tonight. = 0
+x Extract the place. = la playa
+x Extrae con quién va. = mis panas
+s How tired is the sender? [not tired|a bit tired|very tired] = very tired
+c What is the topic? [weekend plans|banking|health insurance|car repair] = weekend plans
+
+@es Ayer vi a Nacional perder 3 a 0 y todavía no me recupero. Mañana entreno con el equipo, ¿me acompañas?
+n The sender watched a football match. = 1
+n El remitente ganó el partido. = 0
+x Extract the score. = 3 a 0
+x Extrae el equipo. = Nacional
+c What is the sender asking? [to join training|to buy a jersey|to cancel a ticket|to send money] = to join training
+
+@en My brother's band opens the show at the Fillmore this Thursday. Can you come early and help us load in around 4?
+n The sender asks for help before a show. = 1
+n The show is next Monday. = 0
+x Extract the venue. = the Fillmore
+x Extract the time for helping. = 4
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract whose band opens the show. = My brother's band
+
+@mix okay so the fútbol 5 is canceled because it's raining, pero still wanna grab tacos after? the place near la estación, around 8
+n The sender suggests food after a game. = 1
+n The futsal game is still on. = 0
+x Extract the time. = 8
+x Extrae el lugar. = la estación
+c What is the reason the game was cancelled? [rain|a flat tire|a sick player|the referee] = rain
+x Extract the food. = tacos
+
+@es ¿Sabes si ya salieron las preventas de Karol G? Mi hermana me dijo que las de Bancolombia son desde las 10 de la mañana.
+n The sender is asking about ticket presales. = 1
+n La hermana ya compró las entradas. = 0
+x Extract the artist. = Karol G
+x Extrae el banco. = Bancolombia
+c Which app should handle this? [music|banking|weather|maps] = music
+x Extract the time. = las 10 de la mañana
+
+@en Whoever took my Bulls cap at the bar last night, I want it back. It's the red one with the logo on the back. Just hit me up.
+n The sender lost a cap at a bar. = 1
+n The sender is selling a cap. = 0
+x Extract the team. = Bulls
+x Extract the item color. = red
+s How annoyed is the sender? [not at all|a little|very] = a little
+c What does the sender want? [their cap back|a refund|a ride|a playlist] = their cap back
