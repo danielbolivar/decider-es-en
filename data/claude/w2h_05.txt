@@ -1,0 +1,249 @@
+@mix ayy mi madre ya me mandó 3 mensajes sobre la visa, she wants to know if the appointment is still on the 12th o no
+n The sender's mother sent three messages. = 1
+x Extract the document. = visa
+x Extract the date. = 12th
+n The appointment was moved to the 20th. = 0
+c What does the sender want to know? [whether the appointment is still on|where to park|what to cook|which bus to take] = whether the appointment is still on
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Señor Herrera, le confirmo que la clase de hoy se traslada al auditorio grande por el daño del aire acondicionado. Llegue temprano por favor.
+n El mensaje avisa de un cambio de lugar. = 1
+x Extrae el apellido del profesor. = Herrera
+x Extrae el lugar nuevo. = auditorio grande
+n La clase se canceló por lluvia. = 0
+c ¿Qué tipo de mensaje es? [aviso de clase|oferta de trabajo|alerta bancaria|publicidad] = aviso de clase
+s ¿Qué tan urgente es? [nada|algo|muy] = algo
+
+@en Dude the wifi on the 4th floor is down again. I've been trying to submit my lab for 40 minutes and the portal keeps timing out.
+n The sender cannot submit work because of wifi. = 1
+x Extract the floor. = 4th floor
+x Extract how long they have tried. = 40 minutes
+n The sender submitted the lab successfully. = 0
+c What is the sender's problem? [wifi outage|a parking ticket|a broken bike|a lost wallet] = wifi outage
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@mix Mi hermano dice que el carro de la familia es gratis para usarlo, pero la gasolina la pago yo, so is that a deal or no? I'm broke ahora
+n The sender's brother says the car is free to use. = 1
+x Extract the item. = carro
+x Extract the cost the sender pays. = gasolina
+n The sender's brother pays for the gas. = 0
+c What is the sender asking? [whether a deal is good|how to cook rice|where to buy shoes|when to file taxes] = whether a deal is good
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@es Buenos días, ¿me podría enviar la carta de aceptación al correo? La necesito para tramitar el visado de estudiante antes de agosto.
+n La persona pide una carta de aceptación. = 1
+x Extrae el documento. = carta de aceptación
+x Extrae el trámite. = visado de estudiante
+n La persona ya tiene la visa. = 0
+c ¿Qué tipo de mensaje es? [solicitud de documento|alerta de robo|oferta de empleo|receta] = solicitud de documento
+s ¿Qué tan urgente es? [nada|algo|muy] = muy
+
+@en Hi! I'm Priya from the Chem department. We're hiring two undergrad assistants for the summer, $18 an hour, 10 hours a week.
+n The sender works in the Chem department. = 1
+x Extract the pay. = $18
+x Extract the hours. = 10 hours
+n The sender is hiring graduate students. = 0
+c What kind of message is this? [job offer|bank alert|grocery list|parking notice] = job offer
+s How formal is the message? [informal|neutral|formal] = neutral
+x Extract the number of positions. = two
+
+@mix Ya me inscribí al club de debate, pero I'm not sure if I can handle el horario con mis clases de los martes y jueves. ¿Qué opinas?
+n The sender joined a debate club. = 1
+x Extract the club. = debate
+x Extract the days in conflict. = martes y jueves
+n The sender is dropping the debate club. = 0
+c What is the sender asking? [an opinion|a bank transfer|a plane ticket|a new phone] = an opinion
+s How unsure is the sender? [not unsure|a bit unsure|very unsure] = a bit unsure
+
+@es Hola, mi nombre es Camila Ruiz y soy la coordinadora del programa de intercambio. Su plaza en Valencia está confirmada para septiembre. Envíe su pasaporte antes del 30 de mayo.
+n El mensaje confirma una plaza. = 1
+x Extrae el nombre de la coordinadora. = Camila Ruiz
+x Extrae la ciudad del intercambio. = Valencia
+x Extrae el documento a enviar. = pasaporte
+n La plaza fue cancelada. = 0
+c ¿Qué tipo de mensaje es? [confirmación de programa|oferta de trabajo|cuenta de banco|aviso de compra] = confirmación de programa
+
+@en Ok, the thesis committee wants my draft by Thursday, but my data is still in progress. Should I ask for a 2 week extension or just submit what I have?
+n The sender is asking about a deadline. = 1
+x Extract the deadline. = Thursday
+x Extract the extension length they want. = 2 week
+n The data analysis is complete. = 0
+c What is the sender unsure about? [whether to ask for an extension|how to paint a wall|where to buy coffee|what time to sleep] = whether to ask for an extension
+s How stressed is the sender? [calm|a bit stressed|very stressed] = very stressed
+
+@mix bro, el taller de fotografía se llenó en 5 minutos, pero the instructor said que si cancelas alguien, puedes entrar. ¿Te animas a dejarlo?
+n The photography workshop filled up. = 1
+x Extract the class. = taller de fotografía
+x Extract the time it took to fill. = 5 minutos
+n The instructor offers a free seat to everyone. = 0
+c What is the message asking? [whether to give up a spot|where to buy film|how to paint|what time it is] = whether to give up a spot
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@es Cuando salgas de práctica compra pan y leche, y revisa si el gas ya llegó. Si no llegó, llama a la casera que la dejo con el número.
+n La persona pide que se compre pan. = 1
+x Extrae los productos. = pan y leche
+x Extrae a quién se debe llamar. = casera
+n La persona pide llevar a alguien al aeropuerto. = 0
+c ¿Qué tipo de mensaje es? [pedido de compras|anuncio de trabajo|alerta de banco|invitación de boda] = pedido de compras
+s ¿Qué tan urgente es? [nada|algo|muy] = algo
+
+@en Mom, I'm not coming home for Thanksgiving. The finals schedule put my last exam on the 26th, so I'll call on the 27th.
+n The sender is not going home for Thanksgiving. = 1
+x Extract the date of the last exam. = 26th
+x Extract when they will call. = 27th
+n The sender will go home for Thanksgiving. = 0
+c What kind of message is this? [family update|bank alert|job offer|parking ticket] = family update
+s How sorry is the sender? [not sorry|a bit sorry|very sorry] = a bit sorry
+
+@mix Busco compañeros para el proyecto de economía, somebody who can do the Excel part y que sea responsable. Escríbanme si les interesa.
+n The sender is looking for teammates. = 1
+x Extract the subject. = economía
+x Extract the skill needed. = Excel
+n The sender already has a full team. = 0
+c What is the sender looking for? [teammates|an apartment|a dog sitter|a used car] = teammates
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Mija, ya llegué a Madrid! El apartamento de la calle Atocha es pequeñito pero bonito, y la señora de abajo es muy amable. Te escribo más tarde.
+n La persona llegó a Madrid. = 1
+x Extrae la calle. = Atocha
+x Extrae cómo describe el apartamento. = pequeñito pero bonito
+n La persona vive en Barcelona. = 0
+c ¿Qué tipo de mensaje es? [actualización personal|oferta de trabajo|alerta de banco|factura] = actualización personal
+s ¿Qué tan contenta está? [nada|algo|mucho] = mucho
+
+@mix oye that scholarship interview was intense, they asked me about my thesis and I froze on the question about budgets. Me siento fatal.
+n The sender felt bad after the interview. = 1
+x Extract the topic they asked about. = budgets
+x Extrae cómo se siente. = fatal
+n The sender says the interview went perfectly. = 0
+c What is the message about? [a scholarship interview|a car sale|a recipe|a sports game] = a scholarship interview
+s How does the sender feel? [very negative|mixed|very positive] = very negative
+
+@en Great talk today! Can you send the slides and the reading list to the group chat? I want to start the summary before the midterm on the 9th.
+n The sender liked the talk. = 1
+x Extract the item to send. = slides
+x Extract the exam date. = 9th
+n The sender is asking for a receipt. = 0
+c What does the sender want? [slides and a reading list|a refund|a parking pass|a dinner menu] = slides and a reading list
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es Recibimos tu solicitud de inscripción a la maestría. Te llegará un correo con tu número de expediente en 5 días hábiles.
+n La solicitud de inscripción fue recibida. = 1
+x Extrae el tipo de programa. = maestría
+x Extrae el plazo de respuesta. = 5 días hábiles
+n La persona ya recibió el número de expediente. = 0
+c ¿Qué tipo de mensaje es? [confirmación administrativa|alerta de robo|oferta de compra|receta de cocina] = confirmación administrativa
+s ¿Qué tan urgente es? [nada|algo|muy] = nada
+
+@mix el parcial de química salió mal, I got a 2.8 and tengo que repetir the lab, pero my mom says it's fine. Ni modo.
+n The sender got a 2.8 on the chemistry exam. = 1
+x Extract the subject. = química
+x Extract the grade. = 2.8
+n The sender passed the lab. = 0
+c How does the sender feel? [resigned|excited|jealous|confused] = resigned
+s How bad is the news? [not bad|somewhat bad|very bad] = somewhat bad
+
+@en Heads up: the Thursday seminar was moved to room 210. The projector is broken in 201 so don't go there. Bring your own laptop charger too.
+n The seminar was moved to room 210. = 1
+x Extract the day. = Thursday
+x Extract the room they should avoid. = 201
+n The seminar was canceled. = 0
+c What kind of message is this? [room change notice|job offer|bank alert|party invite] = room change notice
+s How important is the notice? [not important|somewhat important|very important] = somewhat important
+
+@es Por favor, no dejen basura en el salón de descanso del departamento. El otro día encontramos comida podrida y la limpieza tuvo que venir.
+n El mensaje pide limpieza en un salón. = 1
+x Extrae el lugar. = salón de descanso
+x Extrae qué encontraron. = comida podrida
+n El mensaje felicita al equipo de limpieza. = 0
+c ¿A quién va dirigido? [estudiantes del departamento|el banco|un hospital|los vecinos] = estudiantes del departamento
+s ¿Qué tan firme es el pedido? [sugerencia|pedido|regla estricta] = pedido
+
+@mix yo sé que tienes el examen, pero can you pass me the notes de la clase de anatomía? Te pago un café mañana, ¿sí?
+n The sender asks for class notes. = 1
+x Extract the subject. = anatomía
+x Extract what the sender offers in return. = un café
+n The sender offers to pay with money. = 0
+c What does the sender want? [class notes|a bank loan|a sofa|a dog walk] = class notes
+s How polite is the request? [rude|neutral|polite] = polite
+
+@en Tell me the good news. Did the lab get your abstract accepted for the conference in Austin? We're all waiting to hear. 🤞
+n The sender asks about an abstract. = 1
+x Extract the conference city. = Austin
+x Extract the document. = abstract
+n The sender already knows the abstract was accepted. = 0
+c What kind of message is this? [question|reminder|invoice|alert] = question
+s How hopeful is the tone? [neutral|hopeful|very hopeful] = hopeful
+
+@es Nos vemos el viernes en el partido del equipo de fútbol de la uni. Traigan camiseta blanca, la cancha es la del sur, y no lleguen tarde como la última vez.
+n El mensaje convoca a un partido. = 1
+x Extrae el día. = viernes
+x Extrae la cancha. = la del sur
+n El partido fue ayer. = 0
+c ¿Qué tipo de mensaje es? [convocatoria deportiva|factura de luz|cita médica|oferta de crédito] = convocatoria deportiva
+s ¿Qué tan emocionado está? [nada|algo|mucho] = algo
+
+@mix ok, the TA said la nota del quiz is in the portal but I don't see mi nombre, is it a mistake or did I miss the quiz?
+n The sender cannot see their name on the grades. = 1
+x Extract the place where grades are. = portal
+x Extract the name missing. = mi nombre
+n The TA said the grade is not posted yet. = 0
+c What is the sender asking? [whether they missed the quiz|where to park|how to cook|which movie] = whether they missed the quiz
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@en Hello, this is Metro Credit Union. A $150 overdraft fee was charged to your student account on Oct 3. Call us before Friday to dispute it.
+n This is a bank notice. = 1
+x Extract the fee amount. = $150
+x Extract the date of the charge. = Oct 3
+n The fee was refunded already. = 0
+c What should the reader do? [call to dispute|buy a ticket|share a photo|reply with a password] = call to dispute
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+x Extract the deadline. = Friday
+
+@mix holaaa!! la fiesta de la Asociación Latina es el 15, pero we need 20 voluntarios para el setup. Sign up en the link o escribe aquí. Gracias!!! 🎉
+n The party is on the 15th. = 1
+x Extract the number of volunteers. = 20
+x Extract the event. = fiesta de la Asociación Latina
+n The party needs no volunteers. = 0
+c What kind of message is this? [volunteer request|bank alert|job rejection|car sale] = volunteer request
+s How excited is the tone? [calm|neutral|excited] = excited
+
+@es El seguro del carro vence el 28 de noviembre. Si no lo renuevas te cobran una multa de $300.000 y te pueden retener la licencia.
+n El mensaje advierte de una multa. = 1
+x Extrae la fecha de vencimiento. = 28 de noviembre
+x Extrae el monto de la multa. = $300.000
+n El seguro ya fue renovado. = 0
+c ¿Qué tipo de mensaje es? [aviso de seguro|receta|oferta de viaje|invitación a fiesta] = aviso de seguro
+s ¿Qué tan grave es? [leve|moderada|grave] = grave
+
+@mix Hey Lina, did you finish the questionnaire for the research study? Necesito cinco respuestas más para cerrar la muestra, and it's due tonight.
+n The sender needs five more answers. = 1
+x Extract the person. = Lina
+x Extract the number of responses needed. = cinco
+n The questionnaire was due last week. = 0
+c What is the sender asking? [whether a questionnaire is done|where to eat|how to fix a bike|when to renew a visa] = whether a questionnaire is done
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Uh, the cafeteria is closed for renovations until January. Plan your lunches around the library café and the vending machines on the 2nd floor.
+n The cafeteria is closed until January. = 1
+x Extract the place for lunch. = library café
+x Extract the floor with machines. = 2nd
+n The library café is closed for renovations. = 0
+c What is the message about? [campus food|car repair|gym membership|job interview] = campus food
+s How helpful is the tone? [unhelpful|neutral|helpful] = helpful
+
+@es Hola, soy el tío Julio. Te llamo el domingo para saber cómo te fue en los exámenes finales. Si necesitas plata para el bus, dime nomás.
+n El tío ofrece ayuda con dinero. = 1
+x Extrae el nombre. = Julio
+x Extrae el día de la llamada. = domingo
+n El tío pide dinero prestado. = 0
+c ¿Qué tipo de mensaje es? [mensaje familiar|alerta bancaria|oferta de trabajo|factura] = mensaje familiar
+s ¿Qué tan cariñoso es? [nada|algo|mucho] = mucho
+
+@mix Acabo de recibir la carta de la facultad de medicina. Estoy in shock, I got in! Ahora tengo que contarle a mi abuela, she's going to cry.
+n The sender got into medical school. = 1
+x Extract the school. = facultad de medicina
+x Extract who they will tell. = abuela
+n The sender was rejected by the school. = 0
+c What kind of news is this? [good news|bank alert|lost package|traffic ticket] = good news
+s How emotional is the sender? [not emotional|a bit emotional|very emotional] = very emotional

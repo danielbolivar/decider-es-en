@@ -1,0 +1,219 @@
+@es Ualá: te llegó un pago de $45.000 de Lucía Fernández. Tu saldo ahora es $120.450. Ver detalle.
+n The message reports money received. = 1
+n El saldo bajó a $0. = 0
+x Extract the amount. = $45.000
+x Extrae quién envió el pago. = Lucía Fernández
+c What kind of message is this? [payment received|job offer|scam|personal chat] = payment received
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Your Gemini sign-in code is 118304. Expires in 5 min. If you did not try to sign in, change your password.
+n The code is valid for 5 minutes. = 1
+n The sender is asking for a password. = 0
+x Extract the code. = 118304
+x Extract the expiration. = 5 min
+c What kind of message is this? [security code|bank alert|newsletter|job offer] = security code
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Correos: tu paquete no pudo entregarse porque no había nadie. Reprográmalo en correos-entrega-seguro.es antes de 48 h.
+n This message may be a phishing attempt. = 0.9
+n The delivery was successful. = 0
+x Extract the link. = correos-entrega-seguro.es
+x Extract the time limit. = 48 h
+c What should the reader do? [ignore it and check the official site|pay the fee|send the code|reply with the address] = ignore it and check the official site
+s How suspicious is it? [not suspicious|somewhat suspicious|very suspicious] = very suspicious
+
+@en Your order has shipped! Track it with USPS number 9400 1000 0000 0000 0000 00. Estimated delivery: Dec 9.
+n The order has shipped. = 1
+n The order was refunded. = 0
+x Extract the tracking number. = 9400 1000 0000 0000 0000 00
+x Extract the estimated delivery date. = Dec 9
+c What kind of message is this? [delivery update|bank alert|promotion|scam] = delivery update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Apple ID alert: your account has been suspended due to unusual activity. Verify within 12 hours: apple-id-helpdesk-verify.net
+n This is probably a phishing message. = 1
+n The sender is Apple's official support. = 0
+x Extract the domain. = apple-id-helpdesk-verify.net
+x Extract the deadline. = 12 hours
+c What should the reader do? [report and delete|verify the link|reply with the password|share the message] = report and delete
+s How dangerous is it? [harmless|somewhat risky|very risky] = very risky
+
+@es Hijo, ya me depositaron la quincena, ¿te mando para lo del gas? Dime cuánto necesitas.
+n The sender offers to send money. = 1
+n El remitente pide dinero prestado. = 0
+x Extrae el concepto del pago. = gas
+c What kind of message is this? [personal chat|bank alert|job offer|promotion] = personal chat
+s How formal is it? [informal|neutral|formal] = informal
+
+@es Hola, recuerda pagar el recibo de luz de Luz del Sur por S/ 143.50 antes del 15 de diciembre para evitar el corte.
+n The message is a utility billing reminder. = 1
+n El recibo ya fue pagado. = 0
+x Extract the amount. = S/ 143.50
+x Extract the due date. = 15 de diciembre
+c What kind of message is this? [utility billing|job offer|promotion|scam] = utility billing
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Hi, this is Dr. Patel's office. Your lab results are ready. Please call us at 555-0142 to schedule a review.
+n The message is from a medical office. = 1
+n The lab results are not ready yet. = 0
+x Extract the doctor's name. = Dr. Patel
+x Extract the phone number. = 555-0142
+c What kind of message is this? [medical update|bank alert|job offer|promotion] = medical update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Flash sale! Everything in the store is 30% off today only. Use code FLASH30 at checkout. Ends at midnight.
+n The sale ends tomorrow. = 0
+n This message is a promotion. = 1
+x Extract the discount. = 30%
+x Extract the promo code. = FLASH30
+c What kind of message is this? [promotion|security code|bank alert|job offer] = promotion
+s How pushy is the message? [not pushy|somewhat pushy|very pushy] = very pushy
+
+@es Buenas, ¿me puedes pasar el código que te llegó de Banesco? Es para validar el pago del arriendo, gracias.
+n The sender asks for a code the other person received. = 1
+n El mensaje ofrece un premio. = 0
+x Extract the bank name. = Banesco
+x Extract what the payment is for. = arriendo
+c What is the sender asking for? [a code|a loan|a photo|a ride] = a code
+s How suspicious is the message? [not suspicious|somewhat suspicious|very suspicious] = very suspicious
+
+@en Congratulations! You have won an iPhone 17. Pay a $6.99 shipping fee within 24 hours at shipit-gift-now.co to claim it.
+n The prize requires a fee to claim. = 1
+n This is a legitimate giveaway. = 0
+x Extract the fee. = $6.99
+x Extract the website. = shipit-gift-now.co
+c What should the reader do? [ignore and report|pay the fee|enter card details|share it with friends] = ignore and report
+s How risky is this? [harmless|somewhat risky|very risky] = very risky
+
+@en omg did u see the Hulu price increase? $24.99 now, I'm canceling lol
+n The sender is canceling Hulu. = 1
+n The price did not change. = 0
+x Extract the new price. = $24.99
+c What kind of message is this? [personal chat|bank alert|job offer|newsletter] = personal chat
+s How informal is it? [formal|neutral|informal] = informal
+
+@en Notice: Due to a water main break, your building may have low pressure tonight. Crews are on site. More info at cityofriver.gov/alerts.
+n The water pressure may be low. = 1
+n The water is fully shut off for a week. = 0
+x Extract the website. = cityofriver.gov/alerts
+x Extract the time. = tonight
+c What kind of notice is this? [utility notice|newsletter|job offer|promotion] = utility notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Aviso: el sistema del banco estará fuera de servicio el domingo de 1 a 5 a.m. por mantenimiento.
+n The bank system will be down for maintenance. = 1
+n La interrupción es el sábado. = 0
+x Extract the day. = domingo
+x Extract the time window. = 1 a 5 a.m.
+c What kind of notice is this? [bank notice|job offer|promotion|personal chat] = bank notice
+s How important is it? [not important|somewhat important|very important] = somewhat important
+
+@es El Centro Médico Los Andes le recuerda su cita de control hoy a las 3:30 p.m. Por favor llegue 20 minutos antes con su carné.
+n The appointment is today. = 1
+n La cita se pasó para la próxima semana. = 0
+x Extract the time. = 3:30 p.m.
+x Extract the document to bring. = carné
+c What kind of message is this? [appointment reminder|bank alert|job offer|newsletter] = appointment reminder
+s How formal is it? [informal|neutral|formal] = formal
+
+@en Invitation: Birthday brunch, Sat Dec 19, 11:00 AM at Ruby's Kitchen. RSVP by Dec 12.
+n The invitation requires an answer by December 12. = 1
+n The event is on Sunday, December 20. = 0
+x Extract the event type. = Birthday brunch
+x Extract the venue. = Ruby's Kitchen
+c What is the message asking for? [RSVP|pay a fee|send a code|share a photo] = RSVP
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Vodafone: has consumido el 90% de tus datos este mes. Activa un bono extra de 5 GB por 2 € con el botón de abajo.
+n The user has used most of their data. = 1
+n The user has unlimited data. = 0
+x Extract the extra data amount. = 5 GB
+x Extract the price. = 2 €
+c What is the message trying to sell? [extra data|a new phone|a bank loan|a flight] = extra data
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Resultado Pega 3 de hoy: 482. Usted no ganó esta vez. Próximo sorteo mañana 8 p.m.
+n The message is a lottery result. = 1
+n The user won the prize. = 0
+x Extract the winning number. = 482
+x Extrae cuándo es el próximo sorteo. = mañana
+c What kind of message is this? [lottery result|bank alert|job offer|personal chat] = lottery result
+s How positive is the tone? [negative|neutral|positive] = neutral
+
+@en USCIS update: Your case status changed to "Case Was Approved". Log in to your account to view the notice.
+n The case status changed. = 1
+n The case was denied. = 0
+x Extract the new status. = Case Was Approved
+c What kind of message is this? [government update|bank alert|promotion|scam] = government update
+s How important is it? [not important|somewhat important|very important] = very important
+
+@es Tu recibo de CFE de este mes: $1,284 vence el 20/12. Paga en OXXO o en la app para no tener recargos.
+n The bill is due on December 20. = 1
+n The bill was paid on December 1. = 0
+x Extract the amount. = $1,284
+x Extract the payment place. = OXXO
+c Which app should handle this? [payments|music|maps|notes] = payments
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Che, la reunión del consorcio se pasó para el jueves 17 a las 19 hs en el SUM. Traé tus papeles.
+n The meeting is on Thursday the 17th. = 1
+n The meeting was cancelled. = 0
+x Extract the day. = jueves 17
+x Extract the room. = SUM
+c What kind of message is this? [meeting update|bank alert|job offer|scam] = meeting update
+s How informal is it? [formal|neutral|informal] = informal
+
+@es Hacienda: tiene una devolución de 186,40 € pendiente. Confirme su IBAN en la web de la Agencia para recibirla.
+n The message asks to confirm an IBAN. = 1
+n The refund was already paid. = 0
+x Extract the refund amount. = 186,40 €
+x Extract the account type to confirm. = IBAN
+c What should the reader do? [check the official website directly|send the IBAN by reply|pay a fee|forward it] = check the official website directly
+s How suspicious is it? [not suspicious|somewhat suspicious|very suspicious] = somewhat suspicious
+
+@es Recordatorio: tu permiso de circulación vence el 31 de enero. Puedes pagarlo en línea en registrocivil.cl.
+n The permit expires in January. = 1
+n The permit expires in April. = 0
+x Extract the expiration date. = 31 de enero
+x Extract the website. = registrocivil.cl
+c What kind of message is this? [reminder|job offer|bank alert|promotion] = reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ufff the Uber cost $38 pero I didn't book it, alguien usó mi cuenta, ya cambié la clave
+n The sender's account may have been used by someone else. = 1
+n The sender booked the ride. = 0
+x Extract the amount. = $38
+x Extract the action taken. = cambié la clave
+c What kind of message is this? [personal chat|bank alert|job offer|promotion] = personal chat
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@mix Hey, the dentista called, dice que la cita pasó a las 4, ¿puedes ir tú? I'm stuck en la junta
+n The sender is busy in a meeting. = 1
+n The dentist moved the appointment to 9. = 0
+x Extract the new time. = las 4
+x Extract where the sender is. = la junta
+c What does the sender ask? [go to the appointment|pay the bill|cancel the trip|buy a gift] = go to the appointment
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Congrats bro, you got the job! Ya era hora, celebramos el viernes, I'm buying the drinks
+n The sender congratulates someone on a job. = 1
+n The celebration is on Monday. = 0
+x Extract the day of the celebration. = viernes
+x Extract what the sender will pay for. = buying the drinks
+c What kind of message is this? [personal congratulations|bank alert|spam|invoice] = personal congratulations
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@mix Hi! Tu factura de internet is ready, the total is $29.99 y vence el 5 de enero, you can pay online
+n The bill is ready to pay. = 1
+n The bill is already paid. = 0
+x Extract the amount. = $29.99
+x Extract the due date. = 5 de enero
+c What kind of message is this? [billing notice|job offer|promotion|personal chat] = billing notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ¿Viste el email del banco? It says my card is blocked, creo que es spam pero no estoy seguro
+n The sender is unsure if the email is spam. = 1
+n The sender confirmed the card is blocked. = 0
+x Extract the suspected type. = spam
+c What is the sender asking for? [a second opinion|a loan|a photo|a ride] = a second opinion
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried

@@ -44,6 +44,8 @@ def parse(path):
                 bad += 1; print(f"{path}: bad noul: {line}", file=sys.stderr)
         elif t in "cs":
             o = [x.strip() for x in (opts or "").split("|")]
+            if any(not x for x in o) or len(set(o)) != len(o) or len(o) < 2:
+                bad += 1; print(f"{path}: empty or duplicate option: {line}", file=sys.stderr); continue
             if ans not in o:
                 bad += 1; print(f"{path}: answer not in options: {line}", file=sys.stderr); continue
             block["questions"].append({"type": "choice" if t == "c" else "score", "text": text, "options": o,

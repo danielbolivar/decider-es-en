@@ -1,0 +1,248 @@
+@mix mija ya llegué al school pickup pero la fila está larga, can you bring my charger? I left it en la cocina
+n The sender is waiting in a car line. = 1
+n El mensaje pide dinero para el colegio. = 0
+x Extract the place. = school pickup
+x Extrae qué objeto necesita. = charger
+c What does the sender need brought? [a charger|a jacket|lunch money|the car keys] = a charger
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Abuela called again, she wants us at her house Sunday for arroz con pollo, bring the kids and don't be late this time
+n The grandmother wants the family to visit on Sunday. = 1
+n The grandmother is sick and cannot host. = 0
+x Extract the day. = Sunday
+x Extract the dish. = arroz con pollo
+c What kind of message is this? [family plans|work request|bank alert|store promo] = family plans
+s How firm is the tone? [casual|somewhat firm|very firm] = somewhat firm
+
+@es Mami, ya pagué la luz pero la app dice que no aparece. ¿Me mandas el recibo? gracias
+n El mensaje dice que el pago no aparece. = 1
+n La persona ya tiene el recibo en la mano. = 0
+x Extrae qué pagó. = la luz
+x Extract the city. = -
+c ¿Qué quiere la persona? [recibo|cita médica|boleto de avión|tarjeta nueva] = recibo
+s ¿Qué tan formal es el tono? [informal|neutral|formal] = informal
+
+@mix Mandé $300 a mamá por Remitly, it should arrive por la tarde, can you check si ya llegó?
+n The sender wants to confirm a transfer. = 1
+n The transfer was sent to a bank in Spain. = 0
+x Extract the amount. = $300
+x Extrae el servicio de envío. = Remitly
+x Extract the recipient. = mamá
+c What is the sender asking about? [a money transfer|a school form|a car loan|a grocery list] = a money transfer
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Doña Carmen, mañana no puedo llevar a Lucecita al ensayo del coro, ¿me cubre usted hasta las seis?
+n La persona pide un favor para cuidar a una niña. = 1
+n La persona confirma que sí puede ir al ensayo. = 0
+x Extrae el nombre de la niña. = Lucecita
+x Extract the time. = las seis
+c What is the message about? [childcare|car repairs|tax returns|a mortgage] = childcare
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Hoy el lunch del nene era pura chicharrón, I packed him a sandwich pero no se lo comió. Please tell the teacher
+n The sender packed a lunch for the child. = 1
+n The child ate the whole sandwich. = 0
+x Extract the food. = sandwich
+x Extrae a quién hay que avisarle. = the teacher
+c Which app should handle this? [messages|music|banking|maps] = messages
+s How worried is the parent? [not worried|a little worried|very worried] = a little worried
+
+@en Hey, the Walgreens on 8th has the flu shot now, no appointment needed, walk-ins until 7
+n The message gives health info. = 1
+n The store is closed on Sundays. = 0
+x Extract the store. = Walgreens
+x Extract the closing time. = 7
+c What kind of message is this? [health tip|bank alert|job offer|sports news] = health tip
+s How useful is this for a busy parent? [not useful|somewhat useful|very useful] = very useful
+
+@mix Pa' la quinceañera de la Vale necesito un vestido azul, pero I can't go to the mall till Saturday
+n The sender needs a dress for an event. = 1
+n The sender is going to the mall today. = 0
+x Extract the color. = azul
+x Extrae el evento. = quinceañera
+c When can the sender go shopping? [after Saturday|today|this morning|never] = after Saturday
+s How stressed does the sender seem? [relaxed|a bit stressed|very stressed] = a bit stressed
+
+@es Ya llegó el cheque de la tía, toca depositarlo antes del viernes en el Chase de la calle 5
+n El mensaje dice que llegó un cheque. = 1
+n El cheque ya fue depositado. = 0
+x Extrae el banco. = Chase
+x Extract the deadline. = viernes
+c ¿Qué hay que hacer? [depositar el cheque|pagar la renta|comprar boletos|cancelar la cuenta] = depositar el cheque
+s ¿Qué tan importante es? [poco|algo|muy importante] = algo
+
+@en My shift at the hospital got moved to 6pm tonight, can you pick up the girls from practice?
+n The sender needs help with pickup. = 1
+n The sender is working a day shift. = 0
+x Extract the new time. = 6pm
+x Extract who needs pickup. = the girls
+c Which app should handle this? [calendar|music|photos|weather] = calendar
+s How stressed does the sender sound? [relaxed|somewhat stressed|very stressed] = somewhat stressed
+
+@mix Oye, el Día de Acción de Gracias lo hacemos en mi casa, tú traes los tamales y yo pongo el pavo
+n The family will celebrate Thanksgiving at the sender's home. = 1
+n The sender will bring the tamales. = 0
+x Extrae quién trae los tamales. = tú
+x Extract the holiday. = Día de Acción de Gracias
+c ¿Qué tipo de mensaje es? [planes familiares|cita de trabajo|alerta bancaria|cupón] = planes familiares
+s ¿Qué tan emocionado suena? [poco|algo|muy emocionado] = algo
+
+@es Señora Lupe, el pastel de tres leches ya está listo, lo recoge a partir de las cuatro
+x Extract the cake. = pastel de tres leches
+x Extrae la hora de recogida. = a partir de las cuatro
+n The bakery has a cake ready. = 1
+n La persona quiere cancelar el pedido. = 0
+c What is the best next step? [pick up the cake|call the bank|renew a passport|sell a car] = pick up the cake
+s ¿Qué tan formal es? [informal|neutral|formal] = neutral
+
+@en yo the car insurance payment bounced again, the bank charged me 35 dollars in fees, wtf
+n The sender is upset about a fee. = 1
+n The sender got a refund from the bank. = 0
+x Extract the amount. = 35 dollars
+x Extract the bank fee cause. = the car insurance payment
+c What kind of message is this? [complaint about money|party invite|recipe|travel plans] = complaint about money
+s How upset is the sender? [not upset|a bit upset|very upset] = very upset
+
+@mix Mi tío en Houston ya no contesta, nadie sabe si le pasó algo, can you call his neighbor please?
+n The sender is worried about a relative. = 1
+n The uncle answered his phone today. = 0
+x Extract the relative. = tío
+x Extrae la ciudad. = Houston
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+c What should the reader do? [call the neighbor|book a flight|pay a bill|send a gift] = call the neighbor
+
+@es Recuerda que el domingo es el bautizo de Mateo en la iglesia de San Juan, llega temprano que hay estacionamiento poco
+n El mensaje es una invitación a un evento religioso. = 1
+n El bautizo es el sábado. = 0
+x Extrae el nombre del bebé. = Mateo
+x Extract the place. = la iglesia de San Juan
+c ¿Qué tipo de evento es? [celebración religiosa|reunión de trabajo|entrega de paquete|examen médico] = celebración religiosa
+s ¿Qué tan importante es? [poco|algo|muy importante] = algo
+
+@en Dad says the tamales are ready but he needs somebody to bring the foil and the rice
+n The sender wants someone to bring supplies. = 1
+n The tamales are not ready yet. = 0
+x Extract the first item. = the foil
+x Extract who is cooking. = Dad
+c What is the topic? [cooking|banking|travel|sports] = cooking
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ya casi es el quince de septiembre, the Mexican Independence party at the park is free, bring la familia!
+n The message is an invitation to a public event. = 1
+n The party costs money. = 0
+x Extract the date. = quince de septiembre
+x Extrae el lugar. = the park
+c Which category fits best? [community event|bill|job offer|medical alert] = community event
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@es Hola, le escribo de la escuela Roosevelt: el pago de la excursión venció ayer. Envíe $25 con el niño mañana.
+x Extract the amount. = $25
+x Extrae la escuela. = Roosevelt
+n This is a school notice. = 1
+n The payment is not due yet. = 0
+c What does the school want? [payment for a trip|a new uniform|a parent meeting|a bus pass] = payment for a trip
+s How formal is the message? [informal|neutral|formal] = formal
+
+@en Can you grab eggs, masa and a pack of Maruchan on your way home? Also toilet paper lol
+x Extract the first item. = eggs
+x Extract the store. = -
+n The sender wants items picked up. = 1
+n The sender asks for a bank transfer. = 0
+c Which app should handle this? [shopping list|calendar|email|maps] = shopping list
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Compa, my cousin got deported?? nadie me ha dicho nada, lo siento mucho, ¿quieres que vayamos a tu casa?
+n The sender offers to visit. = 1
+n The cousin was released and is home safely. = 0
+x Extract the relative. = cousin
+x Extrae el nombre del primo. = -
+s How emotional is the message? [neutral|sad|very sad] = very sad
+c What kind of message is this? [support|sales|scam|reminder] = support
+
+@es Chinito de mi vida, ya te compré los zapatos para el bautizo, están en el closet de tu cuarto
+n El mensaje dice que los zapatos ya están comprados. = 1
+n Los zapatos son para la boda de la prima. = 0
+x Extrae qué compró. = los zapatos
+x Extract the room. = cuarto
+c ¿De qué trata el mensaje? [ropa para un evento|viaje en avión|factura de luz|receta de sopa] = ropa para un evento
+s ¿Qué tan cariñoso suena? [frío|neutral|muy cariñoso] = muy cariñoso
+
+@en Hi Mrs. Ortiz, Nico has a dentist appointment Thursday 9:30am at Dr. Kim's office on Kendall Drive, can you confirm?
+n The message asks for confirmation. = 1
+n The appointment is on Friday. = 0
+x Extract the child. = Nico
+x Extract the time. = 9:30am
+c What is the sender asking for? [confirm an appointment|pay an invoice|cancel a flight|join a meeting] = confirm an appointment
+s How formal is the message? [informal|neutral|formal] = formal
+
+@mix Ay no, el carro se quedó sin batería otra vez en el Walmart, can you come jump me? estoy aquí en el parking
+n The sender needs help with a car. = 1
+n The sender is at home with a working car. = 0
+x Extract the problem. = sin batería
+x Extrae el lugar. = el Walmart
+c What does the sender want? [a jump start|a haircut|a loan|a recipe] = a jump start
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Ya se fue el último camión de la escuela de los niños? Me avisa porfa, que ando en el trabajo
+n The sender asks about a school bus. = 1
+n La persona está en casa de vacaciones. = 0
+x Extrae qué transporte menciona. = camión
+x Extract the place of the sender. = -
+c ¿Qué tipo de mensaje es? [pregunta|recordatorio|queja|oferta] = pregunta
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Hey! Your electricity is cut off unless you pay the $142 balance by Friday. Call the number below to avoid a late fee
+n This message is a bill warning. = 1
+n This message is from a friend. = 0
+x Extract the amount. = $142
+x Extract the deadline. = Friday
+c What kind of message is this? [billing notice|birthday card|job offer|sports update] = billing notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Mami, después del trabajo paso por la botánica pa' la limpia, can you keep the kids until 8?
+n The sender asks for childcare. = 1
+n The sender will be home before 6. = 0
+x Extract the place. = la botánica
+x Extrae la hora. = 8
+c What does the sender need? [childcare|car repair|tax help|a dentist] = childcare
+s How firm is the request? [casual|somewhat firm|very firm] = casual
+
+@es Vamos a la misa de Navidad a las 10 de la noche, el coro necesita que llegue todos a las 9.
+x Extract the event. = misa de Navidad
+x Extrae la hora de llegada. = a las 9
+n The choir needs people to arrive early. = 1
+n The misa will be at noon. = 0
+c What kind of event is this? [religious service|business meeting|school play|bank visit] = religious service
+s How important is arriving on time? [not important|important|very important] = very important
+
+@en Grandma asked if the grandkids can come over for la tamalada this weekend, she says bring your own apron
+n The message is a family invitation. = 1
+n Grandma is asking for money. = 0
+x Extract the activity. = la tamalada
+x Extract who is invited. = the grandkids
+c What is the topic? [family gathering|car sales|tax filing|sports betting] = family gathering
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@mix Dile a tu papá que el Uber ya llegó pero the driver can't find la calle, tell him to wait en la esquina
+n The driver cannot find the street. = 1
+n The sender says the Uber is still far away. = 0
+x Extract the service. = Uber
+x Extrae el lugar de espera. = la esquina
+c What is the sender trying to do? [coordinate a pickup|book a hotel|pay a fine|renew a license] = coordinate a pickup
+s How urgent is the situation? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en The landlord says the rent went up $60 starting January 1, bring your checkbook to the office on Monday
+n The rent is increasing next month. = 1
+n The landlord is lowering the rent. = 0
+x Extract the amount. = $60
+x Extrae el día de inicio. = January 1
+c What kind of notice is this? [rent increase|birthday party|school closing|flight delay] = rent increase
+s How stressful is this news? [not stressful|somewhat stressful|very stressful] = very stressful
+
+@es Hija, ya salí de la iglesia y paso a recoger a tu hermano en la secundaria Lincoln, ¿necesitas algo del súper?
+n La persona va a recoger a un niño. = 1
+n La persona se queda en la iglesia toda la tarde. = 0
+x Extrae el nombre del colegio. = secundaria Lincoln
+x Extract the store. = súper
+c ¿Qué tipo de mensaje es? [coordinación familiar|oferta de trabajo|alerta de banco|spam] = coordinación familiar
+s ¿Qué tan formal es el tono? [informal|neutral|formal] = informal

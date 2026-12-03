@@ -1,0 +1,254 @@
+@es El arriendo de este mes lo voy a pagar el día 5, el dueño me dijo que no hay problema siempre y cuando avise antes
+n The sender will pay rent on the 5th. = 1
+n El dueño rechazó cualquier retraso en el pago. = 0
+x Extract the payment day. = el día 5
+x Extrae la condición del dueño. = avise antes
+c What kind of message is this? [rent payment update|job offer|flight alert|grocery list] = rent payment update
+s How relaxed is the tone? [tense|neutral|relaxed] = relaxed
+
+@en Hi, the bathroom fan has been making a loud rattling noise for two weeks. Could you send someone to look at it?
+n The sender is asking the landlord for a repair. = 1
+n The bathroom fan is working perfectly. = 0
+x Extract the appliance. = bathroom fan
+x Extract the duration. = two weeks
+c Who is the message most likely for? [the landlord or building manager|a bank|a nurse|a travel agent] = the landlord or building manager
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ya van 3 veces que el ascensor del building se queda pegado, this is not safe para los niños.
+n The sender reports a safety problem. = 1
+n The elevator has been fixed. = 0
+x Extract the building part. = ascensor
+x Extrae a quién protege. = los niños
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c What kind of issue is this? [safety repair|grocery delivery|tax form|visa request] = safety repair
+
+@es Doña Carmen, el agua del tanque se va a cortar el jueves para reparar la tubería, perdone la molestia
+n La persona avisa de un corte de agua. = 1
+n El corte de agua será el martes. = 0
+x Extract the person's name. = Doña Carmen
+x Extrae el día del corte. = el jueves
+c ¿Qué tipo de mensaje es? [aviso de corte de agua|factura de gas|oferta de viaje|invitación a fiesta] = aviso de corte de agua
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+
+@en The contractor says the kitchen tiles will be done by Wednesday but he hasn't shown up since Monday. Should I call the company?
+n The contractor has been absent since Monday. = 1
+n The kitchen tiles are already finished. = 0
+x Extract the day of the promised finish. = Wednesday
+x Extract the missing day. = Monday
+c What is the sender thinking about? [calling the company|buying a plane ticket|cooking dinner|changing their phone plan] = calling the company
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix Mi casero me mandó un WhatsApp diciendo que el depósito no lo puedo recuperar por "daños menores". Is that legal?
+n The sender is asking if a deposit deduction is legal. = 1
+n The landlord returned the full deposit. = 0
+x Extract the reason given. = daños menores
+x Extrae el tipo de cobro. = depósito
+c What does the sender want to know? [if the deduction is legal|how to bake bread|where to buy shoes|which airline is cheapest] = if the deduction is legal
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@es Se dañó la nevera del apartamento el domingo y el técnico llega hasta el viernes. ¿Eso es normal?
+n La persona está preguntando si el plazo de reparación es normal. = 1
+n El técnico llegó el domingo. = 0
+x Extract the appliance. = nevera
+x Extrae el día de llegada del técnico. = el viernes
+s ¿Qué tan preocupada está la persona? [nada|algo|mucho] = algo
+c ¿Qué quiere saber? [si el plazo es normal|cuánto cuesta un vuelo|qué ver en Cali|cómo hacer pan] = si el plazo es normal
+
+@en The water heater in my unit has been leaking since Sunday. Please let me know who I should call tonight.
+n The sender needs an emergency contact tonight. = 1
+n The water heater stopped leaking last week. = 0
+x Extract the appliance. = water heater
+x Extract the time of the problem. = since Sunday
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c What does the sender want? [who to call|a new couch|a flight|a recipe] = who to call
+
+@mix Tengo que pagar la administración del edificio antes del 10 pero I'm not sure si ya la pagué en enero.
+n The sender has to pay building fees before the 10th. = 1
+n The sender is sure the fee was paid in January. = 0
+x Extract the payment deadline. = antes del 10
+x Extrae el mes dudoso. = enero
+c ¿De qué tema es? [gastos del edificio|vacaciones|música|deporte] = gastos del edificio
+s ¿Qué tan seguro está? [nada|algo|mucho] = algo
+
+@es La vecina del 302 hace mucho ruido después de las 11. ¿Puedo poner una queja en la administración?
+n La persona quiere quejarse por ruido. = 1
+n La vecina del 302 está de viaje. = 0
+x Extract the apartment. = 302
+x Extrae la hora del ruido. = después de las 11
+c ¿Qué quiere la persona? [poner una queja|pedir un taxi|cambiar el seguro|comprar muebles] = poner una queja
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en The electric company says we owe $143 and will cut power on Friday if we don't pay. We are not sure this is right.
+n The sender believes the bill may be wrong. = 1
+n The sender has already paid the bill. = 0
+x Extract the amount. = $143
+x Extract the threatened action. = cut power
+c What kind of message is this? [billing warning|job offer|birthday invite|travel receipt] = billing warning
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@mix Ya le escribí al dueño dos veces sobre la humedad en la pared, he hasn't replied. Qué más puedo hacer?
+n The sender has contacted the landlord twice. = 1
+n The landlord replied with a repair date. = 0
+x Extract the problem. = la humedad en la pared
+x Extrae cuántas veces. = dos veces
+c What does the sender want? [advice on next steps|a new paint color|a recipe|a dental appointment] = advice on next steps
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es El gas del apartamento no sirve desde ayer. Ya llamé a Vanti y me dijeron que vienen en 48 horas.
+n La persona reportó una falla de gas. = 1
+n La empresa dijo que vendría hoy mismo. = 0
+x Extract the service. = gas
+x Extrae el plazo que dieron. = 48 horas
+c ¿Qué tipo de problema es? [servicio de gas|pago de impuestos|viaje aéreo|receta médica] = servicio de gas
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Our building manager finally replaced the lock on the back door. Thanks for bugging them, Mike!
+n The sender is thanking someone for pushing the issue. = 1
+n The lock on the back door is still broken. = 0
+x Extract the building part. = back door
+x Extract the person thanked. = Mike
+s How positive is the tone? [negative|neutral|positive] = positive
+c What is the message about? [building repair|a recipe|a sports game|a bank bonus] = building repair
+
+@mix Oye, the plumber dijo que el baño se inundó por una fuga en la pared. Necesito seguro para cubrir el daño?
+n The sender is asking about insurance. = 1
+n The bathroom flooded from a broken pipe in the ceiling. = 0
+x Extract the cause. = fuga en la pared
+x Extrae el tipo de cobertura. = seguro
+c Which app should handle this? [insurance|music|notes|weather] = insurance
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@es Señor administrador, el portón del parqueadero quedó abierto anoche y alguien se metió al cuarto de bicicletas.
+n La persona avisa de un robo posible. = 1
+n El portón del parqueadero estaba cerrado anoche. = 0
+x Extract the place. = cuarto de bicicletas
+x Extrae el momento del incidente. = anoche
+s How urgent is this report? [not urgent|somewhat urgent|very urgent] = very urgent
+c Who is the message for? [the building administrator|a bank|a school|a doctor] = the building administrator
+
+@en I want to move out at the end of January but my lease says 60 days notice. Do I have to pay the rent for the whole notice period?
+n The sender wants to move out. = 1
+n The sender's lease requires 30 days notice. = 0
+x Extract the move-out month. = January
+x Extract the notice period. = 60 days
+c What does the sender want to know? [if they must pay during the notice period|how to pack boxes|which bus to take|where to buy a couch] = if they must pay during the notice period
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@mix Mi refri está haciendo un ruido horrible, the freezer is warm. Tengo que llamar al técnico ya?
+n The sender's fridge is making a loud noise. = 1
+n The freezer is cold. = 0
+x Extract the appliance. = refri
+x Extrae el estado del congelador. = warm
+c What is the sender asking? [if they should call a technician now|how to bake a cake|where to buy shoes|which movie to watch] = if they should call a technician now
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Ya quedó lista la reparación de la ducha, el técnico dijo que todo quedó sellado. Gracias por la ayuda!
+n La persona agradece el trabajo de un técnico. = 1
+n La ducha sigue goteando. = 0
+x Extract the repaired item. = ducha
+x Extrae lo que quedó sellado. = todo
+s How positive is the tone? [negativo|neutral|positivo] = positivo
+c ¿Qué tipo de mensaje es? [aviso de reparación completada|queja sobre ruido|oferta de trabajo|alerta de fraude] = aviso de reparación completada
+
+@en The city will shut off the water on Monday from 9 to 2 for pipe work. Please store water in advance.
+n The message warns about a water shutoff. = 1
+n The water shutoff is on Tuesday. = 0
+x Extract the day. = Monday
+x Extract the hours. = 9 to 2
+c Who is this message most likely for? [residents|airline pilots|doctors|students in Paris] = residents
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ya renové el contrato del apartamento, el dueño dice que sube el arriendo 8% el próximo año.
+n The sender renewed the lease. = 1
+n The landlord is lowering the rent next year. = 0
+x Extract the percentage. = 8%
+x Extrae la persona. = el dueño
+c What is the topic? [housing costs|shoe sales|dental plan|airport transit] = housing costs
+s How does the sender feel about the increase? [pleased|neutral|unhappy] = unhappy
+
+@es Hola, el técnico de internet vino ayer pero dejó el cable tirado en la sala y ya no funciona el router. ¿Lo pueden revisar?
+n La persona necesita que revisen el internet. = 1
+n El técnico dejó todo ordenado y funcionando. = 0
+x Extract the device. = router
+x Extrae el lugar del cable. = la sala
+c ¿Qué pide la persona? [revisar el router|comprar un televisor|reservar hotel|renovar pasaporte] = revisar el router
+s ¿Qué tan molesta está? [nada|algo|mucho] = algo
+
+@en Hey, the parking garage charged me $18 for 2 hours even though I only stayed 40 minutes. How do I dispute it?
+n The sender was charged for more time than they used. = 1
+n The sender parked for two hours. = 0
+x Extract the amount. = $18
+x Extract the actual time. = 40 minutes
+c What does the sender want? [a dispute process|a bigger garage|a new car|a cheaper hotel] = a dispute process
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix Acabo de ver que la empresa de gas me cobró el doble del mes pasado. Is there a way to check the meter?
+n The sender thinks the gas bill is too high. = 1
+n The gas bill this month is lower than last month. = 0
+x Extract the service. = gas
+x Extrae lo que quiere revisar. = check the meter
+c Which app should handle this? [utilities|music|weather|recipes] = utilities
+
+@es El dueño del local dice que el aire acondicionado se va a arreglar el lunes, pero hoy hace 40 grados. No es justo.
+n La persona se queja del calor en el local. = 1
+n La temperatura hoy es normal. = 0
+x Extract the temperature. = 40 grados
+x Extrae el día de la reparación. = el lunes
+s How upset is the person? [nada|algo|mucho] = mucho
+c ¿Qué quiere la persona? [que arreglen el aire|un taxi|un seguro de vida|una cita médica] = que arreglen el aire
+
+@en The apartment next door has been using a power drill at midnight for three weeks. The building says they'll "look into it".
+n The sender is complaining about noise. = 1
+n The sender lives next to a quiet neighbor. = 0
+x Extract the time. = midnight
+x Extract the duration. = three weeks
+c Which team should handle this? [building management|airline|bank|police dispatch] = building management
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = very annoyed
+
+@mix Me llegó el recibo de agua con un cobro de "reconexión" que yo no pedí, can I get it removed?
+n The sender didn't request the reconnection charge. = 1
+n The sender requested a reconnection. = 0
+x Extract the charge. = reconexión
+x Extrae el tipo de recibo. = agua
+c What does the sender want? [remove the charge|buy a phone|book a trip|get a tattoo] = remove the charge
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Estimada administración, les pido por favor revisar la falla de la luz en el pasillo del piso 3. Gracias.
+n La persona pide revisar un problema eléctrico. = 1
+n La persona pide arreglar el ascensor. = 0
+x Extract the floor. = piso 3
+x Extrae el lugar. = pasillo del piso 3
+c ¿De qué trata el mensaje? [reparación eléctrica|viaje internacional|salud|finanzas] = reparación eléctrica
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+
+@en Our roof leaked again after last night's storm. We've put buckets down. Who do we call for emergency roof repair?
+n The sender needs an emergency roof repair contact. = 1
+n The roof did not leak last night. = 0
+x Extract the part of the house. = roof
+x Extract the cause. = last night's storm
+c What is the sender asking? [an emergency roof repairer|a flight deal|a new phone|a bike lock] = an emergency roof repairer
+s How urgent is the situation? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Ok the landlord says the mold is "normal" in humid places but my kid's asthma got worse. ¿Qué puedo hacer?
+n The sender's child has asthma. = 1
+n The landlord says the mold is dangerous. = 0
+x Extract the health issue. = asthma
+x Extract the cause. = mold
+c What is the sender asking? [advice on health and housing|a travel tip|a recipe|a dental plan] = advice on health and housing
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@es Señores de la empresa de aseo, el camión no pasó este martes y la basura lleva tres días en la esquina.
+n La persona avisa de un servicio no prestado. = 1
+n El camión de aseo pasó este martes. = 0
+x Extract the service. = aseo
+x Extrae cuántos días lleva la basura. = tres días
+c ¿Qué quiere la persona? [que vuelvan a recoger la basura|pagar más|cambiar de casa|comprar un carro] = que vuelvan a recoger la basura
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en The elevator in my building is out again and my grandma can't use the stairs. Can you tell the admin it's urgent?
+n The sender wants the admin to know it is urgent. = 1
+n The grandma uses the elevator every day. = 0
+x Extract the object. = elevator
+x Extract who can't use the stairs. = grandma
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c Which team should respond? [building admin|airline|pharmacy|bank] = building admin

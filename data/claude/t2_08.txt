@@ -1,0 +1,250 @@
+@es Hola, acabo de subir el video de la demo al canal del equipo. Dura 4 minutos y muestra el flujo nuevo de facturación. Dime qué te parece antes del jueves.
+n El remitente subió una demo en video. = 1
+n El video de la demo tiene una hora de duración. = 0
+x Extrae la duración. = 4 minutos
+x Extrae el tema del video. = flujo nuevo de facturación
+x Extrae el día límite. = jueves
+c ¿Qué tipo de mensaje es? [pedido de feedback|oferta de empleo|alerta de banco|saludo navideño] = pedido de feedback
+s ¿Qué tan urgente es? [baja|media|alta] = media
+
+@en Hey, we're going to need a second approval on the vendor contract before Friday. Can you take a look at section 4 about the liability cap?
+n The sender needs a second approval. = 1
+n The vendor contract was already signed on Monday. = 0
+x Extract the document section. = section 4
+x Extract the topic. = liability cap
+x Extract the day. = Friday
+c What does the sender want from the reader? [a contract review|a dinner reservation|a travel ticket|a new phone] = a contract review
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Yo team, the user research call with the Medellín group got rescheduled to Wednesday 3pm. Can someone take notes pls? I have a dentist thing
+n The user research call moved to Wednesday. = 1
+n The user research call was cancelled entirely. = 0
+x Extract the city of the group. = Medellín
+x Extract the time. = 3pm
+x Extract the reason for asking. = dentist thing
+c What is the sender asking for? [someone to take notes|a new laptop|a ride home|a pizza] = someone to take notes
+s How polite is the request? [rude|neutral|polite] = polite
+
+@es Llegó la oferta de compra del local en Chapinero. Son $850 millones y quieren respuesta el 10. ¿Lo hablamos con el socio esta noche?
+n The message is about a property purchase offer. = 1
+n The offer for the Chapinero property was rejected. = 0
+x Extrae el barrio. = Chapinero
+x Extrae el monto. = $850 millones
+x Extrae la fecha de respuesta. = el 10
+c ¿Qué decisión hay que tomar? [aceptar o rechazar la oferta|elegir el menú|pedir un taxi|cambiar de número] = aceptar o rechazar la oferta
+s ¿Qué tan urgente es? [baja|media|alta] = alta
+
+@en Here's the list of candidates for the SDR role, I've ranked them 1 to 5. Candidate 3 is my favorite but she asked for remote work.
+n The sender ranked five candidates. = 1
+n The sender ranked only two candidates. = 0
+x Extract the role. = SDR
+x Extract the number of candidates. = 5
+x Extract the favorite's position. = 3
+c What is the message about? [candidate ranking|parking tickets|lunch menu|gym schedule] = candidate ranking
+s How firm is the preference for candidate 3? [mild|moderate|strong] = strong
+
+@mix Ojo: the payroll cutoff is tomorrow at noon, pero tenemos 6 contratistas sin hoja de horas. Please remind them or we'll pay late.
+n The payroll cutoff is tomorrow. = 1
+n All contractors have submitted their timesheets. = 0
+x Extract the cutoff time. = noon
+x Extract the number of contractors missing timesheets. = 6
+x Extract the group affected. = contratistas
+c What should the reader do? [remind contractors|book a flight|sign a lease|order flowers] = remind contractors
+s How serious is the risk? [low|medium|high] = high
+
+@en Tuesday's training on the new CRM is mandatory for all account execs. Calendar invite incoming. Please block 90 minutes.
+n The CRM training is mandatory. = 1
+n The CRM training is optional for everyone. = 0
+x Extract the tool. = CRM
+x Extract the duration. = 90 minutes
+x Extract the day. = Tuesday
+c Who must attend? [account execs|interns|the janitor|guests] = account execs
+s How important is attendance? [optional|recommended|mandatory] = mandatory
+
+@es Oye, ¿sabes si la cuenta de Google del equipo de ventas sigue activa? Creo que alguien la desactivó por error y no me llega el correo de los leads.
+n The sender thinks a sales account was disabled. = 1
+n The sales Google account was never disabled. = 0
+x Extrae el área. = ventas
+x Extrae qué no les llega. = el correo de los leads
+x Extrae el servicio. = Google
+c ¿Qué tipo de problema es? [cuenta desactivada|cita médica|queja de ruido|reserva de hotel] = cuenta desactivada
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@mix hey can u send me the Notion link for the onboarding checklist? I'm a bit lost on what to do on day one, gracias!
+n The sender asks for an onboarding link. = 1
+n The sender has finished onboarding already. = 0
+x Extract the tool. = Notion
+x Extract the document. = onboarding checklist
+x Extract the time frame. = day one
+c What is the sender's state? [lost on the first day|on vacation|cooking dinner|watching a game] = lost on the first day
+s How lost does the sender feel? [fine|a bit lost|very lost] = a bit lost
+
+@en Hi Renata, I'm the new procurement lead. I'd like to set up a 30-min intro call to learn about your current vendors. Are you free Tuesday or Wednesday?
+n The sender wants an intro call. = 1
+n The sender is leaving the procurement team. = 0
+x Extract the recipient name. = Renata
+x Extract the call length. = 30-min
+x Extract the days offered. = Tuesday or Wednesday
+c What is the sender's new role? [procurement lead|bus driver|nurse|chef] = procurement lead
+s How friendly is the tone? [cold|polite|warm] = warm
+
+@es Estimados, el banco aprobó el crédito de 500 millones para la expansión a Ibagué. Los desembolsos empiezan en enero. Felicidades a todo el equipo.
+n The credit for the expansion was approved. = 1
+n The bank rejected the expansion credit. = 0
+x Extrae el monto. = 500 millones
+x Extrae la ciudad. = Ibagué
+x Extrae el mes de inicio. = enero
+c ¿Qué tipo de mensaje es? [noticia financiera|multa|aviso de lluvia|oferta de viaje] = noticia financiera
+s ¿Qué tan positivo es el tono? [negativo|neutral|positivo] = positivo
+
+@mix I'm so done with the Jira board. Todos los tickets are in limbo, nobody closes anything. Can we just do a cleanup on Friday?
+n The sender wants a Jira cleanup. = 1
+n The sender loves how the Jira board is organized. = 0
+x Extract the tool. = Jira
+x Extract the day. = Friday
+x Extract the problem. = limbo
+c What is the sender frustrated with? [the Jira board|the coffee|the weather|the office chairs] = the Jira board
+s How frustrated is the sender? [a bit|frustrated|very frustrated] = very frustrated
+
+@en Your bank account was debited $2,450.00 for a transfer to Rivera Consulting on Nov 30. If you did not authorize this, call us immediately.
+n The bank reports a debit transaction. = 1
+n The bank confirms the transfer was reversed. = 0
+x Extract the amount. = $2,450.00
+x Extract the payee. = Rivera Consulting
+x Extract the date. = Nov 30
+c What is the notice about? [a debit alert|a dentist visit|a gym pass|a holiday sale] = a debit alert
+s How urgent is this alert? [not urgent|somewhat urgent|critical] = critical
+
+@es Ya tengo la carta de recomendación lista para tu postulación, te la mando por correo con copia a RRHH. Suerte en la entrevista del lunes!
+n The sender prepared a recommendation letter. = 1
+n The interview is on Friday. = 0
+x Extrae qué documento es. = carta de recomendación
+x Extrae el día de la entrevista. = lunes
+x Extrae el canal de envío. = correo
+c ¿Qué tipo de mensaje es? [recomendación laboral|alerta de tránsito|receta|oferta de seguro] = recomendación laboral
+s ¿Qué tan cálido es el mensaje? [frío|neutro|cálido] = cálido
+
+@mix so the client wants everything by EOW, pero the design team says they need 2 more weeks. ¿Qué hacemos? Can we negotiate?
+n The client wants the work by end of week. = 1
+n The design team says they are done already. = 0
+x Extract the deadline. = EOW
+x Extract the extra time needed. = 2 more weeks
+x Extract the team. = design
+c What is the sender asking about? [negotiating a deadline|buying a sofa|switching phone plans|ordering lunch] = negotiating a deadline
+s How stressed is the sender? [calm|a little stressed|very stressed] = a little stressed
+
+@en Dear Mr. Patel, we are writing to let you know that your credit card application has been approved. Your limit is $12,000.
+n The credit card application was approved. = 1
+n The credit card application was denied. = 0
+x Extract the sender's name. = -
+x Extract the credit limit. = $12,000
+x Extract the product. = credit card
+c What kind of message is this? [approval notice|job rejection|event invite|late fee alert] = approval notice
+s How positive is the message? [negative|neutral|positive] = positive
+
+@es Buenas tardes, le escribo de la aseguradora por el siniestro del camión en la ruta de Cúcuta. Necesitamos las fotos y el parte policial para el viernes.
+n The insurer needs documents for a claim. = 1
+n The truck accident happened in Bogotá. = 0
+x Extrae la ciudad de la ruta. = Cúcuta
+x Extrae qué documentos piden. = fotos y el parte policial
+x Extrae el día límite. = viernes
+c ¿Qué tipo de mensaje es? [reclamo de seguro|boda|oferta de tarjeta|aviso de cumpleaños] = reclamo de seguro
+s ¿Qué tan urgente es? [baja|media|alta] = alta
+
+@mix Good morning! The Lima office is getting a new coffee machine next week. Pls don't use the old one, it's being removed. Gracias!
+n The coffee machine is being replaced. = 1
+n The old coffee machine will stay forever. = 0
+x Extract the office city. = Lima
+x Extract the timeframe. = next week
+x Extract what is being removed. = old one
+c What is the notice about? [a coffee machine swap|a flight delay|a salary cut|a tax form] = a coffee machine swap
+s How important is this notice? [low|medium|high] = low
+
+@en Quick one: can you help me pick the color palette for the pitch? I'm torn between navy and forest green and I need to decide before the board meeting.
+n The sender needs help choosing a color palette. = 1
+n The sender has already sent the pitch to the board. = 0
+x Extract the colors. = navy and forest green
+x Extract the event. = board meeting
+c What is the request? [help picking a palette|a loan|a flight|a recipe] = help picking a palette
+s How stuck is the sender? [decided|a bit torn|very torn] = a bit torn
+
+@es Lo siento, me equivoqué en el correo de ayer: el monto de la transferencia es 9.800 dólares, no 9.080. Por favor corríjanlo en el sistema.
+n The sender corrected an amount in an earlier email. = 1
+n The correct transfer amount is 9.080 dollars. = 0
+x Extrae el monto correcto. = 9.800 dólares
+x Extrae el monto equivocado. = 9.080
+x Extrae qué debe corregir el destinatario. = el sistema
+c ¿Qué tipo de mensaje es? [corrección de error|invitación a fiesta|oferta de trabajo|receta de pan] = corrección de error
+s ¿Qué tan apenado está el remitente? [nada|algo|mucho] = algo
+
+@mix Wait, did we ever pay the Figma renewal? Finance says it's pending but I already paid with the company card. Ugh!
+n The sender paid the Figma renewal. = 1
+n The Figma renewal was refused by the company. = 0
+x Extract the vendor. = Figma
+x Extract the payment method. = company card
+x Extract what finance says. = pending
+c What is the sender asking? [whether a payment went through|where to buy a car|how to cook rice|what time it is] = whether a payment went through
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@en Thanks for the call, Ricardo. Based on what you shared, I think we can get the deployment done in 6 weeks. I'll send the SOW tomorrow.
+n The sender estimates six weeks for deployment. = 1
+n The sender plans to send the SOW next month. = 0
+x Extract the person addressed. = Ricardo
+x Extract the timeframe. = 6 weeks
+x Extract the document. = SOW
+c What does the sender promise? [sending the SOW tomorrow|a refund|a car|a free trip] = sending the SOW tomorrow
+s How confident is the estimate? [unsure|fairly confident|very confident] = fairly confident
+
+@es Oye, el reporte de caja del viernes no coincide con el banco. Faltan 3.500 pesos en la caja de Sincelejo. ¿Lo revisas antes de cerrar?
+n The cash report does not match the bank. = 1
+n The cash report matches the bank exactly. = 0
+x Extrae la ciudad de la caja. = Sincelejo
+x Extrae el monto que falta. = 3.500 pesos
+x Extrae qué día fue el reporte. = viernes
+c ¿Qué tipo de mensaje es? [alerta de diferencia contable|receta de sopa|aviso de viaje|oferta de gimnasio] = alerta de diferencia contable
+s ¿Qué tan urgente es? [baja|media|alta] = media
+
+@mix ok, the Google Ads campaign for the Hispanic market is live. Early CTR looks solid, pero the CPC is high. Let's check again Friday
+n The campaign for the Hispanic market is live. = 1
+n The campaign has been paused since Monday. = 0
+x Extract the platform. = Google Ads
+x Extract the metric that is high. = CPC
+x Extract the check-in day. = Friday
+c What is the status of the campaign? [live|paused|deleted|finished] = live
+s How positive is the update? [negative|mixed|positive] = mixed
+
+@en I'm sorry, but I'm going to have to decline the speaking slot at the conference. My kid has a school play that week and I'd rather be there.
+n The sender declines the speaking slot. = 1
+n The sender accepted the speaking slot. = 0
+x Extract the event. = conference
+x Extract the reason. = school play
+x Extract the item declined. = speaking slot
+c What is the sender doing? [declining an invitation|selling a ticket|sending a bill|hiring a DJ] = declining an invitation
+s How apologetic is the sender? [not at all|somewhat|very] = very
+
+@es Socio, tengo la cotización de la fábrica de Puebla lista. Son 1.200 unidades a 4 dólares cada una, entrega en 45 días. Te la paso mañana.
+n The sender has a factory quote ready. = 1
+n The quote is for 2.000 units. = 0
+x Extrae la ciudad de la fábrica. = Puebla
+x Extrae la cantidad de unidades. = 1.200
+x Extrae el precio por unidad. = 4 dólares
+c ¿Qué tipo de mensaje es? [cotización de producción|oferta de tarjeta|aviso de tráfico|invitación de boda] = cotización de producción
+s ¿Qué tan seguro suena el remitente de la fecha? [poco|algo|muy] = muy
+
+@en Hey, the Looker dashboard for the sales team has been showing old data since Tuesday. Can someone check the ETL job?
+n The dashboard shows stale data. = 1
+n The sales team is happy with the dashboard data. = 0
+x Extract the tool. = Looker
+x Extract the day the data went stale. = Tuesday
+x Extract the team. = sales team
+c What is the sender asking for? [checking the ETL job|a new laptop|a refund|a ride] = checking the ETL job
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola Lucía, adjunto la propuesta final para el contrato de mantenimiento. Si todo está bien, mándame tu firma digital antes del 20 de diciembre.
+n La propuesta incluye mantenimiento. = 1
+n La propuesta ya fue firmada por Lucía. = 0
+x Extrae el nombre de la persona. = Lucía
+x Extrae la fecha límite. = 20 de diciembre
+x Extrae qué se firma. = contrato de mantenimiento
+c ¿Qué tipo de mensaje es? [propuesta comercial|alerta de robo|receta|invitación de cumpleaños] = propuesta comercial
+s ¿Qué tan formal es? [informal|neutral|formal] = formal

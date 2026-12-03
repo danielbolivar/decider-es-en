@@ -1,0 +1,263 @@
+@mix Ey tío, you still owe me for the tacos from Sunday, $32 via Zelle, pero no me apures que sé que estás pelado
+n The sender says money is still owed. = 1
+n The uncle already paid back all the money. = 0
+x Extract the amount. = $32
+x Extrae el método de pago. = Zelle
+c What kind of message is this? [money reminder|job offer|school notice|travel plan] = money reminder
+s How pushy is the tone? [gentle|a little pushy|very pushy] = a little pushy
+
+@en The Mavericks game got moved to Tuesday, so dinner at Papa's is on Wednesday instead. Bring the good plates.
+n The basketball game was moved to Tuesday. = 1
+n Dinner at Papa's is on Tuesday. = 0
+x Extract the weekday of the dinner. = Wednesday
+x Extract what to bring. = the good plates
+c Which app should handle this? [calendar|banking|recipes|weather] = calendar
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@es Estimado padre de familia, la reunión de padres es el jueves a las 6 pm en el auditorio. Su asistencia es obligatoria.
+n The meeting is mandatory. = 1
+n The meeting is on Monday. = 0
+x Extrae el día. = jueves
+x Extrae la hora. = 6 pm
+c ¿Qué tipo de aviso es? [escolar|bancario|médico|de viaje] = escolar
+s ¿Qué tan formal es el aviso? [informal|neutral|formal] = formal
+
+@mix Ayer me caí en el baño y me duele la cadera, I think I need una radiografía pero no quiero ir a la sala de emergencias
+n The sender fell and is hurt. = 1
+n The sender is completely healthy. = 0
+x Extract the body part. = cadera
+x Extrae el lugar donde se cayó. = el baño
+c What is the sender weighing? [going to the ER or an X-ray|buying a car|booking a cruise|switching banks] = going to the ER or an X-ray
+s How serious is the injury? [minor|moderate|serious] = moderate
+
+@en Did you see Kiko's post from the Dodgers game? He's so cute in that jersey lol, tell him I said congrats on the win
+n The sender compliments a person. = 1
+n The Dodgers lost the game. = 0
+x Extract the person. = Kiko
+x Extract the team. = Dodgers
+c What kind of message is this? [casual chat|bank alert|job offer|tax notice] = casual chat
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix Abuela me pidió que le compre el pan dulce pa' el café del domingo, pero ahorita no tengo carro, can you drive me to the panadería?
+n The sender needs a ride. = 1
+n The sender has a car available right now. = 0
+x Extract the item. = pan dulce
+x Extrae el día. = domingo
+c What is the sender asking for? [a ride|a loan|a haircut|a recipe] = a ride
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Me llegó el correo del ICE pidiendo la cita para el martes. Voy con mi abogado, ¿quiere venir también?
+n El mensaje invita a alguien a una cita legal. = 1
+n La cita es el martes con el dentista. = 0
+x Extrae la institución. = ICE
+x Extrae quién puede acompañar. = quiere venir también
+c ¿De qué tema es? [inmigración|cocina|música|deportes] = inmigración
+s ¿Qué tan nervioso suena? [tranquilo|algo nervioso|muy nervioso] = algo nervioso
+
+@mix Por favor no dejen los platos sucios en el fregadero, my wife works late and she has to clean it at midnight
+n The sender asks for help with chores. = 1
+n The wife cleans the sink at 6am. = 0
+x Extract the object. = los platos sucios
+x Extrae quién limpia a medianoche. = my wife
+c What kind of message is this? [house rules|a sales pitch|a gym promo|a bank alert] = house rules
+s How polite is the request? [rude|neutral|polite] = polite
+
+@en Thanks for watching the kids on Friday, they had a blast and the baby finally took a nap. Venmo'd you $40 for the pizza
+n The sender paid for pizza. = 1
+n The sender did not pay for anything. = 0
+x Extract the amount. = $40
+x Extract the day. = Friday
+c What is the message about? [thanks and payment|a car crash|a school closing|a prescription] = thanks and payment
+s How grateful does the sender sound? [not grateful|somewhat grateful|very grateful] = very grateful
+
+@mix El Tío Beto trajo la pinata pa' la fiesta de los primos, pero it's too heavy, can someone help carry it?
+n The uncle brought a piñata. = 1
+n The uncle forgot to bring the piñata. = 0
+x Extract the person. = Tío Beto
+x Extrae qué necesitan cargar. = it
+c What is the request? [help carrying an item|a loan|a dentist appointment|a flight] = help carrying an item
+s How tired is the person? [fresh|somewhat tired|exhausted] = somewhat tired
+
+@es Llevo tres semanas sin cobrar porque la empresa cambió el sistema de nómina. ¿Alguien sabe cómo reclamar?
+n La persona lleva tres semanas sin cobrar. = 1
+n La persona ya cobró su nómina. = 0
+x Extrae cuánto tiempo lleva sin cobrar. = tres semanas
+x Extrae qué cambió la empresa. = el sistema de nómina
+c ¿Qué pide el mensaje? [consejo sobre un reclamo|una receta|una cita médica|un viaje] = consejo sobre un reclamo
+s ¿Qué tan molesto está? [poco|algo|muy molesto] = muy molesto
+
+@mix Good news, the Medicaid renewal went through, pero the letter said we need to bring the proof of income by Friday
+n The Medicaid renewal was approved. = 1
+n The family still has to bring nothing to the office. = 0
+x Extract the program. = Medicaid
+x Extract the deadline. = by Friday
+c What is the main message? [benefit update|travel plan|party invitation|sports score] = benefit update
+s How relieved is the sender? [not relieved|somewhat relieved|very relieved] = somewhat relieved
+
+@en Our apartment lease is up in June and the landlord asked if we want to renew for $1,850. Let me know by Monday.
+n The sender must decide about the lease. = 1
+n The lease renewal is for $1,500. = 0
+x Extract the amount. = $1,850
+x Extract the deadline. = by Monday
+c What kind of message is this? [lease question|cooking class|school news|sports update] = lease question
+s How urgent is the decision? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Oye, ¿me puedes recoger los pedidos del Sam's Club? Ya están en la caja del carro.
+n La persona pide recoger un pedido. = 1
+n Los pedidos están en la casa. = 0
+x Extrae el lugar. = Sam's Club
+x Extrae dónde están los pedidos. = la caja del carro
+c ¿Qué tipo de mensaje es? [pedido de ayuda|alerta de banco|oferta de viaje|invitación] = pedido de ayuda
+s ¿Qué tan urgente es? [poco|algo|muy urgente] = poco
+
+@mix Hermano, the Chicago Fire tickets are 50 bucks each, pero I'm out of money this month, can you cover one?
+n The sender asks someone to pay for a ticket. = 1
+n The sender has plenty of money this month. = 0
+x Extract the team. = Chicago Fire
+x Extract the price. = 50 bucks
+c What is the request? [share the cost of tickets|buy a car|pay a gym fee|book a cruise] = share the cost of tickets
+s How broke does the sender sound? [not broke|a little broke|very broke] = very broke
+
+@en my cousin's wedding is in Austin on the 22nd, and I still need to figure out the hotel. Any suggestions?
+n The sender is attending a wedding. = 1
+n The wedding is in Houston. = 0
+x Extract the event. = wedding
+x Extract the city. = Austin
+c What does the sender want? [hotel suggestions|a new car|a tax refund|a grocery list] = hotel suggestions
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@mix Uy, el niño se durmió en el carro, can you carry him inside cuando lleguemos? I don't want him to wake up
+n The child fell asleep in the car. = 1
+n The child is awake and playing outside. = 0
+x Extract the person. = el niño
+x Extrae qué quiere que hagan. = carry him inside
+c Which app should handle this? [messages|music|maps|banking] = messages
+s How gentle is the request? [rough|neutral|gentle] = gentle
+
+@es Tenemos cita con el dentista el miércoles a las 8:15. No se olvide de la radiografía, que la pide el doctor antes de empezar.
+n Hay una cita con el dentista el miércoles. = 1
+n La cita con el dentista es el viernes. = 0
+x Extrae la hora. = 8:15
+x Extrae qué estudio hay que llevar. = la radiografía
+c ¿Qué tipo de cita es? [médica|legal|bancaria|escolar] = médica
+s ¿Qué tan importante es la cita? [poco|algo|muy importante] = muy importante
+
+@mix Lo siento mucho, I forgot to pick up the milk and the eggs, ¿te puedo reponer el dinero mañana?
+n The sender forgot to buy groceries. = 1
+n The sender already bought the milk and eggs. = 0
+x Extract the items. = the milk and the eggs
+x Extrae cuándo pagará. = mañana
+c What is the sender offering? [to pay back money later|to fix a fence|to cook dinner|to sell a bike] = to pay back money later
+s How apologetic is the sender? [not sorry|a little sorry|very sorry] = very sorry
+
+@en New home alert: a 3-bedroom in Pomona just listed at $485,000 with a big backyard. Tours start Saturday 10am.
+n The message is about a home for sale. = 1
+n The home is listed at $850,000. = 0
+x Extract the price. = $485,000
+x Extract the city. = Pomona
+c What kind of message is this? [real estate alert|school closure|church announcement|gym promo] = real estate alert
+s How exciting is it for the buyer? [not exciting|somewhat exciting|very exciting] = somewhat exciting
+
+@mix Mami dice que quiere que vayamos a la playa en Corpus Christi, pero el carro is making a weird noise, ¿será el aceite?
+n The sender's car has a problem. = 1
+n The family is going to Corpus Christi by plane. = 0
+x Extract the place. = Corpus Christi
+x Extrae el problema del carro. = making a weird noise
+c What is the question? [whether the oil is the cause|where to eat|what to wear|when to sleep] = whether the oil is the cause
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Doña Tere, mi niña dice que la maestra le dio un premio por ser la más ordenada del salón. ¡Qué orgullo!
+n El mensaje felicita a la niña por un premio. = 1
+n La niña recibió una multa en la escuela. = 0
+x Extrae el premio. = un premio
+x Extrae a quién se le dio. = mi niña
+c ¿Qué tipo de mensaje es? [elogio|queja|aviso de pago|oferta] = elogio
+s ¿Qué tan orgullosa está la madre? [poco|algo|muy orgullosa] = muy orgullosa
+
+@mix Ay Dios, the twins are sick again, pero el doctor dice que es solo un virus, ya tomaron el jarabe
+n The twins are sick with a virus. = 1
+n The doctor found a serious infection. = 0
+x Extract the people. = the twins
+x Extrae el medicamento. = jarabe
+c What is the sender's main emotion? [worry|excitement|boredom|anger] = worry
+s How serious does the sender think it is? [not serious|somewhat serious|very serious] = somewhat serious
+
+@en Reminder: the Little League signup closes this Sunday at midnight, $35 for ages 6 to 9
+n The signup deadline is Sunday. = 1
+n Signups are closed already. = 0
+x Extract the price. = $35
+x Extract the age range. = 6 to 9
+c What is the message about? [a sports signup|a bank fee|a dentist visit|a recipe] = a sports signup
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ya llegué a la oficina del seguro social en Brooklyn, hay una fila larguísima. Te aviso cuando me atiendan.
+n La persona está en una fila. = 1
+n La persona ya salió de la oficina. = 0
+x Extrae la ciudad. = Brooklyn
+x Extrae qué va a avisar. = cuando me atiendan
+c ¿Qué pasa con la persona? [está esperando turno|está de vacaciones|está en la escuela|está pescando] = está esperando turno
+s ¿Qué tan cansado está? [descansado|algo cansado|muy cansado] = algo cansado
+
+@mix Tía, the rent check went out today, pero la casera wants a receipt, can you scan it and send it?
+n The rent check was sent today. = 1
+n The landlady has not asked for anything. = 0
+x Extract the document. = receipt
+x Extrae qué debe enviar. = scan it and send it
+c Which app should handle this? [email|music|maps|weather] = email
+s How casual is the request? [formal|neutral|casual] = casual
+
+@en Our flight to San Antonio got delayed so the cookout is at 7 now instead of 5, can everyone bring a side dish?
+n The cookout is now at 7. = 1
+n The cookout is still at 5. = 0
+x Extract the new time. = 7
+x Extract the city. = San Antonio
+c What kind of message is this? [event schedule change|bank fraud|a new job|a sports ban] = event schedule change
+s How apologetic is the tone? [not sorry|a bit sorry|very sorry] = a bit sorry
+
+@mix Compa, la jefa dijo que la semana que viene tenemos que trabajar sábado y domingo, ¿tú sí puedes cubrir el sábado?
+n The sender's boss requires weekend work. = 1
+n The boss said no weekend shifts. = 0
+x Extract the day. = sábado
+x Extrae quién puede cubrir. = tú
+c What is the request? [cover a shift|buy a car|book a trip|cancel a card] = cover a shift
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@es Hijo, acuérdate de llevar la chamarra porque en Chicago hace un frío que pela. Aquí en Phoenix ni se siente.
+n El mensaje habla del frío en Chicago. = 1
+n El remitente está en Chicago. = 0
+x Extrae la ciudad del frío. = Chicago
+x Extrae la prenda que debe llevar. = la chamarra
+c ¿De qué trata el mensaje? [consejo de ropa|alerta de banco|pago de luz|oferta de vuelo] = consejo de ropa
+s ¿Qué tan preocupada suena? [nada|algo|muy] = algo
+
+@mix Ya mandé la tarjeta de regalo de Target por correo, the baby shower is saturday, ¿alcanzan a llegar?
+n The sender sent a gift card by mail. = 1
+n The baby shower is on Monday. = 0
+x Extract the store. = Target
+x Extrae el evento. = baby shower
+c What is the question? [will the gift arrive in time|where to park|what to cook|how to fix a car] = will the gift arrive in time
+s How nervous is the sender about timing? [not nervous|a bit nervous|very nervous] = a bit nervous
+
+@en Hey, the Head Start forms are due Friday. Bring the birth certificate and the shot record to the front desk
+n The Head Start forms are due on Friday. = 1
+n The forms are due in June. = 0
+x Extract the program. = Head Start
+x Extract the first document. = birth certificate
+c What is this message about? [enrollment paperwork|a car sale|a church dinner|a travel plan] = enrollment paperwork
+s How urgent is the deadline? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Oye, la quinceañera de la prima quedó en el Hilton, pero la comida la pagamos nosotros, we need to talk about the budget
+n The family will pay for the food. = 1
+n The hotel is paying for the food. = 0
+x Extract the venue. = Hilton
+x Extrae quién pagará la comida. = nosotros
+c What is the topic? [party budget|car loan|dental plan|travel visa] = party budget
+s How tense is the talk? [calm|a little tense|very tense] = a little tense
+
+@es Recuerde que el ciclo de vacunas para los perros es el primero de agosto. La clínica de Doral abre a las ocho.
+n El mensaje es un recordatorio veterinario. = 1
+n La clínica de Doral cierra a las ocho. = 0
+x Extrae la fecha. = primero de agosto
+x Extrae la hora de apertura. = a las ocho
+c ¿Qué tipo de mensaje es? [recordatorio de cita|oferta de carro|alerta de fraude|invitación a boda] = recordatorio de cita
+s ¿Qué tan importante es? [poco|algo|muy importante] = algo

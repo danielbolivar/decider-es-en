@@ -1,0 +1,277 @@
+@es Buenas, el cliente de Medellín pidió cambiar el alcance del proyecto otra vez. Lo hablamos mañana en la call de las 10?
+n El mensaje habla de un cambio de alcance. = 1
+n El cliente aprobó el proyecto final. = 0
+x Extrae la ciudad del cliente. = Medellín
+x Extrae la hora de la call. = las 10
+c ¿Qué tipo de mensaje es? [cambio de proyecto|factura|saludo|oferta de tarjeta] = cambio de proyecto
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+x Extrae el nombre del cliente. = -
+
+@en Hey, the Q4 OKR doc is locked for editing until Monday. Ping me if you need access sooner
+n The sender says a document is locked. = 1
+n The sender needs the doc edited right now. = 0
+x Extract the document. = Q4 OKR doc
+x Extract the day it unlocks. = Monday
+c What does the sender want the reader to do? [ask for access|pay an invoice|book travel|cancel a meeting] = ask for access
+s How urgent is the access issue? [not urgent|somewhat urgent|very urgent] = not urgent
+x Extract the number of the quarter. = Q4
+
+@mix bro la demo con el prospect de Chile se pasó pal jueves, can you resend the calendar invite con el nuevo link?
+n The demo was moved to Thursday. = 1
+n The sender is asking for a new calendar invite. = 1
+x Extract the country. = Chile
+x Extrae el nuevo día. = jueves
+c Which app should handle this? [calendar|music|maps|banking] = calendar
+s How formal is the message? [informal|neutral|formal] = informal
+
+@en Your application to the Senior Designer role has moved to the next stage. A recruiter will reach out within 3 business days.
+n The application advanced to the next stage. = 1
+n The application was rejected. = 0
+x Extract the job title. = Senior Designer
+x Extract the time frame. = 3 business days
+x Extract the recruiter's name. = -
+c What is the message's purpose? [status update|sales pitch|late fee|password reset] = status update
+
+@es Eh, no pude cerrar el sprint, la integración con el ERP se cayó el martes y Yesi tampoco pudo testear. Te aviso en la retro.
+n El remitente no cerró el sprint. = 1
+n El remitente cerró el sprint con éxito. = 0
+x Extrae qué se cayó. = la integración con el ERP
+x Extrae el nombre de la persona que no testeó. = Yesi
+c ¿Qué tipo de tarea se menciona? [sprint review|compra de boletos|receta|cita médica] = sprint review
+s ¿Cómo se siente el remitente? [frustrado|neutral|contento] = frustrado
+
+@mix Guys, the Stripe webhook is returning 500s since 2am. Customers can't pay. I'm rolling back the 4.12 release now
+n The sender is rolling back a release. = 1
+n Customers are paying without any problem. = 0
+x Extract the release version. = 4.12
+x Extract when the errors started. = 2am
+s How severe is the incident? [minor|serious|critical] = critical
+c What is the team dealing with? [a payment outage|a coffee order|a parking ticket|a vacation request] = a payment outage
+
+@en Dear valued customer, your renewal for the Pro plan of $49/month will be charged automatically on Dec 15.
+n The message is about an automatic charge. = 1
+n The customer has cancelled the plan. = 0
+x Extract the price. = $49/month
+x Extract the charge date. = Dec 15
+x Extract the plan name. = Pro plan
+c What kind of message is this? [billing notice|job offer|team lunch|game invite] = billing notice
+s How pressing is the message? [not pressing|somewhat pressing|pressing] = not pressing
+
+@es Recuerda que el pago de la nómina sale el 30. Si alguien no tiene la cuenta actualizada, que me escriba hoy.
+n El mensaje recuerda una fecha de pago. = 1
+n El mensaje dice que la nómina ya fue pagada. = 0
+x Extrae la fecha de pago. = el 30
+x Extrae qué debe actualizar la gente. = la cuenta
+c ¿Qué área debe atender esto? [recursos humanos|ventas|legal|soporte técnico] = recursos humanos
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Just got off the call with Diego from Scotiabank, they want the KYC docs by Friday or the account stays frozen
+n The sender must send KYC documents. = 1
+n Diego from Scotiabank has approved the account. = 0
+x Extract the bank. = Scotiabank
+x Extrae el plazo. = Friday
+x Extract the person on the call. = Diego
+c What is the main problem? [account frozen|printer broken|lunch cancelled|gym closed] = account frozen
+s How worried is the sender? [not worried|a little worried|very worried] = very worried
+
+@en Hi Priya, great meeting this morning. Attached is the proposal with the revised timeline. Happy to jump on a call Tuesday.
+n The sender attached a proposal. = 1
+n The sender turned down the meeting. = 0
+x Extract the recipient's name. = Priya
+x Extract the day for a call. = Tuesday
+x Extract the price. = -
+c What is the sender offering? [a proposal|a loan|a bike|a gift card] = a proposal
+s How friendly is the tone? [cold|neutral|friendly] = friendly
+
+@es Buen día, les escribo porque la factura 2231 aún no aparece como pagada. Por favor envíennos el comprobante de transferencia.
+n El remitente pide un comprobante de pago. = 1
+n La factura 2231 ya fue pagada. = 0
+x Extrae el número de factura. = 2231
+x Extrae qué documento piden. = comprobante de transferencia
+c ¿Qué tipo de mensaje es? [cobranza|boda|invitación a fiesta|tarjeta de cumpleaños] = cobranza
+s ¿Qué tan formal es el mensaje? [informal|neutral|formal] = formal
+
+@mix Hey Sofi, can you pls check if the Jira ticket for the login bug is linked to the release? Tengo miedo que se nos escape
+n The sender asks for a ticket to be checked. = 1
+n The sender says the release is already tested. = 0
+x Extract the ticket type. = Jira ticket
+x Extrae el tema del bug. = login
+c Who is the sender asking? [Sofi|the landlord|the bank|a recruiter] = Sofi
+s How anxious is the sender? [calm|a little anxious|very anxious] = a little anxious
+
+@en Thanks for applying to the Growth Lead opening. Unfortunately we're going with a candidate who has more B2B experience.
+n The candidate was not selected. = 1
+n The candidate got the job offer. = 0
+x Extract the job title. = Growth Lead
+x Extract the reason. = more B2B experience
+c What is the message about? [a hiring decision|a flight|a coupon|a bill] = a hiring decision
+s How kind is the tone? [cold|polite|warm] = polite
+
+@es Acabo de cerrar el contrato con la empresa de logística en Guadalajara, 18 meses, ¡vamos!! 🚀
+n The sender closed a deal. = 1
+n The sender lost a deal. = 0
+x Extrae la ciudad. = Guadalajara
+x Extrae la duración del contrato. = 18 meses
+c ¿Qué tipo de mensaje es? [noticia de venta|queja|alerta de virus|receta] = noticia de venta
+s ¿Qué tan emocionado está? [nada|algo|muchísimo] = muchísimo
+
+@mix I need the pricing sheet v3 for the Coca deal, the one with the enterprise tier. Send it before EOD please
+n The sender wants a pricing document. = 1
+n The sender wants a pricing document for a small retail client. = 0
+x Extract the document version. = v3
+x Extract the deadline. = EOD
+x Extract the client. = Coca
+c What tier is mentioned? [enterprise|student|hobby|trial-only] = enterprise
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Ok so the intern didn't push the migration script to prod and now the reports are blank. Who has the runbook?
+n The migration script was not pushed to production. = 1
+n The reports are showing correct data. = 0
+x Extract the team member who did something. = the intern
+x Extract the document needed. = runbook
+c What problem does the sender describe? [blank reports|a broken chair|a stolen laptop|a flat tire] = blank reports
+s How stressed does the sender sound? [calm|a bit stressed|very stressed] = very stressed
+
+@es Hola equipo, el onboarding del nuevo SDR arranca el lunes 8. Les mando el checklist en el drive y me avisan si algo falta.
+n El mensaje anuncia un onboarding. = 1
+n El nuevo SDR empieza el martes. = 0
+x Extrae el cargo. = SDR
+x Extrae el día de inicio. = lunes 8
+x Extrae el nombre de la persona nueva. = -
+c ¿Qué documento se va a compartir? [checklist|contrato|factura|receta] = checklist
+s ¿Qué tan formal es el tono? [informal|neutral|formal] = neutral
+
+@mix Dude the startup accelerator wants 2 slides more on our TAM, si no el pitch se cae. Can you draft them tonight?
+n The sender asks for slides to be drafted. = 1
+n The accelerator dropped the pitch. = 0
+x Extract the number of slides. = 2
+x Extract the topic. = TAM
+c What is the person asked to do? [draft slides|buy a flight|cancel a meeting|call a cab] = draft slides
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Reminder: 1:1 with Marcus has been moved to 3:30 today. Bring your updated goals for the quarter.
+n The 1:1 is at 3:30. = 1
+n The 1:1 was cancelled. = 0
+x Extract the person. = Marcus
+x Extract the time. = 3:30
+x Extract what to bring. = your updated goals
+c What kind of message is this? [meeting change|grocery list|bank alert|travel booking] = meeting change
+
+@es ¿Me pueden ayudar con el ticket de soporte? El cliente de Mendoza dice que no le llegan los correos de facturación desde hace una semana.
+n El cliente tiene problemas con correos. = 1
+n El cliente de Mendoza pagó todo. = 0
+x Extrae la ciudad. = Mendoza
+x Extrae el tiempo del problema. = una semana
+x Extrae el número de ticket. = -
+c ¿Qué área debe atender? [soporte técnico|marketing|finanzas|recursos humanos] = soporte técnico
+s ¿Qué tan urgente es? [baja|media|alta] = media
+
+@mix Sorry for the late reply, I was in a board meeting. Yes, we can extend the deadline to 2027 q1 if the scope stays the same
+n The sender agrees to extend a deadline. = 1
+n The sender refuses any extension. = 0
+x Extract the new deadline. = 2027 q1
+x Extract the condition. = the scope stays the same
+c What type of message is this? [client reply|bank notice|party invite|grocery list] = client reply
+s How cooperative is the sender? [not at all|somewhat|very] = very
+
+@en Heads up, the SOC 2 audit auditor needs our access logs by the end of the week. Can someone export them from Datadog?
+n The auditor needs access logs. = 1
+n The audit has already finished. = 0
+x Extract the certification. = SOC 2
+x Extract the tool. = Datadog
+x Extract the time frame. = the end of the week
+c Who should respond? [engineering|marketing|catering|reception] = engineering
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es No puedo asistir a la capacitación del jueves, tengo un examen de inglés ese día. ¿Me envían la grabación?
+n El remitente no asistirá a la capacitación. = 1
+n El remitente quiere asistir en persona el jueves. = 0
+x Extrae qué día es la capacitación. = jueves
+x Extrae qué necesita después. = la grabación
+c ¿Qué pide el remitente? [la grabación|un aumento|vacaciones|un café] = la grabación
+s ¿Qué tan formal es? [informal|neutral|formal] = neutral
+
+@mix ok we're on for the Series A intro call tomorrow at 9am PT. Got the deck and the data room link ready
+n The sender confirms a meeting for tomorrow. = 1
+n The Series A intro call is cancelled. = 0
+x Extract the time. = 9am PT
+x Extract the round. = Series A
+x Extract the document. = deck
+c What is the status? [ready for the call|still drafting|on hold|cancelled] = ready for the call
+s How confident does the sender sound? [unsure|somewhat confident|very confident] = very confident
+
+@en Please don't forget the NDAs need to be countersigned before the pilot begins. Legal is waiting on your signature.
+n The message asks the reader to sign something. = 1
+n The pilot has already begun. = 0
+x Extract the document. = NDAs
+x Extract who is waiting. = Legal
+x Extract the start event. = the pilot begins
+c What department sent this? [legal|sales|catering|IT] = legal
+s How pushy is the message? [polite|neutral|pushy] = neutral
+
+@es Cuéntame, ¿cuántas horas facturaste este mes? Necesito cerrar el reporte de la agencia antes del día 5.
+n El mensaje pregunta por horas facturadas. = 1
+n El mensaje es una oferta de trabajo. = 0
+x Extrae la fecha límite. = día 5
+x Extrae qué quiere cerrar. = el reporte de la agencia
+c ¿Qué tipo de mensaje es? [pregunta de facturación|invitación|queja|receta] = pregunta de facturación
+s ¿Qué tan urgente es? [baja|media|alta] = media
+
+@mix Yo: I'm out next week, pls cover my on-call shift el lunes y martes. Thanks a ton, te debo una birra
+n The sender asks someone to cover an on-call shift. = 1
+n The sender is taking a vacation this week. = 0
+x Extract the days. = lunes y martes
+x Extract what they owe. = una birra
+c What does the sender want? [a shift covered|a promotion|a raise|a loan] = a shift covered
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@en Congrats team, we just crossed 10k active users! Big thanks to everyone who worked on the onboarding revamp.
+n The message celebrates a user milestone. = 1
+n The team lost all its users this quarter. = 0
+x Extract the number. = 10k
+x Extract the feature that helped. = onboarding revamp
+x Extract the city of the team. = -
+c What is the message's tone? [negative|neutral|celebratory] = celebratory
+s How big is the milestone? [small|medium|big] = big
+
+@es Hola, le escribo como vendedor de seguros. Tenemos un plan de salud para su empresa desde $180.000 al mes. ¿Le interesa una llamada?
+n The sender is selling a service. = 1
+n The sender is the company's accountant. = 0
+x Extrae el precio. = $180.000
+x Extrae el tipo de producto. = plan de salud
+x Extrae la frecuencia del pago. = al mes
+c ¿Qué tipo de mensaje es? [venta|factura|saludo navideño|alerta de seguridad] = venta
+s ¿Qué tan presionado suena el mensaje? [nada|algo|mucho] = algo
+
+@mix ey sorry the PR got stuck, the CI is failing on the e2e test, can you take a look? Parece flaky
+n The sender is asking for a code review. = 1
+n The CI is passing with no issues. = 0
+x Extract the test type. = e2e
+x Extract what might be wrong. = flaky
+c Which team does this belong to? [engineering|finance|HR|legal] = engineering
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Hi, I'm following up on the refund for order #7782. It's been 3 weeks and I still have nothing. Please fix this.
+n The customer wants a refund. = 1
+n The customer is happy with the order. = 0
+x Extract the order number. = #7782
+x Extract how long it has been. = 3 weeks
+c What does the customer want? [a refund|a discount code|a new product|a call] = a refund
+s How angry is the customer? [calm|annoyed|furious] = annoyed
+
+@es Acabo de recibir la oferta formal, con sueldo de 14 millones y bonos anuales. Dame 48 horas para contestar.
+n The person received a job offer. = 1
+n The person has rejected the offer. = 0
+x Extrae el sueldo. = 14 millones
+x Extrae el plazo para contestar. = 48 horas
+c ¿Qué tipo de mensaje es? [oferta de empleo|comida|viaje|multa] = oferta de empleo
+s ¿Qué tan emocionado está? [nada|algo|mucho] = algo
+
+@mix Hey lo siento, soy Mari de finanzas. The reimbursement for your Bogotá trip es $420.000, lo depositamos el viernes
+n The sender confirms a reimbursement. = 1
+n The reimbursement was for a trip to Lima. = 0
+x Extract the sender's team. = finanzas
+x Extract the amount. = $420.000
+x Extract the trip city. = Bogotá
+c Which department is sending this? [finance|catering|legal|sales] = finance
+s How clear is the update? [unclear|somewhat clear|very clear] = very clear

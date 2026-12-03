@@ -1,0 +1,253 @@
+@es Bancolombia: compra aprobada por $182.350 en RAPPI*TIENDA el 03/12 a las 14:22 con tarjeta terminada en 4410. Si no reconoce el cargo, responda NO.
+n The message reports a purchase that was approved. = 1
+n El mensaje pide compartir la clave dinámica. = 0
+n The card ends in 4411. = 0
+x Extract the amount. = $182.350
+x Extrae el comercio. = RAPPI*TIENDA
+x Extract the last four digits of the card. = 4410
+c What kind of message is this? [security code|bank alert|job offer|promotion] = bank alert
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Your Uber Eats order #UE-88421 is on its way! Driver Carlos is 6 min away. Track it in the app.
+n The message says the order is on its way. = 1
+n The driver is already at the door. = 0
+n El mensaje es una oferta de trabajo. = 0
+x Extract the order number. = UE-88421
+x Extract the driver's name. = Carlos
+x Extract the time until arrival. = 6 min
+c What kind of message is this? [delivery update|bank alert|promotion|scam] = delivery update
+
+@es Tu código de verificación de Mercado Pago es 582913. Vence en 5 minutos. No lo compartas con nadie.
+n The message contains a one-time code. = 1
+n El mensaje pide que respondas con el código. = 0
+x Extract the code. = 582913
+x Extrae el tiempo de vencimiento. = 5 minutos
+c What kind of message is this? [security code|marketing|personal chat|job offer] = security code
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Hey it's Mia from the dentist office. Your cleaning is confirmed for Thursday Dec 10 at 9:30am. Reply C to cancel.
+n The sender is confirming an appointment. = 1
+n The person needs to pay a fee now. = 0
+x Extract the day. = Thursday Dec 10
+x Extract the time. = 9:30am
+x Extract the sender's first name. = Mia
+c What should the reader do to cancel? [reply C|call a bank|pay online|ignore it] = reply C
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Avianca: haga su check-in para el vuelo AV 9187 Bogotá–Medellín. Se abre desde hoy a las 6:00 p.m.
+n The message is about a flight. = 1
+n El check-in ya está cerrado. = 0
+x Extrae el número de vuelo. = AV 9187
+x Extract the opening time. = 6:00 p.m.
+x Extract the destination city. = Medellín
+c What should the reader do? [check in online|cancel the trip|pay a fee|ignore it] = check in online
+
+@en Your password reset was requested from Chrome on Windows. If this wasn't you, ignore this email. Otherwise, use the link below to set a new password.
+n The email says a reset was requested from a Mac. = 0
+n The email is a marketing offer. = 0
+n The sender wants the user to reply with their password. = 0
+x Extract the browser. = Chrome
+x Extract the operating system. = Windows
+c What is the right action if the user didn't ask for this? [ignore the email|send the password|forward it to a friend|pay a fee] = ignore the email
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola Carmen, la tubería del edificio se va a cortar mañana de 8 a 12 para reparaciones. Disculpen las molestias.
+n The water will be cut off tomorrow from 8 to 12. = 1
+n El mensaje viene de la empresa de luz. = 0
+x Extract the time window. = de 8 a 12
+x Extract the reason. = reparaciones
+c What kind of message is this? [utility notice|bank alert|job offer|promotion] = utility notice
+s How important is the change? [not important|somewhat important|very important] = somewhat important
+
+@mix tu paquete de Amazon llega hoy, the driver is Luis and he will call you before 4 pm
+n The package arrives today. = 1
+n El mensaje es de un banco. = 0
+x Extract the store. = Amazon
+x Extrae el nombre del repartidor. = Luis
+c What kind of message is this? [delivery update|bank alert|promotion|job offer] = delivery update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en You're invited: Team sync, Tue Dec 8, 2:00 PM–2:30 PM. Accept, decline or propose a new time.
+n The message is a calendar invitation. = 1
+n The meeting is on Monday. = 0
+x Extract the meeting name. = Team sync
+x Extract the start time. = 2:00 PM
+c What is the reply expected? [accept, decline or propose a time|pay a fee|reset a password|share a code] = accept, decline or propose a time
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Recordatorio: mañana a las 7:45 am tienes cita con el oftalmólogo, Dr. Ruiz. Llega 15 min antes.
+n The message is a reminder about a medical appointment. = 1
+n El mensaje dice que la cita fue cancelada. = 0
+x Extract the time. = 7:45 am
+x Extrae el nombre del médico. = Dr. Ruiz
+x Extract the specialty. = oftalmólogo
+c What kind of message is this? [appointment reminder|bank alert|job offer|promotion] = appointment reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Heads up: your Delta flight DL 402 to Atlanta is delayed 40 min. New departure 4:15 PM.
+n The flight is delayed. = 1
+n The flight was cancelled. = 0
+x Extract the flight. = DL 402
+x Extract the new departure time. = 4:15 PM
+c What kind of message is this? [flight update|bank alert|promotion|scam] = flight update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Tu ID de Apple se usó para iniciar sesión en un iPad nuevo en Cali. ¿No fuiste tú? Revisa tu cuenta.
+n The message says the account was used on a new iPad. = 1
+n El mensaje dice que el iPad es viejo. = 0
+x Extract the city. = Cali
+x Extrae el dispositivo. = iPad nuevo
+c What is the best next step if the user didn't sign in? [review the account|reply with the password|buy a new iPad|ignore it forever] = review the account
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Chase Alert: A $412.00 transaction at BESTBUY #2219 was declined on your debit card ending 7733.
+n The transaction was approved. = 0
+n The card that was declined ends in 7733. = 1
+x Extract the store. = BESTBUY #2219
+x Extract the amount. = $412.00
+c What kind of message is this? [bank alert|job offer|newsletter|promotion] = bank alert
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Su solicitud de Clave Única fue aprobada. Descargue el certificado desde gob.cl/tramites.
+n The request was rejected. = 0
+n The message tells the user to download a certificate. = 1
+x Extract the website. = gob.cl/tramites
+x Extrae el tipo de documento. = certificado
+c Which service does this relate to? [government paperwork|music|maps|cooking] = government paperwork
+s How positive is the news? [negative|neutral|positive] = positive
+
+@en Newsletter: 5 cheap weekend trips from Austin under $200. Read more → austinweekly.com/trips
+n This is a newsletter. = 1
+n The message asks for a payment. = 0
+x Extract the link. = austinweekly.com/trips
+x Extract the budget. = $200
+c What kind of message is this? [newsletter|bank alert|job offer|scam] = newsletter
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es ¡Oferta flash! 40% de descuento en zapatillas hoy solamente con el código VERANO40. Termina a medianoche.
+n The message is an advertisement. = 1
+n El mensaje pide la clave del banco. = 0
+x Extract the discount code. = VERANO40
+x Extrae el porcentaje de descuento. = 40%
+c What kind of message is this? [promotion|bank alert|security code|personal chat] = promotion
+s How urgent is the offer? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Congrats! You've been selected for a $500 Walmart gift card. Claim now at walmart-rewards-claim.net before it expires.
+n The message looks like a scam. = 1
+n The message is an official Walmart receipt. = 0
+x Extract the prize amount. = $500
+x Extract the link domain. = walmart-rewards-claim.net
+c What should the user do? [ignore and report it|claim the card|send their address|forward it to family] = ignore and report it
+s How suspicious is the message? [not suspicious|somewhat suspicious|very suspicious] = very suspicious
+
+@es Tu pedido de Temu llegó a la sucursal de Bogotá. Código de recogida: 77-4120. Vence el viernes.
+n The package is ready to be picked up. = 1
+n El pedido llegó a casa. = 0
+x Extract the pickup code. = 77-4120
+x Extrae la ciudad. = Bogotá
+x Extract the day it expires. = viernes
+c What kind of message is this? [delivery update|bank alert|job offer|promotion] = delivery update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Your Netflix payment method was declined. Update your card within 48 hours to avoid losing access.
+n The message says the payment failed. = 1
+n The card was approved. = 0
+x Extract the time limit. = 48 hours
+c What should the user do first? [update the card|send a gift card|reply with the card number|delete the account] = update the card
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Hola, soy Andrés del domicilio. Tu repartidor ya está afuera del edificio, toca el timbre 302.
+n The courier is outside the building. = 1
+n The courier is far away. = 0
+x Extract the courier's name. = Andrés
+x Extrae el número de timbre. = 302
+c What should the recipient do? [come down or buzz them in|pay a fee|send a code|cancel the order] = come down or buzz them in
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Su clave del portal se restableció. Si no la pidió, llame a la línea 018000 123 456 de inmediato.
+n The portal password was reset. = 1
+n El mensaje pide responder con la contraseña. = 0
+x Extract the phone number. = 018000 123 456
+x Extrae qué se restableció. = clave del portal
+c What kind of message is this? [account notice|job offer|promotion|personal chat] = account notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Your Lyft ride with Marcus: $14.80. Thanks for riding! Rate your driver 1–5 stars.
+n The ride cost $14.80. = 1
+n The rider has to pay a late fee. = 0
+x Extract the driver's name. = Marcus
+x Extract the total amount. = $14.80
+c What is the message asking for? [rate the driver|pay a fine|reply with a code|call support] = rate the driver
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Alerta: sismo de magnitud 5.2 registrado a 40 km de Bucaramanga. Mantenga la calma y aléjese de las ventanas.
+n The alert is about an earthquake. = 1
+n El sismo fue en Medellín. = 0
+x Extract the magnitude. = 5.2
+x Extrae la ciudad cercana. = Bucaramanga
+c What kind of alert is this? [emergency|promotion|bank|job offer] = emergency
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Google Calendar reminder: Dentist at 3 PM today. Leave by 2:40 for traffic.
+n The reminder is for today. = 1
+n The reminder is for next Monday. = 0
+x Extract the event. = Dentist
+x Extract the leave time. = 2:40
+c Which app should handle this? [calendar|music|banking|maps] = calendar
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola Lupita, te tocó turno con el doctor el 14 de enero a las 10, por favor confirma respondiendo SI.
+n The message asks the reader to confirm. = 1
+n El turno es en febrero. = 0
+x Extract the date. = 14 de enero
+x Extract the reply word. = SI
+c What kind of message is this? [appointment confirmation|bank alert|job offer|newsletter] = appointment confirmation
+s How formal is the message? [informal|neutral|formal] = neutral
+
+@mix Reminder: tu pago estimado de $1,240 es due Jan 15, no lo olvides, I already set the alert
+n The message is a payment reminder. = 1
+n The payment was already made. = 0
+x Extract the amount. = $1,240
+x Extract the due date. = Jan 15
+c What kind of message is this? [payment reminder|job offer|promotion|personal chat] = payment reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Your app update is ready: Duolingo 6.4 adds offline mode and a new streak freeze. Update now.
+n The message is about an app update. = 1
+n The app update is for a bank app. = 0
+x Extract the version. = 6.4
+x Extract the new feature. = offline mode
+c What kind of message is this? [app update|bank alert|job offer|scam] = app update
+s How urgent is the update? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Vencimiento de la factura de Enel: $67.200, pagar antes del 18 de diciembre para evitar corte.
+n The message is a billing reminder. = 1
+n La factura ya está pagada. = 0
+x Extract the amount. = $67.200
+x Extrae la fecha límite. = 18 de diciembre
+c What should the user do? [pay before the deadline|reply with the code|forward it to family|ignore it] = pay before the deadline
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Verify your account in 24 hours or it will be suspended: amazon-secure-login.info/verify
+n The message is a phishing attempt. = 0.9
+n The link goes to the official Amazon site. = 0
+x Extract the link. = amazon-secure-login.info/verify
+x Extract the deadline. = 24 hours
+c What should the user do? [ignore it and do not click|click the link|reply with their password|forward it to family] = ignore it and do not click
+s How dangerous is it? [harmless|somewhat risky|very risky] = very risky
+
+@mix Nequi: tu cuenta fue accedida desde un celular nuevo, if it wasn't you bloquéala desde the app.
+n The message says the account was accessed from a new phone. = 1
+n The message says the account was accessed from a computer. = 0
+x Extract the app name. = Nequi
+x Extrae el tipo de dispositivo. = celular nuevo
+c What should the user do if it wasn't them? [block the account from the app|ignore it|reply with the PIN|share the link] = block the account from the app
+s How alarmed should the user be? [not alarmed|somewhat alarmed|very alarmed] = very alarmed
+
+@en Thanks for shopping at Target! Your receipt: 4 items, total $38.19, paid with Visa ending 0912.
+n The message is a receipt. = 1
+n The payment was declined. = 0
+x Extract the total. = $38.19
+x Extract the card's last four digits. = 0912
+c What kind of message is this? [receipt|scam|job offer|reminder] = receipt
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent

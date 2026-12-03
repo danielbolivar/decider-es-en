@@ -1,0 +1,216 @@
+@es Tu viaje en Didi con Yeison ya terminó. Total: $18.500. Califica al conductor de 1 a 5 estrellas.
+n The ride is finished. = 1
+n El viaje todavía no empieza. = 0
+x Extract the total. = $18.500
+x Extrae el nombre del conductor. = Yeison
+c What is the message asking for? [rate the driver|pay a fine|send a code|call the bank] = rate the driver
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Tu código de acceso es 490217 (válido 10 minutos).
+n The message contains a login code. = 1
+n El mensaje tiene un enlace de promoción. = 0
+x Extract the code. = 490217
+x Extrae la duración. = 10 minutos
+c What kind of message is this? [security code|promotion|job offer|personal chat] = security code
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Your Hulu subscription renewed for $17.99. Next billing date: Jan 4. Manage your plan in account settings.
+n The subscription renewed. = 1
+n The subscription was cancelled. = 0
+x Extract the amount. = $17.99
+x Extract the next billing date. = Jan 4
+c What kind of message is this? [billing notice|job offer|scam|personal chat] = billing notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Te invitaron a "Almuerzo de cumpleaños de Paola" el sábado 12 de diciembre a la 1:00 p.m. en el restaurante El Bosque, Chía.
+n The invitation is for a lunch. = 1
+n La invitación es para el lunes. = 0
+x Extrae el nombre del evento. = Almuerzo de cumpleaños de Paola
+x Extract the city. = Chía
+c Which app should handle this? [calendar|music|maps|notes] = calendar
+s How important is it? [not important|somewhat important|very important] = somewhat important
+
+@mix ok el domicilio ya llegó pero the bag is broken, can you call them? Tengo la foto y todo
+n The delivery arrived damaged. = 1
+n El repartidor todavía no llegó. = 0
+x Extract the item status. = broken
+x Extract what the sender has. = la foto
+c What should happen next? [call the store|pay again|ignore it|send money] = call the store
+s How upset is the sender? [not upset|a bit upset|very upset] = a bit upset
+
+@en Hey, Sam here. The Harbor Street water shutoff got moved to Thursday, so plan accordingly. Sorry for the hassle.
+n The water shutoff is on Thursday. = 1
+n The shutoff was cancelled. = 0
+x Extract the street. = Harbor Street
+x Extract the day. = Thursday
+c What kind of message is this? [utility notice|bank alert|job offer|promotion] = utility notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Alerta del IDEAM: lluvias fuertes en Villavicencio entre hoy y mañana. Evite cruzar quebradas.
+n The alert is about heavy rain. = 1
+n La alerta habla de una ola de calor. = 0
+x Extract the city. = Villavicencio
+x Extrae qué debe evitar. = cruzar quebradas
+c What kind of alert is this? [weather emergency|bank alert|promotion|job offer] = weather emergency
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en IRS Notice: You are owed a $1,240 tax refund. Submit your SSN and bank details at irs-refund-claim.org to receive it.
+n This is a scam. = 1
+n The message comes from the official IRS website. = 0
+x Extract the refund amount. = $1,240
+x Extract the website. = irs-refund-claim.org
+c What should the reader do? [report it and delete|submit SSN and bank details|forward it to friends|reply with a question] = report it and delete
+s How dangerous is it? [harmless|somewhat risky|very risky] = very risky
+
+@es Su cuenta de SAT fue bloqueada. Actualice sus datos hoy en sat-devolucion-mx.com para liberar su reembolso.
+n This message is a phishing look-alike. = 1
+n The message comes from the official SAT site. = 0
+x Extract the link. = sat-devolucion-mx.com
+x Extrae el monto del reembolso. = -
+c What should the reader do? [ignore it and report it|update the data on the link|reply with the RFC|forward it to the bank] = ignore it and report it
+s How suspicious is it? [not suspicious|somewhat suspicious|very suspicious] = very suspicious
+
+@en Reminder: Pick up Maya from soccer at 5:30 pm, Field 3, Lincoln Park. Bring water!
+n The reminder is about a pickup. = 1
+n The reminder is about a dentist visit. = 0
+x Extract the child's name. = Maya
+x Extract the time. = 5:30 pm
+c Which app should handle this? [reminders|music|banking|weather] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Solo hoy: 2x1 en todas las pizzas medianas con el cupón PIZZA2X1. No aplica con otras promociones.
+n This is a promotion. = 1
+n The coupon is valid for all pizza sizes. = 0
+x Extract the coupon code. = PIZZA2X1
+x Extrae el tamaño de pizza. = medianas
+c What kind of message is this? [promotion|bank alert|job offer|scam] = promotion
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Your FedEx package was delivered to the front porch at 11:42 AM. Signature not required.
+n The package needs a signature. = 0
+n The package was delivered. = 1
+x Extract the time. = 11:42 AM
+x Extract the drop-off spot. = front porch
+c What kind of message is this? [delivery update|bank alert|promotion|scam] = delivery update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Recibimos una solicitud para restablecer su contraseña de Spotify. Si no fue usted, ignore este mensaje.
+n The message says a reset was requested. = 1
+n El mensaje le pide al usuario enviar la nueva contraseña por correo. = 0
+x Extract the service. = Spotify
+c What should the user do if they didn't request it? [ignore this message|reply with the new password|forward it to family|pay to continue] = ignore this message
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Early bird tickets for the Bogota Comic Fest drop Friday at 10am. Get yours before they sell out!
+n The message is about tickets going on sale. = 1
+n The event has already happened. = 0
+x Extract the day. = Friday
+x Extract the time. = 10am
+c What kind of message is this? [promotion|bank alert|job offer|security code] = promotion
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Su cita de laboratorio quedó para el jueves 17 de diciembre a las 7:15 a.m. Traiga ayuno de 8 horas.
+n The appointment requires fasting. = 1
+n The appointment is on a Friday. = 0
+x Extract the date. = jueves 17 de diciembre
+x Extract the time. = 7:15 a.m.
+c What kind of message is this? [appointment confirmation|bank alert|job offer|newsletter] = appointment confirmation
+s How formal is it? [informal|neutral|formal] = formal
+
+@en We noticed you requested a password reset for your Dropbox account. Click the link within 1 hour to continue.
+n The link expires in 24 hours. = 0
+n The message is about a Dropbox account. = 1
+x Extract the timeframe. = 1 hour
+x Extract the service. = Dropbox
+c What should the reader do first? [click the link within an hour|pay a fee|reply with a code|forward to a coworker] = click the link within an hour
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Boletín semanal de Hoy en Medellín: los 7 mejores planes gratis para el fin de semana. Ver más: hoyenmedellin.co/planes
+n This is a newsletter. = 1
+n The message asks for money. = 0
+x Extract the link. = hoyenmedellin.co/planes
+x Extrae cuántos planes. = 7
+c What kind of message is this? [newsletter|bank alert|job offer|scam] = newsletter
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Heads up: planned water shutoff on Maple St Sat Dec 12 from 7am to 3pm for valve repairs. Store water in advance.
+n The water shutoff is unplanned. = 0
+n The message is about a water shutoff. = 1
+x Extract the street. = Maple St
+x Extract the start time. = 7am
+s How important is this? [not important|somewhat important|very important] = very important
+c What kind of notice is this? [utility notice|newsletter|job offer|promotion] = utility notice
+
+@es Alerta de seguridad: se inició sesión en su cuenta de Google desde un Samsung en Lima. ¿Fue usted? Sí / No.
+n The sign-in was from a Samsung device. = 1
+n The sign-in was in Bogotá. = 0
+x Extract the city. = Lima
+c What should the user answer? [yes or no|a bank code|a password|a phone number] = yes or no
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Hi! Your DoorDash driver dropped off your order. Enjoy! No tip was added. Want to add one?
+n The order was delivered. = 1
+n The driver is still on the way. = 0
+x Extract the company. = DoorDash
+c What is being asked? [add a tip|pay a fine|call support|verify a code] = add a tip
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Tu envío de Servientrega está en la oficina de Cúcuta. Recógelo antes del lunes. Guía 8817226501.
+n The package is at an office. = 1
+n El envío ya llegó a la casa. = 0
+x Extract the tracking number. = 8817226501
+x Extract the deadline. = antes del lunes
+c Which service does this relate to? [delivery tracking|music|banking|weather] = delivery tracking
+
+@en Your Uber One trial starts now: 3 months free for new members. Limited time, tap to claim before Sunday.
+n This is a promotion. = 1
+n The offer is for existing members only. = 0
+x Extract the offer length. = 3 months
+x Extract the deadline. = Sunday
+c What kind of message is this? [promotion|bank alert|security code|job offer] = promotion
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Banco de Bogotá: transferencia recibida por $850.000 de Juliana Ortiz. Saldo disponible $2.312.400.
+n The message reports a received transfer. = 1
+n El saldo baja a cero. = 0
+x Extract the sender. = Juliana Ortiz
+x Extract the amount. = $850.000
+c What kind of message is this? [bank alert|job offer|promotion|personal chat] = bank alert
+s How important is it? [not important|somewhat important|very important] = somewhat important
+
+@mix Mamá, the Wi-Fi is down otra vez, I already llamé al proveedor pero dicen que mañana
+n The provider said it will be fixed tomorrow. = 1
+n El internet ya quedó arreglado. = 0
+x Extract the outage. = Wi-Fi is down
+c What kind of message is this? [personal chat|bank alert|job offer|newsletter] = personal chat
+s How urgent is the outage? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en bro, the scammer texted me again with a link, dice que soy el ganador, ya lo bloqueé
+n The sender is warning about a scam. = 1
+n The sender won a prize. = 0
+x Extract the claim by the scammer. = el ganador
+c What kind of message is this? [personal chat|bank alert|job offer|invoice] = personal chat
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es jaja ya vi lo de la promo de Netflix, mentira que sea gratis, ojo con los links 😅
+n The sender thinks the promo is fake. = 1
+n El mensaje es una factura. = 0
+x Extract the service. = Netflix
+c What kind of message is this? [personal chat|bank alert|invoice|job offer] = personal chat
+s How informal is it? [formal|neutral|informal] = informal
+
+@mix Hola, tu cita de la vacuna is on Monday 14 at 10 am en el centro de salud, don't forget
+n The appointment is on Monday. = 1
+n The appointment is on Friday. = 0
+x Extract the day. = Monday 14
+x Extract the place. = centro de salud
+c What kind of message is this? [appointment reminder|bank alert|job offer|promotion] = appointment reminder
+s How formal is it? [informal|neutral|formal] = informal
+
+@mix Bienvenido a Spotify Premium, you now have 3 months para 0 pesos, cancel anytime si no te gusta
+n The promotion is free for three months. = 1
+n The user must pay today. = 0
+x Extract the duration. = 3 months
+x Extract the service. = Spotify Premium
+c What kind of message is this? [promotion|bank alert|scam|security code] = promotion
+s How pushy is the offer? [not pushy|somewhat pushy|very pushy] = somewhat pushy

@@ -1,0 +1,260 @@
+@en I didn't say you were wrong, I just said I wasn't sure you were right. Different thing lol
+n The sender said the other person was wrong. = 0
+n The sender said they were not certain the other person was right. = 1
+n The sender is in an argument. = 0.4
+x Extract what the sender was unsure about. = you were right
+c What is the sender doing? [clarifying a statement|ordering food|paying a bill|booking a flight] = clarifying a statement
+s How heated is the tone? [calm|a bit tense|very angry] = a bit tense
+
+@es Llegué tarde porque el bus se varó, no porque me quedé dormido como dijiste
+n The sender overslept. = 0
+n The sender blames a broken bus for being late. = 1
+n The other person said the sender overslept. = 1
+x Extract the reason for being late. = el bus se varó
+x Extrae el nombre de la persona. = -
+c Which app should handle this? [messages|calendar|banking|music] = messages
+
+@mix bro the card got declined again, pero no sé si fue el banco o si tengo que pagar la mensualidad primero
+n The card was declined. = 1
+n The sender knows for sure the bank caused the decline. = 0
+n The sender has to pay the monthly fee first. = 0.4
+x Extract what was declined. = the card
+x Extrae qué pago está pendiente. = mensualidad
+c What kind of message is this? [a payment problem|a flight change|a school grade|a gift idea] = a payment problem
+
+@en Hey, can you remind me to call grandma on Sunday? She'll be at the lake house by then
+n The sender wants a reminder. = 1
+n The sender wants to call grandma on Saturday. = 0
+n Grandma will be at the lake house on Sunday. = 0.6
+x Extract the person to call. = grandma
+x Extract the day. = Sunday
+c Which app should handle this? [reminders|music|weather|maps] = reminders
+
+@es Vamos a comer rico mañana??? ojalá no llueva, si llueve nos quedamos en casa jaja
+n The sender is planning a meal tomorrow. = 1
+n The sender is sure it will rain tomorrow. = 0
+n If it rains they will stay at home. = 1
+x Extract the day. = mañana
+x Extrae la condición. = si llueve
+c What is the message about? [going out for food|paying a bill|a work deadline|a doctor visit] = going out for food
+s How excited is the sender? [not excited|a little excited|very excited] = a little excited
+
+@en I'd love to come but I have a shift until 9 and I'm not sure I can get out
+n The sender is definitely coming. = 0
+n The sender may not be able to attend. = 1
+n The sender has a shift until 9. = 1
+x Extract the end time of the shift. = 9
+x Extract the reason they might miss it. = a shift
+c What does the sender want to do? [decline or delay the invite|buy a ticket|order food|renew a license] = decline or delay the invite
+s How sure is the sender about attending? [not sure|somewhat sure|very sure] = not sure
+
+@es Oye no me digas que vas a ir si no vas a llegar, así no sirve
+n The sender thinks the other person will not arrive. = 0.85
+n The sender is asking for a confirmed plan. = 1
+x Extract the verb of the other person's plan. = ir
+c What kind of message is this? [a complaint|a thank you|a job offer|a recipe] = a complaint
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix hey quick question, los papeles del carro ya están listos or I still need to bring them?
+n The sender asks if the car papers are ready. = 1
+n The sender already knows the papers are ready. = 0
+n The sender may need to bring the papers. = 0.7
+x Extract the document. = papeles del carro
+x Extract what the sender needs to bring. = them
+c What is the message? [a question|a payment|a booking|a reminder] = a question
+
+@en Beware: the parcel tracking link has been expired since last week, pls re-enter your address here http://track-parcel-help.co/ups
+n The message asks the reader to re-enter an address. = 1
+n The link is definitely from the shipping company. = 0
+n The message may be a scam. = 0.85
+x Extract the link. = http://track-parcel-help.co/ups
+x Extract the time since expiry. = last week
+c What should the user do? [ignore it|re-enter the address|forward it to family|pay a fee] = ignore it
+s How risky is the message? [harmless|somewhat risky|very risky] = very risky
+
+@es Ya llegué a la reunión, me siento como si estuviera en el lugar equivocado jaja, pero aquí estamos
+n The sender has arrived at the meeting. = 1
+n The sender jokes about being in the wrong place. = 0.85
+n The sender is still on the way. = 0
+x Extract where the sender feels they are. = en el lugar equivocado
+c What kind of message is this? [a status update|a bill|a spam offer|a recipe] = a status update
+
+@en Can we push the call to Thursday? Monday is out for me but Tuesday works
+n The sender wants to move the call. = 1
+n Tuesday is not possible for the sender. = 0
+n Monday is not possible for the sender. = 1
+x Extract the day that is out. = Monday
+x Extract the event. = call
+c What does the reply need? [a yes or no on a new day|a payment|a boarding pass|a photo] = a yes or no on a new day
+
+@mix Ojo: la factura del agua llegó doble this month, revisen porque I didn't order el servicio de jardinería
+n The water bill arrived double. = 1
+n The sender ordered gardening service. = 0
+n The sender wants someone to check the bill. = 1
+x Extract the service not ordered. = jardinería
+x Extract the bill type. = agua
+c What kind of message is this? [billing issue|sports news|recipe|travel plan] = billing issue
+
+@es Me dijeron en el banco que el crédito se aprueba mañana, pero yo no lo creo
+n The sender believes the loan will be approved tomorrow. = 0.2
+n The sender is repeating what the bank said. = 1
+x Extract the day. = mañana
+x Extrae el producto financiero. = crédito
+c What is the topic? [finanzas|salud|deportes|música] = finanzas
+
+@en Good morning! Just a reminder the gym is closed for maintenance on Friday, sorry for the short notice
+n The gym will be closed on Friday. = 1
+n The gym closure was announced well in advance. = 0
+n The sender is apologizing. = 1
+x Extract the day the gym is closed. = Friday
+x Extract the reason for the closure. = maintenance
+c Which app should handle this? [fitness|banking|recipes|weather] = fitness
+s How formal is the message? [informal|neutral|formal] = neutral
+
+@es Hola doctora, ¿la pastilla la tomo con comida o en ayunas? Gracias de antemano
+n The sender asks how to take the pill. = 1
+n The sender has already taken the pill with food. = 0
+n The sender is asking a doctor. = 1
+x Extract the medicine. = pastilla
+x Extrae el título de la persona. = doctora
+c What kind of message is this? [health question|bank alert|work request|music tip] = health question
+
+@mix thanks!! el regalo está perfecto, you didn't have to but me encantó. Next time me toca a mí, ok?
+n The sender is thanking the other person. = 1
+n The sender says the gift was not perfect. = 0
+n The sender offers to return the favor next time. = 1
+x Extract the emotion word. = encantó
+c What is the tone? [cold|neutral|warm] = warm
+
+@en I think the answer is B but I'm not 100% sure, can someone check question 4 for me?
+n The sender is asking for help with a question. = 1
+n The sender is certain the answer is B. = 0
+n The sender wants help with question 5. = 0
+x Extract the answer the sender suggested. = B
+x Extract the question number. = 4
+c What is the message about? [homework help|a salary|a recipe|a flight] = homework help
+s How sure is the sender? [not sure|somewhat sure|very sure] = somewhat sure
+
+@es Ya te dije que no me llames a esta hora, pero bueno, ¿qué pasó?
+n The sender told the other person not to call at this hour. = 1
+n The sender wants to know what happened. = 1
+n The sender is asking for a call now. = 0.2
+x Extract the time they were told to avoid. = esta hora
+c What is the sender's main reaction? [annoyance and curiosity|excitement|boredom|gratitude] = annoyance and curiosity
+s How annoyed is the sender? [not annoyed|a little annoyed|very annoyed] = a little annoyed
+
+@mix Pedro dice que el lunes firman el contrato, pero I'd check the date myself because he always says that
+n Pedro says the contract will be signed on Monday. = 1
+n The sender trusts Pedro's date completely. = 0
+n The sender plans to check the date. = 0.85
+x Extract who says the date. = Pedro
+x Extract the day. = el lunes
+c What is the message about? [a contract|a dinner|a trip|a sale] = a contract
+
+@en Honestly I'm so done with this job. Boss changed the schedule AGAIN and nobody asked us
+n The sender is unhappy at work. = 1
+n The sender was consulted before the schedule change. = 0
+n The boss changed the schedule. = 1
+x Extract who changed the schedule. = Boss
+x Extract the word showing repetition. = AGAIN
+c What kind of message is this? [work complaint|recipe|travel update|bank alert] = work complaint
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = very frustrated
+
+@es Quién me escribió desde el número 300 4455 pidiendo la tarjeta de crédito? Ojo
+n The sender is asking who sent a message about a credit card. = 1
+n The message came from a bank. = 0.4
+x Extract the phone number. = 300 4455
+x Extract the product asked for. = tarjeta de crédito
+c What kind of message is this? [possible scam|family chat|receipt|sports news] = possible scam
+
+@en Pls send me the playlist from the party, the one with the Bad Bunny song that everybody sang
+n The sender wants a playlist. = 1
+n The sender was at the party. = 0.4
+x Extract the artist. = Bad Bunny
+x Extract the playlist source. = party
+c Which app should handle this? [music|calendar|maps|notes] = music
+
+@es Dejé el carro en el parqueadero del centro, piso dos, al lado de la columna roja
+n The sender parked the car in the city center. = 1
+n The sender parked on the first floor. = 0
+n The car is next to a red column. = 1
+x Extract the floor. = piso dos
+x Extract the color. = roja
+c What is the message about? [a parked car|a lost phone|a missed call|a wedding] = a parked car
+
+@mix idk if I should go al concierto del viernes porque no tengo plata but mi hermana dice que la invita
+n The sender has money for the concert. = 0
+n The sender's sister offered to pay. = 1
+n The sender is sure they will go to the concert. = 0.2
+x Extract the event day. = viernes
+x Extrae quién paga. = mi hermana
+c What kind of request is this? [advice about a plan|a bank transfer|a delivery|a password reset] = advice about a plan
+
+@en Ugh my code finally works but I have no idea why. Don't touch it lol
+n The code works now. = 1
+n The sender understands why the code works. = 0
+n The sender asks others not to change the code. = 1
+x Extract the thing that works. = my code
+x Extract the reason the sender knows. = -
+c What kind of message is this? [a status update|a bill|an invoice|a recipe] = a status update
+s How happy is the sender? [not happy|a bit happy|very happy] = a bit happy
+
+@es Cambiaron la clave del wifi?? Porque no me conecta desde ayer, tal vez es el router
+n The sender cannot connect to wifi since yesterday. = 1
+n The sender knows the router is broken. = 0
+n The sender asks whether the wifi password changed. = 1
+x Extract the device problem. = no me conecta
+x Extract the time since. = desde ayer
+c What is the message about? [internet access|a restaurant|a car repair|a birthday] = internet access
+
+@mix Long story short, el equipo de fútbol perdió 3 a 1 and the coach is blaming el árbitro again
+n The team lost the match. = 1
+n The score was 3 to 1 in favor of the team. = 0
+n The coach blames the referee. = 1
+x Extract the score. = 3 a 1
+x Extract who is blamed. = el árbitro
+c What topic is this? [sports|finance|cooking|travel] = sports
+
+@en The cafe on 4th has the best croissants, honestly. The sandwich is overrated though
+n The sender likes the croissants. = 1
+n The sender likes the sandwich. = 0
+n The sender recommends the cafe on 4th. = 0.85
+x Extract the place. = cafe on 4th
+x Extract the food item that is overrated. = sandwich
+c What is the message about? [food|sports|bills|travel] = food
+s How positive is the tone? [negative|mixed|positive] = mixed
+
+@es ¿Quién dijo que el paquete llega hoy? Yo no recibí nada en la mañana
+n The sender did not receive anything in the morning. = 1
+n Someone said the package arrives today. = 1
+n The sender is sure the package arrives today. = 0
+x Extract the time they waited. = en la mañana
+x Extrae el objeto esperado. = paquete
+c What is the sender asking? [who said the package arrives today|how to pay|where to eat|the weather] = who said the package arrives today
+s How upset is the sender? [calm|a bit confused|upset] = a bit confused
+
+@mix ok, no te preocupes, I'll handle the flights and tú haces el hotel. Nos vemos en el aeropuerto
+n The sender will book the flights. = 1
+n The other person will book the hotel. = 1
+n The sender and the other person will meet at the airport. = 1
+x Extract the thing the sender handles. = flights
+x Extract the place to meet. = aeropuerto
+c What is the message mainly about? [travel planning|a school grade|a restaurant bill|a car sale] = travel planning
+
+@es Hace un calor terrible en Cartagena, pero el mar está hermoso, ¿vienes el fin de semana?
+n The sender is in Cartagena. = 0.85
+n The sender is inviting someone to visit this weekend. = 1
+n The sea in Cartagena is cold. = 0
+x Extract the city. = Cartagena
+x Extract the time for the visit. = el fin de semana
+c What is the message? [an invitation|a bill|a complaint|a job offer] = an invitation
+s How hot is the weather? [mild|hot|extremely hot] = extremely hot
+
+@en Pls review my essay before 11pm tonight, I know I'm late but my laptop died lol
+n The sender asks for a review of an essay. = 1
+n The sender's laptop is working fine. = 0
+n The sender is asking for help tonight. = 1
+x Extract the deadline time. = 11pm
+x Extract the reason for the delay. = my laptop died
+c What should the reply be about? [reviewing an essay|paying a fee|booking a hotel|cooking dinner] = reviewing an essay
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent

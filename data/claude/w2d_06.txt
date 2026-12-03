@@ -1,0 +1,247 @@
+@es Che, ¿sabés si el banco ya acreditó el sueldo? Lo tenía que ver el jueves y no aparece nada en la cuenta
+n The sender is checking if the salary arrived. = 1
+n The salary arrived on Monday. = 0
+x Extract the day expected. = jueves
+x Extract the item. = sueldo
+c What is the topic? [banking|cooking|sports|travel] = banking
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Just saw your message, sorry! The dentist moved my appointment to next Tuesday at 2:15. Can you swap with me?
+n The dentist moved the appointment. = 1
+n The sender had no appointment this week. = 0
+x Extract the new day. = next Tuesday
+x Extract the new time. = 2:15
+c What does the sender ask? [swap a schedule|pay a bill|book a flight|cancel a lease] = swap a schedule
+x Extract the dentist's name. = -
+
+@es Vos me dijiste que el coche de tu tío estaba en venta, ¿sigue? Lo quiero para el viaje a Mendoza en enero
+n The sender is asking about a car for sale. = 1
+n The sender wants to buy a bike. = 0
+x Extract the item. = coche
+x Extract the destination. = Mendoza
+c Which category fits best? [car purchase|sports|cooking|music] = car purchase
+s How serious is the buyer? [just curious|interested|ready to buy] = interested
+
+@mix Mañana te llamo, I'm in a meeting hasta las 4. Si es urgente, escribime por WhatsApp, ok?
+n The sender will call tomorrow. = 1
+n The sender is free until 4. = 0
+x Extract the time. = 4
+x Extract the channel. = WhatsApp
+c What is the message about? [a call plan|a bank alert|a recipe|a sports score] = a call plan
+s How busy is the sender? [free|a bit busy|very busy] = very busy
+
+@es Buenas, le recordamos que el plazo para presentar la reclamación de la multa vence el 28 de este mes. Puede hacerlo en la sede electrónica
+n The fine claim deadline is the 28th. = 1
+n The claim has already been filed. = 0
+x Extract the deadline. = 28 de este mes
+x Extract the place. = sede electrónica
+c What kind of message is this? [official reminder|a dating message|a sports update|a recipe] = official reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hay que llevar a la niña al pediatra el lunes, le ha salido un sarpullido raro en el brazo. Llamo para pedir cita
+n The child has a rash. = 1
+n The child is going to the dentist. = 0
+x Extract the person. = niña
+x Extract the body part. = brazo
+c What is the topic? [health|cooking|sports|travel] = health
+x Extract the day. = lunes
+
+@es Hola, tu router necesita una actualización de firmware. Tarda unos 10 minutos y puede reiniciar la conexión.
+n The update takes about 10 minutes. = 1
+n The update takes an hour. = 0
+x Extract the duration. = unos 10 minutos
+x Extract the device. = router
+c What kind of message is this? [system notice|a dating request|a job offer|a prize] = system notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Quedamos a las 8 en Sants, que el tren a Girona sale a las 8:20. No llegues tarde, eh
+n The sender is meeting at 8. = 1
+n The train leaves at 9:20. = 0
+x Extract the station. = Sants
+x Extract the destination. = Girona
+c What is the message about? [a train plan|a tax bill|a dentist|a broken phone] = a train plan
+s How casual is the tone? [formal|neutral|informal] = informal
+
+@mix Dude, the dinner con mi familia es el domingo a las 2. Can you bring the wine? Mi tía dice que el tinto
+n The sender asks someone to bring wine. = 1
+n The dinner is on Saturday. = 0
+x Extract the day. = domingo
+x Extract the drink. = wine
+c Which app should handle this? [calendar|banking|music|maps] = calendar
+s How polite is the request? [blunt|neutral|polite] = neutral
+
+@es Tío, acabo de ver un piso en Chueca por 1.400 € y tiene terraza. Parece una ganga pero no sé si está bien conservado
+n The sender found a flat with a terrace. = 1
+n The flat is in Carabanchel. = 0
+x Extract the neighborhood. = Chueca
+x Extract the price. = 1.400 €
+c What is the topic? [housing|sports|music|tax] = housing
+s How excited is the sender? [not excited|a bit excited|very excited] = a bit excited
+
+@es Oye, ¿tienes el número de la gestoría? Necesito que me hagan el modelo 130 antes del 20 de enero
+n The sender needs an accounting office number. = 1
+n The sender needs a restaurant booking. = 0
+x Extract the form. = modelo 130
+x Extract the deadline. = 20 de enero
+c What kind of request is this? [bureaucracy|a dinner plan|a sports bet|a music playlist] = bureaucracy
+n The tax form is due before January 20. = 1
+
+@en Good news! Your application for the community garden plot was accepted. Pick up your keys at the office on Saturday.
+n The application was accepted. = 1
+n The application was rejected. = 0
+x Extract the plot. = community garden plot
+x Extract the day. = Saturday
+c What kind of message is this? [approval notice|a bank alert|a sports update|a job offer] = approval notice
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es Me ha dicho el vecino que la comunidad va a poner un ascensor nuevo. Cuesta 12.000 euros, y tocará pagar a todos
+n The community will install a new elevator. = 1
+n The elevator is already installed. = 0
+x Extract the cost. = 12.000 euros
+x Extract the object. = ascensor
+c Which area does this belong to? [building|cooking|music|sports] = building
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@mix Ey, the plumber viene el martes a las 10, pero I can't estar en casa. ¿Me dejas la llave en la portería?
+n The sender cannot be home for the plumber. = 1
+n The plumber comes on Wednesday. = 0
+x Extract the day. = martes
+x Extract the place for key. = portería
+c What does the sender ask? [leave the key with the concierge|buy a plumber|cancel a visit|pay a bill] = leave the key with the concierge
+x Extract the time. = 10
+
+@es Oye, te debo el regalo de cumple de Ana. ¿Lo compramos juntos el sábado? Yo pongo el 50%
+n The sender owes a gift payment. = 1
+n The sender has already paid for the gift. = 0
+x Extract the person. = Ana
+x Extract the percentage. = 50%
+c What is the topic? [a shared gift|a dentist visit|a work email|a car repair] = a shared gift
+x Extract the day. = sábado
+
+@es Ya tengo las notas del examen de sangre: todo normal salvo el colesterol, que sale un poco alto. Te cuento en persona
+n The blood test results are normal in general. = 1
+n The cholesterol is fine. = 0
+x Extract the test. = examen de sangre
+x Extract the item that is high. = colesterol
+c What kind of message is this? [health update|a bank alert|a recipe|a job offer] = health update
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Tu plan de streaming se renueva por 15,99 € el día 1. No hace falta hacer nada salvo que quieras cambiarlo
+n The plan renews on the 1st. = 1
+n The user must pay now. = 0
+x Extract the price. = 15,99 €
+x Extract the renewal day. = día 1
+c What kind of message is this? [subscription notice|a sports score|a wedding invite|a tax letter] = subscription notice
+s How much action is needed? [none|a little|a lot] = none
+
+@es Me ha dejado la novia. Estoy fatal. ¿Puedes venir a casa esta noche? No quiero estar solo
+n The sender is feeling sad. = 1
+n The sender wants to be alone tonight. = 0
+x Extract the time. = esta noche
+x Extract the feeling. = fatal
+c What does the sender want? [company tonight|a loan|a bank transfer|a car] = company tonight
+s How sad is the sender? [not sad|a bit sad|very sad] = very sad
+
+@es Ojo, que el WhatsApp de la gestoría dice que hay que pagar la multa de tráfico en 15 días, si no se duplica. ¿Qué hacemos?
+n The fine must be paid within 15 days. = 1
+n The fine is already paid. = 0
+x Extract the number of days. = 15
+x Extract the document. = multa de tráfico
+c What kind of message is this? [a fine warning|a sports result|a recipe|a love letter] = a fine warning
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Han abierto una panadería nueva en la esquina. El pan de centeno está buenísimo y la señora es muy maja
+n The sender likes the new bakery. = 1
+n The bakery closed last week. = 0
+x Extract the item. = pan de centeno
+x Extract the place. = esquina
+c What is the message about? [a new shop review|a car crash|a medical result|a flight] = a new shop review
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix Bro, the Real Madrid game fue un desastre. We lost 4-0 and the árbitro was a joke. Que se callen los del bar
+n The team lost the game. = 1
+n The team won 4-0. = 0
+x Extract the team. = Real Madrid
+x Extract the score. = 4-0
+c What is the topic? [sports result|a tax form|a bank alert|a cooking tip] = sports result
+s How angry is the sender? [calm|a bit angry|very angry] = very angry
+
+@es Hermana, el móvil de mamá no da señal desde esta mañana. ¿Puedes pasarte por su casa a ver si está bien?
+n The sender asks someone to check on mom. = 1
+n The mother's phone works fine. = 0
+x Extract the person. = mamá
+x Extract the time. = esta mañana
+c What kind of message is this? [family worry|a bank alert|a recipe|a sports result] = family worry
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@es Me llamó el técnico de la lavadora, dice que tiene que cambiar la bomba. Son 95 euros más la mano de obra
+n The technician says the pump must be changed. = 1
+n The washing machine is fine. = 0
+x Extract the part. = bomba
+x Extract the cost. = 95 euros
+c What is the topic? [home repair|a sports match|a bank statement|a wedding] = home repair
+x Extract the labour cost. = -
+
+@es Porfa no me digas nada del partido de hoy, que lo estoy grabando. Lo veo esta noche y no quiero spoilers
+n The sender wants no spoilers. = 1
+n The match is being recorded. = 1
+x Extract the event. = partido
+x Extract the time. = esta noche
+c What is the message about? [spoiler request|a tax deadline|a flight|a loan] = spoiler request
+n The sender has already watched the match. = 0
+
+@en You have 2 new invoices from the cleaners. Total due is 180 euros by the end of the month.
+n The sender is about the cleaners' invoices. = 1
+n The total is 280 euros. = 0
+x Extract the number of invoices. = 2
+x Extract the total. = 180 euros
+c What kind of message is this? [billing notice|a job offer|a love note|a sports score] = billing notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Me puedes ayudar con la declaración de la hipoteca? No entiendo el modelo 100. Puedo pagar un gestor pero es caro
+n The sender needs help with a mortgage form. = 1
+n The sender wants a cheap meal recipe. = 0
+x Extract the form. = modelo 100
+x Extract the job title. = -
+c What does the sender ask for? [help with a tax form|a restaurant review|a train ticket|a gym plan] = help with a tax form
+s How confused is the sender? [clear|a bit confused|very confused] = a bit confused
+
+@es Qué mal rollo lo de Ramón, lo han despedido sin avisar. Voy a pasar por su casa esta tarde con unas cervezas
+n Ramón was fired without warning. = 1
+n Ramón got a promotion. = 0
+x Extract the person. = Ramón
+x Extract the time. = esta tarde
+c What is the topic? [a friend's job loss|a cooking class|a flight|a sports bet] = a friend's job loss
+s How supportive is the sender? [distant|neutral|supportive] = supportive
+
+@mix Hey, sorry for the late reply. El coche ya está en el taller, they said it'll be ready el viernes. Te llevo a casa
+n The car is at the workshop. = 1
+n The car is ready now. = 0
+x Extract the object. = coche
+x Extract the day. = viernes
+c What is the topic? [a car repair|a train ride|a flight|a gym plan] = a car repair
+n The sender will drive the other person home. = 1
+
+@es Chicos, nos mudamos al piso nuevo el 1 de marzo. Os necesito el sábado 28 para cargar cajas, pizza incluida
+n The sender is moving on March 1. = 1
+n The sender is moving on March 28. = 0
+x Extract the date. = 1 de marzo
+x Extract the help day. = sábado 28
+c What kind of request is this? [help with a move|a bank loan|a flight|a recipe] = help with a move
+x Extract the food. = pizza
+
+@es El paquete de la tienda de ropa llega el jueves, pero ponen que es para el piso de arriba. ¿Lo recoges tú?
+n The package is for the upstairs flat. = 1
+n The package arrives on Monday. = 0
+x Extract the day. = jueves
+x Extract the store. = -
+c What does the sender ask? [pick up a package|buy a shirt|cancel a delivery|sell a sofa] = pick up a package
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Congrats on the new baby!! We'll bring lasagna on Sunday. Let us know if you need anything else
+n The sender is congratulating about a baby. = 1
+n The sender is bringing cake on Sunday. = 0
+x Extract the food. = lasagna
+x Extract the day. = Sunday
+c What is the message about? [a birth congratulation|a bank alert|a job offer|a car sale] = a birth congratulation
+s How warm is the tone? [cold|neutral|warm] = warm

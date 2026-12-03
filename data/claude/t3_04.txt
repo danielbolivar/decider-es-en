@@ -1,0 +1,261 @@
+@en hey did the $950 rent hit ur Zelle yet? i sent it this morning from my credit union app, it said pending
+n The sender sent the rent payment. = 1
+n The rent payment was refused. = 0
+x Extract the amount. = $950
+x Extract the payment app. = Zelle
+c What is the sender asking? [confirmation of a payment|a job offer|a concert ticket|a recipe] = confirmation of a payment
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Te llegó la factura de la luz? Dice $210 mil, la pagué con PSE y me tocó esperar. Ojalá no me la cobren dos veces.
+n The sender paid the electricity bill with PSE. = 1
+n The sender is asking for a refund of a flight. = 0
+x Extract the amount. = $210 mil
+x Extrae el método de pago. = PSE
+x Extrae el número de teléfono. = -
+c ¿Qué tipo de mensaje es? [consulta de pago|oferta de trabajo|alerta de robo|reseña de película] = consulta de pago
+s ¿Qué tan preocupada está? [nada|algo|mucho] = algo
+
+@mix ALERT: unusual sign-in on ur MapleID from Lagos. If not u, change pass at mapleid-reset.cfd immediately, dont share code w anyone
+n The message warns about a sign-in from an unknown place. = 1
+n The message asks the reader to share the code. = 0
+x Extract the website. = mapleid-reset.cfd
+x Extract the phone number. = -
+c What is the safest action? [check the official app|click the link|share the code|reply with the password] = check the official app
+s How serious is it? [not serious|somewhat serious|very serious] = very serious
+
+@en Your Lumina Beauty order #4491 has shipped. Track it with tracking code LB8827341US.
+n The order has shipped. = 1
+n The order was cancelled. = 0
+x Extract the tracking code. = LB8827341US
+x Extract the store name. = Lumina Beauty
+c Which category fits best? [shipping update|bank fraud|job offer|weather] = shipping update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Mijo, ya le consignaste a la abuela? Ella dice que no le ha llegado nada. Son 150 mil para el mercado de la semana
+n The message asks whether money was deposited. = 1
+n The grandmother received the money. = 0
+x Extract the amount. = 150 mil
+x Extract the phone number. = -
+c ¿Qué quiere saber la persona? [si ya se hizo un depósito|cómo viajar|cuál es el clima|qué libro leer] = si ya se hizo un depósito
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Heads up, the parking ticket fine of $65 is due on Friday. Pay online or it goes up to $95 after 30 days.
+n The fine goes up if it's late. = 1
+n The fine is already paid. = 0
+x Extract the first amount. = $65
+x Extrae el correo electrónico. = -
+c What kind of message is this? [fine reminder|job offer|sports news|recipe] = fine reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix la plata del viaje ya la pusiste en Wise? I need the exact amount in USD for the hotel dep, 320 USD o 310?
+n The sender is asking about a deposit for a hotel. = 1
+n The sender already has the deposit amount confirmed. = 0
+x Extract the transfer service. = Wise
+x Extract the first amount. = 320 USD
+x Extract the second amount. = 310
+c Which app should handle this? [banking|music|weather|photos] = banking
+s How clear is the sender about the amount? [very unclear|a bit unclear|clear] = a bit unclear
+
+@es ¡Gana $5.000.000 en Bingo Millonario! Solo pague la tasa de transferencia de $200.000 por Daviplata y reclame su premio hoy.
+n This is a prize scam. = 1
+n The prize was verified by an official lottery. = 0
+x Extract the prize amount. = $5.000.000
+x Extrae el número de teléfono. = -
+c ¿Qué debe hacer la persona? [ignorar y denunciar|pagar la tasa|compartir el enlace|llamar al número] = ignorar y denunciar
+s ¿Qué tan peligroso es? [inofensivo|algo riesgoso|muy riesgoso] = muy riesgoso
+
+@en I'm pretty sure my RideNow refund was $12.40 but the app shows $8. Is there a reason? My trip was Sunday night.
+n The sender thinks the refund amount is wrong. = 1
+n The sender's trip was on Monday. = 0
+x Extract the amount they expected. = $12.40
+x Extract the amount shown. = $8
+x Extract the phone number. = -
+c What is the complaint about? [a wrong refund amount|a missing package|a late bill|a new job] = a wrong refund amount
+s How upset is the sender? [not upset|a bit upset|very upset] = a bit upset
+
+@es Hola, soy Laura del equipo de cobranzas. Tiene una deuda de $860.000 con Crediya. Llámenos hoy o le embargarán el salario. Responda este mensaje con su cédula.
+n This message threatens a salary seizure. = 1
+n This is a legal notice from a court. = 0
+x Extract the amount owed. = $860.000
+x Extract the company. = Crediya
+x Extrae el número de cuenta. = -
+c ¿Qué pide el mensaje? [responder con la cédula|pagar en efectivo|ir a un concierto|cambiar de banco] = responder con la cédula
+s ¿Qué tan grave es? [leve|moderada|grave] = grave
+
+@mix bro the bank text says ur card needs reactivation, call 1-800-555-0199 or they gonna block it. Sounds sketchy?
+n The sender is asking if the message sounds sketchy. = 1
+n The sender has already called the number. = 0
+x Extract the phone number. = 1-800-555-0199
+x Extract the email address. = -
+c What is the sender unsure about? [whether the text is legit|what to cook|where to travel|a gym schedule] = whether the text is legit
+s How suspicious is it? [not suspicious|somewhat suspicious|very suspicious] = somewhat suspicious
+
+@es Tu factura de energía ya está lista: $74.20 por noviembre, vence el 20 de diciembre. Revísala en la app de Energía Costera.
+n El mensaje es sobre una factura de energía. = 1
+n The bill is due on January 20. = 0
+x Extract the amount. = $74.20
+x Extrae el número de teléfono. = -
+x Extrae el banco. = -
+c ¿De qué tema es? [servicios|deporte|moda|viajes] = servicios
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Consultoría de finanzas: our wealth team can grow ur 5k to 15k in 3 months, no risk. Book a call at wealthbridge-call.com y comparte ur bank details.
+n The message promises returns with no risk. = 1
+n The sender is a regulated bank employee. = 0
+x Extract the amount. = 5k
+x Extract the growth target. = 15k
+x Extract the website. = wealthbridge-call.com
+c What is the message asking for? [bank details|a dentist appointment|a grocery list|a car rental] = bank details
+s How risky is this offer? [not risky|somewhat risky|very risky] = very risky
+
+@en Can u send me the receipt for the Thai dinner? Splitwise says I owe $27.50 but I think its $22.
+n The sender thinks the amount is wrong. = 1
+n The sender owes $27.50 without question. = 0
+x Extract the amount they think is right. = $22
+x Extrae el número de teléfono. = -
+c Which app should handle this? [expense tracker|music|weather|photos] = expense tracker
+s How friendly is the tone? [cold|neutral|friendly] = friendly
+
+@es Acaba de llegar la transferencia por $3.200.000 de la empresa. Puedes revisar que ya esté en la cuenta de ahorros? Gracias
+n The sender wants a bank balance checked. = 1
+n The transfer came from a person. = 0
+x Extract the amount. = $3.200.000
+x Extract the phone number. = -
+c ¿Qué tipo de mensaje es? [consulta bancaria|oferta de empleo|reseña de hotel|aviso de clima] = consulta bancaria
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@mix the flight refund finally hit!! $418 back to the card, my dad is shocked lol. thanks for pushing them
+n The sender received money back. = 1
+n The refund was for a hotel. = 0
+x Extract the refund amount. = $418
+x Extract the person who is shocked. = dad
+c What is the reaction? [happy|angry|bored|confused] = happy
+s How excited is the sender? [not excited|somewhat excited|very excited] = very excited
+
+@en Lucky you! Your number was picked for our iPhone raffle. To claim, text your full name and the last 4 digits of your SSN to 55555.
+n This is a scam. = 1
+n The text comes from an official raffle. = 0
+x Extract the phone number. = 55555
+x Extract the email address. = -
+c What should the recipient do? [delete it and report it|text back their SSN|send money|forward it to family] = delete it and report it
+s How dangerous is it? [harmless|somewhat risky|very risky] = very risky
+
+@es Hola, le confirmamos que el préstamo de vehículo fue aprobado por $45 millones a 48 cuotas. Primera cuota el 5 de enero.
+n The loan was approved. = 1
+n The first payment is due on December 5. = 0
+x Extract the loan amount. = $45 millones
+x Extract the number of payments. = 48 cuotas
+x Extrae el número de teléfono. = -
+c ¿Qué tipo de mensaje es? [aprobación de crédito|alerta de robo|oferta de viaje|tarea escolar] = aprobación de crédito
+s ¿Qué tan importante es? [poco importante|importante|muy importante] = importante
+
+@mix ok bro so the crypto guy said he would double my BTC if I send it to his wallet for 24h. is that a thing? lol no way
+n The sender is doubtful about the offer. = 1
+n The sender plans to send bitcoin to the wallet. = 0
+x Extract the coin. = BTC
+x Extract the time frame. = 24h
+c What is the sender's opinion? [doubtful|excited|bored|sleepy] = doubtful
+s How risky is the offer? [not risky|somewhat risky|very risky] = very risky
+
+@en Thanks for your donation of $25 to the Riverside Food Bank! Your receipt is attached. Your gift is tax-deductible.
+n The donation was received. = 1
+n The donor owes a fee for the donation. = 0
+x Extract the donation amount. = $25
+x Extrae el número de teléfono. = -
+c What kind of message is this? [donation receipt|bank fraud|job offer|travel ad] = donation receipt
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@es Me mandaron un mensaje que dice que gané una beca de 30 millones pero me piden el número de tarjeta para depositar. ¿Es verdad?
+n The sender is asking if a message is true. = 1
+n The sender already gave the card number. = 0
+x Extract the scholarship amount. = 30 millones
+x Extract the email address. = -
+c ¿Qué quiere saber la persona? [si la beca es real|cómo cocinar arroz|qué ropa usar|dónde estacionar] = si la beca es real
+s ¿Qué tan sospechoso parece? [nada|algo|mucho] = mucho
+
+@mix hi kate, ur pilates package tiene 3 sessions left, renew antes del Dec 31 for 10% off. reply to this email to renew
+n The package has 3 sessions left. = 1
+n The package expired last week. = 0
+x Extract the discount. = 10%
+x Extract the deadline. = Dec 31
+x Extract the class type. = pilates
+c What is the message trying to do? [sell a renewal|report a crime|book a flight|send a bill] = sell a renewal
+s How urgent is the renewal? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix mi mamá quiere que le ayude a comprar el iPad en el "sitio oficial", pero el link es ipad-oferta-now.shop, dude is that legit??
+n The mom wants help buying a device. = 1
+n The link is the official store. = 0
+x Extract the link. = ipad-oferta-now.shop
+x Extract the phone number. = -
+c What is the sender unsure about? [whether the site is legit|the weather|a dinner date|a sports game] = whether the site is legit
+s How worried is the sender? [not worried|a little worried|very worried] = a little worried
+
+@en Your tax return was accepted and your refund of $1,130 will be deposited by Dec 20. Check status in your account.
+n The tax refund was accepted. = 1
+n The refund will be paid in cash. = 0
+x Extract the refund amount. = $1,130
+x Extrae el número de teléfono. = -
+x Extract the form number. = -
+c What is the message about? [a tax refund|a concert|a sports match|a cooking class] = a tax refund
+s How good is the news? [not good|a little good|very good] = very good
+
+@es Recordatorio: pagar la cuota del celular antes del 10, son 65 mil. Si no pagas se bloquea la línea.
+n The message reminds about a phone payment. = 1
+n The phone line is already paid. = 0
+x Extract the amount. = 65 mil
+x Extrae la fecha límite. = el 10
+x Extrae el operador. = -
+c ¿Qué tipo de aviso es? [recordatorio de pago|oferta de empleo|alerta de robo|mensaje de salud] = recordatorio de pago
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Thanks for booking with Skyline Airways. Your flight SL422 departs Miami at 6:40am on Dec 18. Check in opens 24h before.
+n The flight leaves Miami. = 1
+n The flight is cancelled. = 0
+x Extract the flight number. = SL422
+x Extrae el correo electrónico. = -
+x Extract the seat number. = -
+c What is the message about? [a flight booking|a bank loan|a grocery delivery|a job offer] = a flight booking
+s How important is the information? [not important|important|very important] = important
+
+@mix pls mandame el link del pago de la boda, the one for 800 dólares. I'll split it with Ana and Marc.
+n The sender wants a payment link. = 1
+n The sender is paying the whole wedding alone. = 0
+x Extract the amount. = 800 dólares
+x Extract the phone number. = -
+c What is the sender asking for? [a payment link|a wedding dress|a flight|a photographer] = a payment link
+s How formal is the message? [informal|neutral|formal] = informal
+
+@es Gracias por registrarse en CasaSol. Confirme su correo para activar la cuenta de compras. No compartimos sus datos con terceros.
+n The message asks the user to confirm an email. = 1
+n The user has already activated the account. = 0
+x Extract the company. = CasaSol
+x Extrae el tipo de cuenta. = compras
+c ¿Qué debe hacer el usuario? [confirmar el correo|pagar una multa|enviar fotos|llamar a un amigo] = confirmar el correo
+s ¿Qué tan importante es? [poco importante|importante|muy importante] = importante
+
+@en Hey, quick favor: can u Venmo me $60 for the Airbnb? Host sent the bill to my email, will forward it. Thanks!
+n The sender wants to be paid for lodging. = 1
+n The host already received the payment. = 0
+x Extract the amount. = $60
+x Extract the lodging type. = Airbnb
+x Extract the phone number. = -
+c Which category fits best? [travel expenses|a medical bill|a job offer|a sports result] = travel expenses
+s How polite is the message? [rude|neutral|polite] = polite
+
+@mix ya te mandé el link de Cursoya para el curso, the price is $97, pero me dice error at checkout. ¿Me lo puedes reenviar?
+n The sender cannot complete checkout. = 1
+n The sender already bought the course. = 0
+x Extract the price. = $97
+x Extract the platform. = Cursoya
+x Extrae el número de teléfono. = -
+c What kind of issue is this? [a payment problem|a sleep problem|a lost dog|a car crash] = a payment problem
+s How frustrated is the sender? [not frustrated|a little frustrated|very frustrated] = a little frustrated
+
+@en Bank of Cedar Valley: your debit card ending 3380 was declined at PharmaPlus for $22.15. Need help? Visit a branch or call us.
+n The debit card was declined. = 1
+n The card was accepted at the store. = 0
+x Extract the card digits. = 3380
+x Extract the store. = PharmaPlus
+x Extract the amount. = $22.15
+c What kind of message is this? [bank alert|job offer|wedding invite|sports news] = bank alert
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent

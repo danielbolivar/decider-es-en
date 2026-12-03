@@ -1,0 +1,247 @@
+@mix Hi all, the Mexico rollout is paused porque el banco no aprobó la integración, so we'll reconvene el lunes con legal
+x Extract the country. = Mexico
+x Extrae el día de la reunión. = lunes
+n The Mexico rollout is paused. = 1
+n The rollout is going live this week. = 0
+c What is the message about? [a project pause|a party|a travel plan|a concert] = a project pause
+s How serious is the delay? [minor|moderate|serious] = moderate
+
+@es Hola Camila, ¿me puedes compartir la factura de la licencia de Figma? Necesito subirla al sistema contable antes del cierre del mes.
+x Extract the person. = Camila
+x Extrae el software. = Figma
+n The sender needs an invoice for a license. = 1
+n The sender already uploaded the invoice. = 0
+c What does the sender need? [an invoice|a plane ticket|a dinner menu|a bike| movie] = an invoice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix bro el Uber a Chapinero me cobró 60 mil, but I only rode for 10 min, can you help me file the complaint with the app?
+x Extract the place. = Chapinero
+x Extrae la cantidad cobrada. = 60 mil
+n The sender was charged 60 mil. = 1
+n The sender rode for an hour. = 0
+c Which company is involved? [Uber|Rappi|Netflix|Airbnb] = Uber
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@mix Hey, I'm heading to the office en Medellín, the client meeting is at 2, pero mi laptop se apagó, can you lend me yours?
+x Extract the city. = Medellín
+x Extrae la hora de la reunión. = 2
+n The sender is going to the office. = 1
+n The sender has a working laptop right now. = 0
+c What is the sender asking for? [to borrow a laptop|a car wash|a dinner reservation|a bank loan] = to borrow a laptop
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@mix ojo, the aplicación del banco dice que hay un cargo de USD 99 en Apple, but I never subscribed, ¿lo reporto?
+x Extract the company. = Apple
+x Extrae el monto. = USD 99
+n The sender never subscribed to the service. = 1
+n The sender has already canceled the Apple subscription. = 0
+c What should the sender do? [report the charge|book a trip|pay a fine|send a gift] = report the charge
+s How suspicious is the charge? [not suspicious|somewhat suspicious|very suspicious] = very suspicious
+
+@en Thanks for flying with us. Your bag was checked through to Lima and should arrive in carousel 4 within 30 minutes.
+x Extract the city. = Lima
+x Extract the carousel. = 4
+n The bag is going to Lima. = 1
+n The bag is lost. = 0
+c What kind of message is this? [a baggage update|a bank statement|a sales offer|a job rejection] = a baggage update
+s How helpful is the message? [unhelpful|neutral|very helpful] = very helpful
+
+@mix Mami, ya compré los boletos para el concierto de Shakira, we are going together, the seats are in the lower level
+x Extract the artist. = Shakira
+x Extrae dónde están los asientos. = lower level
+n The sender bought concert tickets. = 1
+n The concert is with other family members only. = 0
+c Who is the message for? [family|a client|a bank|a teacher] = family
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@mix Oye, the Stripe webhook keeps failing, ya lo intenté dos veces, pero no sé cómo arreglar la firma, can you look at it?
+x Extract the platform. = Stripe
+x Extrae cuántas veces lo intentó. = dos veces
+n The webhook has failed repeatedly. = 1
+n The webhook is working fine. = 0
+c Which team should check this? [engineering|marketing|legal|HR] = engineering
+s How technical is the message? [not technical|somewhat technical|very technical] = very technical
+
+@es Señora Ruiz, le informamos que su pedido de muebles para la sala fue despachado. La entrega será el 18 de diciembre entre 8 y 12.
+x Extract the person. = Ruiz
+x Extrae la fecha de entrega. = 18 de diciembre
+n The furniture was dispatched. = 1
+n The furniture will be delivered in January. = 0
+c What is the message about? [a delivery notice|a school form|a gym plan|a tax refund] = a delivery notice
+s How formal is the message? [informal|neutral|formal] = formal
+
+@mix Yo sé que el cierre es el viernes, pero the reconciliation is not done yet, I need two more days, ¿me das la prórroga?
+x Extract the day. = viernes
+x Extrae qué falta. = reconciliation
+n The reconciliation is not finished. = 1
+n The sender asks for a deadline extension. = 0.7
+c What is the sender requesting? [a deadline extension|a flight|a new keyboard|a cake] = a deadline extension
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@en Hi Oscar, I saw the invoice from the Lima vendor. The amount is off by $120, can you correct it before the end of the month?
+x Extract the name. = Oscar
+x Extract the city. = Lima
+n The invoice has a $120 error. = 1
+n The invoice is correct. = 0
+c What is the sender asking for? [a corrected invoice|a new phone|a train ticket|a dance class] = a corrected invoice
+s How polite is the message? [rude|neutral|polite] = polite
+
+@mix lol mi perro se comió el cargador, the only charger I have es el del trabajo, so I'm stuck at home con 5%
+x Extract the animal. = perro
+x Extrae el objeto. = cargador
+n The sender's dog ate the charger. = 1
+n The sender has a spare charger at home. = 0
+c What is the sender describing? [a funny mishap|a bank fraud|a flight delay|a job loss] = a funny mishap
+s How funny is the situation to the sender? [not funny|a little funny|very funny] = a little funny
+
+@mix Chao, I'm leaving the company el 15, pero quiero dejar todo documentado para el equipo, can you help me with the handoff doc?
+x Extract the date. = 15
+x Extrae qué quiere dejar. = todo documentado
+n The sender is leaving the company. = 1
+n The sender is staying at the company. = 0
+c What is the message about? [a farewell and handoff|a new hire|a salary raise|a holiday| bonus] = a farewell and handoff
+s How emotional is the sender? [calm|a bit emotional|very emotional] = a bit emotional
+
+@es Hola, le recordamos que el pago de su plan de salud vence el 5 de enero. Puede realizarlo en nuestro portal o en cualquier sucursal.
+x Extract the service. = plan de salud
+x Extrae la fecha límite. = 5 de enero
+n The health plan payment is due in January. = 1
+n The health plan payment was made in December. = 0
+c What kind of message is this? [a payment reminder|a job offer|a gift card|a shipping update] = a payment reminder
+s How pushy is the reminder? [not pushy|somewhat pushy|very pushy] = not pushy
+
+@mix nos vemos en el aeropuerto de Cali a las 6, I'll be wearing a red jacket, you can't miss me jaja
+x Extract the city. = Cali
+x Extrae la hora. = a las 6
+n The meeting place is Cali airport. = 1
+n The sender will be wearing a blue jacket. = 0
+c What is the message arranging? [a pickup|a tax filing|a surgery|a concert] = a pickup
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@mix bro, the investor sent a term sheet, pero hay una cláusula rara sobre la exclusividad, can you ask the lawyer to review it?
+x Extract the document. = term sheet
+x Extrae qué cláusula es rara. = la exclusividad
+n The investor sent a term sheet. = 1
+n The term sheet has no odd clauses. = 0
+c What is the message about? [a legal review request|a dinner plan|a pet adoption|a car purchase] = a legal review request
+s How worried is the sender? [not worried|a little worried|very worried] = a little worried
+
+@en Quick reminder: the Peru tax filing is due at midnight Lima time on the 20th. Let me know if you need help with the forms.
+x Extract the country. = Peru
+x Extract the day. = 20th
+n The tax filing is due on the 20th. = 1
+n The tax filing is due next year. = 0
+c What is the message about? [a tax deadline|a sales event|a birthday|a travel visa] = a tax deadline
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix ya quedó el diseño del banner, pero the colors are too bright para la marca, ¿lo ajustamos antes de publicar?
+x Extract the item. = banner
+x Extrae qué está mal. = the colors are too bright
+n The banner design is finished. = 1
+n The banner has been published already. = 0
+c What does the sender propose? [adjust the design before publishing|cancel the event|buy a plane|order pizza] = adjust the design before publishing
+s How satisfied is the sender with the colors? [not satisfied|somewhat satisfied|very satisfied] = not satisfied
+
+@mix Pues, the Brazil deal se cayó porque el cliente no firmó, so we need to rethink la estrategia para la región
+x Extract the country. = Brazil
+x Extrae qué hay que repensar. = la estrategia
+n The Brazil deal fell through. = 1
+n The client signed the deal. = 0
+c What is the team doing next? [rethinking the strategy|booking a cruise|buying a sofa|going on vacation] = rethinking the strategy
+s How disappointed is the sender? [not disappointed|a bit disappointed|very disappointed] = a bit disappointed
+
+@mix oye, ¿el cumpleaños de tu hermana es el 14? I want to send flowers, can you give me the address de la floristería?
+x Extract the day. = 14
+x Extrae qué quiere enviar. = flowers
+n The sender wants to send flowers. = 1
+n The sister's birthday is on the 20th. = 0
+c What does the sender want? [help with a gift|a bank loan|a legal form|a dinner date] = help with a gift
+s How friendly is the tone? [cold|neutral|friendly] = friendly
+
+@mix Juanita, the Bogotá office lights are off todo el día, no sé si es el breaker o el edificio, can you check with facilities?
+x Extract the city. = Bogotá
+x Extrae quién debe revisar. = facilities
+n The Bogotá office has no power. = 1
+n The office lights are working fine. = 0
+c Which team should check this? [facilities|marketing|sales|legal] = facilities
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Querida mamá, llegué bien a Guadalajara. El hotel es bonito y el wifi funciona. Te llamo mañana cuando termine la reunión.
+x Extract the city. = Guadalajara
+x Extrae cuándo llama. = mañana
+n The sender arrived safely. = 1
+n The sender is still traveling. = 0
+c Who is the message for? [family|a client|a bank|a school] = family
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@mix hola equipo, the new hire from Peru starts on the 3rd, pero su laptop no llega hasta el 5, so ¿quién le presta una?
+x Extract the country. = Peru
+x Extrae la fecha de inicio. = the 3rd
+n The new hire starts on the 3rd. = 1
+n The new hire already has a laptop. = 0
+c What is the message asking for? [a laptop loan|a birthday card|a cake|a plane seat] = a laptop loan
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Tengo el reporte de nómina listo, the total is $92.000 USD, pero falta la firma del CFO, can you send it to him?
+x Extract the amount. = $92.000 USD
+x Extrae a quién se envía. = CFO
+n The payroll report is ready. = 1
+n The CFO has already signed the report. = 0
+c What is the sender asking for? [a signature|a haircut|a dinner|a movie ticket] = a signature
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Buenas noches, le escribo del equipo de soporte de su proveedor de internet. Detectamos una falla en la zona norte. Estamos trabajando en ella.
+x Extract the zone. = zona norte
+x Extrae qué hacen. = trabajando en ella
+n The internet provider found a fault in the north zone. = 1
+n The internet in the north zone is fully working. = 0
+c What is the message about? [a service outage|a dinner invite|a holiday|a bank loan] = a service outage
+s How formal is the message? [informal|neutral|formal] = formal
+
+@mix Hey Pablo, the client wants a new mockup por el jueves, so can you prioritize the checkout screen? el resto puede esperar
+x Extract the name. = Pablo
+x Extrae la pantalla prioritaria. = checkout screen
+n The client wants a new mockup. = 1
+n The sender says the rest can wait. = 1
+c What does the sender want? [a prioritized screen|a new laptop|a dog walk|a wedding venue] = a prioritized screen
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ey, the App Store rejected our build, pero la razón es un error de permisos, can you fix the plist file?
+x Extract the platform. = App Store
+x Extrae el error. = permisos
+n The App Store rejected the build. = 1
+n The build was approved by the App Store. = 0
+c Which team should fix the build? [engineering|marketing|legal|catering] = engineering
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ya tengo la lista de invitados para la boda, pero my cousin wants to add 12 more people, can you tell her que no hay espacio?
+x Extract the event. = boda
+x Extrae cuántas personas quiere agregar. = 12
+n The guest list for the wedding is ready. = 1
+n The venue has room for 12 more guests. = 0
+c What is the message about? [a wedding guest list|a bank transfer|a sports bet|a legal case] = a wedding guest list
+s How firm is the sender? [flexible|neutral|firm] = firm
+
+@mix Oye, the shipping label for Medellín salió mal, pero ya lo reimprimí, so the package debería salir hoy
+x Extract the city. = Medellín
+x Extrae cuándo debería salir. = hoy
+n The shipping label for Medellín was reprinted. = 1
+n The package will not leave today. = 0
+c What is the message about? [a shipping label|a school form|a movie ticket|a haircut] = a shipping label
+s How relieved is the sender? [not relieved|a bit relieved|very relieved] = a bit relieved
+
+@mix bro, my roommate dejó la cocina hecha un desastre otra vez, the dishes are everywhere y yo ya limpié ayer, can you talk to him?
+x Extract the person. = roommate
+x Extrae qué está sucio. = the dishes
+n The sender cleaned the kitchen yesterday. = 1
+n The kitchen is clean right now. = 0
+c What does the sender want? [someone to talk to the roommate|a new couch|a hotel room|a tax form] = someone to talk to the roommate
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Sobrino, te felicito por el examen de admisión. Tu mamá me contó que quedaste en la universidad de Antioquia. Un abrazo grande.
+x Extract the relation. = Sobrino
+x Extrae la universidad. = universidad de Antioquia
+n The nephew passed the admission exam. = 1
+n The nephew failed the exam. = 0
+c What is the message congratulating someone for? [an exam result|a promotion|a wedding|a birthday] = an exam result
+s How warm is the message? [cold|neutral|warm] = warm

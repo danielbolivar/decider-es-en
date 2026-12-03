@@ -1,0 +1,227 @@
+@es Peaje TAG: pasó por el peaje Puerta del Hierro a las 6:12 a.m. Cobro: $5.600. Saldo restante: $22.000.
+n The message reports a toll charge. = 1
+n The toll was paid in cash. = 0
+x Extract the toll name. = Puerta del Hierro
+x Extract the charge. = $5.600
+c What kind of message is this? [toll charge|job offer|promotion|personal chat] = toll charge
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Your flight to Miami is ready for check-in. Opens 24 hours before departure. Confirmation code: KQ7MZP.
+n The message is about a flight. = 1
+n The flight is cancelled. = 0
+x Extract the confirmation code. = KQ7MZP
+x Extract the destination. = Miami
+c What kind of message is this? [travel reminder|bank alert|job offer|promotion] = travel reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Tu pedido en la farmacia está listo para recoger. Presenta tu cédula. Horario hasta las 8 p.m.
+n The order is ready for pickup. = 1
+n El pedido todavía no está listo. = 0
+x Extract the document needed. = cédula
+x Extract the closing time. = 8 p.m.
+c What is the user supposed to do? [pick up the order|pay a fine|send a photo|call a bank] = pick up the order
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola chicos, la clase de yoga del jueves se cancela por la lluvia 🌧️. Reponemos el martes 15 a la misma hora.
+n The class is cancelled. = 1
+n La clase de yoga es el martes sin cambios. = 0
+x Extract the day cancelled. = jueves
+x Extract the makeup day. = martes 15
+c What kind of message is this? [schedule change|bank alert|job offer|promotion] = schedule change
+s How formal is it? [informal|neutral|formal] = informal
+
+@en Hey, it's Dani. The gym class "HIIT 6am" moved to 7am on Tuesday because of a room change. Sorry for the mix-up!
+n The class time changed. = 1
+n The class was cancelled. = 0
+x Extract the class. = HIIT 6am
+x Extract the new time. = 7am
+c What kind of message is this? [schedule change|bank alert|job offer|scam] = schedule change
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es DIAN: su declaración de renta presenta un saldo pendiente de $412.000. Pague antes del 30 de diciembre para evitar intereses.
+n The tax return shows a pending balance. = 1
+n El mensaje dice que la declaración ya fue aceptada sin deuda. = 0
+x Extract the amount. = $412.000
+x Extrae la fecha límite. = 30 de diciembre
+c What kind of message is this? [tax notice|bank alert|job offer|promotion] = tax notice
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es ¡Felicidades! Ganó $10.000.000 en la rifa nacional. Para reclamar envíe $30.000 por Nequi al 3001234567.
+n This is a scam. = 1
+n The message asks for money to claim a prize. = 1
+n El mensaje es de la lotería oficial. = 0
+x Extract the prize. = $10.000.000
+x Extract the number to send money to. = 3001234567
+c What should the reader do? [ignore and block|send the money|reply with the account number|share the message] = ignore and block
+s How dangerous is it? [harmless|somewhat risky|very risky] = very risky
+
+@en Final notice: your PayPal account will be locked. Confirm your bank login at paypal-verify-acct.co now
+n This is a phishing attempt. = 1
+n The message is from PayPal's official domain. = 0
+x Extract the domain. = paypal-verify-acct.co
+c What should the user do? [delete it and do not click|log in using the link|reply with the password|forward it to family] = delete it and do not click
+s How risky is this? [harmless|somewhat risky|very risky] = very risky
+
+@es Bienvenido a Hotel Andino. Su habitación 512 está lista. Check-out es el 9 de diciembre a las 12 m.
+n The room is ready. = 1
+n El check-out es el 19 de diciembre. = 0
+x Extract the room number. = 512
+x Extrae la fecha de salida. = 9 de diciembre
+c What kind of message is this? [hotel confirmation|bank alert|job offer|newsletter] = hotel confirmation
+s How formal is it? [informal|neutral|formal] = formal
+
+@en Congrats on your 1-year anniversary with us! Here's 15% off your next order with code THANKYOU15.
+n This is a promotion. = 1
+n The message is asking for a refund. = 0
+x Extract the discount. = 15%
+x Extract the promo code. = THANKYOU15
+c What kind of message is this? [promotion|bank alert|job offer|scam] = promotion
+s How pushy is the message? [not pushy|somewhat pushy|very pushy] = not pushy
+
+@es Hola! Tu perrita Luna ya fue vacunada contra la rabia. Próxima cita en 12 meses. Gracias por confiar en nosotros.
+n The pet got a vaccine. = 1
+n Luna needs a new vaccine this week. = 0
+x Extract the pet name. = Luna
+c What kind of message is this? [vet visit update|bank alert|job offer|scam] = vet visit update
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@es No olvides votar: las elecciones de la junta de propietarios son el domingo 13 de diciembre en el salón comunal.
+n The vote is on a Saturday. = 0
+n The message is a reminder about a vote. = 1
+x Extract the day. = domingo 13 de diciembre
+x Extract the place. = salón comunal
+c Which app should handle this? [calendar|music|banking|weather] = calendar
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Minsalud: brote de dengue en Cartagena. Revise si tiene fiebre y acuda a urgencias si hay manchas en la piel.
+n The alert is about a disease outbreak. = 1
+n El mensaje anuncia una vacuna gratuita. = 0
+x Extract the city. = Cartagena
+x Extract the symptom to check. = fiebre
+c What kind of alert is this? [health advisory|promotion|bank alert|job offer] = health advisory
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Your package from Lumen Books was delivered to the lobby at 3:05 PM. Thanks for your order!
+n The package reached the building. = 1
+n The package was sent back to the seller. = 0
+x Extract the sender company. = Lumen Books
+x Extract the place. = lobby
+c What kind of message is this? [delivery update|bank alert|promotion|scam] = delivery update
+s How important is it? [not important|somewhat important|very important] = not important
+
+@es Tu buzón de correo está al 98% de capacidad. Libera espacio o compra más antes del 15 de diciembre.
+n The mailbox is almost full. = 1
+n El buzón está vacío. = 0
+x Extract the percentage. = 98%
+x Extract the deadline. = 15 de diciembre
+c What kind of message is this? [storage warning|bank alert|job offer|promotion] = storage warning
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Mami, recuerda que el domingo es el bautizo de Sofi, llega a las 10 que la misa es a las 11.
+n The event is on Sunday. = 1
+n La misa es a las 10. = 0
+x Extract the event. = bautizo
+x Extract the arrival time. = 10
+c What kind of message is this? [family reminder|bank alert|job offer|scam] = family reminder
+s How formal is it? [informal|neutral|formal] = informal
+
+@en Your Bolt driver is waiting at the north entrance. Plate: JKT 482. Driver: Priya, 4.9 stars.
+n The driver is waiting. = 1
+n The driver cancelled the ride. = 0
+x Extract the plate. = JKT 482
+x Extract the driver's name. = Priya
+c Which app should handle this? [ride app|calendar|banking|music] = ride app
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Quick one: can we move our 1:1 from Wed to Thu? My calendar's packed. Thanks! — Kevin
+n The sender asks to reschedule. = 1
+n The sender is cancelling the meeting permanently. = 0
+x Extract the new day. = Thu
+x Extract the sender's name. = Kevin
+c What does the sender want? [move the meeting|cancel the project|send a file|pay an invoice] = move the meeting
+s How polite is the message? [blunt|neutral|polite] = polite
+
+@es Tienes 3 nuevas solicitudes para el puesto de analista de datos en Bogotá. Revisa los perfiles hoy.
+n The message is a job alert. = 1
+n Ya contrataron a alguien para el puesto. = 0
+x Extract the number of applicants. = 3
+x Extract the job title. = analista de datos
+c What kind of message is this? [job platform alert|bank alert|promotion|scam] = job platform alert
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Tu reserva en Cinemark: 2 boletas para Wicked el 13 de diciembre a las 7:40 p.m., sala 4, sillas F8 y F9.
+n The reservation is for two people. = 1
+n La reserva es solo para una persona. = 0
+x Extract the seats. = F8 y F9
+x Extract the movie. = Wicked
+c Which app should handle this? [calendar|music|maps|notes] = calendar
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@en Notice from the City Clerk: Your parking permit expires Dec 31. Renew online by Dec 20 to avoid a $50 late fee.
+n The permit expires in January. = 0
+n Renewing by Dec 20 avoids the late fee. = 1
+x Extract the expiration date. = Dec 31
+x Extract the fee. = $50
+c What should the resident do? [renew online|pay a ticket|call the bank|share the permit] = renew online
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Security update available for your Samsung phone: Oct patch. Install tonight while charging for best results.
+n The phone needs a security patch. = 1
+n The update is only for laptops. = 0
+x Extract the update type. = Security update
+c What kind of message is this? [software update|bank alert|job offer|promotion] = software update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Tu cuenta de Nequi tiene un cobro de $45.900 en Rappi. Si no lo reconoces, bloquea la tarjeta desde la app.
+n The message reports a charge. = 1
+n El mensaje dice que el cobro fue reembolsado. = 0
+x Extract the amount. = $45.900
+x Extrae el comercio. = Rappi
+c What should the user do if they don't recognize it? [block the card from the app|pay again|reply with the PIN|forward the message] = block the card from the app
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Tu paquete de Mercado Libre fue entregado en la portería a las 3:05 p.m. Gracias por comprar.
+n The package reached the lobby. = 1
+n El paquete fue devuelto al vendedor. = 0
+x Extrae el lugar de entrega. = portería
+c What kind of message is this? [delivery update|bank alert|promotion|scam] = delivery update
+s How important is it? [not important|somewhat important|very important] = not important
+
+@mix I'm so tired, mañana no voy al gym pero el sábado sí, can you remind me?
+n The sender will go to the gym on Saturday. = 1
+n The sender will go to the gym tomorrow. = 0
+x Extract the day they will go. = el sábado
+x Extract the request. = remind me
+c What kind of message is this? [personal reminder request|bank alert|job offer|promotion] = personal reminder request
+s How tired are they? [not tired|a bit tired|very tired] = very tired
+
+@mix Hey Lu, the appointment with Dr. Gómez is moved to Thu 3 pm, avísale a mi mamá por favor
+n The appointment is on Thursday. = 1
+n The appointment is still on Monday. = 0
+x Extract the doctor. = Dr. Gómez
+x Extrae a quién avisar. = mi mamá
+c What should Lu do? [tell mom about the change|pay the bill|cancel the flight|buy a gift] = tell mom about the change
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Ya salí de la oficina, I'll be there in 20 min, pero the parking is full, dime dónde estacionar
+n The sender is leaving the office. = 1
+n The sender is already at the destination. = 0
+x Extract the wait time. = 20 min
+x Extract the thing that is full. = parking
+c What is the sender asking for? [parking advice|a loan|a flight|a song] = parking advice
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@mix Tu Uber llegó but the driver is not here, can you call him? Está en la esquina
+n The sender wants the driver called. = 1
+n The sender needs a tow truck. = 0
+x Extract what the sender wants to do. = call him
+c What kind of message is this? [ride update|bank alert|job offer|newsletter] = ride update
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix Sorry, I can't go to the cumpleaños de mi tía, I'm sick, pero mandé un regalo, ya lo verás
+n The sender will attend the party. = 0
+n The sender sent a gift. = 1
+x Extract the event. = cumpleaños de mi tía
+x Extract the reason. = sick
+c What kind of message is this? [apology|bank alert|job offer|promotion] = apology
+s How sorry is the sender? [not sorry|somewhat sorry|very sorry] = somewhat sorry

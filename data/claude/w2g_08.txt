@@ -1,0 +1,265 @@
+@es Subject: Su reserva de cancha — Hola Mario, confirmamos la reserva de la cancha de fútbol 5 para el sábado 6 de diciembre de 4 p. m. a 5 p. m. Llegue 10 minutos antes. El valor es de $60.000.
+n La reserva es para un sábado. = 1
+n La reserva es para el domingo. = 0
+x Extrae el deporte. = fútbol 5
+x Extrae el valor. = $60.000
+x Extrae la hora de inicio. = 4 p. m.
+c ¿Qué tipo de correo es? [confirmación de reserva|factura de gas|citación judicial|boletín de salud] = confirmación de reserva
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@en Subject: Your Uber Eats order is on the way — Hi Mia, your driver Jose is 6 minutes away with your sushi order. Tip is already included. Thanks for ordering!
+n The order is almost delivered. = 1
+n The order was canceled. = 0
+x Extract the driver's name. = Jose
+x Extract the food. = sushi
+x Extract the time. = 6 minutes
+c What kind of message is this? [delivery update|tax notice|court date|bank loan] = delivery update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Subject: Préstamo de la moto — hey Sami, I need the bike back por el viernes, mi hermano lo va a usar el fin de semana. Can you bring it to my place by 6? Thanks, bro!
+n The sender wants the bike back by Friday. = 1
+n The sender is lending the bike to Sami for the weekend. = 0
+x Extract the day. = viernes
+x Extract the time. = 6
+c What does the sender want? [the bike back|a new helmet|a loan|a dinner] = the bike back
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Subject: Cobro en su cuenta de ahorros — Estimado usuario, se realizó un débito de $75.000 en su cuenta terminada en 2201 por suscripción a un servicio de streaming. Si no reconoce el cargo, llame a la línea de fraudes.
+n El banco hizo un débito de $75.000. = 1
+n El débito fue por una compra en tienda. = 0
+x Extrae el monto. = $75.000
+x Extrae los últimos cuatro dígitos. = 2201
+x Extrae qué hacer si no lo reconoce. = llame a la línea de fraudes
+c ¿Qué tipo de mensaje es? [alerta de cobro|oferta de empleo|boletín escolar|invitación a boda] = alerta de cobro
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@en Subject: Jury summons reminder — Dear citizen, your jury service begins on Monday, March 3 at 8:00am at Room 2B. Please bring proof of ID and arrive 30 minutes early. Parking is validated.
+n The jury service starts on March 3. = 1
+n The summons was canceled. = 0
+x Extract the start day. = Monday, March 3
+x Extract the room. = Room 2B
+x Extract the arrival buffer. = 30 minutes
+c What should the citizen bring? [proof of ID|a laptop|a fishing rod|a passport photo] = proof of ID
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Subject: Invitación a cotizar servicios de limpieza — Buenas, somos una empresa de aseo con 10 años de experiencia. Podemos visitar su oficina de Cali para dar una cotización sin costo. ¿Qué día le sirve?
+n El remitente ofrece una cotización gratuita. = 1
+n El remitente cobró una multa a la oficina. = 0
+x Extrae la ciudad de la oficina. = Cali
+x Extrae los años de experiencia. = 10 años
+c ¿Qué quiere el remitente? [agendar una visita|pagar una deuda|cancelar un contrato|reportar un delito] = agendar una visita
+s ¿Qué tan insistente es? [no insistente|algo insistente|muy insistente] = algo insistente
+
+@en Subject: Your dog's vaccine is due — Hi Leo, Biscuit's rabies booster is due next Tuesday. Please book a visit at Westside Animal Clinic. The booster costs $35 at the clinic.
+n Biscuit needs a booster. = 1
+n The clinic is charging $75 for the booster. = 0
+x Extract the pet's name. = Biscuit
+x Extract the price. = $35
+x Extract the clinic name. = Westside Animal Clinic
+c What should Leo do? [book a visit|buy a car|renew a license|file a claim] = book a visit
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Subject: Llamada de seguimiento — hi Nicolás, gracias por el demo. Estamos decidiendo entre tres proveedores y tu precio es alto. ¿Puedes bajar el costo mensual un 10%? Please reply by Thursday.
+n The client is comparing three vendors. = 1
+n The client has signed a contract already. = 0
+x Extract the percentage. = 10%
+x Extract the deadline. = Thursday
+x Extract the number of vendors. = tres
+c What does the client want? [a lower price|a new product|a refund|a visit to the office] = a lower price
+s How urgent is the reply? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Subject: Recordatorio: inscripción a la maestría — Hola Paula, el plazo para inscribir tu candidatura a la maestría en educación vence el 31 de enero. Adjunta tu hoja de vida y dos cartas de recomendación.
+n El plazo de inscripción es en enero. = 1
+n Paula ya completó la inscripción. = 0
+x Extrae el programa. = maestría en educación
+x Extrae la fecha límite. = 31 de enero
+x Extrae cuántas cartas se piden. = dos
+c ¿Qué debe hacer Paula? [adjuntar su hoja de vida|pagar la matrícula|cambiar de universidad|cancelar la solicitud] = adjuntar su hoja de vida
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Subject: Your grade has been posted — Hi Chen, your final grade for Biology 201 is now available in the student portal. You earned a B+. If you have questions, email your instructor before Dec 20.
+n The final grade has been posted. = 1
+n Chen failed the course. = 0
+x Extract the course name. = Biology 201
+x Extract the grade. = B+
+x Extract the deadline for questions. = Dec 20
+c What is the email about? [grade notice|bank statement|parking ticket|gym promo] = grade notice
+s How positive is the news? [negative|neutral|positive] = positive
+
+@es Subject: Importante: cambio en la fecha de entrega — Hola Julián, el proyecto final se movió al 20 de enero por petición del comité. Recuerda avisar a tu grupo. No hay cambios en la nota mínima.
+n La fecha de entrega cambió al 20 de enero. = 1
+n La nota mínima cambió. = 0
+x Extrae la nueva fecha. = 20 de enero
+x Extrae a quién debe avisar. = grupo
+c ¿Qué tipo de mensaje es? [cambio académico|oferta de trabajo|factura de luz|alerta de virus] = cambio académico
+s ¿Qué tan importante es el aviso? [poco importante|algo importante|muy importante] = muy importante
+
+@en Subject: Your reservation is confirmed at Blue Lake Cabins — Hi Maya, we're excited to host you Feb 9 through Feb 12. Check-in is at 4pm. Pets are welcome for a $25 fee. See you soon!
+n The stay lasts three nights. = 1
+n The stay starts on Feb 19. = 0
+x Extract the place. = Blue Lake Cabins
+x Extract the check-in time. = 4pm
+x Extract the pet fee. = $25
+c What kind of email is this? [booking confirmation|job offer|debt notice|tax refund] = booking confirmation
+s How excited is the tone? [not excited|a bit excited|very excited] = very excited
+
+@es Subject: Rechazo de crédito hipotecario — Estimado cliente, lamentamos informarle que su solicitud de crédito hipotecario no fue aprobada por el momento. Puede volver a aplicar en seis meses o hablar con un asesor.
+n El banco rechazó la solicitud de crédito. = 1
+n El crédito hipotecario fue aprobado. = 0
+x Extrae el tipo de crédito. = hipotecario
+x Extrae el plazo para volver a aplicar. = seis meses
+c ¿Qué puede hacer el cliente? [volver a aplicar o hablar con un asesor|pagar una multa|vender su casa|cambiar de banco por correo] = volver a aplicar o hablar con un asesor
+s ¿Qué tan negativo es el mensaje? [neutral|algo negativo|muy negativo] = muy negativo
+
+@en Subject: Reminder: parent-teacher conferences Thursday — Dear families, conferences are Thursday, Oct 16, from 3 to 7pm in the gym. Sign up for a 15-minute slot using the link in the folder.
+n The conferences take place on Thursday. = 1
+n The conferences are held in the library. = 0
+x Extract the date. = Oct 16
+x Extract the place. = gym
+x Extract the slot length. = 15-minute
+c What should families do? [sign up for a slot|pay a registration fee|cancel their plans|sell tickets] = sign up for a slot
+s How urgent is this reminder? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Subject: Re: Presupuesto de imprenta — hola Esteban, the printer quoted $2.400.000 for 1.000 flyers. Eso es más caro de lo que pensábamos, ¿podemos negociar? Let me know by Tuesday.
+n The printer quoted the job at $2.400.000. = 1
+n The printer quoted 10.000 flyers. = 0
+x Extract the price. = $2.400.000
+x Extract the number of flyers. = 1.000
+x Extract the day. = Tuesday
+c What is the email about? [printing quote|a dentist bill|a rental car|a gym membership] = printing quote
+s How willing to negotiate is the sender? [not willing|somewhat willing|very willing] = somewhat willing
+
+@es Subject: Confirmación de cita con el ortodoncista — Hola Tomás, su cita de control con el ortodoncista Dr. Vallejo es el lunes 8 de diciembre a las 11 a. m. Recuerde llevar la fórmula médica.
+n La cita es un control ortodóntico. = 1
+n La cita es el lunes 18 de diciembre. = 0
+x Extrae el nombre del médico. = Dr. Vallejo
+x Extrae la hora. = 11 a. m.
+x Extrae el documento que debe llevar. = fórmula médica
+c ¿Qué tipo de cita es? [control ortodóntico|vacunación|radiografía de tórax|examen de visión] = control ortodóntico
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Subject: Action required: confirm your address — Hi Peter, we need to verify your billing address before we can ship your replacement card. Reply with your current address or update it in the app by Friday.
+n The sender needs the customer's address verified. = 1
+n The replacement card has already shipped. = 0
+x Extract the item. = replacement card
+x Extract the deadline. = Friday
+c What does Peter need to do? [verify the billing address|pay a fine|renew a passport|return a car] = verify the billing address
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Subject: Cuenta por cobrar pendiente — Buenos días, la factura 881 por $560.000 aún no aparece como pagada en nuestro sistema. Por favor envíe el comprobante de transferencia hoy para registrar el pago.
+n La factura 881 aún no aparece pagada. = 1
+n El cliente envió el comprobante de transferencia. = 0
+x Extrae el número de factura. = 881
+x Extrae el monto. = $560.000
+x Extrae el documento solicitado. = comprobante de transferencia
+c ¿Qué tipo de correo es? [cobro de factura|oferta de empleo|boletín deportivo|cita dental] = cobro de factura
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Subject: Re: Your complaint about the tour — Hi Mr. Ortiz, we're sorry the guide arrived late on Tuesday. We've refunded $45 to your card and added a free day to your next tour. Thank you for your feedback.
+n The customer was refunded. = 1
+n The guide arrived early. = 0
+x Extract the amount refunded. = $45
+x Extract the day of the delay. = Tuesday
+x Extract the reward. = free day
+c What is the email about? [complaint response|job offer|jury duty|sale notice] = complaint response
+s How sorry does the sender sound? [not sorry|somewhat sorry|very sorry] = very sorry
+
+@mix Subject: Recordatorio del pago de la renta — hi Mariana, the rent for December es de $1.100.000, due el 5. Please transfer to the usual account, gracias!
+n The rent is due on the 5th. = 1
+n The rent is $1.500.000. = 0
+x Extract the amount. = $1.100.000
+x Extract the due day. = 5
+c What kind of message is this? [rent reminder|job reference|flight booking|library fine] = rent reminder
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Subject: Vacantes en la biblioteca — Hola, buscamos un auxiliar de biblioteca para medio tiempo. Horario de 2 a 6 p. m., de lunes a viernes. Salario de $1.200.000. Envía tu hoja de vida a rh@biblioteca.co.
+n La biblioteca busca un auxiliar. = 1
+n El horario es de nueve a cinco. = 0
+x Extrae el cargo. = auxiliar de biblioteca
+x Extrae el salario. = $1.200.000
+x Extrae el correo para enviar la hoja de vida. = rh@biblioteca.co
+c ¿Qué tipo de correo es? [oferta laboral|boletín de bancos|cita médica|alerta de robo] = oferta laboral
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = no urgente
+
+@en Subject: Your Netflix price is going up — Hi Rob, starting next month the Standard plan will cost $17.99. You'll see the new price on your next bill. No action needed if you're happy with the plan.
+n The Standard plan is going up. = 1
+n The Standard plan is going down. = 0
+x Extract the new price. = $17.99
+c What is the email about? [price change|a lost package|a school trip|a jury summons] = price change
+s How much action is needed? [no action|some action|urgent action] = no action
+
+@es Subject: Confirmación de cita con el abogado — Hola Ximena, el abogado la espera el 9 de enero a las 10 a. m. en la oficina del centro. Traiga la escritura y su cédula.
+n La cita es el 9 de enero. = 1
+n La cita es en la oficina del norte. = 0
+x Extrae la fecha. = 9 de enero
+x Extrae el documento que debe traer. = escritura
+c ¿Qué tipo de cita es? [consulta jurídica|control médico|reunión escolar|revisión del carro] = consulta jurídica
+s ¿Qué tan importante es la cita? [poco importante|algo importante|muy importante] = muy importante
+
+@en Subject: Re: Lab sample labels — Hi team, the lab wants the samples labeled with the patient ID before Wednesday. Please double-check the barcode on each tube. We've had two mix-ups this month.
+n The lab needs samples labeled. = 1
+n The lab had no mix-ups this month. = 0
+x Extract the day. = Wednesday
+x Extract the number of mix-ups. = two
+c What should staff double-check? [the barcode on each tube|the parking lot|the vacation calendar|the printer paper] = the barcode on each tube
+s How serious is this? [minor|moderate|serious] = serious
+
+@es Subject: Te llegó un paquete — Buenas, el domiciliario no encontró a nadie en la dirección Carrera 15 #82-40. Puede recoger su paquete en la portería antes de las 6 p. m. con su cédula.
+n El paquete está en la portería. = 1
+n El paquete fue entregado en la casa. = 0
+x Extrae la dirección. = Carrera 15 #82-40
+x Extrae el lugar para recoger. = portería
+x Extrae la hora límite. = 6 p. m.
+c ¿Qué debe llevar la persona? [su cédula|un carné escolar|un pasaporte vencido|un recibo de agua] = su cédula
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Subject: Turnos de la semana — hola chicos, the schedule for next week is out. Ana tiene turno el lunes y miércoles, pero Pedro cambió el jueves. Please check the sheet, gracias.
+n The schedule for next week is out. = 1
+n Ana works on Friday. = 0
+x Extract the person who changed. = Pedro
+x Extract the day Ana works. = lunes
+c What should the team do? [check the sheet|buy tickets|pack boxes|call a plumber] = check the sheet
+s How important is this message? [not important|somewhat important|very important] = somewhat important
+
+@en Subject: Fundraiser thank-you — Hi Ben, thanks for donating $250 to our animal shelter fundraiser. Your gift will fund vaccines for 10 cats. We'll send a receipt for taxes by January.
+n The donation funds vaccines. = 1
+n The donation was $25. = 0
+x Extract the donation amount. = $250
+x Extract the number of cats. = 10
+x Extract the receipt timing. = January
+c What kind of email is this? [donation thank-you|parking ticket|bank alert|job offer] = donation thank-you
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@es Subject: Comunicado: reparación de vía — Estimados vecinos, la vía de la calle 45 estará cerrada del lunes al miércoles por reparación. Los buses se desviarán por la carrera 30. Gracias por su paciencia.
+n La vía estará cerrada varios días. = 1
+n La vía de la calle 45 se abrirá hoy. = 0
+x Extrae la calle cerrada. = calle 45
+x Extrae la ruta alterna. = carrera 30
+c ¿Qué tipo de aviso es? [aviso de tránsito|oferta de seguros|boletín de moda|cobro de servicio] = aviso de tránsito
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Subject: Final reminder: membership expires tonight — Hi Gina, your museum membership expires at midnight tonight. Renew now for $80 and keep free entry for a whole year. Click the link in this email to renew.
+n The membership expires tonight. = 1
+n The membership renews automatically for free. = 0
+x Extract the price. = $80
+x Extract the benefit. = free entry
+x Extract the expiry time. = midnight
+c What should Gina do? [renew the membership|buy a car|file a return|cancel a bank account] = renew the membership
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Subject: Pago de honorarios — Hola Felipe, adjunto la cuenta de cobro por $3.200.000 correspondiente al mes de noviembre. Por favor confirme la recepción y programe el pago para el 15 de diciembre.
+n La cuenta de cobro es por noviembre. = 1
+n Felipe ya pagó la cuenta. = 0
+x Extrae el monto. = $3.200.000
+x Extrae la fecha de pago. = 15 de diciembre
+c ¿Qué pide el remitente? [confirmar recepción y programar pago|cancelar un contrato|enviar un informe de viaje|devolver un equipo] = confirmar recepción y programar pago
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Subject: Reunión del board — hi Laura, the board meeting moved to Friday at 9am en la sala principal. Please send the deck by Wednesday and confirm if you can attend. Thanks, Rodrigo.
+n The board meeting is on Friday. = 1
+n The board meeting was canceled. = 0
+x Extract the time. = 9am
+x Extract the room. = sala principal
+x Extract the sender's name. = Rodrigo
+c What does Laura need to send? [the deck|a tax form|a gift card|a bank statement] = the deck
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent

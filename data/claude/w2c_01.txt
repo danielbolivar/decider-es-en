@@ -1,0 +1,229 @@
+@es oye wey, ¿ya quedamos en la pulquería el sábado o qué onda? avísame porfa
+n The sender is asking to confirm a plan. = 1
+n El mensaje es una factura de servicios. = 0
+x Extract the day. = sábado
+x Extrae el número de teléfono. = -
+c What is the message about? [a bill|a social plan|a work task|a medical visit] = a social plan
+
+@mix Ahorita no llego, I'm stuck en el Periférico, el tráfico está bruto
+n The sender will arrive on time. = 0
+n The sender is stuck in traffic. = 1
+x Extract the road. = Periférico
+x Extrae el motivo del retraso. = tráfico
+c What is the sender's main problem? [a bill|traffic delay|a lost package|a broken phone] = traffic delay
+
+@en Hey, my Telcel line has been down since this morning. Can you check my account?
+n The sender reports a service problem. = 1
+n The sender wants to upgrade their plan. = 0
+x Extract the carrier. = Telcel
+x Extract the website. = -
+s How annoyed is the sender? [calm|a little annoyed|very annoyed] = a little annoyed
+
+@es Hola, me cobraron dos veces el recibo de luz de CFE este mes por $845. ¿Me pueden reembolsar el cobro duplicado?
+n The customer is asking for a refund. = 1
+n El cliente quiere cambiar de compañía de luz. = 0
+x Extract the company. = CFE
+x Extrae el monto cobrado. = $845
+c ¿Qué pide el cliente? [reembolso|cambio de tarifa|medidor nuevo|cancelar cuenta] = reembolso
+
+@es Compa, ¿el OXXO de Insurgentes ya tiene el servicio de recargas? Necesito pagar el predial hoy
+n The sender asks about a store service. = 1
+n El mensaje pregunta por el clima. = 0
+x Extract the store. = OXXO
+x Extrae el sitio web. = -
+c Which app should handle this? [payments|music|weather|photos] = payments
+
+@mix Ya pedí el Didi pero the driver no llega, I've been waiting 20 minutos en la Roma
+n The sender has been waiting for a ride. = 1
+n The driver already arrived. = 0
+x Extract the app. = Didi
+x Extrae la colonia. = Roma
+s How frustrated is the sender? [not frustrated|somewhat frustrated|very frustrated] = somewhat frustrated
+
+@es Doña Lupita, le aviso que mañana no vengo a la posada, me toca turno en el hospital hasta las 9 de la noche.
+n The sender will attend the posada tomorrow. = 0
+n The sender is giving notice of an absence. = 1
+x Extract the day. = mañana
+x Extrae el número de teléfono. = -
+c What is the message type? [absence notice|invoice|party invite|complaint] = absence notice
+s How formal is the tone? [informal|neutral|formal] = formal
+
+@en Mom says the posada is at Tía Chela's this year, bring the piñata and don't be late
+n The posada is at the sender's house. = 0
+n The message asks the reader to bring something. = 1
+x Extract what to bring. = the piñata
+x Extract the host. = Tía Chela
+c Who is the message from? [a family member|a bank|a delivery company|a teacher] = a family member
+
+@es Vendo bicicleta de montaña Trek casi nueva, $4,500 pesos, la pueden ver en Coyoacán. Mándame whats.
+n The seller is selling a bicycle. = 1
+n The bicycle is used and damaged. = 0
+x Extract the price. = $4,500
+x Extrae el sitio web. = -
+c What kind of message is this? [a sale listing|a work request|a medical note|a bank alert] = a sale listing
+
+@mix Hey can you pass by the Mercado Libre pickup y recoger mi paquete antes de las 6?
+n The sender wants a package picked up. = 1
+n The package has already been delivered. = 0
+x Extract the store. = Mercado Libre
+x Extract the deadline. = antes de las 6
+x Extrae el objeto a recoger. = paquete
+c Which app should handle this? [maps|reminders|recipes|music] = reminders
+
+@es ¡Felicidades a la quinceañera! Ya tengo el vestido listo, nos vemos el sábado en el salón de Polanco
+n The sender is congratulating someone. = 1
+n The event is on Monday. = 0
+x Extract the place. = salón de Polanco
+x Extrae el sitio web. = -
+c ¿De qué tema es? [fiesta|finanzas|salud|trabajo] = fiesta
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@en Urgent: CFE cut off our power at the store, can someone call them today? We lose money every hour
+n The sender needs someone to call the utility. = 1
+n The power was never cut off. = 0
+x Extract the utility. = CFE
+x Extract the time frame. = today
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+c What kind of message is this? [service emergency|birthday|recipe|travel] = service emergency
+
+@es Mi tía Chayo se cayó en la escalera, ya la llevamos al Hospital General. Avísale a la familia.
+n The aunt was taken to a hospital. = 1
+n The aunt is at home resting. = 0
+x Extract the person hurt. = Mi tía Chayo
+x Extrae el número de teléfono. = -
+c What should happen next? [tell the family|buy groceries|book a flight|pay taxes] = tell the family
+s How serious is the situation? [low|medium|high] = medium
+
+@mix El SAT me mandó un correo, dice que tengo que actualizar mi e-firma antes del 31 de marzo, is this a scam?
+n The message asks the reader to update a signature. = 1
+n The sender already updated the e-firma. = 0
+x Extract the authority. = SAT
+x Extract the deadline. = 31 de marzo
+c What is the best next step? [verify on the official site|send money|share the password|ignore forever] = verify on the official site
+s How suspicious is the message? [not suspicious|somewhat suspicious|very suspicious] = somewhat suspicious
+
+@es Cuando salgas del súper compra tortillas, huevo y un kilo de queso oaxaca, gracias amor
+n The sender is asking for groceries. = 1
+n The sender asks for a ride to the airport. = 0
+x Extract the first item. = tortillas
+x Extrae el sitio web. = -
+c Which app should handle this? [lists|banking|weather|music] = lists
+
+@en lol my abuela just sent a voice note of 14 minutes about the posada, no idea what she said
+n The sender received a voice note. = 1
+n The sender understood every word. = 0
+x Extract the length. = 14 minutes
+x Extract the event. = posada
+s How amused is the sender? [not amused|a bit amused|very amused] = very amused
+c What kind of message is this? [casual chat|work request|invoice|alert] = casual chat
+
+@es No manches, ya llegó la luz, y el tinaco sigue vacío. ¿Ya le marcaste al plomero?
+n The sender asks if someone called the plumber. = 1
+n The sender says the water tank is full. = 0
+x Extract the worker. = plomero
+x Extrae el sitio web. = -
+c What is the message about? [a home problem|a bank charge|a party|a flight] = a home problem
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@mix Ayer el Uber me dejó en la esquina, I had to walk 15 minutos bajo la lluvia, qué onda
+n The sender had to walk in the rain. = 1
+n The Uber dropped the sender at the door. = 0
+x Extract the company. = Uber
+x Extract the duration. = 15 minutos
+c Which company is involved? [Uber|Netflix|Telcel|Amazon] = Uber
+s How annoyed is the sender? [calm|a little annoyed|very annoyed] = very annoyed
+
+@es Doc, ¿me puede recetar algo para la tos? Tengo como tres semanas con ella y ya no duermo.
+n The patient asks for a prescription. = 1
+n The patient has had the cough for one day. = 0
+x Extract the symptom. = tos
+x Extrae el número de teléfono. = -
+c What is the patient asking for? [a prescription|a refund|a new insurance|a flight] = a prescription
+s How urgent is the situation? [low|medium|high] = medium
+
+@en Reminder: the posada rehearsal is Thursday at 6pm at church, the kids need their costumes
+n The message is a reminder. = 1
+n The rehearsal is on Sunday. = 0
+x Extract the day. = Thursday
+x Extract the time. = 6pm
+x Extract what the kids need. = their costumes
+c Which app should handle this? [reminders|music|banking|maps] = reminders
+
+@es Javier, la transferencia de $12,000 a la cuenta de Banorte ya salió. Confírmame cuando te llegue.
+n The sender confirms a transfer was sent. = 1
+n El mensaje pide que el receptor envíe dinero. = 0
+x Extract the amount. = $12,000
+x Extrae el sitio web. = -
+c What does the sender want? [confirmation|a loan|a new card|a recipe] = confirmation
+
+@mix Oye, the Coppel delivery came but la caja está abierta, can you check el contenido antes de firmar?
+n The box arrived open. = 1
+n The sender already signed for the delivery. = 0
+x Extract the store. = Coppel
+x Extrae el problema con la caja. = está abierta
+c What is the main request? [check the contents|pay a bill|book a trip|call a doctor] = check the contents
+
+@es ¿Cuánto cuesta el boleto de camión a Oaxaca para el 20 de diciembre? Somos cuatro personas.
+n El mensaje pregunta un precio. = 1
+n El mensaje confirma una compra. = 0
+x Extract the destination. = Oaxaca
+x Extrae el sitio web. = -
+c ¿Qué tipo de mensaje es? [pregunta|factura|queja|invitación] = pregunta
+
+@es Mamá, ya compré el pavo para la cena de Navidad, falta la sidra y los romeritos. Gracias!
+n The sender bought the turkey. = 1
+n The sender already bought the cider. = 0
+x Extract the food. = pavo
+x Extrae lo que falta. = la sidra y los romeritos
+c What is the message about? [holiday food|a bank statement|a job interview|a car repair] = holiday food
+
+@en Hey, sorry for ghosting, I've been buried at work. Can we reschedule the coffee to next week?
+n The sender wants to move a meeting. = 1
+n The sender refuses to meet ever again. = 0
+x Extract the activity. = coffee
+x Extract the phone number. = -
+s How apologetic is the sender? [not apologetic|somewhat apologetic|very apologetic] = somewhat apologetic
+
+@es Hola, soy Marisol del área de nómina. Necesitamos su RFC actualizado antes del viernes para el timbrado.
+n The sender is from payroll. = 1
+n The sender is asking for a birthday gift. = 0
+x Extract the document. = RFC
+x Extract the deadline. = antes del viernes
+c What is the message type? [work request|family chat|promotion|alert] = work request
+
+@es ¿Vas a ir al concierto de Café Tacvba en el Auditorio? Yo tengo boleto de sobra.
+n The sender has an extra ticket. = 1
+n The sender is selling a car. = 0
+x Extract the band. = Café Tacvba
+x Extrae el sitio web. = -
+c What does the sender offer? [an extra ticket|a ride|a loan|a recipe] = an extra ticket
+
+@mix Maestro, can you send la tarea de matemáticas pa' mañana? Thanks, I'll be in the lab
+n The sender wants homework sent. = 1
+n The sender will not be in the lab. = 0
+x Extract the subject. = matemáticas
+x Extract the day. = mañana
+s How polite is the tone? [rude|neutral|polite] = polite
+
+@es Ahí les mando el link del Zoom para la junta de las 10, la contraseña es 4821.
+n The message contains a meeting link. = 1
+n The meeting is at 4pm. = 0
+x Extract the time. = las 10
+x Extract the password. = 4821
+x Extrae el sitio web. = -
+c What is this message for? [a meeting|a bank payment|a delivery|a medical result] = a meeting
+
+@mix Amigo, you still have mi Switch? Pls bring it al cumpleaños del sábado
+n The sender wants the Switch back. = 1
+n The birthday is on Sunday. = 0
+x Extract the object. = Switch
+x Extract the event. = cumpleaños
+c What does the sender want? [an item returned|a loan|a refund|a recipe] = an item returned
+
+@es Ya me llegó el aguinaldo, así que pago la deuda del Liverpool y te devuelvo los $800 el jueves.
+n The sender will pay back money on Thursday. = 1
+n The sender received no bonus. = 0
+x Extract the amount. = $800
+x Extrae el número de teléfono. = -
+c ¿Qué tipo de mensaje es? [promesa de pago|queja|invitación|alerta de seguridad] = promesa de pago
+s ¿Qué tan contento está? [molesto|neutral|contento] = contento

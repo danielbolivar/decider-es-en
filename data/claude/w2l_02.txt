@@ -1,0 +1,288 @@
+@es Hola, soy Camilo, mi número es +57 300 123 4567. Te llamo mañana a las 3:30 p. m. para lo del apartamento de Chapinero.
+n The message gives a phone number. = 1
+n The call is planned for today. = 0
+x Extrae el número de teléfono. = +57 300 123 4567
+x Extrae la hora de la llamada. = 3:30 p. m.
+x Extrae el barrio. = Chapinero
+x Extrae el nombre de la inmobiliaria. = -
+c ¿Qué app debe manejar esto? [llamadas|música|clima|bancos] = llamadas
+
+@en Hi, this is Renata from Northwind Logistics. Your shipment NW-55021-MX is on hold at customs. Call (305) 555-0147 before Friday.
+n The sender wants the reader to call back. = 1
+n The shipment has cleared customs. = 0
+x Extract the shipment code. = NW-55021-MX
+x Extract the company name. = Northwind Logistics
+x Extract the phone number. = (305) 555-0147
+x Extract the deadline. = before Friday
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix oye la reserva ya está, two nights in the Hotel Dann Carlton, room 507, pagué $620 USD con la tarjeta de mi papá
+n The sender has already paid for the stay. = 1
+n The stay is for three nights. = 0
+x Extract the hotel. = Hotel Dann Carlton
+x Extract the room number. = 507
+x Extract the amount paid. = $620 USD
+x Extract the card owner. = mi papá
+c What is the message about? [a hotel booking|a school fee|a gym membership|a car sale] = a hotel booking
+
+@en ur Uber receipt: $14.75 USD, pickup 7th & Pine, drop 2nd Ave Apt 4, 22 min. Payment: Visa ending 0912
+n The message is a receipt. = 1
+n The trip took more than an hour. = 0
+x Extract the amount. = $14.75 USD
+x Extract the pickup spot. = 7th & Pine
+x Extract the trip duration. = 22 min
+x Extract the phone number. = -
+c What kind of message is this? [a ride receipt|a bank loan|a job offer|a sports result] = a ride receipt
+
+@es Ya llegué a Mérida, el vuelo Viva 1482 aterrizó a las 14:20 hora local. Mañana te escribo lo del hotel.
+n The sender has landed. = 1
+n The sender is still in the air. = 0
+x Extrae el número de vuelo. = Viva 1482
+x Extrae la hora de aterrizaje. = 14:20
+x Extrae la ciudad de destino. = Mérida
+x Extrae el nombre del hotel. = -
+c ¿Qué tipo de mensaje es? [actualización de viaje|factura|recordatorio médico|oferta] = actualización de viaje
+
+@en Don't forget the Lyft to the airport: pickup at 5:45 AM from 320 Elm Street, Denver. Your driver is Jay, plate 7KQT209.
+n The message is about a ride. = 1
+n The pickup is in the evening. = 0
+x Extract the pickup time. = 5:45 AM
+x Extract the pickup address. = 320 Elm Street
+x Extract the driver's name. = Jay
+x Extract the car's plate. = 7KQT209
+s How important is it? [not important|somewhat important|very important] = very important
+
+@mix ey, el pago de la luz llegó: $187.450 COP, vence el 28/11, the EPM app says it's the second notice. Pls pay before el corte
+n The sender is reporting a utility bill. = 1
+n The bill has already been paid. = 0
+x Extract the amount. = $187.450 COP
+x Extract the due date. = 28/11
+x Extract the utility company. = EPM
+x Extract the bank name. = -
+c Which app should handle this? [payments|music|maps|recipes] = payments
+
+@en Our team offsite is pushed to next Tuesday, Oct 6 at Ridge Lodge (Asheville). Check-in 3 PM, bring your laptop charger!
+n The offsite is at a lodge. = 1
+n The check-in is at 9 AM. = 0
+x Extract the venue name. = Ridge Lodge
+x Extract the check-in time. = 3 PM
+x Extract the city. = Asheville
+x Extract the parking spot. = -
+c What kind of message is this? [team event|bank alert|grocery list|doctor note] = team event
+
+@es Compré en Mercado Libre el audífono por US$89 pero me llegó sin el cable. Pedido MX-774201. Quiero devolución ya.
+n The sender wants a refund. = 1
+n The sender received the full item. = 0
+x Extrae el número de pedido. = MX-774201
+x Extrae el monto pagado. = US$89
+x Extrae el producto. = audífono
+x Extrae el número de guía. = -
+s ¿Qué tan molesto está? [nada|algo|mucho] = mucho
+
+@en My Netflix charged €12.99 again on 2026-11-30 even though I cancelled. Account email is maya.quill@outlook.com. Please fix it.
+n The sender was charged after cancelling. = 1
+n The sender wants a new subscription. = 0
+x Extract the amount charged. = €12.99
+x Extract the charge date. = 2026-11-30
+x Extract the account email. = maya.quill@outlook.com
+x Extract the card's last digits. = -
+c Which company is involved? [Netflix|Spotify|Rappi|Claro] = Netflix
+
+@mix bro el Tigo me cobró 35.000 de más en la factura de noviembre, the line is 318 422 9901, can you check? thx
+n The sender is disputing a charge. = 1
+n The sender wants to cancel the phone line. = 0
+x Extract the extra charge. = 35.000
+x Extract the month. = noviembre
+x Extract the phone line. = 318 422 9901
+x Extract the email. = -
+c What does the sender want? [a billing check|a new phone|a boarding pass|a recipe] = a billing check
+
+@es Estimado Jorge, le confirmo la cita del 14 de mayo a las 11 a. m. en la Calle 93 #15-20, consultorio 401. Traiga sus exámenes.
+n The message confirms an appointment. = 1
+n The appointment is for May 15. = 0
+x Extrae la fecha de la cita. = 14 de mayo
+x Extrae la dirección del consultorio. = Calle 93 #15-20
+x Extrae el número de consultorio. = 401
+x Extrae el teléfono de la clínica. = -
+c ¿Qué tipo de mensaje es? [confirmación de cita|oferta de empleo|alerta de robo|factura de luz] = confirmación de cita
+
+@en Hi! Booking confirmed: Madrid → Lisbon, train IRY 2281, departs Mon 9 Mar 07:12 from Atocha. Seat 14C, coach 5.
+n The message is a booking confirmation. = 1
+n The train departs from Chamartín. = 0
+x Extract the train number. = IRY 2281
+x Extract the departure station. = Atocha
+x Extract the seat. = 14C
+x Extract the reference code. = -
+x Extract the departure time. = 07:12
+c Which app should handle this? [travel|banking|music|weather] = travel
+
+@es Recibí $4.500.000 de Juan Pablo Ríos por el arriendo del local, la factura es FAC-0093 y el saldo pendiente son $900.000.
+n The payer is named Juan Pablo Ríos. = 1
+n The invoice has no balance pending. = 0
+x Extrae el monto recibido. = $4.500.000
+x Extrae el saldo pendiente. = $900.000
+x Extrae el número de factura. = FAC-0093
+x Extrae el número de cuenta bancaria. = -
+c ¿Sobre qué es el mensaje? [pago de arriendo|viaje|receta|deporte] = pago de arriendo
+
+@en Heads up: the kids' school bus will be 25 min late tomorrow, route 14B. Please don't wait outside in the cold.
+n The bus will be late. = 1
+n The bus is cancelled. = 0
+x Extract the delay. = 25 min
+x Extract the route. = 14B
+x Extract the time frame. = tomorrow
+x Extract the bus company. = -
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ok, le pedí un Uber desde Av. 9 #42-11 pero the car es un Chevrolet Spark placa XYZ 905 and the conductor se llama Wilmer. Ya salió.
+n The sender has already requested a ride. = 1
+n The sender is trying to cancel a ride. = 0
+x Extract the pickup address. = Av. 9 #42-11
+x Extract the car plate. = XYZ 905
+x Extract the car model. = Chevrolet Spark
+x Extract the driver's name. = Wilmer
+c What is the message about? [a ride|a bank loan|an exam|a restaurant review] = a ride
+
+@es Ojo: la clave del Wi-Fi del consultorio cambió a Ruta-2026!. Por favor no la compartan en el grupo.
+n The password changed. = 1
+n The password is shared publicly in the group. = 0
+x Extrae la nueva clave. = Ruta-2026!
+x Extrae el lugar. = consultorio
+x Extrae quién avisa. = -
+x Extrae la red afectada. = Wi-Fi
+c ¿Qué app debe manejar esto? [notas|música|clima|fotos] = notas
+
+@en I need my ID card renewal done by 14-Apr. I'm 44, passport #P1192283 expires in 2027. Can u book a slot near Zona Rosa?
+n The sender wants to book an appointment. = 1
+n The passport expires this year. = 0
+x Extract the deadline. = 14-Apr
+x Extract the passport number. = P1192283
+x Extract the place. = Zona Rosa
+x Extract the expiry year. = 2027
+c Which app should handle this? [calendar|music|banking|recipes] = calendar
+
+@mix mañana te paso el link: meet.google.com/xqd-ahp-7ty, la call de las 4 pm pero la sala es la 3B, I'll be there at 3:55
+n The sender will attend a call. = 1
+n The call starts at 3 pm. = 0
+x Extract the link. = meet.google.com/xqd-ahp-7ty
+x Extract the room. = 3B
+x Extract the time. = 4 pm
+x Extract the call code. = -
+c What is the message? [meeting info|bank statement|grocery list|gym log] = meeting info
+
+@es Tu código de verificación de Bancolombia es 582916. Vence en 10 minutos. Si no fuiste tú, llama al 018000 912345.
+n This message asks the reader to share the code. = 0
+n The message is a security alert. = 1
+x Extrae el código. = 582916
+x Extrae el tiempo de vencimiento. = 10 minutos
+x Extrae el número de atención. = 018000 912345
+x Extrae el correo de soporte. = -
+c What kind of message is this? [security code|marketing|personal chat|job offer] = security code
+
+@en Banco Andino: a $340.12 charge from ZARA ONLINE was posted 11/30 to your card ending 4418. Not you? Call 1-800-935-9935.
+n The charge is from a grocery store. = 0
+n The message is a fraud alert. = 1
+x Extract the amount. = $340.12
+x Extract the merchant. = ZARA ONLINE
+x Extract the card digits. = 4418
+x Extract the phone number. = 1-800-935-9935
+
+@mix Entregué las llaves del apto 1204 en la oficina, the landlord said that la fianza de $1.100.000 is coming back en 30 días
+n The sender returned the keys. = 1
+n The deposit will be returned today. = 0
+x Extract the apartment number. = 1204
+x Extract the deposit amount. = $1.100.000
+x Extract the refund period. = 30 días
+x Extract the landlord's name. = -
+c What is the message about? [a lease ending|a car purchase|a job application|a gym sign-up] = a lease ending
+
+@es Hola Ana, perdona el retraso. Te envío el informe a ana.r.gomez@empresa.com.co hoy antes de las 6 p. m. Es el de octubre, versión 3.
+n The sender will send the report today. = 1
+n The sender will send the report next week. = 0
+x Extrae el correo. = ana.r.gomez@empresa.com.co
+x Extrae la hora límite. = antes de las 6 p. m.
+x Extrae el mes del informe. = octubre
+x Extrae el número de versión. = 3
+c What is the message type? [work follow-up|grocery list|sports news|bank alert] = work follow-up
+
+@en Hey it's Leo. The concert is at Teatro Colón on Sat 21 Feb at 9:00 PM. Tickets cost $65 each, we are 4 people so $260 total.
+n The concert is on a Saturday. = 1
+n The tickets cost $260 each. = 0
+x Extract the total cost. = $260
+x Extract the per-person cost. = $65
+x Extract the venue. = Teatro Colón
+x Extract the number of people. = 4
+x Extract the seat. = -
+c Which app should handle this? [calendar|banking|recipes|weather] = calendar
+
+@mix Mom, ya pagué the electricity de diciembre: $212.300, I think it's all good, dale que mañana me llega el recibo. Love you!
+n The sender paid the electricity bill. = 1
+n The electricity bill is still unpaid. = 0
+x Extract the amount paid. = $212.300
+x Extract the month. = diciembre
+x Extract the sender's email. = -
+x Extract the recipient. = Mom
+c Which app should handle this? [payments|music|maps|recipes] = payments
+
+@en Congrats on the new job!! Dinner at Osteria Mario on Thursday the 5th at 8? Table for 6, I'll book under Sam.
+n The sender is inviting someone to dinner. = 1
+n The dinner is at a cafe. = 0
+x Extract the restaurant. = Osteria Mario
+x Extract the day. = Thursday the 5th
+x Extract the party size. = 6
+x Extract the phone number. = -
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@es ¡Compra exitosa! Tu pedido de Amazon por €42,50 se entregará el 4 de enero. Número de pedido 402-9981136-22.
+n The order was successfully bought. = 1
+n The order is cancelled. = 0
+x Extrae el monto. = €42,50
+x Extrae la fecha de entrega. = 4 de enero
+x Extrae el número de pedido. = 402-9981136-22
+x Extrae el código de seguimiento. = -
+c ¿Qué tipo de mensaje es? [confirmación de compra|recordatorio de cita|alerta de virus|oferta de trabajo] = confirmación de compra
+
+@mix pff, el WiFi del hostal no sirve, the router is on the 2nd floor, pero me conecto en la lobby con la clave "Hostel2026"
+n The sender cannot connect to the wifi in their room. = 1
+n The router is on the ground floor. = 0
+x Extract the wifi password. = Hostel2026
+x Extract the floor. = 2nd floor
+x Extract the place where they connect. = lobby
+x Extract the hostel's phone. = -
+c What is the message about? [internet problem|a flight delay|a dinner plan|a parking ticket] = internet problem
+
+@en Your order #SN-77120 is ready for pickup at Store 1140, Medellín. Bring your ID and this pickup code: 4593.
+n The order is ready for pickup. = 1
+n The order must be delivered to home. = 0
+x Extract the order number. = SN-77120
+x Extract the store number. = 1140
+x Extract the pickup code. = 4593
+x Extract the city. = Medellín
+c What should the reader do? [go pick it up|pay again|reply with a phone number|cancel the trip] = go pick it up
+
+@es hola, el pago de $0,99 USD en la App Store fue por la renovación anual. ya no la quiero, ¿cómo cancelo?
+n The sender wants to cancel a subscription. = 1
+n The sender pays monthly. = 0
+x Extrae el monto. = $0,99 USD
+x Extrae el tipo de suscripción. = anual
+x Extrae la tienda de apps. = App Store
+x Extrae el número de tarjeta. = -
+c ¿Qué quiere la persona? [cancelar una suscripción|hacer una reserva|pagar la luz|pedir un préstamo] = cancelar una suscripción
+
+@en Just finished the 10 km run in 52:14! Pace was 5:14/km. Next race is Medellín Marathon on 12 Oct, wish me luck lol
+n The sender finished a race. = 1
+n The sender already ran a marathon. = 0
+x Extract the distance. = 10 km
+x Extract the finish time. = 52:14
+x Extract the pace. = 5:14/km
+x Extract the next race date. = 12 Oct
+c What kind of message is this? [sports update|tax form|bank alert|a recipe] = sports update
+
+@es Ayer el perro de la vecina se metió al patio y se comió un pedazo de pollo. Ya lo llevamos a la veterinaria Huellitas, cita 17:30.
+n The dog ate something. = 1
+n The sender still has to take the dog to the vet. = 0
+x Extrae el nombre de la veterinaria. = veterinaria Huellitas
+x Extrae la hora de la cita. = 17:30
+x Extrae qué comió el perro. = pollo
+x Extrae el nombre del dueño. = -
+c ¿Qué tipo de mensaje es? [alerta de mascota|factura de luz|cita médica humana|promoción] = alerta de mascota

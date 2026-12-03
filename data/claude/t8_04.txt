@@ -1,0 +1,223 @@
+@es Hola, llamaba por lo del apartamento, el que está en el quinto piso del edificio de la 80 aunque el anuncio decía tercer piso
+n The apartment is on the third floor. = 0
+n The sender is asking about an apartment. = 1
+x Extrae el piso que dice el anuncio. = tercer piso
+x Extrae el piso correcto. = quinto piso
+c What kind of message is this? [a rental question|a bank fee|a flight change|a recipe] = a rental question
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+n The sender wants to rent the apartment today. = 0
+
+@en I'm fine. Really. Please stop asking if I'm fine. I said I'm fine three times already and I'm getting tired of typing it
+n The sender is fine and annoyed by the questions. = 1
+n The sender is asking for help. = 0
+x Extract the phrase the sender repeats. = I'm fine
+x Extract how many times the sender said it. = three
+c What is the sender asking for? [to be left alone|a ride|a loan|a flight] = to be left alone
+s How irritated is the sender? [not at all|a little|very] = a little
+
+@mix bro the Spotify premium renewal is on the 9th and the card ending in 4421 is the one that's expired, so change it before the 9th
+n The renewal is on the 9th. = 1
+n The card ending in 4421 is still valid. = 0
+x Extract the service. = Spotify
+x Extract the card's last digits. = 4421
+c Which app should handle this? [banking|music|weather|maps] = banking
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ya me di cuenta de que mi hijo no fue a clase ayer. No, no me llamen a la rectora, yo hablo con él esta noche
+n The school wants to call the principal. = 0
+n The sender plans to talk to the child tonight. = 1
+x Extrae a quién no quiere que llamen. = la rectora
+x Extrae cuándo va a hablar el remitente. = esta noche
+c What does the sender want? [to handle it at home|to file a complaint|to change schools|to get a refund] = to handle it at home
+s How firm is the sender? [open|firm|final] = firm
+
+@en you're so good at this, honestly, I wouldn't have figured that out in a million years 😒 that was a joke btw
+n The sender is being sarcastic. = 1
+n The sender is sincerely praising someone. = 0
+x Extract the emoji-free phrase that is a joke. = that was a joke btw
+x Extract the time frame. = a million years
+c What tone does the sender use? [sarcastic|sincere|formal|sad] = sarcastic
+s How annoyed is the sender? [not at all|a bit|very] = a bit
+
+@mix ayer tuve que ir a urgencias, 5 horas de espera pa' que me dijeran que es un resfriado. the bill was 800 dollars, ni siquiera me dieron medicina
+n The sender waited five hours at the emergency room. = 1
+n The sender was given medicine at the emergency room. = 0
+x Extract the total cost. = 800 dollars
+x Extrae el diagnóstico. = resfriado
+c What is the sender's complaint about? [a costly emergency visit|a bank fee|a missed flight|a lost pet] = a costly emergency visit
+s How angry is the sender? [calm|irritated|furious] = irritated
+
+@es Por favor, no me escriba más hasta que yo le diga. Gracias, pero ya firmé. Cuatro firmas, todas en tinta azul
+n The sender has signed the document. = 1
+n The sender wants more messages soon. = 0
+x Extrae cuántas firmas hay. = Cuatro
+x Extrae el color de la tinta. = azul
+c What does the sender want? [no messages until they say so|a loan|a meeting|a discount] = no messages until they say so
+s How firm is the request? [polite|firm|final] = firm
+
+@en Fine, FINE, you win. We'll do it your way. You were right about the shelf but don't get used to it
+n The sender admits the other person was right. = 1
+n The sender is happy about the decision. = 0
+x Extract the thing the other person was right about. = the shelf
+x Extract the phrase that warns the reader. = don't get used to it
+c What is the message about? [a reluctant concession|a bank error|a dinner menu|a flight change] = a reluctant concession
+s How grudging is the tone? [warm|mixed|grudging] = grudging
+
+@mix el jefe dice que lo entregamos el 3, pero el cliente quiere el 30. Who do I listen to? Tell me what I should say
+n The boss wants delivery on the 3rd. = 1
+n The client wants delivery on the 3rd. = 0
+x Extract the delivery date the boss gave. = el 3
+x Extract the delivery date the client wants. = el 30
+c What does the sender want? [advice on conflicting dates|a restaurant reservation|a bank code|a recipe] = advice on conflicting dates
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@es Mi mamá me escribió: "Hijo, no sé si esas pastillas son para la presión o para el colesterol, mira la caja y dime". La caja no la tengo a la mano
+n The mother wants to know which pills are for pressure. = 1
+n The sender has the pill box in hand. = 0
+x Extrae qué quiere saber la mamá. = para la presión o para el colesterol
+x Extrae quién escribe el mensaje. = Mi mamá
+c What is the message about? [medicine identification|a birthday|a flight|a salary] = medicine identification
+s How worried is the mom? [not worried|a bit worried|very worried] = a bit worried
+
+@en Happy birthday to me. Thirty-four and still eating cereal for dinner. Living the dream, honestly
+n The sender turned thirty-four today. = 1
+n The sender is complaining about the cost of dinner. = 0
+x Extract the age. = Thirty-four
+x Extract the meal. = cereal
+c What kind of message is this? [a birthday post|a bill|a job offer|a warning] = a birthday post
+s How does the sender feel? [negative|mixed|positive] = mixed
+
+@mix ya te pasé el contrato, you just need to sign on page 4 and page 9, the rest is just the same stuff
+n The contract is ready to sign. = 1
+n The contract needs signatures on page 3. = 0
+x Extract the pages. = page 4 and page 9
+x Extrae qué pide el remitente. = sign
+c What does the sender want the reader to do? [sign two pages|pay a fee|call the lawyer|cancel the deal] = sign two pages
+s How clear are the instructions? [unclear|somewhat clear|very clear] = very clear
+
+@es No se preocupe, el vuelo salió a las cuatro y veinte, no a las cuatro veinte de la tarde como le dije. Es la misma hora
+n The flight left at 4:20 pm. = 1
+n The flight left at 4:20 am. = 0
+x Extrae la hora del vuelo. = cuatro y veinte
+x Extrae la hora que el remitente corrige. = cuatro veinte de la tarde
+c What is the sender doing? [correcting a time|cancelling a flight|booking a hotel|paying a fine] = correcting a time
+s How relaxed is the sender? [worried|neutral|relaxed] = relaxed
+
+@en Hey so the package is supposed to be here "by end of day" which in UPS terms means literally any time in the next nine days
+n The package will arrive today for sure. = 0
+n The sender is unsure when the package will arrive. = 1
+x Extract the delivery company. = UPS
+x Extract the vague delivery time. = by end of day
+c What is the sender doing? [complaining about delivery|cooking a meal|booking a hotel|reading a book] = complaining about delivery
+s How annoyed is the sender? [not annoyed|a little annoyed|very annoyed] = a little annoyed
+
+@mix ojalá me manden la respuesta del visa ya, llevan ocho semanas and nobody is answering my emails 🙏
+n The visa answer has arrived. = 0
+n The sender has waited eight weeks for a visa answer. = 1
+x Extract the document. = visa
+x Extrae cuántas semanas lleva esperando. = ocho semanas
+c What is the sender asking for? [an update on a visa|a bank refund|a new phone|a recipe] = an update on a visa
+s How impatient is the sender? [patient|a bit impatient|very impatient] = very impatient
+
+@es Compré el carro usado por diecinueve millones, no por dieciocho como dice el recibo. Me debe un millón
+n The sender paid nineteen million. = 1
+n The receipt says nineteen million. = 0
+x Extrae el monto que dice el recibo. = dieciocho
+x Extrae cuánto dice que le debe el vendedor. = un millón
+c What is the message about? [a disputed price|a restaurant tab|a flight booking|a concert ticket] = a disputed price
+s How angry is the sender? [calm|irritated|furious] = irritated
+
+@en my kid asked if the moon is "a light bulb" and I said yes and now I have to explain why he's wrong at 6am
+n The sender's kid is right about the moon. = 0
+n The sender is waking up at six am. = 1
+x Extract the kid's question. = the moon is "a light bulb"
+x Extract the time. = 6am
+c What kind of message is this? [a parenting story|a bank alert|a sales pitch|a work task] = a parenting story
+s How sleepy is the sender? [awake|a bit sleepy|very sleepy] = very sleepy
+
+@mix tranquila, the new roommate is fine, pero el baño, la mano de Dios, nobody cleans it
+n The roommate is fine. = 1
+n The sender is happy about the bathroom. = 0
+x Extract the room. = baño
+x Extrae la persona de la que habla. = the new roommate
+c What is the sender talking about? [a roommate and the bathroom|a car|a salary|a flight] = a roommate and the bathroom
+s How positive is the message? [negative|mixed|positive] = mixed
+
+@es Las matemáticas no me salen, pero la profe dijo que el examen es el jueves 20, o el 21, no escuché bien
+n The teacher said the exam is on the 20th or 21st. = 1
+n The exam is on the 20th for sure. = 0
+x Extrae el día del examen. = jueves 20
+x Extrae la materia. = matemáticas
+c Which app should handle this? [calendar|music|banking|maps] = calendar
+s How unsure is the student about the date? [sure|somewhat unsure|very unsure] = very unsure
+
+@en Honestly the wedding was great, except the cake was a lie. Looked like a cake, tasted like a sponge that gave up
+n The sender liked the wedding overall. = 1
+n The sender loved the cake. = 0
+x Extract the event. = wedding
+x Extract what the sender disliked. = the cake
+c What is the message about? [a wedding review|a bank letter|a school test|a car repair] = a wedding review
+s How positive is the review overall? [negative|mixed|positive] = mixed
+
+@mix Les dije que el 25 no, el 26. Sí, el 26. Si lo mandan para el 25 se devuelve todo
+n The sender wants the order sent on the 26th. = 1
+n The sender wants the order sent on the 25th. = 0
+x Extract the date the sender wants. = el 26
+x Extrae qué pasará si lo mandan el 25. = se devuelve todo
+c What is the sender asking? [to correct a shipping date|to cancel a subscription|to pay for a ticket|to change a password] = to correct a shipping date
+s How strong is the warning? [mild|firm|strict] = strict
+
+@es Ya tengo la respuesta del banco: no nos aprueban el crédito, pero dicen que sí pueden darnos el de consumo. Qué alivio y qué rabia al mismo tiempo
+n The bank approved the mortgage. = 0
+n The bank will offer a consumer loan. = 1
+x Extrae el tipo de crédito que sí aprueban. = el de consumo
+x Extrae el sentimiento del remitente. = alivio y qué rabia
+c What is the sender's topic? [a loan decision|a holiday plan|a cooking tip|a sports result] = a loan decision
+s How does the sender feel? [only negative|mixed|only positive] = mixed
+
+@en okay so the restaurant said the reservation is for 7 but you said 8, and I only have one reservation under my name, so which is it??
+n The reservation is under the sender's name. = 1
+n The reservation is for 8 pm. = 0
+x Extract the first time. = 7
+x Extract the second time. = 8
+c What does the sender need to know? [the correct reservation time|the menu|the weather|the bank fee] = the correct reservation time
+s How confused is the sender? [a little|somewhat|very] = somewhat
+
+@mix yo nunca dije que sí a la boda, eh? maybe you're confusing me with my sister, she's the one who said yes
+n The sender said yes to the wedding. = 0
+n The sister said yes to the wedding. = 1
+x Extract the event. = boda
+x Extrae quién dijo que sí. = my sister
+c Which person is the message about? [the sender|the sister|the boss|the neighbor] = the sender
+s How sure is the sender that they did not agree? [unsure|somewhat sure|very sure] = very sure
+
+@es Tu tía sí quiere ir a Cartagena pero dice que no en diciembre, que en enero. Pásale el mensaje, que yo no la quiero llamar otra vez
+n The aunt wants to go to Cartagena in December. = 0
+n The aunt wants to go to Cartagena in January. = 1
+x Extrae el mes que prefiere la tía. = enero
+x Extrae quién debe avisar. = Pásale el mensaje
+c What is the message about? [a trip plan|a salary|a school form|a bank code] = a trip plan
+s How tired is the sender of the back-and-forth? [not tired|a bit tired|very tired] = very tired
+
+@en need you to not reply to my last text until I say so. I'm not ignoring you, the phone is in the lake
+n The sender is ignoring the other person. = 0
+n The phone is in a lake. = 1
+x Extract the reason the phone is gone. = the phone is in the lake
+x Extract what the reader must not do. = reply to my last text
+c What is the message about? [a lost phone|a bank wire|a dinner bill|a school trip] = a lost phone
+s How apologetic is the sender? [not apologetic|a bit apologetic|very apologetic] = not apologetic
+
+@en I'm not asking you to fix it, I'm asking you to stop saying "it's a known issue" like it's a personality
+n The sender asks the reader to fix the issue. = 0
+n The sender is annoyed by a repeated phrase. = 1
+x Extract the phrase that annoys. = it's a known issue
+c What is the sender complaining about? [a repeated excuse|a bank fee|a flight|a recipe] = a repeated excuse
+s How annoyed is the sender? [a little|annoyed|very annoyed] = annoyed
+
+@mix mi vuelo sale a las 6:15 de la mañana el 2 de agosto, pero the airline app dice 18:15, so I think that's the same flight, no?
+n The flight leaves at 6:15 in the morning. = 1
+n The airline app says 6:15 in the morning. = 0
+x Extract the first time. = 6:15 de la mañana
+x Extract the app's time. = 18:15
+c What is the sender trying to confirm? [the flight time|a hotel price|a bus route|a recipe] = the flight time
+s How sure is the sender? [unsure|somewhat sure|very sure] = somewhat sure

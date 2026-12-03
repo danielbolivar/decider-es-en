@@ -1,0 +1,246 @@
+@es Hola Rubén, ¿seguimos con la quedada del jueves para ver el partido del Betis? Me apunto si hay sitio
+n The sender wants to watch a match on Thursday. = 1
+n The sender is cancelling the watch party. = 0
+x Extract the team. = Betis
+x Extract the bar name. = -
+c What is the message about? [a sports plan|a tax form|a car rental|a flight] = a sports plan
+s How eager is the sender? [not eager|somewhat eager|very eager] = somewhat eager
+
+@en Hey! Did you get the email from the landlord about the boiler? They want to come on Wednesday between 9 and 11.
+n The landlord wants to visit on Wednesday. = 1
+n The boiler was already repaired. = 0
+x Extract the day. = Wednesday
+x Extract the time window. = between 9 and 11
+c What kind of message is this? [home repair|sports news|a bank alert|a recipe] = home repair
+x Extract the sender's name. = -
+
+@es Mamá me ha dicho que el abuelo se ha caído en el baño, pero está bien. Ha ido a urgencias por precaución
+n The grandfather is fine. = 1
+n The grandfather is in intensive care. = 0
+x Extract the family member. = abuelo
+x Extract the place. = urgencias
+c What is the message about? [family health|a bank loan|a holiday|a job offer] = family health
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@mix Bro, I think the taxi me cobró 25 euros for 5 minutos, que es un robo. ¿Tú qué opinas?
+n The sender thinks the taxi fare was too high. = 1
+n The sender paid 15 euros for the taxi. = 0
+x Extract the amount. = 25 euros
+x Extract the duration. = 5 minutos
+c What is the topic? [a taxi fare|a bank loan|a recipe|a dentist visit] = a taxi fare
+s How annoyed is the sender? [calm|annoyed|angry] = annoyed
+
+@es Tengo cita en el centro de empleo el miércoles a las 10, llevo el DNI y el currículum impreso. Gracias
+n The sender has an appointment on Wednesday. = 1
+n The sender has an appointment on Sunday. = 0
+x Extract the place. = centro de empleo
+x Extract the time. = 10
+c What kind of message is this? [bureaucracy|music|sports|recipes] = bureaucracy
+x Extract the bank account number. = -
+
+@es Ya he hecho la declaración de la renta. Sale a devolver 412 euros, así que nos vamos a Lisboa en Semana Santa 🎉
+n The sender expects a tax refund. = 1
+n The sender owes money to Hacienda. = 0
+x Extract the refund amount. = 412 euros
+x Extract the destination. = Lisboa
+c What is the topic? [taxes|cooking|sports|cars] = taxes
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@en Thanks for lending me the drill, it's on your porch. Also the screws were perfect, you're a lifesaver!
+n The sender returned the drill. = 1
+n The sender is asking to borrow a ladder. = 0
+x Extract the item. = drill
+x Extract the location. = porch
+c What is the message about? [thanks for a loan|a bank fee|a dentist visit|a train delay] = thanks for a loan
+s How grateful is the sender? [not grateful|somewhat grateful|very grateful] = very grateful
+
+@es Vale, pues el lunes te recojo a las 7 y vamos juntos al aeropuerto, que mi vuelo sale a las 9. No llegues tarde!!
+n The sender will pick someone up on Monday. = 1
+n The sender's flight leaves at 7. = 0
+x Extract the time of pickup. = 7
+x Extract the flight time. = 9
+c What is the topic? [travel|cooking|tax|music] = travel
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Me llegó la carta de la mutua. ¿Puedes mirar si tengo que pagar el copago? I already paid la cita de la semana pasada, I think
+n The sender already paid a fee. = 1
+n The sender has not visited a doctor. = 0
+x Extract the document. = carta de la mutua
+x Extract the fee. = copago
+c Which category fits best? [health|sports|travel|music] = health
+s How confused is the sender? [clear|a bit confused|very confused] = a bit confused
+
+@es Buenos días, le informo de que el alquiler de agosto se ha ingresado en la cuenta. Puede comprobarlo en su banca online
+n The rent for August has been paid. = 1
+n The sender is asking for unpaid rent. = 0
+x Extract the month. = agosto
+x Extract the bank channel. = banca online
+c What kind of message is this? [payment confirmation|a job offer|a dinner invite|a parking fine] = payment confirmation
+s How formal is the message? [informal|neutral|formal] = formal
+
+@es Me han subido el precio de la cuota del gimnasio a 45 euros. Me planteo darme de baja, ¿tú qué harías?
+n The gym raised its monthly fee. = 1
+n The sender has already quit the gym. = 0
+x Extract the fee. = 45 euros
+x Extract the gym name. = -
+c What is the sender considering? [quitting the gym|buying a car|moving abroad|a new job] = quitting the gym
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@en Hi all, the seminar slides are in the shared folder now. Please review slide 12 before Monday's call.
+n The slides are in the shared folder. = 1
+n The seminar is cancelled. = 0
+x Extract the slide number. = 12
+x Extract the day. = Monday
+c What should the reader do? [review slides|pay a fine|book a hotel|sell a laptop] = review slides
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Te mando el resumen de la reunión de hoy con Marta. Hay tres acciones: enviar presupuesto, llamar a Sergio y reservar sala
+n The sender sends a meeting summary. = 1
+n The meeting was with Pablo. = 0
+x Extract the person. = Marta
+x Extract the number of actions. = tres
+c What is the message about? [a meeting summary|a tax letter|a wedding|a broken fridge] = a meeting summary
+x Extract the second action person. = Sergio
+
+@mix Ey bro, ¿me pasas el link del curso? I want to enrollarme antes del 15, porque el precio sube.
+n The sender wants the course link. = 1
+n The course price is going down. = 0
+x Extract the item. = link del curso
+x Extract the deadline. = 15
+c What does the sender want? [a course link|a bank loan|a car|a dentist] = a course link
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es ¿Alguien sabe si el mercadillo del domingo sigue abierto por la lluvia? Quiero comprar tomates y queso de cabra
+n The sender is asking about a market. = 1
+n The sender wants to buy fish. = 0
+x Extract the day. = domingo
+x Extract the items. = tomates y queso de cabra
+c What kind of message is this? [shopping question|a flight|a tax bill|a medical result] = shopping question
+x Extract the weather. = lluvia
+
+@es Hola, ¿me puedes decir si ya han llegado los papeles de la hipoteca a la notaría? Llevo esperando dos semanas
+n The sender is asking about mortgage papers. = 1
+n The mortgage papers arrived last week. = 0
+x Extract the document. = papeles de la hipoteca
+x Extract the place. = notaría
+c What is the topic? [property|cooking|music|sports] = property
+s How impatient is the sender? [patient|a bit impatient|very impatient] = a bit impatient
+
+@es Ni se te ocurra venderme el coche sin revisar la correa. Me lo llevo al taller el martes, y luego hablamos
+n The sender wants the car checked before buying. = 1
+n The sender is buying the car today. = 0
+x Extract the object. = coche
+x Extract the day. = martes
+c What is the topic? [car purchase|tax|sports|travel] = car purchase
+s How firm is the sender? [relaxed|firm|angry] = firm
+
+@mix Hey Lucía, the wedding is off?? I saw the post, pero no entiendo nada. Llámame cuando puedas, ok?
+n The sender is confused about the wedding. = 1
+n The sender confirms the wedding is on. = 0
+x Extract the person. = Lucía
+x Extract the event. = wedding
+c What does the sender want? [a phone call|a loan|a recipe|a refund] = a phone call
+s How confused is the sender? [not confused|a bit confused|very confused] = very confused
+
+@es Tu paquete ha llegado a la taquilla automática de Calle Mayor. Código de recogida 88214, abierta hasta el domingo
+n The package is at a parcel locker. = 1
+n The package was delivered to the door. = 0
+x Extract the code. = 88214
+x Extract the closing day. = domingo
+c What kind of message is this? [delivery notice|job offer|bank alert|a sports score] = delivery notice
+x Extract the street. = Calle Mayor
+
+@es Tía, el cuarto de baño ya está pintado! Solo falta poner los cuadros y lo damos por terminado. Te invito a una cerveza
+n The bathroom is painted. = 1
+n The bathroom still needs painting. = 0
+x Extract the room. = cuarto de baño
+x Extract the remaining task. = poner los cuadros
+c What is the topic? [home project|tax|travel|sports] = home project
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@es Se ha anulado el concierto del viernes por problemas técnicos. Te devolverán el importe en 10 días laborables
+n The concert on Friday was cancelled. = 1
+n The concert is next week. = 0
+x Extract the day. = viernes
+x Extract the refund time. = 10 días laborables
+c What kind of message is this? [event cancellation|a recipe|a dentist appointment|a tax letter] = event cancellation
+n The sender needs a reply. = 0
+
+@es Reunión de vecinos el jueves a las 19:30 en el portal. Hay que decidir si cambiamos al administrador
+n The meeting is on Thursday. = 1
+n The meeting is about the roof. = 0
+x Extract the time. = 19:30
+x Extract the place. = portal
+c What is the meeting about? [a building decision|a football match|a cooking class|a flight] = a building decision
+s How important is it? [not important|somewhat important|very important] = very important
+
+@mix Mañana I'm going to la clínica para el chequeo, pero I'll be back por la tarde. Te aviso si pasa algo
+n The sender will visit a clinic tomorrow. = 1
+n The sender has already had the check-up. = 0
+x Extract the day. = Mañana
+x Extract the purpose. = chequeo
+c What is the message about? [a medical visit|a car sale|a flight|a tax refund] = a medical visit
+s How worried is the sender? [not worried|a bit worried|very worried] = not worried
+
+@es Hola, sigo esperando la respuesta sobre mi solicitud de plaza en el colegio. Llevo tres semanas sin noticias
+n The sender is waiting for a school place decision. = 1
+n The sender received the school place. = 0
+x Extract the request. = solicitud de plaza
+x Extract the time waited. = tres semanas
+c What kind of message is this? [a follow-up|a sports result|a bank alert|a recipe] = a follow-up
+s How frustrated is the sender? [not frustrated|a bit frustrated|very frustrated] = a bit frustrated
+
+@es Oye, ¿quién se queda con el perro el fin de semana? Yo me voy a Valencia el sábado por la mañana
+n The sender is going to Valencia this weekend. = 1
+n The sender is staying home this weekend. = 0
+x Extract the animal. = perro
+x Extract the day. = sábado
+c What does the sender ask? [who will look after the dog|how to pay rent|which bus to take|where to eat] = who will look after the dog
+
+@en I finally finished the marathon training plan!! 14 weeks, 4 runs a week. Thanks for keeping me sane
+n The sender finished a training plan. = 1
+n The sender dropped out of the marathon. = 0
+x Extract the length. = 14 weeks
+x Extract the number of runs. = 4
+c What is the message about? [a running milestone|a tax form|a bank alert|a car sale] = a running milestone
+s How proud is the sender? [not proud|somewhat proud|very proud] = very proud
+
+@es Qué pasada de partido ayer en el Calderón, ¿no? Aunque el árbitro nos la jugó en el segundo tiempo
+n The sender watched a match yesterday. = 1
+n The match was played today. = 0
+x Extract the stadium. = Calderón
+x Extract the score. = -
+c What is the topic? [football|cooking|cars|tax] = football
+s How does the sender feel? [negative|mixed|positive] = mixed
+
+@es Tenéis que pagar la cuenta del restaurante antes de que se vaya la camarera. Son 56 euros entre todos, mandad Bizum a Juan
+n The group must pay the restaurant bill. = 1
+n The restaurant bill is 65 euros. = 0
+x Extract the amount. = 56 euros
+x Extract the payee. = Juan
+c What is the topic? [splitting a bill|car rental|a sports bet|a job offer] = splitting a bill
+s How strict is the tone? [relaxed|neutral|firm] = firm
+
+@es Oye, ¿puedes mirar si el seguro del coche ya venció? Creo que fue el 3 de junio, pero no estoy seguro
+n The sender is certain the insurance has expired. = 0
+n The sender is unsure about the insurance expiry. = 1
+x Extract the item. = seguro del coche
+x Extract the date. = 3 de junio
+c Which app should handle this? [calendar|music|maps|recipes] = calendar
+s How sure is the sender? [very unsure|somewhat unsure|sure] = somewhat unsure
+
+@es Me ha llegado un SMS de mi banco pidiéndome que confirme un pago de 800 euros a una tienda que no conozco. ¿Es real?
+n The sender received a bank text. = 1
+n The sender recognizes the payment. = 0
+x Extract the amount. = 800 euros
+x Extract the store. = -
+c What kind of message is this? [a possible fraud alert|a sports score|a recipe|a meeting invite] = a possible fraud alert
+s How dangerous is it? [harmless|somewhat risky|very risky] = somewhat risky
+
+@es Ya me he apuntado a la ruta del Camino de Santiago para septiembre. Salimos de Sarria, ¿te animas tú también?
+n The sender signed up for the Camino trip. = 1
+n The trip starts in León. = 0
+x Extract the month. = septiembre
+x Extract the start city. = Sarria
+c What does the sender ask? [join a trip|pay a bill|sell a bike|cancel a flight] = join a trip
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited

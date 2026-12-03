@@ -1,0 +1,221 @@
+@es Ey, el repartidor dice que no encuentra la casa, ¿le mandas la ubicación del portón azul?
+c ¿Qué app debe encargarse? [Mensajes|Mapas|Llamadas|Domicilios|Notas|Calendario|Correo] = Mensajes
+x Extract the item. = la ubicación del portón azul
+x Extrae la persona. = el repartidor
+n The sender wants a location sent to the delivery driver. = 1
+n The delivery driver already found the house. = 0
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Start my run tracker and let me know my pace every kilometer, I'm doing a 10k today
+c Which app should handle this? [Fitness|Music|Maps|Calendar|Notes|Messages|Health] = Fitness
+x Extract the distance. = 10k
+x Extract the feedback. = my pace every kilometer
+n The sender wants a run tracked. = 1
+n The sender is planning a swim. = 0
+
+@mix bro, la alarma sonó a las 5 but I'm still in bed, snooze otra vez pero solo 5 min
+c Which app should handle this? [Clock|Calendar|Music|Reminders|Notes|Health|Maps] = Clock
+x Extract the snooze length. = 5 min
+x Extrae la hora original. = las 5
+n The sender wants the alarm snoozed again. = 1
+n The sender got up at 5 and is at the gym. = 0
+
+@es Dile a Cristian que el martes no puedo ir al cine, pero que el jueves sí
+c ¿Qué app debe responder? [Mensajes|Llamadas|Calendario|Correo|Notas|Música|Recordatorios] = Mensajes
+x Extract the person. = Cristian
+x Extrae el día que sí puede. = el jueves
+n The sender can go to the movies on Thursday. = 1
+n The sender can go to the movies on Tuesday. = 0
+
+@en How many calories did I burn on today's walk? The tracker said 320 but I'm not sure
+c Which app should handle this? [Fitness|Health|Search|Calendar|Notes|Music|Maps] = Fitness
+x Extract the number. = 320
+x Extract the activity. = walk
+n The sender is asking about calories burned. = 1
+n The sender burned 320 calories on a run. = 0
+
+@mix oye, my Netflix password was changed, ¿puedes revisar si alguien más entró a mi cuenta?
+c Which app should handle this? [Security|Subscriptions|Email|Messages|Notes|Calendar|Maps] = Security
+x Extract the service. = Netflix
+x Extrae la preocupación. = alguien más entró a mi cuenta
+n The sender suspects someone else accessed the account. = 1
+n The sender changed the password on purpose. = 0
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@en Please order a birthday cake for Saturday, chocolate with strawberries, pick up at 4
+c Which app should handle this? [Shopping|Food delivery|Calendar|Messages|Notes|Maps|Reminders] = Shopping
+x Extract the cake flavor. = chocolate
+x Extract the pickup time. = at 4
+n The sender wants a cake ordered. = 1
+n The sender wants the cake delivered at midnight. = 0
+
+@es Anota que el curso de inglés empieza el 3 de febrero, los martes y jueves a las 6 de la tarde
+c ¿Dónde debe ir esto? [Calendario|Notas|Contactos|Mensajes|Correo|Llamadas|Mapas] = Calendario
+x Extract the start date. = 3 de febrero
+x Extrae el horario. = los martes y jueves
+n The sender wants a recurring class added. = 1
+n The English course already ended in January. = 0
+
+@mix ok, the Rappi guy is at the door, can you tell him to ring twice? mi perro se asusta
+c Which app should handle this? [Food delivery|Messages|Calls|Notes|Smart home|Maps|Calendar] = Messages
+x Extract the instruction. = ring twice
+x Extract the reason. = mi perro se asusta
+n The sender wants the driver told to ring twice. = 1
+n The sender is inside the house without a dog. = 0
+
+@es ¿Me recuerdas comprar la cuna antes del fin de semana? Ya viene el bebé en un mes
+c ¿Qué app debe manejar esto? [Recordatorios|Compras|Calendario|Notas|Salud|Mensajes|Mapas] = Recordatorios
+x Extract the item. = la cuna
+x Extrae el plazo. = antes del fin de semana
+n The sender wants a reminder to buy a crib. = 1
+n The baby is already born. = 0
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en The landlord says the boiler is broken again and he'll send someone Monday, can you add that to my calendar?
+c Which app should handle this? [Calendar|Messages|Email|Reminders|Notes|Maps|Calls] = Calendar
+x Extract the appliance. = the boiler
+x Extract the day. = Monday
+n The sender wants a repair added to the calendar. = 1
+n The boiler was fixed yesterday. = 0
+
+@mix pon el cronómetro en 45 segundos for the plank y avísame when it ends
+c Which app should handle this? [Clock|Fitness|Music|Calendar|Notes|Maps|Reminders] = Clock
+x Extract the duration. = 45 segundos
+x Extract the exercise. = plank
+n The sender wants a 45-second timer. = 1
+n The sender is taking a break from exercise. = 0
+
+@en Pull up the bus schedule to the stadium, the game starts at 7 and I don't want to be late
+c Which app should handle this? [Maps|Transit|Sports|Calendar|Notes|Music|Weather] = Transit
+x Extract the destination. = the stadium
+x Extract the deadline. = at 7
+n The sender wants a bus schedule. = 1
+n The sender wants to buy a jersey. = 0
+
+@es Hola, soy Yesenia, ¿me confirmas que recibiste el pago de la mensualidad del gimnasio?
+c ¿Qué app debe responder? [Mensajes|Pagos|Correo|Notas|Calendario|Llamadas|Banca] = Mensajes
+x Extract the sender. = Yesenia
+x Extrae el pago. = el pago de la mensualidad del gimnasio
+n The sender wants payment confirmed. = 1
+n The sender is the gym asking for cancellation. = 0
+
+@mix Mi hermano me pidió que le preste 200 mil, pero no sé si le debo prestar, what do you think?
+c Which app should handle this? [Payments|Messages|Banking|Notes|Calendar|Email|Maps] = Notes
+x Extract the amount. = 200 mil
+x Extract the person. = Mi hermano
+n The sender is asking for advice on lending money. = 1
+n The sender already lent the money. = 0
+s How uncertain is the sender? [certain|somewhat unsure|very unsure] = somewhat unsure
+
+@en The grocery store texted: your order is ready for pickup, but the cashier closes at 9
+c Which app should handle this? [Messages|Shopping|Calendar|Email|Notes|Maps|Reminders] = Shopping
+x Extract the store. = grocery store
+x Extract the closing time. = at 9
+n The sender's order is ready to collect. = 1
+n The order was delivered to home. = 0
+
+@es Llegué al aeropuerto antes que el vuelo y no tengo señal para Uber, ¿me pides un carro desde el wifi?
+c ¿Qué app debe manejar esto? [Viajes|Mensajes|Mapas|Llamadas|Notas|Calendario|Clima] = Viajes
+x Extract the location. = al aeropuerto
+x Extrae el problema. = no tengo señal
+n The sender wants a ride booked. = 1
+n The sender is already in a taxi. = 0
+
+@mix Despierta a mi hija a las 6:30, she has a test a las 8, y recuérdale el desayuno
+c Which app should handle this? [Clock|Reminders|Calendar|Messages|Notes|Health|Maps] = Clock
+x Extract the person. = mi hija
+x Extract the time. = a las 6:30
+n The sender wants a child woken up. = 1
+n The child has no test today. = 0
+
+@en What's the total for the shopping cart? Apply the coupon code SAVE15 if it works
+c Which app should handle this? [Shopping|Payments|Email|Notes|Calendar|Maps|Music] = Shopping
+x Extract the code. = SAVE15
+x Extract the item. = -
+n The sender wants a cart total with a discount. = 1
+n The sender wants to remove all items. = 0
+
+@es ¿Cuánto tiempo tarda el tren de Bogotá a Zipaquirá? Quiero llevar a los niños
+c ¿Qué app debe responder? [Mapas|Viajes|Clima|Noticias|Calendario|Música|Notas] = Mapas
+x Extract the first city. = Bogotá
+x Extract the second city. = Zipaquirá
+n The sender wants a travel time. = 1
+n The sender wants to fly to Zipaquirá. = 0
+
+@mix recuérdame pagar la cuota del carro el 25, it's due ese día, no quiero recargo
+c Which app should handle this? [Reminders|Payments|Calendar|Notes|Banking|Messages|Maps] = Reminders
+x Extract the bill. = la cuota del carro
+x Extract the day. = el 25
+n The sender wants a reminder for a payment. = 1
+n The sender already paid the car installment. = 0
+
+@en Read me the reviews of the new Italian place on 5th Street before I decide
+c Which app should handle this? [Reviews|Maps|Search|Food delivery|Notes|Calendar|Music] = Reviews
+x Extract the place. = the new Italian place
+x Extract the street. = 5th Street
+n The sender wants restaurant reviews read. = 1
+n The sender wants to order food from the restaurant. = 0
+
+@es Oye, la app del banco me pide la clave de nuevo, ¿qué hago? Me está poniendo nervioso
+c ¿Qué app debe responder? [Banca|Mensajes|Notas|Correo|Calendario|Música|Mapas] = Banca
+x Extract the problem. = me pide la clave de nuevo
+x Extrae el sentimiento. = nervioso
+n The sender is asking what to do about a login prompt. = 1
+n The sender wants to transfer money now. = 0
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@es Llámale a Carlos y dile que me disculpe por no ir al cumpleaños de su mamá
+c ¿Qué app debe hacer la llamada? [Teléfono|WhatsApp|Correo|Calendario|Notas|Mapas|Recordatorios] = Teléfono
+x Extract the person. = Carlos
+x Extrae el motivo. = no ir al cumpleaños de su mamá
+n The sender wants an apology passed along by phone. = 1
+n The sender is going to the birthday party. = 0
+
+@mix oye ya salió el resultado del examen de sangre? my doctor said Thursday
+c Which app should handle this? [Health|Messages|Email|Calendar|Notes|Calls|Maps] = Health
+x Extract the test. = examen de sangre
+x Extract the day. = Thursday
+n The sender is waiting for lab results. = 1
+n The sender already has the results and they are normal. = 0
+
+@en Remind me to bring the signed form to school on Wednesday, the teacher needs it before class
+c Which app should handle this? [Reminders|Calendar|Email|Notes|Messages|Maps|Contacts] = Reminders
+x Extract the item. = the signed form
+x Extract the day. = Wednesday
+n The sender wants a school form reminder. = 1
+n The form was already delivered to school. = 0
+
+@es Sube al carro la maleta grande y los juguetes, ya nos vamos para la finca
+c ¿Qué app debe manejar esto? [Notas|Listas|Recordatorios|Mensajes|Calendario|Mapas|Compras] = Listas
+x Extract the first item. = la maleta grande
+x Extrae el destino. = la finca
+n The sender is packing for a trip. = 1
+n The family is staying home today. = 0
+
+@mix hermano, tengo el aire acondicionado en 18 y the bill viene alto, ¿lo apago en las noches?
+c Which app or skill should handle this? [Smart home|Budget|Messages|Calendar|Notes|Music|Weather] = Smart home
+x Extract the temperature. = 18
+x Extract the problem. = the bill viene alto
+n The sender is asking about turning off the AC at night. = 1
+n The sender wants the AC set to 30 degrees. = 0
+
+@en Can you find out if the bank closes early on Saturday? I need to deposit a check
+c Which app should handle this? [Search|Banking|Maps|Calendar|Notes|Messages|Payments] = Search
+x Extract the day. = Saturday
+x Extract the reason. = deposit a check
+n The sender wants bank hours checked. = 1
+n The sender wants to close the account. = 0
+
+@es Mándale a mi jefe el informe de ventas de hoy y copia a Laura, por favor
+c ¿Qué app debe encargarse? [Correo|Mensajes|Calendario|Notas|Archivos|Llamadas|Mapas] = Correo
+x Extract the person. = mi jefe
+x Extrae la copia. = Laura
+n The sender wants a sales report sent by email. = 1
+n The sales report was sent last week. = 0
+
+@mix Pon la temperatura del calentador en 40, pero que no suene la alarma, I'm trying to sleep
+c Which app or skill should handle this? [Smart home|Clock|Alarm|Weather|Music|Notes|Calendar] = Smart home
+x Extract the device. = el calentador
+x Extract the temperature. = 40
+n The sender wants a water heater set to 40. = 1
+n The sender wants a loud alarm tonight. = 0

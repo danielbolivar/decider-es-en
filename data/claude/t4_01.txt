@@ -1,0 +1,256 @@
+@es Doc, me duele la garganta desde el lunes y tengo fiebre de 38.5, ¿me puede recetar algo?
+n The message describes a symptom. = 1
+n La persona ya tiene cita confirmada. = 0
+x Extract the symptom. = me duele la garganta
+x Extrae la temperatura. = 38.5
+x Extrae el nombre del medicamento. = -
+c What is the person asking for? [a prescription|a refund|a class schedule|a gym membership] = a prescription
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Reminder: dentist appointment Thursday 10:30 at Dr. Patel's office, bring the insurance card
+n This is a reminder for a medical visit. = 1
+n The appointment is on Friday. = 0
+x Extract the time. = 10:30
+x Extract the doctor's name. = Dr. Patel
+x Extract the amount to pay. = -
+c Which app should handle this? [calendar|music|weather|camera] = calendar
+x Extract the item to bring. = insurance card
+
+@mix bro my pharmacy called, la receta del Losartán está lista pero they need my ID, can u pick it up today?
+n The pharmacy has a prescription ready. = 1
+n The sender is asking for a refund. = 0
+x Extract the medicine. = Losartán
+x Extrae qué necesitan para entregarla. = ID
+c What does the sender need to do? [pick up the prescription|pay a bill|reschedule a class|cancel a gym plan] = pick up the prescription
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Profe, no voy a poder entregar el ensayo de historia el viernes porque estoy enfermo. ¿Lo puedo mandar el lunes?
+n The student is asking for an extension. = 1
+n El estudiante ya entregó el ensayo. = 0
+x Extract the subject. = historia
+x Extrae el día de entrega original. = viernes
+x Extract the new day. = lunes
+c What kind of message is this? [extension request|grade complaint|course registration|scholarship offer] = extension request
+
+@en Hey, my gym membership renewal is $39.99/month now, the price went up. Is that normal? Seems sketchy
+n The sender is questioning a price. = 1
+n The sender wants to cancel their membership. = 0
+x Extract the amount. = $39.99/month
+x Extract the product. = gym membership
+c What is the topic? [fitness|cooking|travel|banking] = fitness
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Ya llevo 3 días sin dormir bien y me siento muy ansioso, creo que necesito hablar con alguien
+n The person describes anxiety. = 1
+n La persona está feliz con su rutina de sueño. = 0
+x Extract the sleep problem. = sin dormir bien
+x Extrae el estado de ánimo. = ansioso
+c What does the person want? [to talk to someone|a new mattress|a sleep app reminder|a meal plan] = to talk to someone
+s How serious is the message? [low|medium|high] = high
+
+@mix Ok so my diet this week: no more pizza, 2 gym days min, and 2 liters of water a day. Ask me in Sunday.
+n The sender set a diet goal. = 1
+n The sender plans to eat pizza every day. = 0
+x Extract the water goal. = 2 liters
+x Extract the day to check in. = Sunday
+x Extrae el lugar donde se entrena. = -
+c Which app should handle this? [health|banking|music|travel] = health
+
+@en Can someone tell me if the sunscreen is ok for kids under 2? my daughter got burned at the beach
+n The sender asks a health question. = 1
+n The sender is asking about a school schedule. = 0
+x Extract the child's age group. = under 2
+x Extract the problem. = got burned
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+c What is the sender's main concern? [child safety|tax filing|a flight delay|a salary raise] = child safety
+
+@es Mamá dice que el examen de matemáticas es el 14 de marzo, a las 8 am en el salón 204
+n The message gives an exam date. = 1
+n El examen es el 14 de abril. = 0
+x Extract the subject. = matemáticas
+x Extrae el salón. = 204
+x Extract the time. = 8 am
+x Extrae el nombre del profesor. = -
+c Which app should handle this? [calendar|music|maps|notes] = calendar
+
+@mix hey prof, can I get an extension on the lab report? my lab partner got sick and I have to redo the data
+n The student asks for an extension. = 1
+n The professor is offering extra credit. = 0
+x Extract the assignment. = lab report
+x Extract the reason. = my lab partner got sick
+c What kind of request is this? [extension|scholarship|lab booking|dropping a course] = extension
+s How formal is the message? [informal|neutral|formal] = informal
+
+@en Congrats!! You got the scholarship, the financial aid office will email you the next steps by Friday
+n The sender is announcing good news. = 1
+n The scholarship was denied. = 0
+x Extract the deadline. = Friday
+x Extract the office. = financial aid office
+x Extract the website. = -
+c What is the tone of this message? [negative|neutral|positive] = positive
+
+@es Buenos días, le informo que la matrícula del semestre debe pagarse antes del 30 de enero para conservar el cupo.
+n This is a payment reminder for enrollment. = 1
+n La matrícula ya fue pagada. = 0
+x Extract the date. = 30 de enero
+x Extrae el tipo de pago. = matrícula
+x Extrae el número de cuenta. = -
+c What should the family do? [pay before the deadline|cancel the course|apply for a visa|buy textbooks] = pay before the deadline
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en My doctor said my blood pressure is 140/90, cut the salt and walk 30 minutes a day
+n The sender got medical advice. = 1
+n The sender's blood pressure is normal. = 0
+x Extract the blood pressure. = 140/90
+x Extract the daily activity. = walk 30 minutes
+c What kind of message is this? [health update|work request|sale promotion|scam alert] = health update
+s How worried does the sender sound? [not worried|a bit worried|very worried] = a bit worried
+
+@mix Uber me dejó en la clínica pero la recepcionista says the specialist is out, toca reagendar, qué pesado
+n The sender needs to reschedule an appointment. = 1
+n The sender is happy with the clinic visit. = 0
+x Extract the place. = la clínica
+x Extract who is not available. = the specialist
+x Extrae la app de transporte. = Uber
+c Which app should handle this? [calendar|music|photos|banking] = calendar
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Tengo entrevista para la beca del Icetex el jueves a las 3 pm, me toca llevar el certificado de notas
+n The person has an interview for a scholarship. = 1
+n La entrevista es el martes. = 0
+x Extract the scholarship organization. = Icetex
+x Extract the time. = 3 pm
+x Extrae el documento que necesita. = certificado de notas
+c What is the message about? [education funding|car insurance|a restaurant|sports] = education funding
+
+@en Hi, I'm feeling super tired after chemo sessions and my appetite is low, is that normal? Should I tell my oncologist?
+n The sender asks about side effects. = 1
+n The sender is starting a new job. = 0
+x Extract the treatment. = chemo sessions
+x Extract the symptom. = super tired
+x Extract the specialist. = oncologist
+s How serious does the situation sound? [minor|moderate|serious] = moderate
+
+@es Hola amor, recuerda que hoy tienes cita con la nutricionista a las 4, no se te olvide llevar la lista de comidas
+n The message is a reminder about an appointment. = 1
+n La cita es mañana. = 0
+x Extract the professional. = nutricionista
+x Extrae la hora. = 4
+x Extract what to bring. = la lista de comidas
+c What is the reminder about? [medical appointment|car service|tax return|a flight] = medical appointment
+
+@mix Dude the chem final is moved to Monday 9am, the prof sent an email, check ur inbox
+n The exam was moved. = 1
+n The exam is still on Friday. = 0
+x Extract the subject. = chem final
+x Extract the new time. = Monday 9am
+x Extract the sender's office. = -
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola, le escribo para confirmar la reunión con los padres de familia el 22 de febrero a las 6 pm en el auditorio
+n The sender confirms a parent meeting. = 1
+n La reunión es en la biblioteca. = 0
+x Extract the date. = 22 de febrero
+x Extrae el lugar. = auditorio
+x Extract the time. = 6 pm
+c What kind of school message is this? [parent meeting notice|cafeteria menu|bus route change|job offer] = parent meeting notice
+
+@en Hi parents, Lucas missed two classes this week and has not turned in his reading log. Please contact the office.
+n The message is from a school to parents. = 1
+n Lucas has perfect attendance. = 0
+x Extract the student's name. = Lucas
+x Extract the missing item. = reading log
+x Extract the phone number. = -
+s How urgent is the school message? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+c What does the school want parents to do? [contact the office|pay tuition|buy a uniform|sign a visa] = contact the office
+
+@mix hijo, la profe dice que no entregaste la tarea de ciencias otra vez, we need to talk tonight
+n The teacher reports missing homework. = 1
+n The teacher is praising the student. = 0
+x Extract the subject. = ciencias
+x Extrae cuándo quiere hablar. = tonight
+x Extract the missing item. = la tarea de ciencias
+s How serious is the message? [low|medium|high] = medium
+
+@es Ya salí del examen de admisión, creo que me fue mal en matemáticas pero el resto bien
+n The person feels they did poorly in one section. = 1
+n El examen de admisión fue cancelado. = 0
+x Extract the subject. = matemáticas
+x Extrae el examen. = examen de admisión
+c How does the person feel about the exam? [did badly overall|did poorly in math but fine elsewhere|aced everything|skipped it] = did poorly in math but fine elsewhere
+
+@en Honestly I don't think I'll finish the thesis by June, my advisor wants a draft by March
+n The sender expects a delay. = 1
+n The sender already submitted the thesis. = 0
+x Extract the document. = thesis
+x Extract the date the advisor wants a draft. = March
+x Extract the phone number. = -
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = very stressed
+
+@es Hola, mi hijo quiere aplicar a la universidad pero no sabemos cómo pedir la beca de excelencia, ¿alguien nos puede guiar?
+n The parent is asking for guidance. = 1
+n La familia ya obtuvo la beca. = 0
+x Extract the scholarship. = beca de excelencia
+x Extrae quién quiere aplicar. = mi hijo
+c What is the request? [guidance on applying for a scholarship|a textbook refund|a bus schedule|a doctor referral] = guidance on applying for a scholarship
+
+@en Quick question, do I need a PCR test to enter the lab or is the vaccination card enough?
+n The sender asks about requirements. = 1
+n The sender is booking a flight. = 0
+x Extract the first requirement. = PCR test
+x Extract the second option. = vaccination card
+c What kind of message is this? [question|reminder|complaint|receipt] = question
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix Doc ayer me hice un análisis de sangre y the results say the glucose is high, what should I do before my appointment on Monday?
+n The sender received lab results. = 1
+n The sender's glucose is normal. = 0
+x Extract the test type. = análisis de sangre
+x Extract the abnormal value. = glucose
+x Extract the appointment day. = Monday
+c What does the sender want to know? [what to do next|how to pay|where to park|which bus] = what to do next
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Alerta: el colegio cierra hoy por jornada de capacitación docente, no habrá clases
+n The school is closed today. = 1
+n Las clases se dictarán normalmente hoy. = 0
+x Extract the reason. = jornada de capacitación docente
+x Extrae el día. = hoy
+x Extract the bus number. = -
+c What should families expect? [no classes today|an exam today|a field trip|a parent meeting] = no classes today
+s How important is the notice? [low|medium|high] = high
+
+@en Yo, I have been eating only ramen this week lol, need to get back on track with the meal prep and protein
+n The sender wants to improve their diet. = 1
+n The sender is eating a balanced diet. = 0
+x Extract the food. = ramen
+x Extract the goal. = meal prep
+x Extract the nutrient. = protein
+c What is the topic? [nutrition|finance|traffic|music] = nutrition
+s How serious is the sender about the change? [not serious|somewhat serious|very serious] = somewhat serious
+
+@es Profesor García, ¿puede enviarme la guía del parcial de física? No la encuentro en la plataforma.
+n The student asks for study material. = 1
+n El estudiante ya aprobó el parcial. = 0
+x Extract the professor's name. = García
+x Extract the exam subject. = física
+x Extrae el lugar donde no la encuentra. = la plataforma
+c What does the student want? [the exam guide|a refund|a visa|a parking pass] = the exam guide
+
+@mix Tengo que inscribirme a las materias del próximo semestre before friday or I lose my spot en el cupo
+n The student must enroll before Friday. = 1
+n The student already enrolled in all classes. = 0
+x Extract the deadline. = before friday
+x Extrae qué pueden perder. = el cupo
+x Extract the item to enroll. = las materias
+c What kind of task is this? [enrollment|grocery shopping|a gym workout|a flight booking] = enrollment
+s How urgent is the enrollment? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Good news: my blood test results are normal, doc says I can keep my current meds
+n The sender got normal test results. = 1
+n The doctor stopped the meds. = 0
+x Extract the test type. = blood test
+x Extract the medicine status. = keep my current meds
+x Extract the clinic name. = -
+c What is the tone of the message? [negative|neutral|positive] = positive
+s How relieved is the sender? [not relieved|a bit relieved|very relieved] = very relieved

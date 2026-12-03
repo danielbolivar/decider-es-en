@@ -1,0 +1,269 @@
+@mix voice note transcript: recuérdame pagar la prima del seguro de vida el 18, son doscientos mil, and they charge a late fee if I pass it
+n The sender wants a reminder about an insurance payment. = 1
+n The insurance has no late fee. = 0
+x Extract the amount. = doscientos mil
+x Extract the day. = el 18
+x Extract the type of insurance. = seguro de vida
+c Which app should handle this? [reminders|music|photos|weather] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Notification: Your Brightpath Savings account reached your $5,000 goal. Nice work! Transfer more or set a new goal in the app.
+n The savings goal was reached. = 1
+n The account balance is below $1,000. = 0
+x Extract the goal amount. = $5,000
+x Extrae el número de teléfono. = -
+c What kind of notification is this? [savings milestone|bank fraud|job offer|weather alert] = savings milestone
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Post: Atención vecinos! Se perdió un llavero con las llaves del edificio en el parqueadero. Si lo encuentran, avisen al 310 222 1980. Gracias
+n The post is looking for lost keys. = 1
+n The post is selling a parking space. = 0
+x Extract the phone number. = 310 222 1980
+x Extrae el lugar. = parqueadero
+x Extract the email address. = -
+c ¿Qué tipo de publicación es? [aviso de objeto perdido|oferta de empleo|alerta de banco|invitación a fiesta] = aviso de objeto perdido
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@mix tipo, the mortgage company emailed: u have an escrow shortfall of $412. pay by Dec 20 or ur monthly goes up. weird?
+n The mortgage company says the monthly payment may rise. = 1
+n The shortfall was already paid. = 0
+x Extract the shortfall amount. = $412
+x Extract the deadline. = Dec 20
+x Extract the bank name. = -
+c What is the sender trying to decide? [whether the email is legit|what to cook|where to hike|which movie to see] = whether the email is legit
+s How concerned is the sender? [not concerned|a little concerned|very concerned] = a little concerned
+
+@en Hey Sam, I'm at the store and the card reader says my Venmo payment failed. Can you resend the $18 for the snacks?
+n The sender wants Sam to resend money. = 1
+n The sender's payment succeeded. = 0
+x Extract the amount. = $18
+x Extract the purpose. = snacks
+x Extract the phone number. = -
+c What is the sender's problem? [a failed payment|a flat tire|a lost wallet|a bad review] = a failed payment
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola! Gracias por tu compra en Cafetería Luna. Tu total fue $28.500 con propina incluida. Hasta pronto.
+n The purchase is complete. = 1
+n The customer still owes money. = 0
+x Extract the total. = $28.500
+x Extrae el número de teléfono. = -
+x Extract the tip amount. = -
+c ¿Qué tipo de mensaje es? [recibo|oferta de trabajo|alerta de fraude|tarea de la escuela] = recibo
+s ¿Qué tan importante es? [nada importante|algo importante|muy importante] = nada importante
+
+@mix la app del banco says ur loan was disbursed, pero el monto es 12 millones en vez de 1.2 millones. call them asap
+n The loan amount looks wrong. = 1
+n The loan was rejected. = 0
+x Extract the correct amount. = 1.2 millones
+x Extract the wrong amount. = 12 millones
+x Extract the action. = call them asap
+c What should the sender do? [call the bank|ignore the loan|send a photo|wait a month] = call the bank
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Your Zephyr Mobile bill is $64.00. A $6 late fee has been added because the payment is past due. Pay now at zephyrmobile.app/pay.
+n The bill includes a late fee. = 1
+n The bill was paid on time. = 0
+x Extract the bill amount. = $64.00
+x Extract the late fee. = $6
+x Extrae el número de teléfono. = -
+c What is the message asking the reader to do? [pay the bill|send a photo|book a ride|share a password] = pay the bill
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Buenas, le escribe la oficina de rentas. Su declaración tiene una inconsistencia. Envíe su cédula y la clave del portal por este chat.
+n The message asks for a password. = 1
+n The office asked for the ID through an official letter. = 0
+x Extract the item requested. = clave del portal
+x Extrae el documento. = cédula
+x Extract the phone number. = -
+c ¿Qué tipo de mensaje es? [posible estafa|oferta de vacaciones|recordatorio de cita|receta médica] = posible estafa
+s ¿Qué tan riesgoso es? [inofensivo|algo riesgoso|muy riesgoso] = muy riesgoso
+
+@mix reel de instagram: 'Gana $$$ en 2 horas trabajando desde el cel!! link en bio' lmao sounds like a scam
+n The post promises quick money. = 1
+n The post is from a verified tax office. = 0
+x Extract the time frame. = 2 horas
+x Extract the device. = cel
+x Extract the link location. = bio
+c What is the sender's opinion? [it sounds like a scam|it is a great job|it is a bank alert|it is a recipe] = it sounds like a scam
+s How believable is the post? [not believable|somewhat believable|very believable] = not believable
+
+@en Your Pagebook Pro subscription renews Dec 14 for $11.99. Cancel anytime in Account settings.
+n The subscription renews on December 14. = 1
+n The customer is charged monthly on the 1st. = 0
+x Extract the renewal price. = $11.99
+x Extract the phone number. = -
+c Which category fits best? [subscriptions|bank fraud|job offer|family] = subscriptions
+s How important is the notice? [not important|somewhat important|very important] = somewhat important
+
+@es Me acaban de cobrar dos veces el mismo pedido en Kiosko Express, 45 mil cada uno. ¿Cómo hago para que me devuelvan uno?
+n The sender was charged twice for the same order. = 1
+n The sender has already received a refund. = 0
+x Extract the amount per charge. = 45 mil
+x Extrae el número de teléfono. = -
+c ¿Qué quiere la persona? [un reembolso|un trabajo|una boda|un préstamo] = un reembolso
+s ¿Qué tan molesta está? [nada|algo|mucho] = algo
+
+@mix need to ask ur dad for the 300 usd for the flight, he's gonna say no but ok lol. el vuelo sale el viernes
+n The sender needs money for a flight. = 1
+n The flight leaves on Monday. = 0
+x Extract the amount. = 300 usd
+x Extract the day. = viernes
+x Extract the person to ask. = dad
+c What is the sender worried about? [getting money for a flight|a bad grade|a broken tooth|a lost pet] = getting money for a flight
+s How hopeful is the sender about the answer? [not hopeful|a little hopeful|very hopeful] = not hopeful
+
+@en Hi, this is Dr. Patel's office. Your lab results show your cholesterol is normal. The $30 copay was waived this time.
+n The lab results show normal cholesterol. = 1
+n The patient owes a $30 copay. = 0
+x Extract the copay. = $30
+x Extrae el número de teléfono. = -
+c What kind of message is this? [medical update|bank alert|job offer|sports] = medical update
+s How positive is the news? [not positive|a little positive|very positive] = very positive
+
+@es Te escribo porque el dueño del local dice que el arriendo sube 8% en enero. ¿Podemos hablar antes del jueves para ver opciones?
+n The landlord is raising the rent. = 1
+n The rent will stay the same in January. = 0
+x Extract the increase. = 8%
+x Extract the month. = enero
+x Extract the phone number. = -
+c ¿Qué quiere la persona? [hablar del arriendo|cancelar una cita|comprar un carro|pedir un crédito] = hablar del arriendo
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en BREAKING: Crypto exchange NovaCoin frozen, your funds may be lost. Move funds to safe wallet using link below NOW.
+n This is a scam. = 1
+n The exchange reported an official incident. = 0
+x Extract the exchange name. = NovaCoin
+x Extract the action. = Move funds
+x Extract the thing to use. = link below
+c What should the reader do? [ignore and verify with the exchange|move funds to the link|share the link|buy coins] = ignore and verify with the exchange
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Carlos te mandó la plata por Nequi, 150 mil, pero dice 'para la comida del viernes' lol, ya llegó?
+n The money is for dinner on Friday. = 1
+n The money is for a car repair. = 0
+x Extract the amount. = 150 mil
+x Extract the sender's name. = Carlos
+x Extract the phone number. = -
+c What is the sender asking? [if money arrived|a flight upgrade|a dentist slot|a car wash] = if money arrived
+s How casual is the message? [formal|neutral|casual] = casual
+
+@es Ojo: el paquete de Correos Veloces dice que tiene que pagar $9.800 de aduana. Si no paga en 24 horas se devuelve. Enlace: aduana-veloces-pay.info
+n This message asks the reader to pay customs fees. = 1
+n The package has been delivered to the reader's home. = 0
+x Extract the fee amount. = $9.800
+x Extract the time limit. = 24 horas
+x Extrae el número de teléfono. = -
+c ¿Qué debe hacer la persona? [ignorar el mensaje|pagar en el enlace|compartir el enlace|responder con la dirección] = ignorar el mensaje
+s ¿Qué tan sospechoso es? [nada|algo|mucho] = mucho
+
+@en Thanks for your payment to the City Water Dept. Confirmation #CW-88120 has been emailed. Your balance is $0.00.
+n The payment was received. = 1
+n The account has an unpaid balance. = 0
+x Extract the confirmation number. = CW-88120
+x Extract the department. = City Water Dept
+x Extract the balance. = $0.00
+c What kind of message is this? [payment confirmation|job offer|fraud alert|travel plan] = payment confirmation
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@mix alguien en Instagram me quiere vender un bolso de marca por 40 dólares, is it real?? el vendedor pide transferencia
+n The seller asks for a bank transfer. = 1
+n The seller is a verified store. = 0
+x Extract the price. = 40 dólares
+x Extract the platform. = Instagram
+x Extrae el número de teléfono. = -
+c What is the sender unsure about? [whether the seller is real|the weather|a movie|a recipe] = whether the seller is real
+s How suspicious is the deal? [not suspicious|somewhat suspicious|very suspicious] = very suspicious
+
+@es Hola, vi tu anuncio del apartamento. ¿Podrías mandarme los datos de tu cuenta para pagar el depósito antes de verlo? Gracias.
+n The sender wants to pay a deposit before viewing. = 1
+n The sender wants to see the apartment first. = 0
+x Extract the item. = apartamento
+x Extract the phone number. = -
+c ¿Qué tipo de mensaje es? [posible estafa de alquiler|oferta de empleo|aviso de cumpleaños|alerta de clima] = posible estafa de alquiler
+s ¿Qué tan sospechoso es? [nada|algo|mucho] = mucho
+
+@en Ticket #55-119 closed: refund of $22 processed to your original payment method. Thank you for your patience.
+n The refund was processed. = 1
+n The ticket is still open. = 0
+x Extract the ticket number. = 55-119
+x Extract the refund. = $22
+x Extract the company. = -
+c What is the message about? [a support ticket|a job offer|a holiday|a concert] = a support ticket
+s How positive is the tone? [negative|neutral|positive] = neutral
+
+@mix reminder!! the Pizza Corner gift card expires today, use it before midnight o se pierde, 25 dólares ok?
+n The gift card expires today. = 1
+n The gift card has no expiration date. = 0
+x Extract the store. = Pizza Corner
+x Extract the amount. = 25 dólares
+x Extract the phone number. = -
+c Which app should handle this? [reminders|music|photos|maps] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Hola, ¿ya llegaste a la clínica? La cita de hoy a las 4 pm la puedes pagar en la ventanilla con tarjeta o efectivo.
+n The appointment is today. = 1
+n The appointment was cancelled. = 0
+x Extract the time. = 4 pm
+x Extrae el número de teléfono. = -
+c ¿Qué pregunta el mensaje? [si ya llegó a la cita|qué comer|qué ver en tv|dónde comprar ropa] = si ya llegó a la cita
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Heads up, the coffee shop card reader was down. If you were charged twice, email refunds@brewhaus.co and we'll fix it.
+n The coffee shop may have charged customers twice. = 1
+n The coffee shop has launched a new menu. = 0
+x Extract the email address. = refunds@brewhaus.co
+x Extract the customer's first name. = -
+c What should a customer do? [email to ask for a fix|share card details|call a stranger|buy more coffee] = email to ask for a fix
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ojo con el premio de Cafe Dorado... ¿es real? dice que gané 500 de gift cards si doy mi número de tarjeta
+n The sender is asking if the prize is real. = 1
+n The sender has already given the card number. = 0
+x Extract the prize amount. = 500
+x Extrae el correo electrónico. = -
+c What is the sender asking? [if the prize is real|how to bake bread|what time the bus is|where to get a haircut] = if the prize is real
+s How doubtful is the sender? [not doubtful|a little doubtful|very doubtful] = a little doubtful
+
+@es Señor Javier, adjunto el recibo de la matrícula del colegio por $1.250.000. Por favor haga el pago antes de la fecha límite del 15 de enero.
+n The message attaches a school receipt. = 1
+n The payment is due on February 15. = 0
+x Extract the amount. = $1.250.000
+x Extract the deadline. = 15 de enero
+x Extract the phone number. = -
+c ¿De qué tema es? [educación|moda|deporte|salud] = educación
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+
+@mix mom said the wifi bill is in her name and she wants me to pay the 'extra' 60 dls, is it normal or nah
+n The sender questions an extra charge. = 1
+n The sender has already paid the extra charge. = 0
+x Extract the amount. = 60 dls
+x Extract the bill type. = wifi bill
+c What is the sender's question? [if an extra charge is normal|how to plant mint|what to wear|where to travel] = if an extra charge is normal
+s How doubtful is the sender? [not doubtful|a little doubtful|very doubtful] = a little doubtful
+
+@en Your payment to Greenway Utility was returned by your bank due to insufficient funds. Please deposit funds and retry.
+n The payment bounced. = 1
+n The payment succeeded. = 0
+x Extract the company. = Greenway Utility
+x Extract the phone number. = -
+x Extract the phone number. = -
+c What is the message about? [a returned payment|a job rejection|a delivery|a concert] = a returned payment
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Bienvenido a PrestaYa, tu crédito de 2 millones está aprobado. Haz clic para firmar digital y te desembolsamos hoy.
+n This message is a loan offer. = 1
+n The loan was signed by a notary. = 0
+x Extract the credit amount. = 2 millones
+x Extract the company. = PrestaYa
+x Extrae el número de teléfono. = -
+c ¿Qué tipo de oferta es? [crédito|viaje|salud|deporte] = crédito
+s ¿Qué tan confiable es el aviso? [nada confiable|algo confiable|muy confiable] = nada confiable
+
+@en Hi Ramon! Your rent receipt for December is ready. Download it from the tenant portal. Thanks for paying on time!
+n The rent receipt is ready. = 1
+n The rent was paid late. = 0
+x Extract the name. = Ramon
+x Extract the month. = December
+x Extract the place to download. = tenant portal
+c Which category fits best? [rent receipt|job offer|scam alert|sports news] = rent receipt
+s How positive is the tone? [negative|neutral|positive] = positive

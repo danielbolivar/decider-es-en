@@ -1,0 +1,235 @@
+@mix Hey team, el standup se mueve a las 9:30 hoy because Carlos has the dentist, so no daily at 9
+n The message is about a schedule change. = 1
+n The standup is cancelled for good. = 0
+x Extract the new time. = 9:30
+x Extrae la persona que no asiste. = Carlos
+c Which app should handle this? [calendar|music|notes|banking] = calendar
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ya subí el PR del login, can you review it before the sprint review? tengo miedo que falle el refresh token
+n The sender asks someone to review a pull request. = 1
+n The login PR was already merged. = 0
+x Extract the feature. = login
+x Extract the concern. = refresh token
+c What does the sender want? [a code review|a salary raise|a flight booking|a recipe] = a code review
+s How formal is the message? [informal|neutral|formal] = informal
+
+@mix Deploy a prod salió bien pero el cron de facturación sigue caído, please check the logs antes de las 6
+n The deploy to production succeeded. = 1
+n The billing cron is running fine. = 0
+x Extract the service that is down. = cron de facturación
+x Extract the deadline. = antes de las 6
+c What should the reader do? [check the logs|book a flight|reply with a joke|pay an invoice] = check the logs
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Mamá, I'm stuck en el aeropuerto de Bogotá, el vuelo se atrasó 3 horas, no me esperes para cenar
+n The sender is delayed by a flight. = 1
+n The sender is already home. = 0
+x Extract the city. = Bogotá
+x Extrae el tiempo de retraso. = 3 horas
+s How upset is the sender? [not upset|a bit upset|very upset] = a bit upset
+c Who is the message for? [family|a client|a bank|a teacher] = family
+
+@mix Invoice #4471 por USD 1,800 is ready, pásame the link para el wire transfer, can you?
+x Extract the invoice number. = 4471
+x Extrae la cantidad. = USD 1,800
+n The sender is asking for a payment method. = 1
+n The invoice is already paid. = 0
+c What kind of message is this? [invoice follow up|spam|birthday wish|job offer] = invoice follow up
+
+@en Hi Daniela, quick one: the contractor invoice for October is still pending, can you approve it by Friday?
+n The sender requests an approval. = 1
+x Extract the name. = Daniela
+x Extrae el día límite. = Friday
+s How polite is the tone? [rude|neutral|polite] = polite
+n The message comes from a new client. = 0
+
+@mix el cliente de Miami quiere la demo mañana a las 10 am ET, pero I'm in Bogotá so tell me qué hora es allá
+x Extract the day. = mañana
+x Extract the time zone. = ET
+c Which city is the client in? [Miami|Bogotá|Madrid|Lima] = Miami
+n The client wants the demo today. = 0
+n The sender asks what time it is in Bogotá. = 1
+
+@mix Reunión con el investor a las 3 pm hora Lima, are the slides ready? porque I don't want otra vez el deck en PDF viejo
+x Extract the time. = 3 pm
+x Extrae el tipo de contacto. = investor
+c What is the meeting about? [an investor meeting|payroll|a dentist visit|a concert] = an investor meeting
+n The meeting is set for Lima time. = 1
+n The sender has already sent the slides. = 0
+
+@en heads up the Peru contractors got paid in soles but the Colombian ones want pesos, can you split the batch?
+n The message asks for a payment batch split. = 1
+x Extract the first country. = Peru
+x Extrae la moneda de Colombia. = pesos
+c What is the message mainly about? [payments to contractors|a holiday|a cooking class|car repairs] = payments to contractors
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Buenos días equipo, les comparto el acta de la reunión de ayer con los pendientes de cada quien. Por favor revisen antes del viernes.
+n The message shares meeting notes. = 1
+n The meeting was cancelled. = 0
+x Extract the deadline. = viernes
+x Extrae qué documento se comparte. = acta de la reunión
+c What is the message asking for? [a review|a payment|a flight|a recipe] = a review
+s How formal is the message? [informal|neutral|formal] = formal
+
+@mix bro the client wants changes en el footer y el logo, they need to be ready by Monday, la neta no sé cómo
+x Extract the deadline. = Monday
+x Extrae qué cambiar primero. = el footer
+n The sender wants design changes. = 1
+n The sender says they know how to do it. = 0
+s How stressed is the sender? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@es Hola, soy Lucía de Recursos Humanos. Tu contrato de prestación de servicios necesita firma antes del 15 de enero.
+x Extract the document. = contrato de prestación de servicios
+x Extract the date. = 15 de enero
+c What is the message about? [contract signature|lunch menu|a gym membership|a holiday] = contract signature
+n The sender works in HR. = 1
+n The contract was already signed. = 0
+
+@mix Need a favor: can you pull the Stripe report for Q3 y mandármelo en CSV? el CFO lo quiere esta noche
+x Extract the report. = Stripe report for Q3
+x Extrae el formato. = CSV
+c Which role wants the report? [a CFO|a nurse|a chef|a pilot] = a CFO
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = very urgent
+n The report is due next week. = 0
+
+@mix lol that Notion template you sent me is actually fire, pero the sidebar is a mess 😂, can you clean it up?
+x Extract the tool. = Notion
+x Extrae el problema. = sidebar
+n The sender likes the template. = 1
+n The sender wants a new template. = 0
+c What should the reply be about? [cleaning the sidebar|paying a bill|booking a flight|sending a file] = cleaning the sidebar
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix Llegué al hotel en Medellín pero el check-in no aparece, the reservation is under Ana Ruiz, can you check?
+x Extract the city. = Medellín
+x Extract the name on the reservation. = Ana Ruiz
+x Extrae el tipo de problema. = check-in
+n The sender has a hotel problem. = 1
+n The check-in is confirmed. = 0
+c What does the sender want? [help with a reservation|a refund for shoes|a taxi to the airport|a new phone] = help with a reservation
+
+@es No mames, el cliente de Panamá otra vez quiere cambiar el alcance, ya llevamos tres cambios y no pagó ni el anticipo.
+x Extract the country. = Panamá
+x Extrae el número de cambios. = tres
+s How frustrated is the sender? [not frustrated|a little frustrated|very frustrated] = very frustrated
+n The client already paid the deposit. = 0
+c What is the sender complaining about? [scope changes|the office coffee|parking|a late train] = scope changes
+n The message comes from a client. = 1
+
+@mix Yo ya hice el onboarding de los 4 devs nuevos, pero the access to GitHub is still broken para el de Argentina
+x Extract the number of developers. = 4
+x Extract the country. = Argentina
+n The onboarding is complete for all four. = 0
+n The new developer from Argentina has a GitHub access problem. = 1
+s How urgent is the issue? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ok 👍 lo mando al cliente mañana, can you cc Pedro? the email ya está en draft
+x Extract who gets copied. = Pedro
+x Extrae cuándo se manda. = mañana
+c What is the sender about to do? [send an email|book a flight|cancel a subscription|pay rent] = send an email
+n The email is still in draft. = 1
+n The client has already received the email. = 0
+s How formal is the message? [informal|neutral|formal] = informal
+
+@en Your Zoom subscription renews on Dec 20 for $199.00 USD. Manage your plan at zoom.us/billing
+x Extract the amount. = $199.00
+x Extract the link. = zoom.us/billing
+x Extrae la fecha de renovación. = Dec 20
+n This is a renewal notice. = 1
+n The subscription was cancelled. = 0
+c Which app should handle this? [payments|music|maps|weather] = payments
+
+@mix Chamo, la reunión con el banco salió bien, they said we can get the line of credit por 200k, pero necesitan los estados de cuenta de 6 meses
+x Extract the amount. = 200k
+x Extrae el documento que piden. = estados de cuenta
+n The bank meeting went badly. = 0
+n The bank needs six months of statements. = 1
+c What kind of meeting was it? [with a bank|with a dentist|with a school|with a tailor] = with a bank
+
+@es Acabo de recibir el pago de la factura 0093 por $2.350.000 COP, gracias por la puntualidad.
+x Extract the invoice number. = 0093
+x Extrae el monto. = $2.350.000 COP
+n The sender received a payment. = 1
+n The payment was rejected. = 0
+c What is the message about? [payment received|job offer|a sale|a complaint] = payment received
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@mix bro mi card de Wise salió rechazada otra vez, creo que expiró en 09/26, can you check the transfer before the cutoff?
+x Extract the card issuer. = Wise
+x Extract the date. = 09/26
+n The card is probably expired. = 0.8
+n The transfer was approved. = 0
+c What should the reader do? [check the transfer|buy tickets|send a meme|cancel the gym] = check the transfer
+s How worried is the sender? [not worried|a little worried|very worried] = a little worried
+
+@en Hey, I'm running 15 min late to the retro, start without me pls
+x Extract the time delay. = 15 min
+x Extrae la reunión. = retro
+n The sender will be late. = 1
+n The sender will not attend. = 0
+c Which app should handle this? [calendar|maps|music|banking] = calendar
+s How polite is the message? [rude|neutral|polite] = neutral
+
+@mix Dear Mr. Torres, Le envío la propuesta de servicios adjunta. Please let me know if you have any questions
+x Extract the document. = propuesta de servicios
+x Extract the recipient name. = Mr. Torres
+n The sender is sending a proposal. = 1
+n The sender asks for a meeting. = 0
+c What kind of message is this? [a sales email|a bank alert|a text from a friend|a receipt] = a sales email
+
+@es Recordatorio: su cita de telemedicina es el jueves a las 4:30 p. m. Ingrese al enlace 10 minutos antes.
+x Extract the day. = jueves
+x Extrae la hora. = 4:30 p. m.
+x Extrae cuánto antes ingresar. = 10 minutos
+n The message is a reminder. = 1
+n The appointment is cancelled. = 0
+c What type of message is this? [appointment reminder|job offer|sales pitch|game invite] = appointment reminder
+
+@mix oye tía, el Rappi me cobró doble el domicilio, I already sent the screenshot pero nadie responde, qué hago
+x Extract the company. = Rappi
+x Extrae el problema. = cobró doble
+n The sender was charged twice. = 1
+n The sender has not sent a screenshot. = 0
+c What is the sender asking? [advice on a charge|a movie|a flight|a recipe] = advice on a charge
+s How upset is the sender? [calm|a bit upset|very upset] = a bit upset
+
+@en pls send the signed NDA to legal by EOD, the startup we talked about wants to see it before the call tomorrow
+x Extract the document. = NDA
+x Extract the deadline. = EOD
+x Extrae el destinatario. = legal
+n The call is happening tomorrow. = 1
+n The sender is asking for a refund. = 0
+c What kind of document is this? [a legal contract|a grocery list|a wedding invite|a plane ticket] = a legal contract
+
+@mix jajaja ya vi el video del gato con la guitarra, I'm crying so hard, send it to my WhatsApp group
+x Extract the animal. = gato
+x Extrae el grupo de destino. = WhatsApp group
+s How funny does the sender find it? [not funny|a little funny|very funny] = very funny
+n The sender shares a funny video. = 1
+n The sender is angry at the video. = 0
+
+@es Oye, ¿cuándo me pasas los datos de la encuesta? Necesito cerrar el reporte para el cliente de Upwork en Chile.
+x Extract the platform. = Upwork
+x Extrae el país del cliente. = Chile
+n The sender asks when the data will arrive. = 1
+n The sender has already received the survey data. = 0
+c What does the sender need? [survey data|a visa|a new laptop|a pizza] = survey data
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix el contractor de Monterrey dice que no le llegó el pago, pero the transfer shows sent on the 3rd, can you check with the bank?
+x Extract the city. = Monterrey
+x Extract the date. = the 3rd
+x Extrae quién reclama el pago. = contractor
+n The payment was sent on the 3rd. = 1
+n The contractor confirmed receiving the payment. = 0
+c Which role is the payment for? [a contractor|a landlord|a student|a nurse] = a contractor
+
+@en Quick reminder: Q4 OKRs are due to the board Friday at noon, please drop your updates in the shared doc
+x Extract the deadline. = Friday at noon
+x Extract the group. = board
+n The OKRs are due to the board. = 1
+n The updates should go in an email. = 0
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+c What is the topic? [company goals|lunch|weather|movies] = company goals

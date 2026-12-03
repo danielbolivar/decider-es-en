@@ -1,0 +1,247 @@
+@es ¿qué tengo mañana después del almuerzo? necesito saber si puedo cuadrar la visita al colegio de la niña, creo que tengo algo a las 2
+n La persona pregunta por su agenda de mañana. = 1
+n La persona quiere cancelar todo lo de mañana. = 0
+x Extrae la hora aproximada. = a las 2
+x Extract the account number. = -
+c ¿Qué app debe responder esto? [calendario|música|clima|recetas] = calendario
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en ok so my roommate says the electric bill is split 60 40 this time because he used the heater more, can you add that to our shared notes and remind me to send him my part on Thursday
+n The sender wants a split bill noted. = 1
+n The roommate says the bill is split 50 50. = 0
+x Extract the split. = 60 40
+x Extract the day to pay. = Thursday
+c Which app should handle this? [notes|music|weather|maps] = notes
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ya tengo los boletos del vuelo a Lima, 2 pasajeros, the flight leaves at 6:20 am on the 9th, guárdalo en el calendar con el código ABX7Q2
+n The sender has flight tickets to Lima. = 1
+n The flight leaves in the afternoon. = 0
+x Extract the flight code. = ABX7Q2
+x Extract the blood type. = -
+c What kind of message is this? [a booking to keep|a music request|a bill|a joke] = a booking to keep
+s How important is it to keep this? [not important|somewhat important|very important] = very important
+
+@es Anota: el perfume de mi mamá se llama Nº 5 pero la versión que le gusta es la de 100 ml, no la de 50. Para el cumpleaños
+n La persona quiere guardar un regalo para su mamá. = 1
+n La mamá prefiere la versión de 50 ml. = 0
+x Extrae el tamaño correcto. = 100 ml
+x Extrae el nombre del perfume. = Nº 5
+c ¿Dónde debe guardarse? [notas|música|banca|clima] = notas
+s ¿Qué tan importante es el detalle? [poco importante|algo importante|muy importante] = muy importante
+
+@en Honestly I've been feeling really overwhelmed this week, too many deadlines, not sleeping. Write that down in my journal, and set a reminder to take a walk tomorrow at lunch
+n The sender feels overwhelmed. = 1
+n The sender wants a grocery list made. = 0
+x Extract the activity to plan. = take a walk
+x Extract the license number. = -
+c What kind of message is this? [a journal entry with a reminder|a shopping list|a work email|a sales pitch] = a journal entry with a reminder
+s How overwhelmed does the sender feel? [a little|somewhat|very] = very
+
+@mix ey el cliente pidió una demo el jueves a las 11, pero necesito que tú me digas si el de ventas puede, I'll check my own calendar after
+n The sender needs to confirm a demo with sales. = 1
+n The client asked for a demo on Monday. = 0
+x Extract the day. = jueves
+x Extrae la hora de la demo. = 11
+c What is the sender asking for? [check availability for a demo|play music|pay a bill|order food] = check availability for a demo
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Necesito que me avises cuando el paquete de la Nike llegue a la oficina de Servientrega, el número de guía es 990044571 y es urgente porque son los tenis del torneo
+n La persona quiere una alerta de envío. = 1
+n El paquete ya llegó a la oficina. = 0
+x Extrae el número de guía. = 990044571
+x Extract the tire size. = -
+c ¿Qué app debe manejar esto? [paquetes|música|clima|alarmas] = paquetes
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@en pls set a recurring alarm at 7:15 Monday to Friday called "leave now", make the sound a bird chirp, not the loud one
+n The sender wants a recurring alarm set. = 1
+n The alarm is for Saturdays only. = 0
+x Extract the alarm time. = 7:15
+x Extract the alarm name. = leave now
+c Which app should handle this? [alarms|music|maps|notes] = alarms
+s How loud should the alarm be? [quiet|normal|loud] = quiet
+
+@mix la reunión con los de Bogotá se cayó, pero el informe del martes sí va, can u move my afternoon block to thursday and tell Carlos to send me the numbers
+n The sender wants a calendar block moved. = 1
+n The report due Tuesday is cancelled. = 0
+x Extract the new day. = thursday
+x Extract the passport number. = -
+c What should happen next? [move a block and message a colleague|play a song|book a flight|cancel the lunch] = move a block and message a colleague
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Un señor me llamó diciendo que es de la DIAN y que tengo que pagar una multa hoy o me embargan. No le di nada, ¿qué hago?
+n La llamada parece una estafa. = 1
+n La persona debe pagar la multa hoy. = 0
+x Extrae la entidad que llama. = DIAN
+x Extrae la amenaza. = embargan
+c ¿Qué debería hacer la persona? [colgar y verificar|pagar ya|dar los datos|llamar de vuelta al número] = colgar y verificar
+s ¿Qué tan peligroso es? [inofensivo|algo riesgoso|muy riesgoso] = muy riesgoso
+
+@en Note to self: start the car seat conversation with my sister before the baby shower, she still thinks I'm buying a crib
+n The message is a note to self. = 1
+n The sister has already bought the car seat. = 0
+x Extract the event. = baby shower
+x Extract the license plate. = -
+c What kind of message is this? [a note to self|a bill|a sales offer|a music request] = a note to self
+s How important is this conversation? [not important|somewhat important|very important] = somewhat important
+
+@mix sorry me olvidé de contestarte el mensaje de ayer del colegio, era para confirmar la excursión del 18, pls send a yes and tell them the bus fee is paid
+n The sender needs to confirm a school trip. = 1
+n The sender refused the school trip. = 0
+x Extract the trip date. = 18
+x Extrae qué se pagó. = bus fee
+c What should the assistant do? [send a confirmation|play music|set a timer|order groceries] = send a confirmation
+s How late is the reply? [on time|a bit late|very late] = a bit late
+
+@es Ya leí el contrato de arriendo, el depósito es de un mes y el aumento puede ser máximo el 5 %. Pon una nota para hablarlo con el dueño
+n El contrato dice que el aumento máximo es del 10 %. = 0
+n La persona quiere hablar con el dueño del inmueble. = 1
+x Extrae el porcentaje de aumento máximo. = 5 %
+x Extract the IBAN. = -
+c ¿Qué tipo de mensaje es? [nota para hablar|pedido de comida|factura|alarma] = nota para hablar
+s ¿Qué tan importante es? [poco importante|algo importante|muy importante] = algo importante
+
+@en hey whats the weather looking like at the cabin this weekend? we are thinking about going up saturday morning, need to pack the right stuff
+n The sender asks about the weather for a trip. = 1
+n The sender is already at the cabin. = 0
+x Extract the place. = cabin
+x Extract the day. = saturday
+c Which app should handle this? [weather|music|banking|photos] = weather
+s How sure is the group about going? [not sure|somewhat sure|very sure] = somewhat sure
+
+@mix recuérdame los domingos a las 8 de la noche revisar los correos del cole, sobre todo los de tareas, y ponlo recurrente pls
+n The sender wants a weekly reminder on Sundays. = 1
+n The sender wants a Monday reminder about school emails. = 0
+x Extract the day. = domingos
+x Extract the zip code. = -
+c What kind of request is this? [a recurring reminder|a one-time answer|a song|a payment] = a recurring reminder
+s How important is this to the sender? [not important|somewhat important|very important] = somewhat important
+
+@es Hay una promo en la tienda de muebles: 40 % de descuento en sofás solo hoy, termina a medianoche. Quiero que me la guardes por si la necesito
+n La persona quiere guardar una promoción de muebles. = 1
+n La promoción termina el lunes. = 0
+x Extrae el descuento. = 40 %
+x Extrae la hora en que termina. = medianoche
+c ¿Dónde se debe guardar? [notas|música|mapas|bancos] = notas
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Just found out my rent goes up $150 starting next month, the landlord emailed on Tuesday. Make a note and tell me the new total
+n The sender's rent is going up. = 1
+n The landlord emailed on Monday. = 0
+x Extract the increase. = $150
+x Extract the flight seat. = -
+c What should the assistant do? [note it and give the new total|play music|check flights|send a poem] = note it and give the new total
+s How bothered is the sender? [not bothered|a bit bothered|very bothered] = a bit bothered
+
+@mix uff quiero cancelar la suscripción del gym antes del 15, but the website is so confusing, can u find out the exact steps and save them
+n The sender wants to cancel a gym membership. = 1
+n The sender already cancelled the gym membership. = 0
+x Extract the deadline. = 15
+x Extrae qué quiere cancelar. = suscripción del gym
+c What is the request? [find cancellation steps|play music|send money|book a hotel] = find cancellation steps
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es ¿Cómo va el partido de la Selección? Quiero saber el marcador ya y si van ganando, después pon un recordatorio para ver el resumen mañana
+n La persona pide el marcador del partido ahora. = 1
+n La persona quiere ver el partido mañana en vivo. = 0
+x Extrae el equipo. = Selección
+x Extract the price in euros. = -
+c ¿Qué app debe responder? [deportes|música|mapas|bancos] = deportes
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Dinner party on the 22nd, eight people, two vegans and one person allergic to shellfish. Keep track of the guest list in my notes and remind me to order the cake a week before
+n The sender is hosting a dinner party. = 1
+n The dinner party has ten guests. = 0
+x Extract the date. = 22nd
+x Extract the allergy. = shellfish
+c Where should the guest list go? [notes|calendar|music|banking] = notes
+s How important is the allergy detail? [not important|somewhat important|very important] = very important
+
+@mix pon la música del gym, but no reggaetón hoy, algo de rock pesado, y sube el volumen cuando empiece la segunda canción
+n The sender wants gym music played now. = 1
+n The sender wants reggaetón played today. = 0
+x Extract the genre. = rock pesado
+x Extract the street address. = -
+c Which app should handle this? [music|calendar|maps|notes] = music
+s How intense does the sender want it? [mellow|moderate|intense] = intense
+
+@es Mi hijo dice que quiere ser astronauta y que le compre un telescopio para su cumpleaños en diciembre, anótalo para regalos
+n La persona debe buscar un telescopio para regalo. = 1
+n El cumpleaños del hijo es en enero. = 0
+x Extrae el objeto del regalo. = telescopio
+x Extrae el mes del cumpleaños. = diciembre
+c ¿Dónde debe guardarse? [notas de regalos|música|clima|alarmas] = notas de regalos
+s ¿Qué tan ilusionada está la persona? [poco ilusionada|algo ilusionada|muy ilusionada] = muy ilusionada
+
+@en Hey can you check if the Costco pharmacy has the flu shot available tomorrow after 5? and book it if they do, I'm not sure about the name on the card
+n The sender wants a flu shot booked. = 1
+n The sender is getting the flu shot today. = 0
+x Extract the vaccine. = flu shot
+x Extract the phone number. = -
+c What is the sender asking for? [check and book an appointment|a song|a movie time|a bank transfer] = check and book an appointment
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ojo que el carro necesita revisión técnico-mecánica antes del 30 de este mes, if I miss it, la multa es fuerte, pon alarma el día 25
+n The sender needs a car inspection before the end of the month. = 1
+n The car inspection was done last week. = 0
+x Extract the deadline. = 30 de este mes
+x Extrae el día de la alarma. = 25
+c Which app should handle this? [alarms|music|maps|photos] = alarms
+s How costly is missing it? [cheap|moderate|expensive] = expensive
+
+@es Lo de la boda de mi prima, ella quiere que llevemos regalo de mesa de 150 mil, pero no sé si es el 15 o el 16 de noviembre. Pregúntale a mi mamá
+n La persona necesita confirmar la fecha de una boda. = 1
+n La boda de la prima es en diciembre. = 0
+x Extrae el precio del regalo. = 150 mil
+x Extract the ID number. = -
+c ¿Qué app debe manejar esto? [mensajes|música|clima|alarmas] = mensajes
+s ¿Qué tan segura está de la fecha? [nada segura|algo segura|muy segura] = nada segura
+
+@en ok I'm listening to the new album from the band my ex used to love, skip it for me, I don't want to be sad today, play something else
+n The sender wants a song skipped now. = 1
+n The sender wants the album played again. = 0
+x Extract the action. = skip it
+x Extract the mood. = sad
+c What should the assistant do? [skip and play something else|book a flight|set a timer|call the ex] = skip and play something else
+s How sad is the sender today? [not sad|a bit sad|very sad] = a bit sad
+
+@mix me gustaría que anotes que la próxima reunión de padres es el 5 de marzo, y que la maestra quiere que llevemos fotocopias del pasaporte
+n La reunión de padres es el 5 de marzo. = 1
+n La maestra quiere pasaportes originales. = 0
+x Extract the date. = 5 de marzo
+x Extract the hotel name. = -
+c Which app should handle this? [notes|music|weather|banking] = notes
+s How important is this to remember? [not important|somewhat important|very important] = very important
+
+@es Ayer fue el primer día de la terapia, no fue fácil pero siento que algo se abrió. Guárdalo en mi diario, solo para mí
+n La persona fue a su primera sesión de terapia ayer. = 1
+n La persona quiere compartir su diario con alguien. = 0
+x Extrae cuándo fue la sesión. = Ayer
+x Extrae dónde va a guardarse. = diario
+c ¿Qué tipo de mensaje es? [entrada personal privada|pedido de comida|factura|alarma] = entrada personal privada
+s ¿Qué tan emotiva suena la persona? [poco emotiva|algo emotiva|muy emotiva] = algo emotiva
+
+@mix bro reminder: the Uber Eats promo ends tonight, 30% off over 25 dollars, use code EATS30 if u order before midnight
+n The message is a promotion. = 1
+n The promo ends tomorrow. = 0
+x Extract the discount. = 30%
+x Extract the airline. = -
+c What kind of message is this? [a promotion|a bank alert|a family note|a work email] = a promotion
+s How urgent is the offer? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es ¿Cuánto cuesta el plan de 100 GB de Movistar ahora? Y si me cambio, ¿me sirve para el hotspot del celular cuando viajo?
+n La persona pregunta por el precio de un plan. = 1
+n La persona ya cambió de plan con Movistar. = 0
+x Extrae el plan. = 100 GB
+x Extrae la compañía. = Movistar
+c ¿Qué tipo de pregunta es? [precio y servicio|recordatorio|nota de compra|alarma] = precio y servicio
+s ¿Qué tan decidida está la persona a cambiar? [poco decidida|algo decidida|muy decidida] = algo decidida
+
+@en note for the garden: the hydrangeas need pruning after they bloom in june, not before, and the compost bin is full, empty it on the 1st of the month
+n The sender has a gardening note. = 1
+n The hydrangeas should be pruned before they bloom. = 0
+x Extract the plant. = hydrangeas
+x Extract the battery level. = -
+c Where should this note go? [notes|calendar|music|banking] = notes
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent

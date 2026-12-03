@@ -1,0 +1,242 @@
+@es Recuérdame llamar a la aseguradora del carro antes del viernes, el siniestro sigue abierto desde la semana pasada.
+n The sender wants a reminder to call the insurer. = 1
+n The claim was closed last week. = 0
+x Extract the task. = llamar a la aseguradora
+x Extract the deadline. = antes del viernes
+c Which app should handle this? [reminders|music|weather|maps] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en note to self: the car rental in Orlando needs the return by 9am, gas tank full or they charge $8 a gallon
+n This is a note to keep. = 1
+n The car must be returned by noon. = 0
+x Extract the city. = Orlando
+x Extract the return time. = 9am
+x Extract the fee. = $8 a gallon
+c Where should this go? [notes|calendar invite to others|bank|music] = notes
+
+@mix oye recuerda que el vuelo a Medellín es el martes, no el lunes, ok? la aerolínea cambió el día
+n The flight to Medellín is on Tuesday. = 1
+n The flight to Medellín was moved to Monday. = 0
+x Extract the destination. = Medellín
+x Extrae el día correcto. = martes
+c What kind of message is this? [a correction about travel|a dentist reminder|a gym class|a grocery list] = a correction about travel
+s How important is it? [low|medium|high] = high
+
+@es Pago la factura de la EPM hoy mismo, que no se me vuelva a pasar. Vence el 18.
+n The sender plans to pay the utility bill today. = 1
+n La factura de la EPM ya venció el 10. = 0
+x Extract the company. = EPM
+x Extrae la fecha de vencimiento. = el 18
+c ¿Qué tipo de tarea es? [pagar una factura|comprar un regalo|reservar un vuelo|ir al médico] = pagar una factura
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Hey, can you tell me the cheapest way to get from the airport to downtown? I have two big suitcases.
+n The sender needs transport from the airport. = 1
+n The sender is already downtown. = 0
+x Extract the place. = airport
+x Extract the luggage. = two big suitcases
+c What is the sender asking for? [cheap transport options|a restaurant|a dentist|a new credit card] = cheap transport options
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix ya casi llego al hotel pero the GPS dice que la calle está cerrada, cuál es la ruta más corta?
+n The sender is close to the hotel. = 1
+n The sender is in another country. = 0
+x Extract the place. = hotel
+x Extrae la situación. = la calle está cerrada
+c What does the sender need? [a route around a closed street|a movie|a new car|a refund] = a route around a closed street
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@es Tenemos que llamar al plomero antes del martes porque el lavaplatos no desagua. Anota el número de Juan.
+n The sender wants a plumber called before Tuesday. = 1
+n The sink drains fine. = 0
+x Extract the professional. = plomero
+x Extrae el nombre de la persona. = Juan
+x Extrae el día límite. = martes
+c What kind of task is this? [a service call|a movie night|a trip|a library book] = a service call
+
+@en Pick up the dry cleaning and the car from the mechanic on Thursday after 5pm.
+n The sender has two things to pick up. = 1
+n The car is at the mechanic until Friday. = 0
+x Extract the first item. = dry cleaning
+x Extract the day. = Thursday
+c Which app should handle this? [reminders|music|banking|weather] = reminders
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Mañana tengo cita con el dentista a las 3, but the parking is pricey so take the metro? Qué creen?
+n The sender has a dentist appointment tomorrow. = 1
+n The sender's dentist appointment was yesterday. = 0
+x Extract the time. = 3
+x Extract the appointment type. = dentista
+c What is the sender asking? [whether to take the metro|how to bake bread|how to change a bank|where to buy shoes] = whether to take the metro
+s How relaxed is the tone? [tense|neutral|relaxed] = neutral
+
+@es Sacar la cita con la Registraduría el 3 de febrero. No olvidar la fotocopia de la cédula ni el recibo.
+n The sender needs to book a Registraduría visit. = 1
+n The Registraduría visit was on February 2. = 0
+x Extract the date. = 3 de febrero
+x Extrae los documentos. = fotocopia de la cédula
+c ¿Qué tipo de nota es? [recordatorio de trámite|receta de cocina|lista de compras|plan de vacaciones] = recordatorio de trámite
+s ¿Qué tan importante es? [poco importante|algo importante|muy importante] = muy importante
+
+@en Need to book a table for 4 at the sushi place in Chicago on Saturday around 7:30
+n The sender wants a restaurant booking. = 1
+n The sender wants to cancel a flight. = 0
+x Extract the cuisine. = sushi
+x Extract the party size. = 4
+x Extract the city. = Chicago
+c Which app should handle this? [restaurants|banking|music|weather] = restaurants
+
+@mix Recuérdame pedir el reembolso del vuelo a Panamá, the airline said it takes 2 weeks, so call on Friday.
+n The sender wants a reminder to ask for a refund. = 1
+n The refund has already been received. = 0
+x Extract the destination. = Panamá
+x Extract the timing. = 2 weeks
+x Extrae el día para llamar. = Friday
+c What is the reminder about? [a flight refund|a car wash|a pizza|a movie date] = a flight refund
+
+@es Oye, el cumpleaños de mi hermana es el 12 de mayo. Hay que reservar el hotel en Cartagena para esa semana.
+n The sender's sister's birthday is in May. = 1
+n The sender's sister's birthday is in June. = 0
+x Extract the event. = cumpleaños
+x Extract the date. = 12 de mayo
+x Extract the city. = Cartagena
+c What is the message about? [a travel and party plan|a tax form|a grocery list|a car repair] = a travel and party plan
+
+@en Reminder: the vet appointment for our dog is tomorrow at 10am. Bring the vaccine card!
+n The sender wants a reminder about a vet visit. = 1
+n The vet appointment is next week. = 0
+x Extract the time. = 10am
+x Extract the item. = vaccine card
+c Which app should handle this? [reminders|music|maps|banking] = reminders
+s How important is the reminder? [low|medium|high] = high
+
+@mix Llevé el carro al taller pero the mechanic says it'll take until Thursday. ¿Me puedes avisar cuando esté listo?
+n The sender's car is at the mechanic. = 1
+n The mechanic said the car is ready today. = 0
+x Extract the item. = carro
+x Extrae el día. = Thursday
+c What does the sender want? [a notification when the car is ready|a new bike|a hotel|a hair appointment] = a notification when the car is ready
+s How stressed is the sender? [calm|a bit stressed|very stressed] = calm
+
+@es Hay que sacar el tiquete del bus a Pasto para el 20 de diciembre, que no toque ir de pie.
+n The sender needs a bus ticket. = 1
+n The sender is flying to Pasto. = 0
+x Extract the destination. = Pasto
+x Extrae la fecha. = 20 de diciembre
+c ¿Qué tipo de tarea es? [comprar un tiquete|pagar un seguro|cocinar cena|revisar el correo] = comprar un tiquete
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Did I already pay the car insurance this month? I can't remember and the due date is the 5th.
+n The sender is unsure if the insurance was paid. = 1
+n The sender paid the insurance last month. = 0
+x Extract the bill. = car insurance
+x Extract the due date. = the 5th
+c Which app should handle this? [payments|music|maps|recipes] = payments
+s How sure is the sender? [unsure|somewhat sure|very sure] = unsure
+
+@mix Necesito una lista de cosas para llevar a la playa: sunscreen, toallas, la cámara y un hat.
+n The sender wants a packing list. = 1
+n The sender is going to the mountains. = 0
+x Extract the first item. = sunscreen
+x Extrae el destino. = la playa
+c What is the message about? [a packing list|a bank loan|a visa form|a car sale] = a packing list
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Cuando termine la reunión en el centro, recuérdame pasar por el repuesto del carro.
+n The sender wants a reminder about a car part. = 1
+n The sender wants a reminder about a dentist visit. = 0
+x Extract the place. = centro
+x Extrae el objeto. = repuesto del carro
+c ¿Qué app debería manejar esto? [recordatorios|música|clima|banca] = recordatorios
+
+@en Please renew the parking pass for the office lot before the end of the month.
+n The message asks for a renewal. = 1
+n The parking pass expires next year. = 0
+x Extract the item. = parking pass
+x Extract the timing. = before the end of the month
+c What kind of task is this? [a renewal|a movie review|a recipe|a song] = a renewal
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix dejé el celular en el taxi ayer, the driver went to Cali? Cómo lo recupero?
+n The sender lost a phone in a taxi. = 1
+n The sender still has the phone. = 0
+x Extract the item. = celular
+x Extract the place. = taxi
+c What is the sender asking? [how to recover the phone|how to book a flight|how to cook rice|how to renew a passport] = how to recover the phone
+s How upset is the sender? [calm|a bit upset|very upset] = very upset
+
+@es Ojo, el pico y placa de Medellín cambió: ahora aplica los sábados también. Avisen en el grupo.
+n The message says the rule now includes Saturdays. = 1
+n The rule was removed for Saturdays. = 0
+x Extract the city. = Medellín
+x Extrae el día nuevo. = sábados
+c ¿De qué tema es? [tránsito|cocina|viajes|música] = tránsito
+s ¿Qué tan importante es? [poco importante|algo importante|muy importante] = algo importante
+
+@en Let's book the Airbnb in Lisbon for three nights, check-in June 3rd. Please ask the host about parking.
+n The sender wants to book a place. = 1
+n The sender wants to book for one night. = 0
+x Extract the platform. = Airbnb
+x Extract the number of nights. = three nights
+x Extract the topic to ask. = parking
+c Which app should handle this? [travel|music|weather|banking] = travel
+
+@mix Ok the Uber is here, mi mamá wants me to text her when I get home. Eso lo hago luego.
+n The sender will text the mom later. = 1
+n The sender is already home. = 0
+x Extract the service. = Uber
+x Extrae a quién le escribe. = mi mamá
+c What is the sender asking? [a reminder to text later|a new car|a bank form|a dentist appointment] = a reminder to text later
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Nota: el seguro de viaje cubre hasta 5 millones, pero no cubre enfermedades preexistentes. Guardar en documentos.
+n This is information to keep. = 1
+n The travel insurance covers pre-existing illnesses. = 0
+x Extract the coverage limit. = 5 millones
+x Extrae lo que no cubre. = enfermedades preexistentes
+c Where should this go? [documents|music|weather|recipes] = documents
+s How important is this information? [low|medium|high] = high
+
+@en Remind me to get cash before the Uber ride to the airport. They don't accept cards in the taxi?
+n The sender wants a cash reminder. = 1
+n The sender is paying by card only. = 0
+x Extract the item. = cash
+x Extract the destination. = airport
+c Which app should handle this? [reminders|music|weather|maps] = reminders
+s How urgent is the reminder? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ojo, el recibo de la luz llega el 3 del mes siguiente. Mete eso en el calendario para no olvidarlo.
+n The sender wants a calendar reminder about a bill. = 1
+n El recibo de la luz llega el 30 del mes. = 0
+x Extrae el día. = el 3
+x Extract the item. = recibo de la luz
+c Which app should handle this? [calendar|music|maps|recipes] = calendar
+
+@en Give me a list of things to bring to Peru: passport, yellow fever card, the phone charger, and a rain jacket.
+n The sender wants a packing list. = 1
+n The sender is going to Chile. = 0
+x Extract the destination. = Peru
+x Extract the first item. = passport
+c What is the message about? [a travel packing list|a loan offer|a dentist visit|a concert ticket] = a travel packing list
+
+@mix tengo que llamar a Sura para el seguro de vida, the agent said call before the 15th. Recuérdalo.
+n The sender has to call Sura. = 1
+n The sender already called Sura. = 0
+x Extract the company. = Sura
+x Extrae la fecha límite. = before the 15th
+c What kind of task is this? [a phone call|a bank transfer|a haircut|a flight check-in] = a phone call
+
+@es No te olvides de pedir la cita en el Hospital San Vicente para el lunes a las 8. Es con el doctor Ruiz.
+n The message asks someone to book a medical appointment. = 1
+n The appointment is with Dr. Ramírez. = 0
+x Extract the hospital. = Hospital San Vicente
+x Extrae el nombre del doctor. = Ruiz
+c ¿Qué tipo de tarea es? [pedir una cita médica|pagar un servicio|comprar pan|reservar un hotel] = pedir una cita médica
+
+@en Remind me to cancel the gym membership before the next charge on the 22nd. I'm not using it anymore.
+n The sender wants to cancel a gym membership. = 1
+n The sender plans to keep the membership. = 0
+x Extract the service. = gym membership
+x Extract the charge date. = the 22nd
+s How firm is the sender? [unsure|somewhat firm|very firm] = very firm
+c Which app should handle this? [reminders|music|weather|maps] = reminders

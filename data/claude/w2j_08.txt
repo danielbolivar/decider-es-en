@@ -1,0 +1,225 @@
+@es Hola, ¿me confirmas si la reunión del jueves sigue en pie o la movemos para el viernes?
+c ¿Qué app debe responder? [Calendario|Mensajes|Correo|Notas|Llamadas|Recordatorios|Mapas] = Calendario
+x Extract the day. = jueves
+x Extrae la alternativa. = viernes
+n The sender is asking about a meeting time. = 1
+n The sender wants to cancel the meeting forever. = 0
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Remind me to water the tomatoes every other day, the heat is killing them
+c Which app should handle this? [Reminders|Calendar|Notes|Messages|Health|Maps|Weather] = Reminders
+x Extract the plant. = tomatoes
+x Extract the frequency. = every other day
+n The sender wants a recurring reminder. = 1
+n The sender wants a weather update for tomorrow. = 0
+
+@mix yo sé que tengo que llamar al dentista, pero I keep forgetting, and I need it, ¿me lo recuerdas mañana?
+c Which app should handle this? [Reminders|Calls|Health|Calendar|Notes|Messages|Maps] = Reminders
+x Extract the task. = llamar al dentista
+x Extrae el momento. = mañana
+n The sender wants a reminder for tomorrow. = 1
+n The sender has already called the dentist. = 0
+
+@en Hey, the fridge is making a loud noise again and the freezer is warmer than usual
+c Which app or skill should handle this? [Smart home|Messages|Calls|Alarm|Maps|Notes|Weather] = Smart home
+x Extract the appliance. = the fridge
+x Extract the symptom. = making a loud noise
+n The sender reports an appliance problem. = 1
+n The sender wants to buy a new freezer today. = 0
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Sigue el hilo: ya le pedí a Sofía que revise las cifras del informe, ella lo tiene para el lunes
+c ¿Qué app debe encargarse? [Mensajes|Correo|Notas|Calendario|Llamadas|Archivos|Mapas] = Mensajes
+x Extract the person. = Sofía
+x Extrae el documento. = el informe
+x Extract the deadline. = el lunes
+n The sender already asked someone to review numbers. = 1
+n Sofía refused to review the report. = 0
+
+@mix bro can you order me the same pizza que pedimos la última vez, pero sin aceitunas
+c Which app should handle this? [Food delivery|Shopping|Calendar|Notes|Maps|Music|Messages] = Food delivery
+x Extract the food. = pizza
+x Extrae el ingrediente que no quiere. = aceitunas
+n The sender wants a repeat order. = 1
+n The sender wants olives on the pizza. = 0
+
+@en Please reply to Carla's invite and tell her I can make the Friday dinner but not Saturday
+c Which app should handle this? [Calendar|Messages|Email|Reminders|Notes|Maps|Phone] = Calendar
+x Extract the person. = Carla
+x Extract the day I can make it. = Friday
+n The sender is accepting a dinner invitation for Friday. = 1
+n The sender can make the Saturday dinner. = 0
+
+@mix hey, the Netflix price went up otra vez, ¿cancelamos o no? I'm not sure
+c Which app should handle this? [Subscriptions|Payments|Email|Notes|Calendar|Music|Messages] = Subscriptions
+x Extract the service. = Netflix
+x Extrae la duda. = cancelamos o no
+n The sender is asking whether to cancel a subscription. = 1
+n The sender says the price did not change. = 0
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Revisa mi correo de hoy y dime si hay algo del banco o de Rappi, no quiero perderme nada
+c ¿Qué app debe responder? [Correo|Banca|Notas|Calendario|Mensajes|Pagos|Música] = Correo
+x Extract the first sender. = el banco
+x Extract the second sender. = Rappi
+n The sender wants an email check. = 1
+n The sender wants to delete all emails. = 0
+
+@mix me llamó mi jefe, dice that he needs the report by 5pm, ¿qué le digo?
+c Which app should handle this? [Calls|Messages|Email|Notes|Calendar|Reminders|Maps] = Messages
+x Extract the person. = mi jefe
+x Extract the deadline. = 5pm
+n The sender needs to answer a work request. = 1
+n The boss called to cancel the report. = 0
+
+@en Heads up, the pharmacy says my prescription is ready but I have to pick it up before 7 tonight
+c Which app should handle this? [Reminders|Health|Calendar|Messages|Notes|Maps|Email] = Reminders
+x Extract the place. = the pharmacy
+x Extract the deadline. = before 7 tonight
+n The sender has a prescription ready. = 1
+n The sender needs the prescription mailed. = 0
+
+@es ¿Me dices cuánto demora el bus desde Suba hasta el aeropuerto El Dorado a esta hora?
+c ¿Qué app debe responder? [Mapas|Viajes|Clima|Calendario|Noticias|Música|Notas] = Mapas
+x Extract the origin. = Suba
+x Extract the destination. = el aeropuerto El Dorado
+n The sender wants a travel time estimate. = 1
+n The sender wants to book a taxi now. = 0
+
+@en Ask my sister if she still wants the couch, the movers come Friday
+c Which app should handle this? [Messages|Calls|Email|Notes|Calendar|Maps|Reminders] = Messages
+x Extract the person. = my sister
+x Extract the item. = the couch
+x Extract the day. = Friday
+n The sender is asking someone about a couch. = 1
+n The sender is selling the couch to a stranger. = 0
+
+@es Te envié el comprobante de pago por correo y por WhatsApp, revísalos cuando puedas
+c ¿Qué app debe manejar esto? [Pagos|Mensajes|Correo|Notas|Calendario|Banca|Mapas] = Pagos
+x Extract the document. = comprobante de pago
+x Extrae el medio. = correo
+n The sender sent proof of payment. = 1
+n The sender has not paid yet. = 0
+
+@mix the wifi de la casa se cayó again, can u reiniciar the router pa' mí?
+c Which app or skill should handle this? [Smart home|Speed test|Messages|Calendar|Notes|Maps|Music] = Smart home
+x Extract the problem. = se cayó
+x Extract the device. = the router
+n The sender wants the router restarted. = 1
+n The sender wants to upgrade the internet plan. = 0
+
+@es Mi abuelo quiere saber quién ganó el partido de anoche, ¿me puedes buscar el marcador?
+c ¿Qué app debe responder? [Deportes|Noticias|Búsqueda|Música|Clima|Calendario|Mapas] = Deportes
+x Extract the person. = Mi abuelo
+x Extrae lo que pide. = el marcador
+n The sender wants a sports result. = 1
+n The grandfather is asking for the weather. = 0
+
+@en The package from Zara was delivered to the wrong building, can you call them and fix the address?
+c Which app should handle this? [Calls|Messages|Email|Shopping|Notes|Maps|Calendar] = Calls
+x Extract the store. = Zara
+x Extract the problem. = the wrong building
+n The sender wants a customer service call. = 1
+n The package was delivered correctly. = 0
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@mix tengo que revisar el saldo de la tarjeta de Davivienda, so I don't go over el límite
+c Which app should handle this? [Banking|Payments|Notes|Calendar|Shopping|Music|Maps] = Banking
+x Extract the bank. = Davivienda
+x Extrae el límite. = el límite
+n The sender wants to check the card balance. = 1
+n The sender wants to increase the card limit now. = 0
+
+@es Lista para el viaje: cargador, bloqueador, pasaporte y la cámara, mételas en mis notas
+c ¿Dónde debe ir esto? [Notas|Listas|Calendario|Contactos|Mensajes|Correo|Fotos] = Notas
+x Extract the first item. = cargador
+x Extract the last item. = la cámara
+n The sender wants a packing list saved. = 1
+n The sender is leaving for the trip today. = 0
+
+@en Set a timer for 90 seconds, I need to let the dough rest before I shape it
+c Which app should handle this? [Clock|Recipes|Calendar|Music|Notes|Maps|Reminders] = Clock
+x Extract the duration. = 90 seconds
+x Extract the reason. = let the dough rest
+n The sender wants a timer started. = 1
+n The sender wants to bake the dough right now. = 0
+
+@mix pásame el contacto de la veterinaria, I need to call them ya, la perrita está rara
+c ¿Qué app debe encargarse? [Contactos|Llamadas|Mensajes|Notas|Salud|Correo|Mapas] = Contactos
+x Extract the place. = la veterinaria
+x Extrae el animal. = la perrita
+n The sender needs to call a vet about a dog. = 1
+n The dog is fine and playing. = 0
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@es ¿Cuántos kilómetros hay de Bucaramanga a Cúcuta? Y cuánto gasta el carro en gasolina?
+c ¿Qué app debe responder? [Mapas|Calculadora|Clima|Noticias|Música|Calendario|Salud] = Mapas
+x Extract the first city. = Bucaramanga
+x Extract the second city. = Cúcuta
+n The sender wants a distance between cities. = 1
+n The sender wants to rent a truck. = 0
+
+@en Did my husband pick up the kids from soccer or should I go? I'm in a meeting till 6
+c Which app should handle this? [Messages|Calendar|Calls|Notes|Maps|Reminders|Email] = Messages
+x Extract the person. = my husband
+x Extract the activity. = soccer
+n The sender is unsure about pickup. = 1
+n The sender has finished the meeting. = 0
+
+@mix Anota: the 15 de julio is the anniversary de mis papás, I want to send them flores
+c ¿Qué app debe manejar esto? [Calendario|Compras|Notas|Recordatorios|Mensajes|Correo|Contactos] = Calendario
+x Extract the date. = 15 de julio
+x Extract the gift. = flores
+n The sender wants an anniversary saved. = 1
+n The parents' anniversary is in August. = 0
+
+@es Recuérdame llevar la bicicleta al taller el domingo antes de las 9, que tiene la llanta pinchada
+c ¿Qué app debe manejar esto? [Recordatorios|Calendario|Mapas|Notas|Mensajes|Salud|Compras] = Recordatorios
+x Extract the item. = la bicicleta
+x Extrae el día. = domingo
+x Extract the time. = antes de las 9
+n The person wants a reminder about a bike repair. = 1
+n The bicycle has no problems. = 0
+
+@en My Spotify playlist for the run got deleted, can you bring back the songs from last week's list?
+c Which app should handle this? [Music|Podcasts|Radio|Notes|Fitness|Email|Lyrics] = Music
+x Extract the playlist. = playlist for the run
+x Extract the time frame. = last week's list
+n The sender wants a deleted playlist restored. = 1
+n The sender wants to start a new podcast. = 0
+
+@mix bro, mañana es mi cumple y the group chat says que hay sorpresa, ¿me ayudas a buscar un regalo?
+c Which app should handle this? [Search|Shopping|Calendar|Messages|Notes|Maps|Music] = Search
+x Extract the event. = mi cumple
+x Extrae el tipo de ayuda. = buscar un regalo
+n The sender's birthday is tomorrow. = 1
+n The sender has already bought a gift. = 0
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+
+@es Me quedo sin plata en la tarjeta si pago el arriendo hoy? Necesito saber antes de pagar
+c ¿Qué app debe responder? [Banca|Pagos|Calculadora|Notas|Calendario|Mensajes|Clima] = Banca
+x Extract the expense. = el arriendo
+x Extrae la duda. = Me quedo sin plata en la tarjeta
+n The sender is asking if paying rent leaves them broke. = 1
+n The sender has already paid the rent. = 0
+
+@mix I need la traducción de "te quiero mucho" al portugués, for the regalo de mi novia
+c Which app should handle this? [Translator|Messages|Notes|Email|Calendar|Music|Maps] = Translator
+x Extract the phrase. = te quiero mucho
+x Extract the language. = portugués
+n The sender wants a translation. = 1
+n The sender wants to send a message to the girlfriend now. = 0
+
+@en Quick one: how many grams of protein are in a cup of lentils cooked?
+c Which app should answer this? [Health|Fitness|Recipes|Search|Notes|Calendar|Music] = Health
+x Extract the food. = a cup of lentils
+x Extract the nutrient. = protein
+n The sender wants nutrition information. = 1
+n The sender wants a lentil soup recipe. = 0
+
+@es Ojo que el pago del colegio vence el viernes, pero no me llegó la factura por correo
+c ¿Qué app debe encargarse? [Pagos|Correo|Recordatorios|Notas|Calendario|Banca|Mensajes] = Pagos
+x Extract the deadline. = el viernes
+x Extrae el tipo de pago. = el pago del colegio
+n The sender must pay school fees by Friday. = 1
+n The bill was already paid last week. = 0

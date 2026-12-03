@@ -1,0 +1,238 @@
+@es pon una alarma a las 6:30 de la mañana para el viernes, que no se me olvide el gym
+c ¿Qué app debe manejar esto? [Reloj|Calendario|Recordatorios|Spotify|Notas|Mapas|Salud] = Reloj
+n The person wants an alarm set for Friday. = 1
+x Extract the time. = 6:30 de la mañana
+x Extrae el día. = viernes
+n The alarm is for the evening. = 0
+x Extract the place. = -
+
+@en set a timer for 12 minutes, the pasta is going in the pot right now
+c Which app should handle this? [Clock|Maps|Music|Calendar|Notes|Messages|Weather] = Clock
+x Extract the duration. = 12 minutes
+n The person wants a timer started. = 1
+x Extract the food being cooked. = pasta
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+n The person is asking for a weather report. = 0
+
+@es Oye Siri, ¿va a llover en Medellín mañana en la tarde? llevo paraguas o no
+c ¿Qué app debe responder? [Clima|Mapas|Calendario|Notas|Música|Llamadas|Noticias] = Clima
+n The sender is asking about rain. = 1
+x Extract the city. = Medellín
+x Extrae el momento del día. = mañana en la tarde
+n The person wants to buy an umbrella now. = 0
+
+@en Can you remind me to call my mom when I get off work? She's been sick
+c Which app should handle this? [Reminders|Phone|Calendar|Notes|Health|Messages] = Reminders
+n The person wants a reminder. = 1
+x Extract the person to call. = my mom
+x Extract the time frame. = when I get off work
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+n The sender is asking for a weather update. = 0
+
+@mix bro ponme la playlist de reggaeton pa' la fiesta del sábado, I think it's the one with the blue cover
+c Which app or skill should handle this? [Music|Podcasts|Radio|Audiobooks|News|Calendar] = Music
+x Extract the day. = sábado
+x Extrae el color de la portada. = blue
+n The sender wants a playlist played. = 1
+n The person wants a podcast. = 0
+
+@es Pon la alarma de siempre pero en media hora, que hoy me quedo dormida
+c ¿Qué app debe manejar esto? [Reloj|Calendario|Recordatorios|Mensajes|Notas|Salud|Llamadas] = Reloj
+x Extract the delay. = en media hora
+n The person wants to cancel the alarm. = 0
+n The person wants to change an alarm. = 1
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@en Add "buy tomatoes, basil and mozzarella" to my shopping list for tomorrow's pizza night
+c Which app should handle this? [Lists|Notes|Calendar|Reminders|Instacart|Maps] = Lists
+x Extract the first item. = tomatoes
+x Extract the day. = tomorrow
+n The person wants to add items to a list. = 1
+n The sender wants to order groceries now. = 0
+x Extract the store name. = -
+
+@es ¿Cuánto son 15% de propina sobre 83.500 pesos? ya puse la cuenta en la mesa
+c ¿Qué app debe responder? [Calculadora|Banco|Mapas|Clima|Noticias|Música] = Calculadora
+x Extract the percentage. = 15%
+x Extrae el monto de la cuenta. = 83.500 pesos
+n The person is asking for a tip amount. = 1
+n The person wants to pay the bill with a card. = 0
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix oye can u convert 5 miles a kilómetros? es para la carrera, I'm running a 5k lol
+c Which app or skill should handle this? [Conversor|Calculadora|Fitness|Mapas|Traductor|Música] = Conversor
+x Extract the value. = 5 miles
+x Extrae la distancia de la carrera. = 5k
+n The sender wants a unit conversion. = 1
+n The sender wants to translate a text. = 0
+n The sender is asking for a route. = 0
+
+@en Hey, can you tell me the score of the Lakers game? I think it's on right now
+c Which app should handle this? [Sports|News|Weather|Music|Search|Calendar|TV] = Sports
+n The sender wants a sports score. = 1
+x Extract the team. = Lakers
+n The sender wants to book a game ticket. = 0
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es Ponme el podcast de Radio Ambulante donde van por el episodio nuevo, pero sin spoilers
+c ¿Qué app debe reproducirlo? [Podcasts|Música|Libros|Radio|Video|Noticias] = Podcasts
+x Extract the show name. = Radio Ambulante
+x Extrae la condición. = sin spoilers
+n The person wants to play an audio show. = 1
+n The person wants to read a book. = 0
+
+@mix bro, the flight to Cancún is at 6:40 am, ya pedí el Uber pero no sé si sale a tiempo
+c Which app should handle this? [Rides|Flights|Maps|Calendar|Weather|Messages] = Rides
+x Extract the flight time. = 6:40 am
+x Extrae el destino. = Cancún
+n The sender already requested a ride. = 1
+n The flight is in the evening. = 0
+s How stressed is the person? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@en Can you find a cheap flight from Bogotá to Miami for next weekend? nothing too early
+c What should this be routed to? [Flights|Hotels|Trains|Maps|Calendar|Shopping|Weather] = Flights
+x Extract the origin city. = Bogotá
+x Extract the destination city. = Miami
+n The person wants a search for flights. = 1
+n The request is about a hotel. = 0
+x Extract the time frame. = next weekend
+
+@es Mándale un mensaje a mi jefe: llego 15 min tarde porque hay trancón en la 80
+c ¿Qué app debe encargarse? [Mensajes|Correo|Llamadas|Notas|Mapas|Calendario] = Mensajes
+x Extract the delay. = 15 min
+x Extrae la vía del trancón. = la 80
+n The sender asks the assistant to send a message. = 1
+n The message is a complaint about the boss. = 0
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Note to self: the wifi password at the cabin is cabin-2024-lake, don't forget it
+c Where should this go? [Notes|Reminders|Calendar|Maps|Contacts|Messages] = Notes
+x Extract the password. = cabin-2024-lake
+x Extract the place. = the cabin
+n This is information to keep. = 1
+n The sender wants a reminder sent at a set time. = 0
+
+@mix el Spotify me sacó otra vez el mismo song, can you tell me the name of the band? 🎵
+c Which app should handle this? [Music|Podcasts|Radio|Lyrics|Video|Search] = Music
+x Extract the platform. = Spotify
+x Extrae lo que quieren saber. = the name of the band
+n The sender wants to identify a song. = 1
+n The sender wants to cancel their subscription. = 0
+s How annoyed is the sender? [not annoyed|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Recuérdame pagar el internet el día 5, que ya me llegó el aviso del banco
+c ¿Qué app debe manejar esto? [Recordatorios|Banca|Calendario|Notas|Correo|Pagos|Llamadas] = Recordatorios
+x Extract the bill. = el internet
+x Extrae el día. = 5
+n The person wants to pay the bill today. = 0
+n The message asks for a reminder. = 1
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Is it going to be hot enough for the pool this weekend? Like 90 degrees or more?
+c Which app should answer this? [Weather|Maps|Calendar|News|Notes|Health|Sports] = Weather
+x Extract the temperature. = 90 degrees
+x Extract the day. = this weekend
+n The sender is asking about the weather. = 1
+n The sender wants to book a pool. = 0
+
+@mix Dile a Alexa que apague las luces del cuarto y ponga el aire en 22 grados, so I'm going to bed
+c Which app or skill should handle this? [Smart home|Music|Alarm|Weather|Calendar|Notes|Shopping] = Smart home
+x Extract the temperature. = 22 grados
+x Extrae el aparato que se apaga. = las luces del cuarto
+n The person wants the lights turned off. = 1
+n The sender is asking for a weather update. = 0
+
+@es Puedes llamar a Juanita? es urgente, se le cayó el carro en la carretera
+c ¿Qué app debe hacer la llamada? [Teléfono|WhatsApp|Correo|Calendario|Notas|Mapas] = Teléfono
+x Extract the person. = Juanita
+x Extrae el problema. = se le cayó el carro
+n The sender asks for a call to be made. = 1
+n La persona quiere mandar un correo. = 0
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = muy urgente
+
+@en Order me a large pepperoni pizza from Pizzería Luna, extra cheese, to 45 Maple Street
+c Which app should handle this? [Food delivery|Shopping|Maps|Notes|Calendar|Music|Payments] = Food delivery
+x Extract the size. = large
+x Extract the address. = 45 Maple Street
+n The sender wants food ordered now. = 1
+n The sender wants to cancel an order. = 0
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Traduce al inglés: "nos vemos mañana a las diez en la oficina, no llegues tarde"
+c ¿Qué app debe encargarse? [Traductor|Correo|Notas|Calendario|Diccionario|Mensajes] = Traductor
+x Extract the language. = inglés
+x Extrae la hora de la cita. = a las diez
+n The person wants to translate a message. = 1
+n The message asks for a dictionary definition. = 0
+
+@mix Hey, cuál es la diferencia between 'affect' and 'effect'? I always mix them up lol
+c Which app should answer this? [Dictionary|Translator|Search|Notes|Calendar|Music] = Dictionary
+x Extract the first word. = affect
+x Extrae la segunda palabra. = effect
+n The person is asking about word meaning. = 1
+n The person wants to translate a sentence. = 0
+
+@en Set my timer for 25 min, it's my pomodoro break, then remind me to stretch
+c Which app should handle this? [Clock|Reminders|Calendar|Fitness|Notes|Music|Health] = Clock
+x Extract the duration. = 25 min
+x Extract the second task. = stretch
+n The sender wants a timer set. = 1
+n The sender wants a timer canceled. = 0
+
+@es Qué hora es en Tokio ahorita? necesito saber si puedo llamar a mi tía
+c ¿Qué app debe responder? [Reloj mundial|Llamadas|Mapas|Noticias|Clima|Calendario] = Reloj mundial
+x Extract the city. = Tokio
+x Extrae la persona a llamar. = mi tía
+n The sender wants to know the time in another city. = 1
+n The sender is asking for a recipe. = 0
+
+@mix oye ponme el audiolibro de Cien años de soledad, I want to listen to it in the car
+c Which app should handle this? [Audiobooks|Music|Podcasts|Notes|Maps|Calendar|Reading list] = Audiobooks
+x Extract the title. = Cien años de soledad
+x Extrae el lugar donde lo escucha. = the car
+n The sender wants to listen to an audiobook. = 1
+n The sender wants to buy the physical book. = 0
+
+@en Remind me to renew my passport before Feb 3, the appointment is at the consulate
+c Which app should handle this? [Reminders|Calendar|Email|Notes|Documents|Maps|Travel] = Reminders
+x Extract the deadline. = before Feb 3
+x Extract the place. = the consulate
+n The sender wants a reminder set. = 1
+n The passport renewal is already done. = 0
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Agrega a la lista de compras: papel higiénico, detergente y dos cartones de huevos
+c ¿Qué app debe manejar esto? [Listas|Notas|Calendario|Mapas|Pagos|Recordatorios] = Listas
+x Extract the first item. = papel higiénico
+x Extrae la cantidad de huevos. = dos cartones
+n The person wants to add items to a list. = 1
+n The person wants to pay for the groceries now. = 0
+
+@mix Mi cuñado me escribió por WhatsApp, says he can't come to the party so yo no sé qué decirle
+c Which app should handle this? [Messages|Calls|Email|Calendar|Notes|Reminders] = Messages
+x Extract the person. = Mi cuñado
+x Extract the platform. = WhatsApp
+n The sender needs advice on a reply. = 1
+n The brother-in-law is coming to the party. = 0
+
+@en Call the dentist at 9 and ask if they take my insurance, the office number is in my contacts
+c Which app should handle this? [Phone|Email|Maps|Calendar|Notes|Health|Messages] = Phone
+x Extract the time. = 9
+x Extract the thing to ask. = if they take my insurance
+n The sender wants a call made. = 1
+n The office number is written in the notes. = 0
+x Extract the email address. = -
+
+@es Qué pasa con mi tarjeta? el banco me mandó un SMS que dice compra rechazada en Amazon
+c ¿Qué app debe responder? [Banca|Compras|Correo|Notas|Calendario|Mensajes|Llamadas] = Banca
+x Extract the store. = Amazon
+x Extrae el estado de la compra. = rechazada
+n The sender is asking about a bank issue. = 1
+n La persona quiere comprar algo nuevo. = 0
+
+@mix dame el resultado de 18 por 7 más 4, and then convert the 3 libras to kilos
+c Which app should handle this? [Calculator|Units|Search|Notes|Maps|Music|Timer] = Calculator
+x Extract the first calculation. = 18 por 7 más 4
+x Extrae la unidad de origen. = libras
+n The sender wants a math result. = 1
+n The sender wants to know the weather. = 0

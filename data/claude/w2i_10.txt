@@ -1,0 +1,255 @@
+@es Listo, ya subí el video al canal, pero el audio quedó bajito, así que toca editarlo otra vez
+n The sender uploaded a video to the channel. = 1
+n The audio was loud enough. = 0
+n The sender needs to edit the video again. = 1
+x Extract the platform. = canal
+x Extract the problem with the audio. = bajito
+c What kind of message is this? [a content update|a bill|a recipe|a sports score] = a content update
+s How discouraged is the sender? [not discouraged|a bit discouraged|very discouraged] = a bit discouraged
+
+@en Heard the new coffee place downtown is amazing, although a friend said the line is insane at 8am
+n The coffee place downtown is amazing, according to the sender's source. = 0.6
+n A friend said the line is long at 8am. = 1
+n The sender has been to the coffee place. = 0
+x Extract the location. = downtown
+x Extract the time with long lines. = 8am
+c What is the message about? [a restaurant recommendation|a bank alert|a sports game|a recipe] = a restaurant recommendation
+
+@mix ya me tocó otra vez el turno de la noche, and nobody wants to swap, so I'm stuck hasta el domingo
+n The sender works the night shift again. = 1
+n Nobody has agreed to swap shifts. = 1
+n The sender will finish the shift on Sunday. = 1
+x Extract the shift type. = turno de la noche
+x Extract the end day. = domingo
+c Which app should handle this? [calendar|music|maps|recipes] = calendar
+
+@en Confirmed, the event is canceled due to weather. Refunds will be processed within 5 business days
+n The event is cancelled because of weather. = 1
+n Refunds take 5 business days. = 1
+n The event will happen on Sunday. = 0
+x Extract the cause. = weather
+x Extract the refund time. = 5 business days
+c What kind of message is this? [an event notice|a love letter|a recipe|a sports result] = an event notice
+s How urgent is the message? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Ayúdame a elegir: la camisa azul o la verde para la boda, la azul combina con el saco pero la verde me hace ver más jovencito
+n The sender is choosing between two shirts for a wedding. = 1
+n The blue shirt matches the jacket. = 1
+n The green shirt makes the sender look older. = 0
+x Extract the first option. = la camisa azul
+x Extrae la razón de la camisa verde. = me hace ver más jovencito
+c What kind of request is this? [advice|a payment|a booking|a warning] = advice
+
+@mix sorry, my phone died, pero I got your text now. Yes, I can help con la mudanza el sábado
+n The sender's phone died. = 1
+n The sender got the text. = 1
+n The sender agreed to help with the move on Saturday. = 1
+x Extract the reason for the delay. = my phone died
+x Extract the task. = la mudanza
+c What kind of message is this? [a reply to a favor|a bank alert|a recipe|a sports score] = a reply to a favor
+
+@en You're right about the dates, my bad. I mixed up March and May in the spreadsheet
+n The sender admits a mistake. = 1
+n The sender mixed up March and May. = 1
+n The dates in the spreadsheet were correct. = 0
+x Extract the two months confused. = March and May
+x Extract the document. = spreadsheet
+c What kind of message is this? [an admission of error|a dinner invite|a travel plan|a recipe] = an admission of error
+
+@es Nos vemos a las 8 en la plaza, pero si llueve nos vamos al bar de la esquina, ¿va?
+n The meeting is at 8 in the plaza. = 1
+n The group would go to the bar if it rains. = 1
+n The meeting is at the bar. = 0
+x Extract the time. = 8
+x Extrae el lugar alternativo. = bar de la esquina
+c What is the message about? [a meetup plan|a bank loan|a sports result|a recipe] = a meetup plan
+
+@en Please let me know the price before you start. Last time the mechanic charged way more than the quote
+n The mechanic charged more than the quote last time. = 1
+n The sender wants the price before work starts. = 1
+n The sender agreed to the price last time. = 0
+x Extract the professional. = mechanic
+x Extract the request. = let me know the price before you start
+c What kind of message is this? [a request for a quote|a bill|a recipe|a sports update] = a request for a quote
+s How firm is the request? [neutral|firm|very firm] = firm
+
+@es Cada vez que hablamos, dices lo mismo: que vas a cambiar, y nunca lo haces
+n The other person says they will change. = 1
+n The other person always keeps their promise. = 0
+n The sender feels let down by repeated promises. = 0.85
+x Extract the repeated action. = dices lo mismo
+x Extract the promise. = que vas a cambiar
+c What kind of message is this? [a complaint about broken promises|a bill|a recipe|a travel plan] = a complaint about broken promises
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@mix hey, the package went back to the store pero no sé por qué, can you call and ask? I'm at work
+n The package went back to the store. = 1
+n The sender knows why the package returned. = 0
+n The sender asks the reader to call the store. = 1
+x Extract the item. = package
+x Extract the place. = store
+c Which app should handle this? [messages|banking|music|maps] = messages
+
+@es Me llamó la señora del apartamento para decir que el pago no le llegó, pero yo sí lo hice el lunes
+n The landlady says the payment did not arrive. = 1
+n The sender made the payment on Monday. = 1
+n The sender is unsure whether they paid. = 0
+x Extract who called. = la señora del apartamento
+x Extrae el día del pago. = el lunes
+c What is the message about? [a rent payment dispute|a recipe|a sports game|a flight] = a rent payment dispute
+
+@en I'd say the test went well, though I'm guessing a few people will still fail. We'll see
+n The sender thinks the test went well. = 0.7
+n The sender is sure some people will fail. = 0.2
+n The sender expects a few people to fail. = 1
+x Extract the guess. = a few people will still fail
+x Extract the time frame for results. = We'll see
+c What kind of message is this? [a test opinion|a bank alert|a recipe|a sports result] = a test opinion
+s How confident is the sender? [not confident|somewhat confident|very confident] = somewhat confident
+
+@es A mi abuelo le gusta el café sin azúcar, pero el de la oficina solo tiene azúcar, qué difícil
+n The grandfather likes coffee without sugar. = 1
+n The office coffee has no sugar. = 0
+n The office coffee has sugar. = 1
+x Extract the family member. = abuelo
+x Extrae lo que tiene el café de la oficina. = azúcar
+c What is the message about? [coffee preferences|a bank loan|a sports score|a recipe] = coffee preferences
+
+@mix ok bro, I finished the first draft, pero it's kinda messy, tomorrow I'll clean it up
+n The sender finished the first draft. = 1
+n The draft is clean. = 0
+n The sender plans to clean it up tomorrow. = 1
+x Extract the document state. = messy
+x Extract when the cleanup happens. = tomorrow
+c What kind of message is this? [a work status|a bill|a sports result|a recipe] = a work status
+
+@en The lamp was on the sidewalk? Honestly it's still in the trash pile, nobody took it lol
+n The lamp is still in the trash pile. = 1
+n Someone took the lamp. = 0
+n The lamp was put on the sidewalk. = 0.85
+x Extract the object. = lamp
+x Extract the place. = trash pile
+c What is the message about? [a found item|a bank alert|a recipe|a sports event] = a found item
+
+@es ¿Cuánto cuesta el pasaje a Ibagué en bus? Yo pagué 35 mil la vez pasada pero ahora dicen que subió
+n The sender asks how much the bus ticket to Ibagué costs. = 1
+n The sender paid 35 thousand last time. = 1
+n The bus fare went down. = 0
+x Extract the destination. = Ibagué
+x Extrae el monto que pagó. = 35 mil
+c What is the topic? [transport|cooking|sports|music] = transport
+
+@en If the store doesn't have my size, can you hold the blue ones for me until Friday?
+n The sender is asking about stock. = 0.85
+n The sender wants the reader to hold the blue ones. = 1
+n The store has the sender's size. = 0.4
+x Extract the color. = blue
+x Extract the holding deadline. = until Friday
+c What kind of message is this? [a shopping request|a bank loan|a sports result|a recipe] = a shopping request
+
+@mix Sorry, I'm gonna be late. El tren se dañó otra vez, pero ya voy en el bus
+n The sender will be late. = 1
+n The train is broken. = 1
+n The sender is on the train. = 0
+x Extract the transport. = bus
+x Extract what broke. = tren
+c What is the message about? [a late arrival|a bank alert|a recipe|a sports score] = a late arrival
+
+@es Más bien dicho, no sé si sea buena idea renunciar ahora. Pero el ambiente está tan pesado
+n The sender is thinking about quitting. = 1
+n The sender is sure quitting is a good idea. = 0
+n The work atmosphere is heavy. = 1
+x Extract the decision considered. = renunciar
+x Extrae cómo describe el ambiente. = tan pesado
+c What kind of message is this? [a career doubt|a bill|a recipe|a sports result] = a career doubt
+
+@en Tickets for Saturday's show are on sale now, and they're going fast. Grab them while you can
+n The show is on Saturday. = 1
+n Tickets are sold out. = 0
+n The sender recommends acting quickly. = 1
+x Extract the event day. = Saturday's
+x Extract the speed of sales. = going fast
+c What is the message about? [a concert alert|a bank loan|a recipe|a dental visit] = a concert alert
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@mix Hola, cómo estás? Quería preguntarte si tienes el número de Juan, because I lost mine, thanks!
+n The sender asks for Juan's number. = 1
+n The sender lost Juan's number. = 1
+n The sender has Juan's number. = 0
+x Extract the person. = Juan
+x Extract the item requested. = el número de Juan
+c What kind of message is this? [a contact request|a bill|a recipe|a sports result] = a contact request
+
+@es Tía, la fiesta estuvo chévere, aunque el DJ se durmió a las 3, pero el resto estuvo buenísimo
+n The party was good overall. = 1
+n The DJ fell asleep at 3. = 1
+n The sender thinks the party was boring. = 0
+x Extract the time. = 3
+x Extrae quién se durmió. = el DJ
+c What kind of message is this? [a party review|a bill|a recipe|a sports result] = a party review
+
+@en Sorry, the parking garage was full so I parked on the street, will move it before the street sweeper comes
+n The sender parked on the street. = 1
+n The sender parked in the garage. = 0
+n The sender plans to move the car before the sweeper. = 1
+x Extract the place where they parked. = the street
+x Extract the reason. = the parking garage was full
+c What kind of message is this? [an apology about parking|a recipe|a bank alert|a sports score] = an apology about parking
+
+@es Quítame de la lista de correos, por favor, ya no quiero recibir tanta promoción
+n The sender asks to be removed from the mailing list. = 1
+n The sender wants more promotions. = 0
+n The sender is unhappy with the number of promotions. = 1
+x Extract the request. = Quítame de la lista de correos
+x Extrae el tipo de mensaje no deseado. = promoción
+c What kind of request is this? [unsubscribe|a payment|a booking|a warning] = unsubscribe
+
+@mix ya no te escribo más, ok? I'm done, pero la última vez me pediste que regresara, so... bye
+n The sender will stop writing. = 1
+n The sender wants to talk again. = 0
+n The other person asked the sender to come back. = 1
+x Extract the last action. = me pediste que regresara
+x Extract the farewell. = bye
+c What kind of message is this? [a goodbye|a bill|a recipe|a sports result] = a goodbye
+
+@en Rejected again! Four rejections this month, and the recruiter says it's "very competitive"
+n The sender was rejected four times this month. = 1
+n The sender got the job. = 0
+n The recruiter called the job competitive. = 1
+x Extract the count of rejections. = Four
+x Extract what the recruiter called the job. = very competitive
+c What kind of message is this? [a job search update|a bill|a recipe|a sports score] = a job search update
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = very frustrated
+
+@es Buenas tardes, le escribo para confirmar que recibimos el pedido completo, gracias
+n The sender confirms receipt of the order. = 1
+n The order arrived incomplete. = 0
+n The sender is thanking the store. = 1
+x Extract the item status. = completo
+x Extract the action confirmed. = recibimos el pedido
+c What kind of message is this? [an order confirmation|a bill|a sports result|a recipe] = an order confirmation
+
+@mix ay no, the cake is in the oven y se me está quemando the top, quick, ¿qué hago?
+n The cake is in the oven. = 1
+n The top of the cake is burning. = 1
+n The sender is asking for advice. = 1
+x Extract the food. = cake
+x Extract the problem. = quemando
+c What is the message about? [cooking help|a bank loan|a flight|a sports score] = cooking help
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Hey, do you still have the photos from the wedding? My mom wants them for the album
+n The sender asks for wedding photos. = 1
+n The mom wants the photos for an album. = 1
+n The sender took the wedding photos. = 0.4
+x Extract the event. = wedding
+x Extract the purpose. = for the album
+c What kind of request is this? [a photo request|a bill|a recipe|a travel plan] = a photo request
+
+@mix lol mi tío nos mandó otra vez el video del gato, I've seen it like five times, pero la verdad sí me reí
+n The uncle sent a video of a cat. = 1
+n The sender has seen the video five times. = 1
+n The sender found the video funny. = 1
+x Extract the animal. = gato
+x Extract the number of views. = five times
+c What kind of message is this? [a casual share|a bank alert|a recipe|a sports result] = a casual share

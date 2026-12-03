@@ -1,0 +1,291 @@
+@en Terrible service, cold coffee, rude barista. 1 star.
+s How negative is the review? [negative|neutral|positive] = negative
+s How many stars? [1 star|2 stars|3 stars|4 stars|5 stars] = 1 star
+x Extract the staff role. = barista
+x Extract the drink problem. = cold coffee
+x Extract the place name. = -
+n The reviewer praised the coffee. = 0
+n The review is about a café. = 1
+c What is this review about? [a café|a bank|a hotel|a gym] = a café
+
+@es Pura belleza! El taller de Pereira me arregló la bicicleta en una hora y el mecánico Juanito me explicó todo. Vuelvo sin duda.
+s How satisfied is the customer? [insatisfecho|neutral|satisfecho|muy satisfecho] = muy satisfecho
+s How many stars? [1 star|2 stars|3 stars|4 stars|5 stars] = 5 stars
+x Extract the city. = Pereira
+x Extract the mechanic's name. = Juanito
+n The sender will go back. = 1
+n The mechanic did not explain the repair. = 0
+c What is the review about? [a bike repair|a hotel|a flight|a loan] = a bike repair
+
+@mix The new bakery on Maple is awesome, pero el pan de masa madre está un poco caro. Me llevé dos baguettes y I'll be back for the croissants, totally worth it.
+s How positive is the tone? [negativo|neutral|positivo|muy positivo] = positivo
+s How excited is the reviewer? [not excited|a bit excited|very excited] = a bit excited
+x Extract the street. = Maple
+x Extract the quantity. = dos baguettes
+n The sender will return for croissants. = 1
+n The sender thinks the bread is cheap. = 0
+c What is the review about? [a bakery|a gym|an airline|a bank] = a bakery
+
+@es Un desastre, el vuelo salió tres horas tarde, nos perdieron las maletas y el servicio al cliente solo me dio un número de teléfono que nunca contesta.
+s How angry is the customer? [nada|algo|mucho] = mucho
+s How many stars? [1 star|2 stars|3 stars|4 stars|5 stars] = 1 star
+x Extract the delay. = tres horas
+x Extract the lost item. = las maletas
+n The sender's bags were lost. = 1
+n The customer service line always answers. = 0
+c What is the complaint about? [airline service|hotel noise|a recipe|a bank fee] = airline service
+
+@en Hello team, I just wanted to say that the dashboard redesign looks amazing and loads way faster on my laptop. Keep it up!
+s How positive is the tone? [negative|neutral|positive] = positive
+s How polite is the message? [rude|neutral|polite|very polite] = very polite
+x Extract the update. = dashboard redesign
+x Extract the reviewer's name. = -
+n The reviewer complains about slow loading. = 0
+n The sender likes the new design. = 1
+c What is the message about? [an app update|a delivery|a bank statement|a recipe] = an app update
+
+@mix ugh, mi vecino tiene el perro ladrando desde las 5 am, the barking every single day. Ya le toqué la puerta dos veces y nada. I need sleep, en serio.
+s How angry is the sender? [nada|algo|mucho] = mucho
+s How positive is the tone? [muy negativo|negativo|neutral|positivo|muy positivo] = negativo
+x Extract the time. = 5 am
+x Extract the number of times. = dos veces
+n The sender knocked on the neighbor's door. = 1
+n The sender is happy with the neighbor. = 0
+c What is the message type? [venting|a job offer|a receipt|a travel tip] = venting
+
+@es Gracias, abuela Cata, por cuidar a los niños este fin de semana. Te quedaste hasta tarde y les hiciste pan de yuca. Te amamos.
+s How polite? [grosero|neutral|cortés|muy cortés] = muy cortés
+s How positive? [negativo|neutral|positivo|muy positivo] = muy positivo
+x Extract the person thanked. = abuela Cata
+x Extract the food. = pan de yuca
+n The kids stayed with someone this weekend. = 1
+n The sender is angry at grandma. = 0
+c What kind of message is this? [thank-you note|complaint|invoice|spam] = thank-you note
+
+@en Just paid $180 for a "premium" hotel room that smells like smoke and has a broken door lock. The front desk just shrugged. Hard no.
+s How angry is the guest? [calm|annoyed|furious] = annoyed
+s How satisfied is the guest? [unsatisfied|neutral|satisfied] = unsatisfied
+x Extract the price. = $180
+x Extract the broken feature. = broken door lock
+n The guest paid for a premium room. = 1
+n The front desk helped the guest right away. = 0
+c What is the review about? [a hotel room|a flight|a phone|a gym] = a hotel room
+
+@mix La pizza estaba decente, pero the crust was soggy y la mesera nos ignoró mucho rato. Quizás vuelva, pero solo si mejoran el servicio.
+s How many stars? [1 star|2 stars|3 stars|4 stars|5 stars] = 2 stars
+s How positive is the tone? [negative|neutral|positive] = neutral
+x Extract the problem. = the crust
+x Extract the staff role. = mesera
+n The sender might come back. = 0.8
+n The waitress served the sender quickly. = 0
+c What is the review about? [a pizza place|a bank|a dentist|a hotel] = a pizza place
+
+@es Apenas me enteré de que el gimnasio cerró sin avisar. Pagué la mensualidad hasta diciembre y ahora nadie contesta el teléfono. Quiero mi plata de vuelta.
+s How angry is the sender? [nada|algo|mucho] = mucho
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the month. = diciembre
+x Extract what the sender wants. = mi plata de vuelta
+n The gym closed without notice. = 1
+n The gym is still open. = 0
+c What does the sender want? [a refund|a new gym|a recipe|a song] = a refund
+
+@en I have never been more relaxed in my life. The yoga studio on Pine has candles, tea, and a teacher named Lena who actually listens. Booked three more classes.
+s How excited is the reviewer? [not excited|a bit excited|very excited] = a bit excited
+s How many stars? [1 star|2 stars|3 stars|4 stars|5 stars] = 5 stars
+x Extract the teacher's name. = Lena
+x Extract the studio. = yoga studio
+n The sender booked more classes. = 1
+n The sender hated the classes. = 0
+c What is the review about? [a yoga studio|a hotel|a car|a bank] = a yoga studio
+
+@mix Creo que el nuevo CEO de la empresa es buena onda, I like how he talks to the team. Por fin algo positivo en la oficina, so hopeful now.
+s How positive is the tone? [negativo|neutral|positivo|muy positivo] = positivo
+s How excited is the sender? [not excited|a bit excited|very excited] = a bit excited
+x Extract the expression. = buena onda
+x Extract the feeling. = hopeful
+n The sender is worried about the new CEO. = 0
+n The sender feels hopeful about the office. = 1
+c What is the topic? [work|cooking|sports|travel] = work
+
+@es Nunca más voy a pedir por esa app. Me llegó la comida fría, sin cubiertos y con la factura doble. Pésimo servicio, ni modo.
+s How angry? [nada|algo|mucho] = mucho
+s How many stars? [1 star|2 stars|3 stars|4 stars|5 stars] = 1 star
+x Extract the missing item. = cubiertos
+x Extract the billing problem. = factura doble
+n The sender will order again from the app. = 0
+n The bill was charged twice. = 1
+c What is the complaint about? [cold food and double billing|a broken car|a late flight|a lost phone] = cold food and double billing
+
+@en Honest review: the room was tiny and the AC was loud. The bed though? Heaven. Slept better than I have in months. Would book again, probably.
+s How many stars? [1 star|2 stars|3 stars|4 stars|5 stars] = 4 stars
+s How positive is the tone? [negative|neutral|positive] = positive
+x Extract the room problem. = tiny
+x Extract the best feature. = Heaven
+n The guest slept well. = 1
+n The guest hated the bed. = 0
+c What is the review about? [a hotel stay|a flight|a bank|a movie] = a hotel stay
+
+@mix Qué emoción, my sister got engaged!! Fuimos a cenar en el restaurante de Laureles y she said yes. Estoy llorando de felicidad, I'm crying, ya no paro.
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+s How positive is the tone? [muy negativo|negativo|neutral|positivo|muy positivo] = muy positivo
+x Extract the neighborhood. = Laureles
+x Extract the news. = engaged
+n The sender's sister got married. = 0
+n The sender is very happy. = 1
+c What is the message about? [a family celebration|a broken laptop|a loan|a flight] = a family celebration
+
+@es Los del banco me llamaron tres veces para ofrecerme un préstamo que no pedí. Ya les dije que no. Ya está bien, de verdad.
+s How angry? [nada|algo|mucho] = algo
+s How polite is the tone? [grosero|neutral|cortés|muy cortés] = neutral
+x Extract the number of calls. = tres veces
+x Extract the product offered. = un préstamo
+x Extract the sender's city. = -
+n The sender asked for a loan. = 0
+n The sender refused the loan offer. = 1
+c What kind of message is this? [a complaint about calls|a thank-you note|a recipe|a wedding invite] = a complaint about calls
+
+@en Thank you so much to the teacher, Mr. Patel, who stayed after class to help me with my essay. I finally understand the thesis now.
+s How polite is the message? [rude|neutral|polite|very polite] = very polite
+s How positive? [negative|neutral|positive] = positive
+x Extract the teacher's name. = Mr. Patel
+x Extract the assignment. = my essay
+n The sender failed the essay. = 0
+n The sender thanks a teacher. = 1
+c What kind of message is this? [thank-you note|complaint|bank alert|job offer] = thank-you note
+
+@mix No manches, the Wi-Fi in this café is trash. Literal 2 megas, y el café está rico pero no puedo trabajar. Pinche lugar, I'll go to another one.
+s How angry is the sender? [nada|algo|mucho] = algo
+s How positive is the tone? [muy negativo|negativo|neutral|positivo|muy positivo] = negativo
+x Extract the speed. = 2 megas
+x Extract the place. = café
+n The sender will try another café. = 1
+n The sender loves the wifi there. = 0
+c What is the review about? [a café|a hotel|an airline|a gym] = a café
+
+@es Me siento tan perdida después de la mudanza. No conozco a nadie, el barrio es ruidoso y extraño extraño... no sé si esto fue buena idea.
+s How anxious is the sender? [not anxious|a bit anxious|very anxious] = a bit anxious
+s How positive is the tone? [muy negativo|negativo|neutral|positivo|muy positivo] = negativo
+x Extract the event. = la mudanza
+x Extract the place. = el barrio
+n The sender moved to a new neighborhood. = 1
+n The sender knows everyone on the block. = 0
+c What is the message about? [moving stress|a restaurant review|a flight|a stock trade] = moving stress
+
+@en Bought the Kestrel backpack for my trip to Peru and honestly, it's the best $89 I've spent this year. Zipper's solid, straps are comfy, pockets for days.
+s How many stars? [1 star|2 stars|3 stars|4 stars|5 stars] = 5 stars
+s How positive? [negative|neutral|positive] = positive
+x Extract the product. = Kestrel backpack
+x Extract the price. = $89
+x Extract the color. = -
+n The reviewer found the zipper weak. = 0
+n The reviewer used the backpack for a trip. = 1
+c What is the review about? [a backpack|a hotel|a phone|a bank] = a backpack
+
+@es Por favor no me vuelvan a llamar para pedirme encuestas. Ya contesté dos y el chiste de la última ni me hizo reír. Gracias.
+s How angry is the sender? [nada|algo|mucho] = algo
+s How polite is the message? [grosero|neutral|cortés|muy cortés] = cortés
+x Extract the count. = dos
+x Extract what they keep asking for. = encuestas
+n The sender wants fewer survey calls. = 1
+n The sender enjoyed the last survey. = 0
+c What is the message type? [a complaint|a thank-you note|a job offer|a recipe] = a complaint
+
+@mix Ayer vi la película en el cine de Usaquén, the seats were wide and the sound was perfect. Pero la del final me dejó confundido, so I'm still thinking about it.
+s How excited is the sender? [not excited|a bit excited|very excited] = a bit excited
+s How positive? [negativo|neutral|positivo|muy positivo] = neutral
+x Extract the cinema. = cine de Usaquén
+x Extract the feeling about the ending. = confundido
+n The sender is still thinking about the movie. = 1
+n The sender hated the seats. = 0
+c What is the review about? [a movie theater|a hospital|a bank|a car] = a movie theater
+
+@es ¡Qué susto! El carro se apagó en plena autopista y la grúa tardó dos horas. Estoy muy agradecido con el señor que se detuvo a ayudarme.
+s How polite is the message? [grosero|neutral|cortés|muy cortés] = cortés
+s How positive is the tone? [negativo|neutral|positivo|muy positivo] = neutral
+x Extract the place. = en plena autopista
+x Extract the wait time. = dos horas
+n The sender was helped by a stranger. = 1
+n The car started right away. = 0
+c What is the message about? [a breakdown|a birthday|a sale|a concert] = a breakdown
+
+@en The customer service rep said I'd get a callback within 24 hours. That was four days ago. I'm done waiting on hold, honestly.
+s How angry is the customer? [calm|annoyed|furious] = annoyed
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+x Extract the promised time. = 24 hours
+x Extract the time passed. = four days ago
+n The customer is waiting for a callback. = 1
+n The customer got the callback quickly. = 0
+c What is the complaint about? [slow support|hotel noise|a missing bag|a late train] = slow support
+
+@mix The hike to the waterfall was brutal, pero las vistas valieron cada gota de sudor. Lo volvería a hacer mil veces. Guía Miguel, gracias por el agua!
+s How positive? [muy negativo|negativo|neutral|positivo|muy positivo] = muy positivo
+s How excited is the reviewer? [not excited|a bit excited|very excited] = very excited
+x Extract the guide. = Miguel
+x Extract the place. = waterfall
+n The guide gave water to the hikers. = 1
+n The hike was easy. = 0
+c What is the review about? [a hike|a hotel|a bank|a car] = a hike
+
+@en Packaging was gorgeous, the candles smell incredible, but one jar arrived cracked. Support sent a replacement the next morning. Solid experience overall.
+s How positive is the tone? [negative|neutral|positive] = positive
+s How many stars? [1 star|2 stars|3 stars|4 stars|5 stars] = 4 stars
+x Extract the damage. = cracked
+x Extract the timing. = the next morning
+n The support team sent a replacement. = 1
+n Every jar arrived intact. = 0
+c What is the review about? [a candle order|a car|a bank|a dinner] = a candle order
+
+@es Me duele que mi mamá ya no pueda manejar. Se nota que está frustrada, pero el médico dijo que es lo mejor por ahora. No sé cómo decírselo.
+s How positive is the tone? [muy negativo|negativo|neutral|positivo|muy positivo] = negativo
+s How anxious is the sender? [not anxious|a bit anxious|very anxious] = a bit anxious
+x Extract the family member. = mi mamá
+x Extract the professional. = el médico
+x Extract the car. = -
+n The doctor advised the mother to stop driving. = 0.8
+n The sender is happy about the decision. = 0
+c What is the message about? [a family decision|a sale|a travel plan|a work task] = a family decision
+
+@mix Let's go, the team won again! Eso fue un partido loquísimo, I'm screaming right now. Gracias a todos los que vinieron al estadio.
+s How excited is the sender? [not excited|a bit excited|very excited] = very excited
+s How positive is the tone? [muy negativo|negativo|neutral|positivo|muy positivo] = muy positivo
+x Extract the venue. = estadio
+x Extract the winning team. = the team
+n The team lost the match. = 0
+n The sender celebrates a win. = 1
+c What is the message about? [a sports win|a broken bank app|a car sale|a cold] = a sports win
+
+@es Súper agradecida por la atención en el consultorio del doctor Ibáñez. Me explicó todo con paciencia y me dio cita para la próxima semana.
+s How polite? [grosero|neutral|cortés|muy cortés] = muy cortés
+s How positive? [negativo|neutral|positivo|muy positivo] = positivo
+x Extract the doctor. = doctor Ibáñez
+x Extract the time for the next visit. = la próxima semana
+n The sender got an appointment for next week. = 1
+n The sender had a bad experience at the clinic. = 0
+c What is the review about? [a doctor visit|a car repair|a flight|a hotel] = a doctor visit
+
+@en Just finished my first 10K run!! My knees hurt but I did it. Thanks to my running buddy Tom for pushing me. Next goal: half marathon.
+s How excited? [not excited|a bit excited|very excited] = very excited
+s How positive? [negative|neutral|positive] = positive
+x Extract the distance. = 10K
+x Extract the buddy's name. = Tom
+n The sender finished a race. = 1
+n The sender quit the run. = 0
+c What is the message about? [a personal achievement|a bank error|a shopping list|a job offer] = a personal achievement
+
+@mix Tengo un examen de inglés mañana y I'm so nervous, no puedo dormir. Ojalá me vaya bien, pero I don't feel ready at all.
+s How anxious is the sender? [not anxious|a bit anxious|very anxious] = very anxious
+s How positive is the tone? [muy negativo|negativo|neutral|positivo|muy positivo] = negativo
+x Extract the exam. = examen de inglés
+x Extract the day. = mañana
+n The sender has an exam tomorrow. = 1
+n The sender feels fully prepared. = 0
+c What is the message type? [venting|a receipt|a sales pitch|a job offer] = venting
+
+@es Ojo que el hotel de Santa Marta tiene una piscina preciosa pero la wifi no funciona en las habitaciones. Trabajé desde el lobby toda la semana.
+s How many stars? [1 star|2 stars|3 stars|4 stars|5 stars] = 3 stars
+s How positive? [negativo|neutral|positivo|muy positivo] = neutral
+x Extract the city. = Santa Marta
+x Extract the praised feature. = piscina preciosa
+n The guest worked from the lobby. = 1
+n The guest was pleased with the wifi. = 0
+c What is the review about? [a hotel|a car|a bank|a phone] = a hotel

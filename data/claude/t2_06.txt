@@ -1,0 +1,240 @@
+@es Juan, la reunión con el banco es el martes a las 11. Lleva el estado de cuenta de octubre y la lista de proveedores, si no, no nos dan la línea de crédito.
+n El mensaje habla de una reunión con un banco. = 1
+n La reunión con el banco fue cancelada. = 0
+x Extrae el día de la reunión. = martes
+x Extrae la hora. = 11
+x Extrae el documento principal. = estado de cuenta de octubre
+c ¿Qué tipo de mensaje es? [recordatorio de reunión|oferta de viaje|queja de cliente|boletín médico] = recordatorio de reunión
+s ¿Qué tan importante es la reunión? [poco|bastante|muy importante] = muy importante
+
+@en Dear hiring manager, I'm writing to follow up on my application for the QA Engineer role. I'm still very interested and happy to share my portfolio.
+n The sender is following up on an application. = 1
+n The sender is withdrawing their application. = 0
+x Extract the role. = QA Engineer
+x Extract what they can share. = portfolio
+x Extract the number of years of experience. = -
+c What is the sender's intent? [follow up on a job|cancel a flight|buy a tent|report a leak] = follow up on a job
+s How eager is the sender? [not eager|somewhat eager|very eager] = very eager
+
+@mix ey the client in Guatemala wants the logo in 3 versions, pero el budget ya se acabó. Can we bill the extra or nah?
+n The client wants three logo versions. = 1
+n The client is asking for a refund. = 0
+x Extract the country. = Guatemala
+x Extract the number of versions. = 3
+x Extract the question. = bill the extra
+c What is the sender asking? [whether to bill extra work|where to eat|how to file taxes|if a bus is late] = whether to bill extra work
+s How unsure is the sender? [sure|a bit unsure|very unsure] = a bit unsure
+
+@en Heads up, the CFO is asking for the forecast by noon. Please pull the latest numbers from Looker and drop them in the shared sheet.
+n The CFO wants a forecast today. = 1
+n The forecast is due next month. = 0
+x Extract the time. = noon
+x Extract the tool. = Looker
+x Extract where to drop the numbers. = shared sheet
+c Who is asking for the forecast? [the CFO|the janitor|a customer|a recruiter] = the CFO
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Compa, el jefe quiere que trabajemos el fin de semana para salir con el release. Yo no puedo, tengo a mi hija de cumpleaños. ¿Me cubres?
+n The sender cannot work the weekend. = 1
+n The sender will work the weekend happily. = 0
+x Extrae la razón. = tengo a mi hija de cumpleaños
+x Extrae qué pide. = Me cubres
+x Extrae el evento de trabajo. = release
+c ¿Qué pide el remitente? [que alguien lo cubra|un aumento|un viaje|un perro] = que alguien lo cubra
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix Hey guys, the Mailchimp campaign went out to the wrong list, 4,000 people got the Black Friday email twice. Can marketing confirm the fix?
+n The Mailchimp campaign went out twice. = 1
+n The campaign was sent correctly to the right list. = 0
+x Extract the tool. = Mailchimp
+x Extract the number of people. = 4,000
+x Extract the campaign. = Black Friday email
+c Which team should confirm the fix? [marketing|finance|legal|catering] = marketing
+s How serious is the mistake? [minor|moderate|serious] = moderate
+
+@en Thanks for flying with us. Your business class upgrade to Madrid has been confirmed for the Dec 5 flight. Gate info will follow.
+n The sender confirms a flight upgrade. = 1
+n The flight to Madrid is cancelled. = 0
+x Extract the destination. = Madrid
+x Extract the flight date. = Dec 5
+x Extract the seat type. = business class
+c What is the notice about? [a flight upgrade|a credit card|a hotel review|a pet food sale] = a flight upgrade
+s How excited should the reader be? [not at all|mildly|very] = mildly
+
+@es Ya quedó la factura por el mantenimiento de los servidores de enero, son 2.400 dólares. Por favor, apruébala para que la pagamos esta semana.
+n The message asks for an invoice approval. = 1
+n The servers maintenance invoice is for February. = 0
+x Extrae el monto. = 2.400 dólares
+x Extrae qué mes es. = enero
+x Extrae qué quiere que hagan. = apruébala
+c ¿Qué tipo de mensaje es? [solicitud de aprobación de factura|invitación a boda|oferta de tarjeta|aviso de lluvia] = solicitud de aprobación de factura
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@en Hi, I'm the new head of product. Happy to meet the team this week. I'll send a calendar invite for Thursday's coffee chat.
+n The sender is the new head of product. = 1
+n The sender is leaving the product team. = 0
+x Extract the role. = head of product
+x Extract the day. = Thursday
+x Extract the event. = coffee chat
+c What is the purpose of the message? [introduction|billing|a shipping delay|a sports update] = introduction
+s How friendly is the tone? [formal|neutral|friendly] = friendly
+
+@mix Dude the migration from Heroku to AWS is done pero the DB failover failed twice. We need to decide if we roll back tonight o seguimos.
+n The database migration to AWS is done. = 1
+n The database failover worked perfectly both times. = 0
+x Extract the platform. = Heroku
+x Extract the component that failed. = DB failover
+x Extract the decision needed. = roll back tonight
+c What is the team deciding? [whether to roll back|what to eat|which car to buy|where to go on holiday] = whether to roll back
+s How worried is the sender? [calm|concerned|alarmed] = concerned
+
+@es Buenas, la empresa de seguridad informa que la alarma de la bodega de Barranquilla se activó a las 3 am. La policía ya fue notificada.
+n The alarm went off at the warehouse. = 1
+n The warehouse is in Cali. = 0
+x Extrae la ciudad de la bodega. = Barranquilla
+x Extrae la hora. = 3 am
+x Extrae a quién notificaron. = La policía
+c ¿Qué tipo de mensaje es? [alerta de seguridad|oferta de empleo|promoción de café|recordatorio de cumpleaños] = alerta de seguridad
+s ¿Qué tan grave es? [leve|grave|muy grave] = grave
+
+@en Congrats on closing the deal with Oracle!! The commission will show up in next month's payroll. Huge win for the team.
+n The sender congratulates a deal win. = 1
+n The commission will be paid in cash today. = 0
+x Extract the company. = Oracle
+x Extract the timing of the commission. = next month's payroll
+x Extract the sentiment. = Huge win
+c What is the sender celebrating? [a closed deal|a lost pet|a parking fine|a tax refund] = a closed deal
+s How excited is the sender? [mildly|excited|very excited] = very excited
+
+@es ¿Puedes mandarme el link de la plantilla del pitch? La última vez que la usé el Keynote no abría. Quiero repasarla antes de la presentación del lunes.
+n El remitente pide una plantilla. = 1
+n El remitente ya presentó el lunes. = 0
+x Extrae el tipo de archivo. = plantilla del pitch
+x Extrae cuándo es la presentación. = lunes
+x Extrae el programa. = Keynote
+c ¿Qué quiere el remitente? [un enlace|un boleto|una receta|un préstamo] = un enlace
+s ¿Qué tan preocupado está? [nada|algo|mucho] = algo
+
+@mix Sorry, just saw your email. I can't do the Friday deliverable, la semana está full. Can we move it to the 12th?
+n The sender can't finish by Friday. = 1
+n The sender promises to deliver Friday. = 0
+x Extract the new date. = the 12th
+x Extract the reason. = la semana está full
+x Extract the deliverable day. = Friday
+c What does the sender propose? [a new date|a budget|a new office|a refund] = a new date
+s How firm is the sender? [flexible|firm|final] = flexible
+
+@en Quick heads-up from ops: the warehouse in Dallas will be on reduced hours next week because of the storm. Ship any priority orders today.
+n The Dallas warehouse will have limited hours. = 1
+n The Dallas warehouse closes permanently. = 0
+x Extract the warehouse location. = Dallas
+x Extract the timeframe. = next week
+x Extract what to do today. = Ship any priority orders
+c What is this message about? [warehouse hours|a gym closure|a pay raise|a holiday party] = warehouse hours
+s How urgent is this update? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Acabo de firmar el acuerdo con el distribuidor de Querétaro, empieza el 1 de marzo. Gracias por la paciencia del equipo legal.
+n The sender signed an agreement with a distributor. = 1
+n The distributor deal was cancelled. = 0
+x Extrae la ciudad. = Querétaro
+x Extrae la fecha de inicio. = 1 de marzo
+x Extrae el área que ayudó. = equipo legal
+c ¿Qué tipo de mensaje es? [anuncio de acuerdo|alerta de robo|queja|receta de pan] = anuncio de acuerdo
+s ¿Qué tan agradecido es? [poco|algo|muy] = muy
+
+@mix can u approve my PTO for dec 22-26? Ya lo puse en el sistema pero no me sale aprobado y mi vuelo es el 21
+n The sender needs PTO approved. = 1
+n The sender already has PTO approved. = 0
+x Extract the dates. = dec 22-26
+x Extract the flight date. = 21
+x Extract the system. = sistema
+c What kind of request is this? [time off approval|software bug|sales lead|invoice|roommate ask] = time off approval
+
+@en Our CI pipeline is green again after the flaky test fix. Merged to main. You can rebase your branches whenever you want.
+n The CI pipeline is passing now. = 1
+n The pipeline is still failing. = 0
+x Extract the tool. = CI
+x Extract what was fixed. = flaky test
+x Extract the branch action. = rebase
+c What is the status of the pipeline? [green again|on fire|cancelled|still broken] = green again
+s How confident is the sender? [unsure|fairly confident|very confident] = fairly confident
+
+@es Oigan, el reporte de gastos de la gira a Ecuador no cuadra con las facturas. Falta un recibo de 180 dólares de la cena del jueves.
+n The expense report does not match the receipts. = 1
+n The expense report matches all receipts perfectly. = 0
+x Extrae el destino de la gira. = Ecuador
+x Extrae el monto que falta. = 180 dólares
+x Extrae el día de la cena. = jueves
+c ¿Qué tipo de mensaje es? [reclamo de finanzas|oferta de cine|aviso de tráfico|invitación a fiesta] = reclamo de finanzas
+s ¿Qué tan molesto está? [nada|algo|mucho] = algo
+
+@mix got a call from a recruiter who said I'm "perfect" pero no mencionó salario. Should I ask first or wait for them?
+n The sender wants advice about salary talks. = 1
+n The recruiter already mentioned a salary. = 0
+x Extract the job seeker's concern. = salario
+x Extract the question. = Should I ask first or wait for them?
+c What does the sender want to know? [whether to ask about pay|where to eat|if it will rain|how to tie a tie] = whether to ask about pay
+s How anxious is the sender? [calm|a bit anxious|very anxious] = a bit anxious
+
+@en Hi, our hotel block for the sales kickoff is almost full. Please register by Monday to secure your room at the Hilton downtown.
+n The hotel block is almost full. = 1
+n The hotel block has plenty of rooms left. = 0
+x Extract the event. = sales kickoff
+x Extract the hotel. = Hilton
+x Extract the deadline. = Monday
+c What does the sender want? [registration by a deadline|a bank loan|a pet sitter|a gym pass] = registration by a deadline
+s How pressing is the notice? [low|medium|high] = high
+
+@es Hola, soy la de atención a clientes. El cliente de Barcelona dice que la factura tiene el RUC mal escrito y no puede deducirla. ¿Podemos reemitirla hoy?
+n The customer says the invoice has an error. = 1
+n The customer is happy with the invoice. = 0
+x Extrae la ciudad del cliente. = Barcelona
+x Extrae el error. = RUC mal escrito
+x Extrae cuándo quieren la nueva factura. = hoy
+c ¿Qué área debe responder? [facturación|marketing|legal|ventas internacionales] = facturación
+s ¿Qué tan urgente es? [baja|media|alta] = alta
+
+@mix Dev here, the PR for the Shopify integration is blocked by the lint check. Can someone tell me what the rule is pls?
+n The PR is blocked by a lint check. = 1
+n The Shopify integration PR was merged already. = 0
+x Extract the integration. = Shopify
+x Extract the blocker. = lint check
+x Extract the request. = what the rule is
+c Which team handles this? [engineering|sales|catering|parking] = engineering
+s How stuck is the sender? [not at all|a bit|very] = a bit
+
+@en Hey team, reminder that Q4 self-reviews are due Friday. Managers, please nudge anyone who hasn't started yet.
+n The message is a deadline reminder. = 1
+n The self-reviews were due last Friday. = 0
+x Extract the review type. = self-reviews
+x Extract the day due. = Friday
+x Extract who should nudge. = Managers
+c What is the message about? [performance reviews|moving houses|a vacation|a new car] = performance reviews
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Me acaban de ofrecer el puesto de gerente de operaciones con 18 millones y bono. Tengo que decir sí o no antes del viernes, ¿qué me conviene?
+n The person got an offer for an operations manager role. = 1
+n The person has already said no to the offer. = 0
+x Extrae el puesto. = gerente de operaciones
+x Extrae el sueldo. = 18 millones
+x Extrae el plazo. = antes del viernes
+c ¿Qué pide la persona? [consejo sobre una oferta|una receta|un préstamo|un pasaje] = consejo sobre una oferta
+s ¿Qué tan dudosa está? [nada|algo|mucho] = mucho
+
+@mix the Mercado Libre listing got taken down for policy violation. Not sure what we did, pero necesitamos volver a publicar antes del Cyber Monday
+n The Mercado Libre listing was removed. = 1
+n The Mercado Libre listing is still live. = 0
+x Extract the platform. = Mercado Libre
+x Extract the reason for removal. = policy violation
+x Extract the event deadline. = Cyber Monday
+c What is the team trying to do? [republish the listing|buy a yacht|book a trip|switch jobs] = republish the listing
+s How worried is the sender? [not worried|worried|very worried] = very worried
+
+@en Hi everyone, the shared Drive folder for the Q4 board deck has moved. New link is in the wiki under Finance > Board. Please update your bookmarks.
+n The shared folder has moved. = 1
+n The board deck folder was deleted. = 0
+x Extract the quarter. = Q4
+x Extract the place of the new link. = wiki
+x Extract the document. = board deck
+c What is the purpose of the message? [a folder move notice|a travel alert|a catering order|a dentist reminder] = a folder move notice
+s How important is it to act now? [not important|somewhat important|very important] = somewhat important

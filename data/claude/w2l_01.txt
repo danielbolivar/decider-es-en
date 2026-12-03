@@ -1,0 +1,284 @@
+@es Hola Yeimy, te paso la dirección de la entrega: Calle 72 #10-34 apto 501, Bogotá. Llegan entre las 2 y las 4 pm del jueves.
+n The message gives a delivery address. = 1
+n La entrega es el lunes. = 0
+x Extract the delivery window. = entre las 2 y las 4 pm
+x Extrae el número de apartamento. = 501
+x Extract the street address. = Calle 72 #10-34
+x Extract the phone number. = -
+c ¿Qué app debe manejar esto? [mapas|notas|música|banca] = mapas
+
+@mix bro mi vuelo es el AV 8254 a Medellín, the flight leaves at 6:40 am el domingo, can you add it to my calendar?
+n The sender asks to add an event to the calendar. = 1
+n The flight is on Saturday. = 0
+x Extract the flight number. = AV 8254
+x Extract the departure time. = 6:40 am
+x Extract the destination. = Medellín
+c Which app should handle this? [calendar|music|maps|banking] = calendar
+
+@en hey can u send me the tracking for order 4471-B? the package says delivered but i never got it lol
+n The sender reports a package that never arrived. = 1
+n The sender wants to cancel the order. = 0
+x Extract the order number. = 4471-B
+x Extract the status the sender reads. = delivered
+x Extract the courier company. = -
+c What should the reply be about? [tracking info|a new phone|a flight change|a recipe] = tracking info
+
+@es Me llegó un correo de Claro de la factura por $89.900 pero el cobro dice $98.900, revisen porfa. Mi número es 310 555 0198.
+n The sender is disputing a charge. = 1
+n The sender wants to cancel their line. = 0
+x Extract the amount on the invoice. = $89.900
+x Extract the amount charged. = $98.900
+x Extract the phone number. = 310 555 0198
+x Extract the email address. = -
+c ¿Qué empresa está involucrada? [Claro|Movistar|Netflix|Rappi] = Claro
+
+@en Please confirm the hotel reservation at Casa Lupita, room 204, check-in Friday the 14th, check-out Sunday the 16th. Thanks!
+n The sender asks for a confirmation. = 1
+n The check-out is on Friday. = 0
+x Extract the room number. = 204
+x Extract the hotel name. = Casa Lupita
+x Extract the check-in day. = Friday the 14th
+x Extract the confirmation code. = -
+c What is this about? [a hotel booking|a gym membership|a car loan|a doctor visit] = a hotel booking
+
+@mix hola doc, mi cita es el 03/04 a las 9:30 am con el Dr. Restrepo, the clinic is on Carrera 15 #93-40 piso 3
+n The sender is confirming an appointment. = 1
+n The appointment is in the afternoon. = 0
+x Extract the appointment date. = 03/04
+x Extract the time. = 9:30 am
+x Extract the doctor's name. = Dr. Restrepo
+x Extract the clinic address. = Carrera 15 #93-40 piso 3
+x Extract the phone number. = -
+
+@es Hola, ¿me confirmas el pedido #A-30917 de Rappi? Ya van dos horas y el domiciliario no contesta.
+n The sender reports a late delivery. = 1
+n The order was already delivered. = 0
+x Extrae el número de pedido. = A-30917
+x Extrae cuánto tiempo lleva esperando. = dos horas
+x Extrae la empresa de entrega. = Rappi
+x Extrae el número del domiciliario. = -
+c ¿Sobre qué es la respuesta? [estado de la entrega|un estado de cuenta|un vuelo|una receta] = estado de la entrega
+
+@en Ship it to 1450 Sunset Blvd, Apt 7C, Los Angeles CA 90026. Ref order #8813-XK. Ask for a signature please.
+n The sender asks for a signature on delivery. = 1
+n The sender is paying for the item. = 0
+x Extract the ZIP code. = 90026
+x Extract the order number. = 8813-XK
+x Extract the phone number. = -
+x Extract the apartment number. = Apt 7C
+c Which app should handle this? [shipping|music|weather|calendar] = shipping
+
+@es Recuerda pagar el arriendo de $1.250.000 antes del 5 de diciembre; el depósito de $800.000 va en enero. Dile a Sofía.
+n The message is a reminder to pay rent. = 1
+n The deposit is due in December. = 0
+x Extrae el monto del depósito. = $800.000
+x Extrae la fecha límite del arriendo. = 5 de diciembre
+x Extrae el monto del arriendo. = $1.250.000
+x Extrae el número de cuenta. = -
+c ¿Qué tipo de mensaje es? [recordatorio de pago|oferta de trabajo|receta|aviso del clima] = recordatorio de pago
+
+@en Ticket #55219: customer's laptop, model Dell XPS 13, serial SN-4481-QZ, screen flickers after the update. Priority P2.
+n This is a support ticket. = 1
+n The laptop is brand new. = 0
+x Extract the ticket number. = 55219
+x Extract the serial number. = SN-4481-QZ
+x Extract the model. = Dell XPS 13
+x Extract the customer's email. = -
+s How urgent is it? [low|medium|high|critical] = medium
+
+@mix mi hermano llega el 12/11 en el vuelo LA 2331 at 8:15 pm, can you pick him up en el aeropuerto?
+n The sender asks for a pickup. = 1
+n The flight arrives in the morning. = 0
+x Extract the flight number. = LA 2331
+x Extract the arrival time. = 8:15 pm
+x Extract the arrival date. = 12/11
+x Extract the place to pick him up. = el aeropuerto
+c What is the message asking? [a ride|a loan|a recipe|a refund] = a ride
+
+@es Qué onda, ¿me pasas tu correo? es juanse.torres@gmail.com para mandarte el archivo del proyecto
+n The message includes an email address. = 1
+n El remitente va a enviar un archivo. = 1
+x Extrae el correo. = juanse.torres@gmail.com
+x Extrae qué archivo se va a mandar. = el archivo del proyecto
+x Extrae el nombre del remitente. = -
+c ¿Qué app debe manejar esto? [correo|notas|música|mapas] = correo
+
+@en Heads up: the parking garage on Main St. is closed Sat 5/9 for repairs. Use the lot at 220 Oak Ave instead.
+n The garage is open this Saturday. = 0
+n The message is a parking warning. = 1
+x Extract the closed day. = Sat 5/9
+x Extract the alternate address. = 220 Oak Ave
+x Extract the street of the garage. = Main St.
+x Extract the phone number. = -
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Mañana no puedo ir, pasado mañana sí. Reprograma la cita del 3 de marzo para el jueves 6 de marzo a las 10.
+n The sender wants to reschedule. = 1
+n The new date is March 3. = 0
+x Extrae la fecha original. = 3 de marzo
+x Extrae la nueva fecha. = jueves 6 de marzo
+x Extrae la nueva hora. = a las 10
+x Extrae el teléfono de contacto. = -
+c ¿Qué app debe manejar esto? [calendario|fotos|música|mapas] = calendario
+
+@mix quedamos en Zoom el lunes 9 de febrero at 3pm, tu link is zoom.us/j/8842019372, don't be late pls
+n The sender is confirming a meeting. = 1
+n The meeting is on Tuesday. = 0
+x Extract the meeting link. = zoom.us/j/8842019372
+x Extract the meeting day. = lunes 9 de febrero
+x Extract the meeting time. = 3pm
+x Extract the meeting password. = -
+c What kind of message is this? [meeting confirmation|bank alert|shopping list|fitness log] = meeting confirmation
+
+@es ¡Felicidades! Tu compra en Falabella por $349.990 fue aprobada. Orden 7741-0087. Tu envío llega entre el 8 y el 10 de diciembre.
+n The purchase was declined. = 0
+n The message is a purchase confirmation. = 1
+x Extract the store. = Falabella
+x Extract the order number. = 7741-0087
+x Extract the amount paid. = $349.990
+x Extract the latest delivery date. = el 10 de diciembre
+c ¿Qué app debe manejar esto? [compras|música|clima|recetas] = compras
+
+@en Just got a text from 3125550198 saying my Uber is arriving in 4 mins, plate JKL 482. Wait, I didn't call one.
+s How suspicious is this message? [not suspicious|a bit suspicious|very suspicious] = very suspicious
+n The sender thinks the ride is suspicious. = 1
+n The sender is booking a ride. = 0
+x Extract the plate. = JKL 482
+x Extract the time until arrival. = 4 mins
+x Extract the phone number. = 3125550198
+x Extract the driver's name. = -
+
+@mix ok so the Airbnb in Cartagena es en Calle del Arsenal #8-29, check in at 3 pm, la llave está en la caja con código 4482
+n The message gives check-in instructions. = 1
+n The check-in is at 3 am. = 0
+x Extract the address. = Calle del Arsenal #8-29
+x Extract the lock box code. = 4482
+x Extract the check-in time. = 3 pm
+x Extract the Wi-Fi password. = -
+c What is this about? [a rental stay|a restaurant|a bank loan|a gym] = a rental stay
+
+@mix just transferred $2,300 MXN a Carla por Mercado Pago for the tickets, she said 2 tickets de $1,150 each. ¿Me confirmas?
+n The sender paid for tickets. = 1
+n The sender is asking for a refund. = 0
+x Extract the total amount. = $2,300 MXN
+x Extract the per-ticket amount. = $1,150
+x Extract the recipient. = Carla
+x Extract the payment app. = Mercado Pago
+c Which app should handle this? [banking|music|travel|notes] = banking
+
+@es Acabo de ver el Hyundai Tucson placa HNS-482 en el parqueadero, rayado por un lado. Te mando fotos después.
+n El mensaje reporta daño a un vehículo. = 1
+n El vehículo fue robado. = 0
+x Extrae la placa. = HNS-482
+x Extrae el modelo del carro. = Hyundai Tucson
+x Extrae el lugar. = el parqueadero
+x Extrae el número de póliza. = -
+s ¿Qué tan grave es el daño? [leve|moderado|grave] = leve
+
+@mix tengo que pagar la tarjeta Visa terminada en 4417 antes del 15/12, minimum payment is $180.000 so the rest puedo diferirlo?
+n The sender has a card payment due. = 1
+n The sender already paid the card. = 0
+x Extract the card digits. = 4417
+x Extract the due date. = 15/12
+x Extract the minimum payment. = $180.000
+x Extract the bank name. = -
+c What should the reply be about? [card payment|car insurance|flight change|gym membership] = card payment
+
+@en Pls send the invoice to billing@brightlane.co, PO 88-3341, total €1,249.00. Net 30. Thanks.
+n The sender asks for an invoice. = 1
+n The invoice is already paid. = 0
+x Extract the email. = billing@brightlane.co
+x Extract the PO number. = 88-3341
+x Extract the total. = €1,249.00
+x Extract the bank account. = -
+c Which app should handle this? [billing|music|weather|maps] = billing
+
+@es Hola! La reserva en el vuelo IB 6043 de Bogotá a Madrid salió el 2 de diciembre pero la hora de salida cambió: ahora sale 11:55 p. m. Revisa tu correo.
+n The flight departure time changed. = 1
+n The flight leaves in the morning. = 0
+x Extrae el número de vuelo. = IB 6043
+x Extrae la nueva hora de salida. = 11:55 p. m.
+x Extrae el destino. = Madrid
+x Extrae el nombre de la aerolínea. = -
+c ¿Qué tipo de mensaje es? [cambio de vuelo|factura|cita médica|promoción] = cambio de vuelo
+
+@en Hey it's Mia. My landlord's rent check bounced??? I'm sure I sent $1,850 on 11/28 via Zelle. Can you check?
+n The sender thinks the rent payment failed. = 1
+n The sender is asking for a refund. = 0
+x Extract the amount. = $1,850
+x Extract the date sent. = 11/28
+x Extract the payment method. = Zelle
+x Extract the bank name. = -
+s How upset is the sender? [not upset|a bit upset|very upset] = very upset
+
+@en Reminder: the Hilton reservation #HLT-20931 is for 2 guests, check-out 12/06, late checkout at 2pm is available for $30.
+n The message mentions a late checkout fee. = 1
+n The reservation is for four guests. = 0
+x Extract the reservation number. = HLT-20931
+x Extract the late checkout cost. = $30
+x Extract the check-out date. = 12/06
+x Extract the phone number. = -
+c What kind of message is this? [hotel reminder|tax form|gym invite|sports news] = hotel reminder
+
+@mix che, the ticket del concierto sale a las 8:00pm el viernes, the venue es el Movistar Arena, dale, can you ponerme 2 entradas?
+n The sender asks for tickets. = 1
+n The concert is on Monday. = 0
+x Extract the venue. = Movistar Arena
+x Extract the time. = 8:00pm
+x Extract the number of tickets. = 2
+x Extract the ticket provider. = -
+c What is the message? [ticket request|bank statement|recipe|school notice] = ticket request
+
+@es ¿Alguien tiene el código de descuento de Rappi? El pedido fue por $34.500 hace como 3 días y no sé cómo pedirlo.
+n The sender wants a discount code. = 1
+n The sender is asking for a refund. = 0
+x Extrae el monto del pedido. = $34.500
+x Extrae el tiempo transcurrido. = 3 días
+x Extrae la app. = Rappi
+x Extrae el código. = -
+c ¿Qué quiere la persona? [un código de descuento|cancelar una suscripción|cambiar de banco|una receta] = un código de descuento
+
+@en Ok so my car is a Toyota Corolla, plate ABC 1234, and the insurance policy number is 77-9012-44. The claim is already open.
+n The claim is already filed. = 1
+n The car is a Honda. = 0
+x Extract the plate. = ABC 1234
+x Extract the policy number. = 77-9012-44
+x Extract the car model. = Toyota Corolla
+x Extract the phone number. = -
+c What kind of message is this? [insurance details|car sale|parking ticket|a recipe] = insurance details
+
+@mix Llegué al hostal en Medellín, room 12B, the wifi password is "rosalia2026", ya subí my bags, see you later
+n The sender has arrived at the hostel. = 1
+n The sender has not checked in yet. = 0
+x Extract the room number. = 12B
+x Extract the city. = Medellín
+x Extract the wifi password. = rosalia2026
+x Extract the phone number. = -
+c What is the message mainly about? [arriving at a place|a salary|a sports result|a recipe] = arriving at a place
+
+@es Hola, soy Daniela de la clínica Santa Fe. Tu examen de sangre quedó listo, puedes recogerlo el 9 de enero desde las 8 a. m. con el documento de identidad.
+n The message is from a clinic. = 1
+n The exam results are not ready yet. = 0
+x Extrae la fecha para recogerlo. = 9 de enero
+x Extrae la hora de inicio. = desde las 8 a. m.
+x Extrae el nombre de la clínica. = clínica Santa Fe
+x Extrae el número de teléfono. = -
+c ¿Qué tipo de mensaje es? [aviso médico|oferta de trabajo|alerta de banco|promoción] = aviso médico
+
+@en Your Amazon order 113-7758204-1190 has shipped! Arriving Tue, Dec 9 between 2 and 6 PM. Track at amzn.to/3Kd9Qz
+n The order has been shipped. = 1
+n The package arrives on Friday. = 0
+x Extract the order number. = 113-7758204-1190
+x Extract the delivery window. = between 2 and 6 PM
+x Extract the short link. = amzn.to/3Kd9Qz
+x Extract the seller name. = -
+c What kind of message is this? [shipping update|bank alert|dating app|school notice] = shipping update
+
+@mix ey, la fiesta es el sábado 18 de julio at my place, you know the drill, traigan hielo pero no tanto jaja
+n The sender is inviting people to a party. = 1
+n The party is on a Monday. = 0
+x Extract the date. = sábado 18 de julio
+x Extract what to bring. = hielo
+x Extract the location. = my place
+x Extract the phone number. = -
+c What kind of message is this? [party invite|bank statement|work request|doctor note] = party invite

@@ -1,0 +1,259 @@
+@en Note to self: call the health plan about the out-of-network charge from the lab, they said they'd reverse it if I ask
+n The sender plans to call the health plan. = 1
+n The sender already got the charge reversed. = 0
+x Extract the company. = health plan
+x Extract the charge type. = out-of-network charge
+x Extract the place of the charge. = the lab
+c What kind of note is this? [a task to do|a poem|a grocery receipt|a movie review] = a task to do
+s How important is the task? [low|medium|high] = medium
+
+@es Buenas, soy la coordinadora de becas, le recuerdo que la renovación de su beca vence el 31 de julio. Suba el promedio y los soportes a la plataforma.
+n The coordinator is reminding the student of a renewal. = 1
+n La beca se renueva automáticamente sin requisitos. = 0
+x Extrae el cargo de quien escribe. = coordinadora de becas
+x Extrae la fecha de vencimiento. = 31 de julio
+x Extrae el medio para subir los documentos. = plataforma
+c What should the student do? [upload grades and supports|buy a bus pass|book a hotel|cancel a subscription] = upload grades and supports
+s How urgent is the reminder? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix bro the nutritionist sent me a 7-day meal plan but it's all tofu and kale, honestly no way
+n The sender dislikes the meal plan. = 1
+n The sender loves the nutritionist's food list. = 0
+x Extract the food. = tofu and kale
+x Extract the plan length. = 7-day
+x Extract the meal time. = -
+s How strongly does the sender dislike it? [mildly|moderately|strongly] = strongly
+c Which app should handle this? [health|music|banking|maps] = health
+
+@en Hi, I'd like to request a meeting with my professor to talk about my grade in Organic Chem. Is Tuesday at 2 possible?
+n The student is requesting a meeting. = 1
+n The student is withdrawing from the course. = 0
+x Extract the course. = Organic Chem
+x Extract the proposed day and time. = Tuesday at 2
+x Extract the meeting purpose. = my grade
+c What is the message type? [meeting request|bank statement|gym promo|travel notice] = meeting request
+s How formal is the message? [informal|neutral|formal] = formal
+
+@es jajaja me pasó otra vez, el parcial de química era el lunes y yo creí que era el martes, ya nada que hacer
+n The student missed a chemistry exam. = 1
+n El estudiante presentó el parcial de química el martes. = 0
+x Extrae la materia. = química
+x Extrae el día que creía. = martes
+x Extract the teacher's name. = -
+c What is the tone of the message? [self-mocking|angry|formal|sad about a death] = self-mocking
+s How much damage does the sender think it caused? [little|some|a lot] = a lot
+
+@mix Hi, I'm Dr. Alvarez's office. Your lab results came in, please call us back at 555-0147 today
+n The office is asking for a phone call. = 1
+n The lab results are not ready yet. = 0
+x Extract the doctor's name. = Alvarez
+x Extract the phone number. = 555-0147
+x Extract the deadline. = today
+x Extract the insurance company. = -
+c What should the reader do? [call the office|pay a fine|reply with a photo|cancel a flight] = call the office
+s How urgent is the call? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@en Congrats on your acceptance to UT Austin! Orientation is in June. Please submit your housing deposit by May 1.
+n The message is about a university acceptance. = 1
+n The housing deposit is due in July. = 0
+x Extract the university. = UT Austin
+x Extract the orientation month. = June
+x Extract the deposit deadline. = May 1
+x Extract the scholarship amount. = -
+c Which category fits best? [admission|parking|dental|shopping] = admission
+
+@es Oye, no sé cómo voy a pagar el semestre, mi papá perdió el trabajo. ¿Hay alguna opción de crédito o ayuda?
+n The student needs financial help. = 1
+n El padre del estudiante tiene un trabajo estable. = 0
+x Extrae la causa. = perdió el trabajo
+x Extrae lo que necesita pagar. = el semestre
+x Extract the amount. = -
+s How stressed is the person? [not stressed|a bit stressed|very stressed] = very stressed
+c What is the person asking about? [financial aid options|a gym discount|a dentist visit|a car accident] = financial aid options
+
+@mix Estoy harta de que nadie me diga nada del reembolso de la matrícula. I emailed three times y nada, qué pena
+n The sender is frustrated about a tuition refund. = 1
+n The sender is happy with the refund process. = 0
+x Extract the item being refunded. = matrícula
+x Extract the number of emails. = three
+x Extract the channel used. = email
+s How upset is the sender? [not upset|a bit upset|very upset] = very upset
+c What kind of issue is this? [a refund complaint|a new job|a holiday|a concert] = a refund complaint
+
+@en Heard the chem lab was cancelled tomorrow. Anyone know if we still need to submit the pre-lab online?
+n The sender heard the lab was cancelled. = 1
+n The lab is happening tomorrow as scheduled. = 0
+x Extract the class. = chem lab
+x Extract the day. = tomorrow
+x Extract the online task. = pre-lab
+c What is the sender unsure about? [whether to submit the pre-lab|where to park|what to eat|how to pay rent] = whether to submit the pre-lab
+s How confused is the sender? [not confused|a bit confused|very confused] = a bit confused
+
+@es Buenos días, el colegio informa que el uso de uniforme es obligatorio para la foto escolar del 14 de agosto
+n The school is announcing a uniform rule. = 1
+n La foto escolar no requiere uniforme. = 0
+x Extract the event. = foto escolar
+x Extract the date. = 14 de agosto
+x Extract the item. = uniforme
+c What kind of notice is this? [school dress code|bank alert|restaurant promo|car recall] = school dress code
+s How strict is the rule? [flexible|somewhat strict|very strict] = very strict
+
+@mix yo please, my grad school app asks for a personal statement of 800 words, I've written 200 and I'm dying
+n The sender is struggling with an application essay. = 1
+n The sender has finished the personal statement. = 0
+x Extract the document. = personal statement
+x Extract the word target. = 800 words
+x Extract the current length. = 200
+s How overwhelmed is the sender? [calm|a bit overwhelmed|very overwhelmed] = very overwhelmed
+c Which app should handle this? [notes|maps|music|banking] = notes
+
+@en Your diabetes supplies refill is ready for pickup at the CVS on Elm St. ID required.
+n The message is about a medicine refill. = 1
+n The supplies are not ready yet. = 0
+x Extract the item. = diabetes supplies
+x Extract the store. = CVS
+x Extract the street. = Elm St
+x Extract the price. = -
+c What is the message type? [pharmacy notice|school bulletin|gym promotion|bank statement] = pharmacy notice
+
+@es Hijo, te cambié la cita con el dentista para el sábado a las 11, no vayas el viernes porque ya no atienden
+n The parent changed a dentist appointment. = 1
+n La cita con el dentista sigue el viernes. = 0
+x Extrae el profesional. = dentista
+x Extrae el día nuevo. = sábado
+x Extract the hour. = 11
+c Who most likely sent this message? [a parent|a bank|a pharmacist|a teacher] = a parent
+s How urgent is it? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix Ojo: the midterm review is Thursday at 5, pero la sala cambió a 210. Bring ur calc book.
+n The review session location changed. = 1
+n The midterm review is on Friday. = 0
+x Extract the event. = midterm review
+x Extract the new room. = 210
+x Extract the item. = calc book
+x Extract the sender's office. = -
+c Which app should handle this? [calendar|maps|music|banking] = calendar
+s How important is the change? [low|medium|high] = medium
+
+@en Our kid has a fever of 102 and his school asked us to pick him up. Can you help me find urgent care nearby?
+n The parent needs urgent care. = 1
+n The child is at home sleeping. = 0
+x Extract the symptom. = fever of 102
+x Extract the requested help. = urgent care
+x Extract the location. = nearby
+s How urgent is this? [not urgent|somewhat urgent|very urgent] = very urgent
+c What is the request? [find urgent care|book a flight|cancel a gym plan|order groceries] = find urgent care
+
+@es Quería decirte que ya me siento mejor desde que empecé la terapia, aunque todavía tengo días malos
+n The person reports improvement in therapy. = 1
+n La persona dejó la terapia la semana pasada. = 0
+x Extrae el tratamiento. = terapia
+x Extrae cómo se siente ahora. = mejor
+x Extrae el tipo de días. = malos
+c What is the tone of the message? [hopeful with some struggle|angry at a boss|bored with TV|excited about a trip] = hopeful with some struggle
+s How positive is the message? [negativo|neutral|positivo] = positivo
+
+@mix Alguien sabe si el aula 4B tiene wifi? the online exam is in there tmrw and mi internet at home is dead
+n The sender needs internet for an exam. = 1
+n The sender's home internet works fine. = 0
+x Extract the room. = 4B
+x Extract the exam format. = online exam
+x Extract the day. = tmrw
+x Extract the internet provider. = -
+c What is the question about? [campus wifi access|a grocery delivery|a sports game|a dentist visit] = campus wifi access
+s How urgent is the question? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Dear families, the parent-teacher conferences are on Feb 9 and 10. Sign-up sheets go home Monday.
+n The school is announcing conferences. = 1
+n The conferences are held in May. = 0
+x Extract the event. = parent-teacher conferences
+x Extract the dates. = Feb 9 and 10
+x Extract the sign-up day. = Monday
+c What should families do? [sign up for a slot|buy uniforms|pay a fee|book a flight] = sign up for a slot
+s How important is this notice? [low|medium|high] = medium
+
+@es Voy a la cita con el neurólogo mañana a las 9, ¿me acompañas? Me da miedo que me hagan un escáner
+n The person asks for company at a medical visit. = 1
+n La persona no tiene ninguna cita médica esta semana. = 0
+x Extrae el especialista. = neurólogo
+x Extrae la hora. = 9
+x Extract the scheduled test. = escáner
+c What is the request about? [company at a medical visit|a bank loan|an oil change|a wedding gift] = company at a medical visit
+s How scared is the person? [not scared|a bit scared|very scared] = very scared
+
+@mix dude, the coach moved the practice to 6am on Wed, la beca de atletismo depends on attendance so don't be late
+n The coach moved a practice time. = 1
+n The practice is at 6pm on Wednesday. = 0
+x Extract the activity. = practice
+x Extract the new time. = 6am
+x Extract the consequence. = depends on attendance
+x Extract the donor name. = -
+c Which category fits best? [sports schedule|tax form|bank notice|movie] = sports schedule
+s How strict is the warning? [mild|firm|very firm] = firm
+
+@en Parents, the 7th grade science fair permission slips are due Thursday. Students without a slip cannot participate.
+n The message is about a permission slip. = 1
+n Students can join the fair without a slip. = 0
+x Extract the event. = science fair
+x Extract the due day. = Thursday
+x Extract the grade. = 7th grade
+c What should parents do? [return the permission slip|buy a trophy|sign a loan|book a bus] = return the permission slip
+s How strict is the requirement? [flexible|somewhat strict|very strict] = very strict
+
+@es Doctor, después de la operación me duele el pecho cuando respiro profundo, ¿es normal o debo ir a urgencias?
+n The patient describes pain after surgery. = 1
+n El paciente no ha tenido ninguna operación. = 0
+x Extrae el síntoma. = me duele el pecho
+x Extrae la situación. = después de la operación
+x Extract the destination. = urgencias
+s How urgent is this? [low|medium|high] = high
+c What is the person asking? [whether to go to the ER|how to pay the bill|where to park|when to renew a license] = whether to go to the ER
+
+@mix So my scholarship renewal form is in the portal, pero I need to upload 2 letters from profs before Jan 15
+n The student must upload documents for a scholarship. = 1
+n The scholarship renewal needs no documents. = 0
+x Extract the document. = scholarship renewal form
+x Extract the number of letters. = 2
+x Extract the deadline. = Jan 15
+x Extract the signer. = -
+c What kind of task is this? [scholarship paperwork|a dentist visit|a car service|a music download] = scholarship paperwork
+s How pressed for time is the sender? [not pressed|a bit pressed|very pressed] = a bit pressed
+
+@mix Hey prof, sorry, I'm gonna miss the lab tmrw because my car broke down. Can I make it up on Thursday?
+n The student will miss the lab. = 1
+n The student's car is working fine. = 0
+x Extract the class. = lab
+x Extract the day. = tmrw
+x Extract the reason. = my car broke down
+x Extract the alternate day. = Thursday
+c What is the message type? [absence notice|job offer|bank alert|recipe] = absence notice
+s How apologetic is the sender? [not apologetic|a bit apologetic|very apologetic] = a bit apologetic
+
+@es Padres de familia: el colegio suspenderá el servicio de cafetería por dos semanas por remodelación. Traigan lonche para sus hijos.
+n The school suspends the cafeteria for two weeks. = 1
+n La cafetería seguirá funcionando sin cambios. = 0
+x Extrae el servicio suspendido. = cafetería
+x Extrae cuánto tiempo. = dos semanas
+x Extrae el motivo. = remodelación
+x Extrae la hora de cierre. = -
+c What should parents do? [pack lunch for their children|buy a bus pass|sign a loan|book a flight] = pack lunch for their children
+s How important is the notice? [low|medium|high] = medium
+
+@en Ms. Chen, could you please check if my son's IEP meeting is still on Wednesday? I can't find the invite in my email.
+n The parent is asking about a meeting. = 1
+n The IEP meeting was moved to Friday. = 0
+x Extract the teacher's name. = Chen
+x Extract the meeting type. = IEP meeting
+x Extract the day. = Wednesday
+x Extract the email status. = can't find the invite
+c What does the parent want? [confirm a meeting|pay a fee|buy a laptop|cancel a class] = confirm a meeting
+s How stressed does the parent sound? [not stressed|a bit stressed|very stressed] = a bit stressed
+
+@mix Acabo de salir de la clase de química, the professor says the test is curved but idk if it helps me, aprobé?
+n The sender is unsure if they passed. = 1
+n The sender knows their test score for sure. = 0
+x Extract the class. = química
+x Extract the grading method. = curved
+x Extract the sender's feeling. = idk
+c What is the sender talking about? [a test result|a dentist visit|a gym pass|a car rental] = a test result
+s How unsure is the sender? [not unsure|a bit unsure|very unsure] = very unsure

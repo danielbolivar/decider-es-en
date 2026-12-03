@@ -1,0 +1,235 @@
+@en hey, the offsite is in Cancún this year, flights booked for the 14th, hotel is the Moon Palace. Can you send me your passport info by tomorrow so I can add you to the group booking?
+n The offsite is in Cancún. = 1
+n The offsite was moved to Lisbon. = 0
+x Extract the destination. = Cancún
+x Extract the date of the flights. = 14th
+x Extract the hotel name. = Moon Palace
+c What does the sender need from the reader? [passport info|a signed contract|a car key|a dinner order] = passport info
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Hola María, soy Rodrigo de compras. La orden de compra 8812 está pendiente de aprobación desde el lunes, ¿me ayudas a destrabarla? Gracias.
+n El remitente pide aprobar una orden de compra. = 1
+n La orden de compra 8812 ya fue aprobada. = 0
+x Extrae el número de orden. = 8812
+x Extrae el nombre de la persona. = María
+x Extrae desde cuándo está pendiente. = el lunes
+c ¿Qué tipo de mensaje es? [solicitud de aprobación|invitación a almorzar|boletín|aviso de seguridad] = solicitud de aprobación
+s ¿Qué tan urgente es? [no urgente|algo urgente|muy urgente] = algo urgente
+
+@mix yo en mi cabeza: post the job ad for the backend dev on LinkedIn el viernes y meter el salario en el texto para que no pierda gente
+n The sender wants to post a job ad on LinkedIn. = 1
+n The sender wants to post an ad on Instagram. = 0
+x Extract the job role. = backend dev
+x Extract the day to post. = viernes
+x Extract the platform. = LinkedIn
+c Which app should handle this? [recruiting|music|photos|weather] = recruiting
+s How committed is the sender to the plan? [unsure|fairly committed|fully committed] = fairly committed
+
+@en Your order for 40 ergonomic chairs has shipped. Expected delivery is Dec 9 between 8am and noon. Signature required.
+n The order has shipped. = 1
+n The chairs were cancelled. = 0
+x Extract the quantity. = 40
+x Extract the delivery window. = 8am and noon
+x Extract the delivery date. = Dec 9
+c What kind of message is this? [shipping notice|job offer|sales pitch|legal warning] = shipping notice
+s How important is the notice? [low|medium|high] = medium
+
+@es Te comparto el borrador de la carta de renuncia para que la revises. No la mandes todavía, primero quiero hablar con mi jefe.
+n El remitente pide revisar un documento. = 1
+n El remitente ya envió la carta de renuncia. = 0
+x Extrae qué documento es. = carta de renuncia
+x Extrae qué quiere hacer primero. = hablar con mi jefe
+c ¿Qué quiere el remitente que haga la otra persona? [revisar el borrador|firmar un cheque|comprar un pasaje|llamar a la policía] = revisar el borrador
+s ¿Qué tan decidido está? [dudoso|algo decidido|muy decidido] = algo decidido
+
+@mix Hey Ana, the investor deck is almost ready pero falta el slide de unit economics. Can you pull the CAC and LTV numbers from the dashboard today?
+n The deck is missing a slide. = 1
+n The investor deck is fully finished. = 0
+x Extract the missing slide. = unit economics
+x Extract the numbers requested. = CAC and LTV
+x Extract the person being addressed. = Ana
+c What is the sender asking for? [data from the dashboard|a new laptop|a parking pass|a ride] = data from the dashboard
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@en Dear applicant, we regret to inform you that the position has been filled. We appreciate your interest and wish you the best.
+n The position is no longer open. = 1
+n The applicant was offered the job. = 0
+x Extract the status. = filled
+x Extract the sender's wish. = wish you the best
+c What is the message's outcome? [position filled|interview scheduled|offer accepted|salary raised] = position filled
+s How warm is the tone? [cold|neutral|warm] = neutral
+
+@es Oye, ¿cuánto nos cobra la agencia por la campaña de Navidad? Me pasaron tres cotizaciones pero no me cuadran los números.
+n El remitente pregunta por el costo de una campaña. = 1
+n El remitente ya pagó la campaña. = 0
+x Extrae el evento de la campaña. = Navidad
+x Extrae cuántas cotizaciones tiene. = tres
+x Extrae el nombre de la agencia. = -
+c ¿Qué tipo de mensaje es? [pregunta de presupuesto|mensaje de amor|receta|aviso de salud] = pregunta de presupuesto
+s ¿Qué tan confundido está? [nada|algo|mucho] = algo
+
+@mix Bro, el deploy de anoche dejó la app caída en iOS. Users are seeing a white screen. Hotfix going out in 20 min
+n The sender reports a broken iOS app. = 1
+n The app works fine on iOS. = 0
+x Extract the platform. = iOS
+x Extract the time for the hotfix. = 20 min
+x Extract the symptom. = white screen
+c What is the team doing? [shipping a hotfix|planning a party|cleaning the office|writing a poem] = shipping a hotfix
+s How bad is the situation? [minor|bad|critical] = bad
+
+@en Reminder: your timesheet for the week of Nov 24 is still missing. Please submit it by end of day to get paid on time.
+n The timesheet is missing. = 1
+n The employee already submitted the timesheet. = 0
+x Extract the week. = Nov 24
+x Extract the deadline. = end of day
+x Extract the reward. = paid on time
+c What is the message asking for? [submit a timesheet|renew a passport|book a meeting|share a document] = submit a timesheet
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Acá te mando la transcripción de la entrevista con el candidato de Cali. Dice que quiere sueldo de 12 millones y que puede empezar en enero.
+n El mensaje incluye una transcripción de una entrevista. = 1
+n El candidato quiere empezar en marzo. = 0
+x Extrae la ciudad del candidato. = Cali
+x Extrae el sueldo pedido. = 12 millones
+x Extrae cuándo puede empezar. = enero
+c ¿Qué tipo de documento se envía? [transcripción de entrevista|factura|mapa|boletín escolar] = transcripción de entrevista
+s ¿Qué tan interesado parece el candidato? [poco|regular|muy interesado] = muy interesado
+
+@mix ok I think we should pause the ads campaign, el CPA se subió a 80 dólares y no estamos vendiendo nada. Let's review on Monday
+n The sender wants to pause the ads campaign. = 1
+n The ads campaign is performing very well. = 0
+x Extract the metric. = CPA
+x Extract the new value. = 80 dólares
+x Extract the review day. = Monday
+c What should be done with the campaign? [pause it|double the budget|delete the account|ignore it] = pause it
+s How confident is the sender? [unsure|fairly sure|very sure] = fairly sure
+
+@en Nice work on the Hubspot migration! The sales team says the dashboards load twice as fast now. Let's celebrate at the next team lunch.
+n The Hubspot migration is praised. = 1
+n The sales team says the dashboards are slower now. = 0
+x Extract the tool. = Hubspot
+x Extract the event. = team lunch
+x Extract the speed claim. = twice as fast
+c What is the message about? [praise for work done|a late invoice|a job rejection|a parking fine] = praise for work done
+s How positive is the tone? [negative|neutral|positive] = positive
+
+@es Buenos días, quería confirmar si la reunión del comité de dirección sigue el 16 o si pasa a la siguiente semana. Gracias de antemano.
+n The sender asks whether a meeting date changed. = 1
+n The sender confirms the committee meeting is cancelled. = 0
+x Extrae el nombre del comité. = comité de dirección
+x Extrae la fecha en duda. = 16
+c ¿Qué quiere saber el remitente? [si la reunión cambió|cuánto cuesta el café|cómo llegar|qué comer] = si la reunión cambió
+s ¿Qué tan formal es? [informal|neutral|formal] = formal
+
+@mix Heads up: the Adobe license renewal is due next month, $1.200 per seat. Should we drop 3 seats or keep them all?
+n The sender asks whether to drop seats. = 1
+n The license renewal is due this week. = 0
+x Extract the vendor. = Adobe
+x Extract the cost per seat. = $1.200
+x Extract the number of seats. = 3
+c What decision is needed? [cut seats or keep all|buy a new car|change the office|hire a chef] = cut seats or keep all
+s How pressing is the question? [not pressing|somewhat pressing|very pressing] = somewhat pressing
+
+@en Hey! Sorry for ghosting the proposal. My dog had surgery and I've been out. Can we push our call to Monday?
+n The sender wants to reschedule a call. = 1
+n The sender is ready to sign the proposal today. = 0
+x Extract the day. = Monday
+x Extract the reason. = My dog had surgery
+c What is the sender asking for? [a reschedule|a refund|a meeting now|a loan] = a reschedule
+s How apologetic is the sender? [not at all|somewhat|very] = very
+
+@es Te escribo como jefa de RRHH: el bono de productividad se pagará con la nómina de la quincena del 15. Si tienes dudas con el monto, habla con tu líder.
+n The bonus is paid with the payroll on the 15th. = 1
+n The bonus will be paid in January. = 0
+x Extrae el tipo de pago. = bono de productividad
+x Extrae la fecha de pago. = quincena del 15
+x Extrae con quién hablar. = líder
+c ¿De qué área viene el mensaje? [recursos humanos|sistemas|almacén|ventas] = recursos humanos
+s ¿Qué tan importante es? [baja|media|alta] = media
+
+@mix El cliente de Lima quiere un descuento de 15%, pero the margin is already thin. I'll say no unless you think it's worth it
+n The sender is asking for an opinion. = 1
+n The client is getting a 15% discount approved. = 0
+x Extract the client's city. = Lima
+x Extract the discount. = 15%
+x Extract the metric. = margin
+c What is the sender most worried about? [margins|traffic|food|weather] = margins
+s How firm is the sender's position? [open|leaning no|set on no] = leaning no
+
+@en I know you're slammed, but the investors need the cap table by EOD. Can you pull it from Carta and send it to Jess?
+n The sender needs the cap table urgently. = 1
+n The investors do not need any document today. = 0
+x Extract the document. = cap table
+x Extract the tool. = Carta
+x Extract the recipient. = Jess
+c Who is the sender asking to help? [the reader|the investors|the landlord|the mailman] = the reader
+s How urgent is the ask? [low|medium|high] = high
+
+@es Me llegó un correo de "soporte" de la nómina pidiendo mi clave para actualizar mis datos. ¿Es real o es estafa? No respondí.
+n The sender received a suspicious email. = 1
+n The sender already gave the password. = 0
+x Extrae qué pidieron. = mi clave
+x Extrae el área que parece. = nómina
+c ¿Qué debería hacer la persona? [no responder y avisar a RRHH|dar la clave|reenviar a un amigo|pagar una multa] = no responder y avisar a RRHH
+s ¿Qué tan sospechoso es? [nada|algo|mucho] = mucho
+
+@mix Pls tell the recruiter I'm not interested in the role anymore, I just accepted another offer. Gracias!
+n The sender declines the job role. = 1
+n The sender accepted the job offer from the recruiter. = 0
+x Extract who should be told. = recruiter
+x Extract the decision. = not interested in the role anymore
+c What is the sender doing? [declining an offer|asking for a raise|booking a flight|sending a recipe] = declining an offer
+s How polite is the message? [rude|neutral|polite] = polite
+
+@en Team: we've closed the Q3 books. Revenue was $2.4M, 8% above forecast. Thanks for pushing through the crunch.
+n Revenue exceeded forecast. = 1
+n Revenue fell short of the forecast. = 0
+x Extract the revenue. = $2.4M
+x Extract the period. = Q3
+x Extract the percentage above forecast. = 8%
+c What kind of message is this? [finance update|weather alert|team lunch|sports news] = finance update
+s How proud is the sender? [not proud|somewhat proud|very proud] = very proud
+
+@es Oigan, el cliente de Bucaramanga quiere saber si ya se resolvió el error del correo. Me dijo que llevan tres días esperando.
+n The client has been waiting for three days. = 1
+n The client's email issue was resolved yesterday. = 0
+x Extrae la ciudad. = Bucaramanga
+x Extrae cuánto tiempo lleva esperando. = tres días
+x Extrae qué quiere saber. = si ya se resolvió el error del correo
+c ¿Qué área debe responder? [soporte|compras|legal|viajes] = soporte
+s ¿Qué tan impaciente suena el cliente? [nada|algo|mucho] = algo
+
+@mix Hola, I'm writing about the job posting for the UX designer. Quisiera saber el rango salarial y si es remoto o híbrido.
+n The sender asks about salary range. = 1
+n The sender is offering a UX designer job. = 0
+x Extract the role. = UX designer
+x Extract the question topic. = rango salarial
+x Extract the work mode options. = remoto o híbrido
+c What is the sender trying to find out? [pay and work location|weather|sports|food] = pay and work location
+s How formal is the message? [informal|neutral|formal] = neutral
+
+@en Good morning. I need the Lima office access badges reissued for three new hires. Their start date is Monday.
+n The sender wants badges for new hires. = 1
+n The new hires have quit already. = 0
+x Extract the city. = Lima
+x Extract the number of new hires. = three
+x Extract the start day. = Monday
+c What does the sender ask for? [new access badges|a loan|a new desk|a flight] = new access badges
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Recibí la notificación de que mi factura de servicios para la empresa vence el 28. Pagaré por transferencia ya que me lo pidieron.
+n El remitente va a pagar por transferencia. = 1
+n El remitente no tiene intención de pagar. = 0
+x Extrae la fecha de vencimiento. = 28
+x Extrae el método de pago. = transferencia
+c ¿Qué tipo de mensaje es? [notificación de factura|oferta de viaje|chiste|encuesta de salud] = notificación de factura
+s ¿Qué tan preocupado parece? [nada|algo|mucho] = nada
+
+@mix Sorry the Figma file is a mess right now, I'm still cleaning the components. Will ping you when it's ready for dev handoff
+n The Figma file is ready for developers. = 0
+n The sender promises to notify when the file is ready. = 1
+x Extract the tool. = Figma
+x Extract what will be cleaned. = components
+x Extract the next step. = dev handoff
+c What is the status of the file? [still being cleaned|done|deleted|approved by legal] = still being cleaned
+s How positive is the tone? [negative|neutral|positive] = neutral

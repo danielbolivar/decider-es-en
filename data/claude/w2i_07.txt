@@ -1,0 +1,258 @@
+@es El niño no quiere comer verduras otra vez, ¿qué le doy que tenga hierro sin que lo note?
+n The child refuses to eat vegetables. = 1
+n The sender wants a way to add iron without the child noticing. = 1
+n The child eats vegetables happily. = 0
+x Extract the nutrient. = hierro
+x Extrae a quién se refiere. = niño
+c What kind of request is this? [a cooking tip|a bank alert|a travel plan|a sports result] = a cooking tip
+
+@en Rent is going up 12 percent next year. Honestly I'm fine with it, I just wanted to tell someone
+n The rent is going up next year. = 1
+n The sender is upset about the increase. = 0.2
+n The sender wants advice on the increase. = 0
+x Extract the percentage. = 12 percent
+x Extract the timeframe. = next year
+c What is the message about? [housing costs|sports|cooking|weather] = housing costs
+s How upset is the sender? [calm|a bit upset|very upset] = calm
+
+@mix ok, the presentation is at 3 pm, pero el CEO llega a las 2 so we need to finish the slides before, ¿va?
+n The presentation is at 3 pm. = 1
+n The CEO arrives at 2. = 1
+n The slides are already finished. = 0
+x Extract the presentation time. = 3 pm
+x Extract the CEO's arrival time. = 2
+c What kind of message is this? [work schedule|a restaurant bill|a sports event|a travel plan] = work schedule
+
+@en Welcome to the team! Your first day is Monday, the badge will be ready at the front desk
+n The sender is welcoming someone. = 1
+n The first day is on Tuesday. = 0
+n The badge is at the front desk. = 1
+x Extract the start day. = Monday
+x Extract the place of the badge. = front desk
+c What kind of message is this? [onboarding welcome|a bill|a sports update|a recipe] = onboarding welcome
+s How warm is the tone? [cold|neutral|warm] = warm
+
+@es Llevo tres semanas sin dormir bien, creo que es el estrés del trabajo y no sé qué hacer
+n The sender has not slept well for three weeks. = 1
+n The sender knows exactly what is causing the problem. = 0.2
+n The sender is asking for help. = 0.7
+x Extract the duration. = tres semanas
+x Extrae la causa que sospecha. = el estrés del trabajo
+c What is the message about? [sleep and stress|cooking|a bank loan|a flight] = sleep and stress
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@en Dude, the guy at the store said the printer is under warranty, but he wouldn't put it in writing
+n The store worker said the printer is under warranty. = 1
+n The store worker wrote the warranty down. = 0
+n The sender fully trusts the warranty claim. = 0.2
+x Extract the product. = printer
+x Extract who said it. = the guy at the store
+c What kind of message is this? [a complaint about a store|a receipt|a travel plan|a recipe] = a complaint about a store
+
+@es Nos quedamos en Medellín hasta el jueves, o eso creo, depende de si cambian el vuelo de regreso
+n The sender is in Medellín. = 1
+n The sender will stay until Thursday. = 0.7
+n The return flight might change. = 1
+x Extract the city. = Medellín
+x Extract the day they leave. = jueves
+c What kind of message is this? [a trip update|a bank alert|a recipe|a sports result] = a trip update
+
+@mix ey can you check the cafeteria menu? I want to know si hay sopa de pollo hoy, otherwise I'll bring lunch
+n The sender wants to know about soup. = 1
+n The cafeteria has chicken soup today. = 0.5
+n The sender will bring lunch if there is no soup. = 1
+x Extract the soup type. = sopa de pollo
+x Extract the place. = cafeteria
+c What is the message asking? [a menu check|a bank transfer|a flight change|a gym time] = a menu check
+
+@en Finally got the results back. Negative. Thanks for everyone who kept checking on me
+n The results came back negative. = 1
+n The sender is thankful for support. = 1
+n The sender is still waiting for results. = 0
+x Extract the result. = Negative
+x Extract who was thanked. = everyone
+c What kind of message is this? [a health update|a bill|a travel plan|a recipe] = a health update
+s How does the sender feel? [negative|mixed|positive] = positive
+
+@es ¿Usted cree que el precio sí justifica el producto? Porque a mí me parece caro para lo que trae
+n The sender thinks the product is expensive. = 1
+n The sender is asking for an opinion about the price. = 1
+n The sender thinks the product is worth the price. = 0
+x Extract the adjective about price. = caro
+x Extrae el producto. = producto
+c What kind of message is this? [a product review|a bank alert|a recipe|a sports result] = a product review
+
+@en The 50 percent discount only applies to items already in the cart before midnight. Read the fine print
+n The discount applies to all items. = 0
+n The discount requires items in the cart before midnight. = 1
+n The sender tells the reader to read the terms. = 1
+x Extract the discount. = 50 percent
+x Extract the time limit. = before midnight
+c What kind of message is this? [a shopping tip|a bank alert|a sports update|a recipe] = a shopping tip
+
+@es Bueno, ya que estamos aquí, ¿compramos el helado también o no? Sí o no, rápido
+n The sender asks whether to buy ice cream. = 1
+n The sender wants a yes or no answer. = 1
+n The sender has already bought the ice cream. = 0
+x Extract the item. = helado
+x Extrae el tipo de respuesta. = Sí o no
+c What is the sender asking? [a shopping decision|a loan|a medical visit|a travel plan] = a shopping decision
+s How quick does the sender want the answer? [not quick|quick|very quick] = very quick
+
+@mix bruh, the pizza place is closed?? pero Google says open until 11, so which is it
+n The pizza place is closed. = 0.6
+n Google says the pizza place is open until 11. = 1
+n The sender asks which information is correct. = 1
+x Extract the store name. = pizza place
+x Extract the closing time. = 11
+c What is the message about? [a restaurant hours check|a bank alert|a sports game|a recipe] = a restaurant hours check
+
+@en Confirming my order: two lattes, one oat, one whole milk, delivery to the office at 10:30
+n The order has two drinks. = 1
+n Both lattes use oat milk. = 0
+n The delivery is going to the office. = 1
+x Extract the delivery time. = 10:30
+x Extract the milk type of one latte. = oat
+c What kind of message is this? [an order confirmation|a bill|an invitation|a complaint] = an order confirmation
+
+@es Lo que te pedí fue que me llamaras, no que me mandaras un audio de dos minutos
+n The sender asked the other person to call. = 1
+n The other person sent a two-minute voice note. = 1
+n The sender liked the voice note. = 0.2
+x Extract the requested action. = llamaras
+x Extract the length of the audio. = dos minutos
+c What kind of message is this? [a complaint|a recipe|a receipt|a job offer] = a complaint
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@en Anyone know if the library is open on Christmas Eve? Needs to return a book before the 26th
+n The sender asks whether the library is open on Christmas Eve. = 1
+n The sender needs to return a book before the 26th. = 1
+n The sender knows the library is closed on Christmas Eve. = 0
+x Extract the holiday. = Christmas Eve
+x Extract the return date. = the 26th
+c What is the message about? [library hours|a bank loan|a recipe|a dental visit] = library hours
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@mix Creo que mi hermana no vino, but her car was parked outside so quizás sí llegó
+n The sister came to the event. = 0.3
+n The sister's car was parked outside. = 1
+n The sender is sure the sister arrived. = 0
+x Extract who might have come. = mi hermana
+x Extract what proves it. = her car was parked outside
+c What is the message about? [a family visit|a bank statement|a recipe|a sports game] = a family visit
+
+@en Lol the cat knocked the vase off the shelf again. Third vase this month. I'm not even mad
+n The cat knocked the vase off the shelf. = 1
+n This is the first vase this month. = 0
+n The sender is angry. = 0
+x Extract the broken item. = vase
+x Extract the number of vases. = Third
+c What kind of message is this? [a funny update|a bill|a complaint|a work task] = a funny update
+s How angry is the sender? [not angry|a bit angry|very angry] = not angry
+
+@es Los dueños del edificio dijeron que el ascensor vuelve el lunes, pero el señor del piso 4 dice que el jueves, ¿quién tiene razón?
+n The building owners said the elevator returns Monday. = 1
+n The man on the fourth floor says the elevator returns Thursday. = 1
+n The sender knows who is right. = 0
+x Extract the building part. = ascensor
+x Extrae el día que dice el señor. = jueves
+c What is the message about? [an elevator repair|a recipe|a bank loan|a flight] = an elevator repair
+
+@en Hey, I'm not saying you have to come, but if you don't, Jen will be really disappointed
+n The sender says the other person must come. = 0
+n Jen will be disappointed if the other person doesn't come. = 1
+n The sender is giving the other person a choice. = 1
+x Extract the person who would be disappointed. = Jen
+x Extract the condition. = if you don't
+c What is the message about? [an invite with a guilt trip|a bank alert|a recipe|a sale] = an invite with a guilt trip
+s How pushy is the message? [not pushy|a bit pushy|very pushy] = a bit pushy
+
+@es Ojalá me hubieras avisado antes de comprar los boletos, ahora no puedo devolverlos
+n The sender bought the tickets. = 0.4
+n The tickets cannot be refunded. = 1
+n The sender wishes they had been told earlier. = 1
+x Extract the item. = boletos
+x Extrae la queja. = Ojalá me hubieras avisado antes
+c What kind of message is this? [a complaint|a recipe|a sports result|a travel plan] = a complaint
+
+@mix tú dices que es a las 6 but the invitation says 6:30, así que, ¿cuál es?
+n The other person says it is at 6. = 1
+n The invitation says 6:30. = 1
+n The sender knows which time is correct. = 0
+x Extract the time the other person gave. = 6
+x Extract the time on the invitation. = 6:30
+c What is the sender asking about? [the event time|a bank transfer|a recipe|a flight refund] = the event time
+
+@es Hay que ir al banco mañana con el papel de la hipoteca, pero no sé si abren sábado
+n The sender needs to go to the bank tomorrow. = 1
+n The bank is open on Saturday. = 0.3
+n The sender has the mortgage paper. = 1
+x Extract the document. = el papel de la hipoteca
+x Extract the day they are unsure about. = sábado
+c What kind of task is this? [a bank visit|a haircut|a sports game|a recipe] = a bank visit
+
+@en My son says the teacher canceled the field trip, but the email I got says it's still on. Which one is it?
+n The teacher canceled the field trip, according to the son. = 1
+n The email says the field trip is still on. = 1
+n The sender is sure the field trip is cancelled. = 0
+x Extract who said cancelled. = My son
+x Extract the event. = field trip
+c What is the message about? [a school event|a grocery list|a flight|a bank loan] = a school event
+
+@mix bro I'm not gonna lie, el examen me salió mal, pero the teacher said I can retake it el próximo mes
+n The exam went badly for the sender. = 1
+n The teacher said the sender can retake the exam. = 1
+n The retake is this month. = 0
+x Extract the retake timing. = el próximo mes
+x Extract how the exam went. = salió mal
+c What kind of message is this? [a school update|a recipe|a bill|a sale] = a school update
+
+@es Te juro que no fui yo, el de la tienda debió ser el que se equivocó con el cambio
+n The sender claims they are not at fault. = 1
+n The shop worker made a mistake with the change. = 0.6
+n The sender swears on something. = 1
+x Extract the mistake. = cambio
+x Extrae quién se equivocó según el remitente. = el de la tienda
+c What kind of message is this? [a defense of oneself|a receipt|a travel update|a recipe] = a defense of oneself
+
+@en Can you proofread this quick? I wrote it in like 2 minutes so it's probably bad
+n The sender wants proofreading. = 1
+n The sender wrote it carefully over a long time. = 0
+n The sender expects errors. = 0.85
+x Extract the task. = proofread
+x Extract the time spent writing. = 2 minutes
+c What should the reply be about? [proofreading|paying a bill|booking a flight|ordering dinner] = proofreading
+s How confident is the sender in the text? [not confident|somewhat confident|very confident] = not confident
+
+@mix buenas noches, la reserva está para las 9 pero tenemos que llegar 15 minutos antes, you know how it is
+n The reservation is at 9. = 1
+n The party must arrive 15 minutes early. = 1
+n The reservation is at 8. = 0
+x Extract the reservation time. = 9
+x Extract the time before. = 15 minutos
+c What is the message about? [a dinner reservation|a bank loan|a medical bill|a recipe] = a dinner reservation
+
+@en Thank you for choosing us! Your order #4471 has shipped and should arrive by Friday
+n The order has shipped. = 1
+n The order will arrive on Monday. = 0
+n The message is from a store. = 0.85
+x Extract the order number. = #4471
+x Extract the expected arrival day. = Friday
+c What kind of message is this? [order update|a bill|a scam|a work email] = order update
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es ¿Sabes si los niños pueden entrar gratis al museo? Mi hijo tiene 11 años pero parece de 14
+n The sender asks whether kids enter free. = 1
+n The sender's son is 14 years old. = 0
+n The son looks older than his age. = 1
+x Extract the son's age. = 11 años
+x Extract the place. = museo
+c What is the question about? [museum tickets|a restaurant|a car sale|a flight] = museum tickets
+
+@mix Yo nunca he dicho eso, I swear, they're twisting my words otra vez. Let's clear this up en la reunión
+n The sender never said that. = 1
+n The sender believes others are twisting their words. = 1
+n The sender wants to talk about it in the meeting. = 1
+x Extract the place to clear it up. = la reunión
+x Extract the complaint about being misquoted. = they're twisting my words
+c What kind of message is this? [a defense|a recipe|a sports score|a bill] = a defense

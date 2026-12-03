@@ -1,0 +1,244 @@
+@es Para renovar la cédula necesito llevar el certificado de libreta militar? Me dijeron en la notaría que sí.
+n La persona pregunta si necesita un documento específico. = 1
+n La persona ya renovó su cédula. = 0
+x Extract the document. = certificado de libreta militar
+x Extrae el lugar. = la notaría
+c ¿De qué trámite se habla? [renovación de cédula|visa de estudiante|seguro de carro|licencia de pesca] = renovación de cédula
+n La persona cree que la notaría dio la información correcta. = 0.6
+
+@en Do I need an apostille for my marriage certificate if I'm applying for a visa in Spain?
+n The sender needs a document for a visa. = 1
+n The sender is applying for a visa in Mexico. = 0
+x Extract the document. = marriage certificate
+x Extract the country. = Spain
+c What topic is this? [visa paperwork|car repairs|cooking|sports] = visa paperwork
+s How sure is the sender about the process? [unsure|somewhat sure|very sure] = somewhat sure
+
+@mix Mi pasaporte vence en febrero y the visa para Canadá expires too. Do I renew both al mismo tiempo?
+n The sender's passport expires in February. = 1
+n The sender's passport expires in December. = 0
+x Extract the document. = pasaporte
+x Extrae la fecha de vencimiento. = febrero
+x Extract the other item. = visa para Canadá
+c Which app should handle this? [government documents|music|maps|recipes] = government documents
+
+@es El trámite de la visa de trabajo para Chile tarda 60 días hábiles. Ya mandé todos los papeles.
+n La persona ya envió los papeles de la visa. = 1
+n El trámite de visa tarda 10 días hábiles. = 0
+x Extract the visa type. = trabajo
+x Extrae el tiempo de espera. = 60 días hábiles
+x Extract the country. = Chile
+c ¿Qué tipo de mensaje es? [estado de trámite|oferta de hotel|alerta de clima|factura de luz] = estado de trámite
+s ¿Qué tan paciente está? [impaciente|normal|muy paciente] = normal
+
+@en The DMV says my REAL ID appointment is full until next month. Can I go to a different office without an appointment?
+n The sender's appointment is full. = 1
+n The sender has an appointment today. = 0
+x Extract the document. = REAL ID
+x Extract the time frame. = next month
+c What does the sender want? [a different office option|a new credit card|a dental cleaning|a flight upgrade] = a different office option
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix ya saqué el pasaporte pero the photo was rejected, la oficina dice que tengo que repetir la cita. Qué hago?
+n The passport photo was rejected. = 1
+n The passport was approved on the first try. = 0
+x Extract the document. = pasaporte
+x Extrae qué fue rechazado. = the photo
+c What does the sender need? [advice on rebooking|a new car|a bank loan|a restaurant tip] = advice on rebooking
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es Señores Migración, ¿cuál es el plazo para renovar el permiso de permanencia si vence el 20 de marzo?
+n La persona pregunta por un plazo migratorio. = 1
+n El permiso de permanencia vence en abril. = 0
+x Extract the agency. = Migración
+x Extrae la fecha de vencimiento. = 20 de marzo
+c ¿Qué tipo de trámite es? [permiso migratorio|seguro de vida|cuenta bancaria|tarjeta de crédito] = permiso migratorio
+
+@en I'm applying for a US green card. Do I need to attach the tax return for last year or just the W-2?
+n The sender is applying for a green card. = 1
+n The sender is applying for a driver's license. = 0
+x Extract the document. = tax return
+x Extract the other document. = W-2
+c What is the sender asking? [which documents to attach|how to change a flight|how to cook a meal|where to park] = which documents to attach
+s How complex is the request? [simple|moderate|complex] = moderate
+
+@mix Necesito sacar el certificado de antecedentes para la visa de estudiante, the online portal keeps failing.
+n The sender needs a criminal record certificate. = 1
+n The online portal works fine for the sender. = 0
+x Extract the document. = certificado de antecedentes
+x Extract the purpose. = visa de estudiante
+c What is the sender asking for? [help with an online portal|a new laptop|a pizza order|a concert ticket] = help with an online portal
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es La Registraduría me pidió el registro civil actualizado para el trámite de la tarjeta de identidad de mi hijo.
+n La persona necesita un registro civil. = 1
+n La Registraduría ya tiene el documento del hijo. = 0
+x Extract the office. = Registraduría
+x Extrae el documento que piden. = registro civil
+x Extract the relative. = hijo
+c ¿Qué tipo de trámite es? [documento de identidad|reserva de hotel|pago de peaje|seguro de carro] = documento de identidad
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en Is the ETIAS authorization required for US citizens flying to Greece? My friend says yes but I'm not sure.
+n The sender is asking about a travel authorization. = 1
+n The sender is a Greek citizen. = 0
+x Extract the authorization. = ETIAS
+x Extract the destination. = Greece
+c What does the sender want to know? [if a travel authorization is needed|the best beach|the weather in Athens|a flight price] = if a travel authorization is needed
+s How sure is the sender? [unsure|somewhat sure|very sure] = unsure
+
+@mix Hey I need to update my address with the SAT pero the website says mi RFC no existe. Ayuda?
+n The sender wants to update an address with the tax office. = 1
+n The RFC number is valid according to the website. = 0
+x Extract the agency. = SAT
+x Extract the problem. = RFC no existe
+c Which app should handle this? [government paperwork|music|maps|weather] = government paperwork
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es Hola, quiero saber si el certificado de nacimiento tiene que estar apostillado para llevarlo a Italia.
+n La persona pregunta por una apostilla. = 1
+n La persona va a viajar a Japón. = 0
+x Extract the document. = certificado de nacimiento
+x Extrae el país. = Italia
+c ¿Qué quiere saber la persona? [si el documento necesita apostilla|el precio de un vuelo|la receta de pasta|el clima de Roma] = si el documento necesita apostilla
+
+@en The consulate emailed to say my visa interview is moved to Tuesday at 9am. Please confirm you received this.
+n The sender's visa interview was moved. = 1
+n The visa interview was canceled. = 0
+x Extract the day. = Tuesday
+x Extract the time. = 9am
+c What kind of message is this? [appointment change|salary offer|grocery list|sports news] = appointment change
+s How important is this message? [low|medium|high] = high
+
+@mix Ya saqué la cita para el pasaporte en Medellín pero no tengo la copia de la cédula. ¿Puedo ir sin ella?
+n The sender has a passport appointment booked. = 1
+n The sender has already brought the ID copy. = 0
+x Extract the city. = Medellín
+x Extrae el documento que falta. = copia de la cédula
+c What is the sender asking? [if they can go without the document|how to cook rice|where to buy a car|how to book a flight] = if they can go without the document
+s How urgent is the question? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es Me citaron a la Fiscalía como testigo el 22 de enero y no entiendo qué tengo que llevar. ¿Me ayudan?
+n La persona fue citada como testigo. = 1
+n La persona fue citada como acusada. = 0
+x Extract the date. = 22 de enero
+x Extrae la institución. = Fiscalía
+c ¿Qué tipo de mensaje es? [citación judicial|oferta de trabajo|aviso bancario|receta médica] = citación judicial
+s ¿Qué tan preocupada está? [nada|algo|mucho] = algo
+
+@en My ID card expired last month. Is there a grace period before I get fined at the airport?
+n The sender's ID expired last month. = 1
+n The sender's ID is valid until next year. = 0
+x Extract the document. = ID card
+x Extract the timing. = last month
+c What is the sender asking? [if there is a grace period|how to book a hotel|where to eat|how to renew a car] = if there is a grace period
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@mix Quiero sacar la visa de turista para Brasil, pero the form pide "proof of funds". ¿Qué sirve?
+n The sender is applying for a tourist visa. = 1
+n The sender is applying for a work visa. = 0
+x Extract the visa type. = turista
+x Extract the required proof. = proof of funds
+c What does the sender need? [advice on proof of funds|a new laptop|a restaurant|a dentist] = advice on proof of funds
+s How prepared is the sender? [not prepared|partly prepared|fully prepared] = partly prepared
+
+@es Me llegó la notificación de que mi trámite de nacionalidad está en revisión. ¿Cuánto tarda?
+n La persona recibió una notificación sobre nacionalidad. = 1
+n El trámite de nacionalidad ya fue aprobado. = 0
+x Extract the procedure. = nacionalidad
+x Extrae lo que pregunta. = Cuánto tarda
+c ¿Qué quiere saber? [cuánto tarda el trámite|dónde comprar un pasaje|qué comer en Cali|cómo cambiar de banco] = cuánto tarda el trámite
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = nada urgente
+
+@en Just got my passport renewal approved! Pickup is at the embassy in Lima on the 12th. Do I need the old one?
+n The sender's passport renewal was approved. = 1
+n The sender still has no passport decision. = 0
+x Extract the place. = embassy in Lima
+x Extract the date. = 12th
+c What is the message about? [passport pickup|car insurance|a restaurant booking|a tax refund] = passport pickup
+s How happy is the sender? [not happy|a bit happy|very happy] = very happy
+
+@mix ok el permiso de trabajo caduca en junio, pero my new job starts in May. Can they keep my job if the paper is late?
+n The sender's work permit expires in June. = 1
+n The sender's new job starts in July. = 0
+x Extract the document. = permiso de trabajo
+x Extract the month. = junio
+c Which topic fits best? [work permits|travel insurance|cooking|sports] = work permits
+s How worried is the sender? [not worried|a bit worried|very worried] = very worried
+
+@es Necesito el certificado de paz y salvo para cerrar el crédito del carro. ¿En qué oficina lo tramito?
+n La persona necesita un paz y salvo. = 1
+n La persona ya cerró el crédito del carro. = 0
+x Extract the document. = paz y salvo
+x Extrae el objetivo. = cerrar el crédito del carro
+c ¿Qué tipo de trámite es? [documento financiero|licencia de cocina|viaje de estudios|receta de cocina] = documento financiero
+s ¿Qué tan urgente es? [nada urgente|algo urgente|muy urgente] = algo urgente
+
+@en The Social Security office told me to come in person. Is there any way to do it by phone or mail first?
+n The sender was told to visit in person. = 1
+n The sender can only apply by phone. = 0
+x Extract the agency. = Social Security
+x Extract the method asked. = by phone or mail
+c What does the sender want? [an alternative to an in-person visit|a flight to Miami|a new credit card|a diet plan] = an alternative to an in-person visit
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@mix Mi mamá necesita renovar el permiso de conducir y the license expired last week. Dónde se hace?
+n The sender's mother needs a driver's license renewal. = 1
+n The license expired last year. = 0
+x Extract the person. = mamá
+x Extract the document. = permiso de conducir
+x Extrae el tiempo de vencimiento. = last week
+c Which app should handle this? [government services|music|weather|recipes] = government services
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+
+@es ¿Tengo que pagar la tasa de la residencia cuando llegue o ya viene incluida en la visa? No encuentro la info.
+n La persona pregunta por el pago de una tasa. = 1
+n La persona ya pagó la residencia. = 0
+x Extract the fee. = tasa de la residencia
+x Extrae cuándo quiere pagar. = cuando llegue
+c ¿Qué pregunta la persona? [si debe pagar una tasa|cómo llegar al aeropuerto|qué ropa llevar|qué restaurante elegir] = si debe pagar una tasa
+s ¿Qué tan confundido está? [nada|algo|mucho] = algo
+
+@en Hi, could you confirm the appointment for my son's passport at 10:30 on Monday? Name is spelled Lucas.
+n The sender asks for an appointment confirmation. = 1
+n The appointment is on Wednesday. = 0
+x Extract the time. = 10:30
+x Extract the person. = Lucas
+c What is the sender asking? [to confirm an appointment|to cancel a flight|to order food|to renew a gym membership] = to confirm an appointment
+s How polite is the message? [blunt|neutral|very polite] = neutral
+
+@mix Oye, ya tengo la residencia aprobada pero the card arrives in 90 días. Puedo viajar antes de tenerla?
+n The sender has residency approved. = 1
+n The residency card arrived already. = 0
+x Extract the time for the card. = 90 días
+x Extrae el destino del viaje. = -
+c What is the sender asking? [if they can travel before getting the card|how to bake cookies|where to get a haircut|what sport to play] = if they can travel before getting the card
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es Hola, quiero saber si puedo renovar mi cédula por internet o tengo que ir a la Registraduría con cita.
+n La persona quiere renovar su cédula. = 1
+n La persona ya tiene una cita en la Registraduría. = 0
+x Extract the document. = cédula
+x Extrae el lugar. = la Registraduría
+c ¿De qué trámite se trata? [renovación de cédula|compra de casa|pago de multa|reserva de vuelo] = renovación de cédula
+
+@es Quiero saber si el certificado de matrimonio sirve para el trámite de la pensión de mi mamá o toca pedir otro.
+n La persona pregunta por un documento para una pensión. = 1
+n La persona ya tramitó la pensión. = 0
+x Extract the document. = certificado de matrimonio
+x Extrae el beneficio. = pensión
+c ¿De qué tema es? [trámites oficiales|música|cocina|deportes] = trámites oficiales
+
+@en Is my Ghana visa still valid if my passport expires in four months? The embassy form asks for a six-month window.
+n The sender's passport expires in four months. = 1
+n The embassy form asks for a three-month window. = 0
+x Extract the country. = Ghana
+x Extract the timeframe. = six-month
+c What is the sender asking? [if the visa is still valid|the best beach|a car loan|a new job] = if the visa is still valid
+
+@mix ok la oficina de Migración cerró a las 4, pero my appointment is tomorrow at 8am. Tengo que madrugar?
+n The sender's appointment is tomorrow. = 1
+n The Migración office closed at noon. = 0
+x Extract the agency. = Migración
+x Extrae la hora de la cita. = 8am
+c What is the sender asking? [whether to wake up early|how to bake a cake|where to park|which movie to see] = whether to wake up early

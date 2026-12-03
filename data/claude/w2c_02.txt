@@ -1,0 +1,231 @@
+@es Ya llegué al Telcel de Perisur pero dicen que mi línea está bloqueada por adeudo, ¿qué onda?
+n The sender wants to know why the line is blocked. = 1
+n El cliente pide un cambio de plan de internet. = 0
+x Extract the store. = Telcel de Perisur
+x Extrae el número de teléfono. = -
+c What is the sender's main issue? [a blocked line|a broken screen|a lost SIM|a wrong charge on a card] = a blocked line
+s How upset is the customer? [calm|a bit upset|very upset] = a bit upset
+
+@mix Hola, I need to reclamar un cargo raro de 399 pesos en mi tarjeta de Liverpool, no lo reconozco
+n The sender disputes a charge. = 1
+n The sender recognizes the charge. = 0
+x Extract the amount. = 399 pesos
+x Extract the card issuer. = Liverpool
+c What does the sender want done? [dispute the charge|buy a gift|book a flight|change the password] = dispute the charge
+
+@en My Mercado Libre order says delivered but I never got it. Can you help me open a claim?
+n The sender says the order was received. = 0
+n The sender wants to open a claim. = 1
+x Extract the company. = Mercado Libre
+x Extract the website. = -
+c Which team should handle this? [customer support|engineering|marketing|legal] = customer support
+s How frustrated is the sender? [calm|a bit frustrated|very frustrated] = a bit frustrated
+
+@es Buenas tardes, quiero saber si el seguro de auto de GNP cubre daños por granizo. Mi carro quedó todo picado.
+n The sender asks about insurance coverage. = 1
+n El cliente quiere dar de baja su seguro de vida. = 0
+x Extract the insurer. = GNP
+x Extrae el daño. = granizo
+c ¿Qué tipo de trámite es? [consulta de seguro|pago de multa|renovación de pasaporte|cambio de domicilio] = consulta de seguro
+
+@es ¿Me pueden decir por qué me llegó una multa del SAT por $1,200 si ya pagué mi declaración en marzo?
+n The sender received a tax penalty. = 1
+n The sender has not paid the tax return. = 0
+x Extract the authority. = SAT
+x Extrae el sitio web. = -
+c What is the sender asking about? [a fine|a new car|a travel visa|a school fee] = a fine
+s How confused is the sender? [not confused|a little confused|very confused] = a little confused
+
+@mix Wey, mi mamá dice que ya no puede subir al Metro con la tarjeta, is it broken or what?
+n The sender asks if the card is broken. = 1
+n The mother can ride the Metro normally. = 0
+x Extract the transit system. = Metro
+x Extract who has the problem. = mi mamá
+c Which app should handle this? [transit|banking|recipes|music] = transit
+s How worried is the sender? [not worried|a bit worried|very worried] = a bit worried
+
+@es ¡Mañana es la posada del barrio! Llevo los tamales de rajas y el ponche, ¿tú llevas las velas?
+n The posada is tomorrow. = 1
+n The sender is bringing the candles. = 0
+x Extract the food. = tamales de rajas
+x Extrae el número de teléfono. = -
+c What is the message about? [a neighborhood party|a utility bill|a flight|a job offer] = a neighborhood party
+
+@en Hey bro, the Uber from the airport cost 680 pesos. Can you check if the toll was included?
+n The sender paid for an Uber ride. = 1
+n The sender took the bus from the airport. = 0
+x Extract the price. = 680 pesos
+x Extract the place. = the airport
+c Which app should handle this? [Uber|Netflix|Telcel|Spotify] = Uber
+s How annoyed is the sender? [calm|a bit annoyed|very annoyed] = a bit annoyed
+
+@es Oye compa, ya le mandé la foto del contrato a Doña Chayo, ¿me confirmas cuando la reciba?
+n The sender sent a photo of a contract. = 1
+n The sender is asking for a loan. = 0
+x Extract the person. = Doña Chayo
+x Extrae el sitio web. = -
+c What is the sender asking for? [confirmation of receipt|a discount|a new contract|a recipe] = confirmation of receipt
+
+@mix Ya tengo el turno en el IMSS pero the doctor canceló, ¿me pueden buscar otra cita pa' esta semana?
+n The sender needs a new appointment this week. = 1
+n The sender already has a doctor appointment confirmed. = 0
+x Extract the clinic. = IMSS
+x Extract the time frame. = esta semana
+s How urgent is the request? [not urgent|somewhat urgent|very urgent] = somewhat urgent
+c Which app should handle this? [health|music|travel|banking] = health
+
+@es Me acaba de llegar el mensaje de ZONA: su pedido llegará entre 2 y 4 pm. Revise su teléfono.
+n The message gives a delivery window. = 1
+n The delivery arrives in the morning. = 0
+x Extract the delivery company. = ZONA
+x Extrae el sitio web. = -
+c What should the customer do? [check the phone|pay a fee|cancel the order|call the bank] = check the phone
+
+@en Hi Telmex, my internet has been slow for three days and nobody has called me back. Please fix it.
+n The customer reports slow internet. = 1
+n The customer has a working connection. = 0
+x Extract the provider. = Telmex
+x Extract how long. = three days
+s How patient is the customer? [very patient|somewhat patient|not patient] = not patient
+c What does the customer want? [a fix for internet|a new phone|a refund for food|a recipe] = a fix for internet
+
+@es Hijo, no olvides recoger a tu hermana de la escuela a las 2:30, que hoy tengo junta en el banco.
+n The message asks the son to pick up his sister. = 1
+n The meeting at the bank is tomorrow. = 0
+x Extract the time. = 2:30
+x Extrae el número de teléfono. = -
+c What is the message type? [family request|bank alert|promotion|invoice] = family request
+
+@mix Acabo de ver el depa en Narvarte, está chiquito pero the rent is 8,500, can we check it this weekend?
+n The sender viewed an apartment. = 1
+n The apartment is in Polanco. = 0
+x Extract the neighborhood. = Narvarte
+x Extract the rent. = 8,500
+s How interested is the sender? [not interested|somewhat interested|very interested] = somewhat interested
+c What is the sender planning? [a visit|a trip abroad|a car purchase|a concert] = a visit
+
+@es Compa, ¿ya vas a ir al Estadio para el partido del domingo? Me sobran dos boletos, de sol.
+n The sender has two extra tickets. = 1
+n The sender is going to the stadium on Saturday. = 0
+x Extract the place. = Estadio
+x Extract the day. = domingo
+x Extrae el sitio web. = -
+c What does the sender offer? [spare tickets|a used car|a loan|a bike] = spare tickets
+
+@en Your Liverpool order #48219 has shipped. Track it at the link below. Estimated delivery is Friday.
+n The order is in transit. = 1
+n The order was cancelled. = 0
+x Extract the order number. = 48219
+x Extract the expected day. = Friday
+c What kind of message is this? [shipping notice|family chat|invitation|complaint] = shipping notice
+s How urgent is the message? [not urgent|somewhat urgent|very urgent] = not urgent
+
+@es ¿Me ayudas a pedir una cita en el SAT para cambiar mi domicilio fiscal? Ya tengo mi CURP.
+n The sender wants help with a tax office appointment. = 1
+n The sender already changed the tax address. = 0
+x Extract the office. = SAT
+x Extrae el sitio web. = -
+c What is the request about? [a tax appointment|a dinner reservation|a movie ticket|a gym membership] = a tax appointment
+
+@mix Ey, my Oxxo account says I owe 200 pesos de luz, is this real or a scam?
+n The sender is asking if a message is a scam. = 1
+n The sender has already paid the electricity bill. = 0
+x Extract the amount. = 200 pesos
+x Extract the company. = Oxxo
+c What is the best response? [check the official app|pay right away|share the code|forward it to family] = check the official app
+s How suspicious is the message? [not suspicious|a little suspicious|very suspicious] = a little suspicious
+
+@es Ya llegamos al hotel en Mérida, la vista está bonita y el aire acondicionado funciona. Mañana te mando fotos.
+n The travelers reached the hotel. = 1
+n The travelers are still at the airport. = 0
+x Extract the city. = Mérida
+x Extrae el número de teléfono. = -
+c What is this message about? [a trip update|a bank alert|a job offer|a recipe] = a trip update
+
+@en quick q: is the bakery on Insurgentes still open on Sundays? want to grab concha before the posada
+n The sender asks if a store is open. = 1
+n The sender wants to buy a car. = 0
+x Extract the place. = bakery on Insurgentes
+x Extract the day. = Sundays
+c Which app should handle this? [maps|banking|music|fitness] = maps
+s How casual is the tone? [formal|neutral|casual] = casual
+
+@es Doctora, desde hace dos días tengo fiebre de 38 y dolor de garganta. ¿Necesito venir a consulta?
+n The patient has a fever. = 1
+n The patient has no symptoms. = 0
+x Extract the temperature. = 38
+x Extrae el sitio web. = -
+c What does the patient ask? [if a visit is needed|a refund|a car loan|a dinner recipe] = if a visit is needed
+s How urgent is the situation? [low|medium|high] = medium
+
+@mix Bro el chavo del CFE vino hoy, pero the meter sigue igual, no sé si me cobran de más
+n The sender thinks they might be overcharged. = 1
+n The CFE worker fixed the meter today. = 0
+x Extract the utility company. = CFE
+x Extrae el aparato. = meter
+c What is the sender worried about? [overcharging|a traffic ticket|a lost pet|a school test] = overcharging
+
+@es Mi jefe quiere que entregue el reporte de ventas el viernes a más tardar. Me faltan las cifras de Monterrey.
+n The sender must deliver a report. = 1
+n The sales report is already delivered. = 0
+x Extract the deadline. = el viernes
+x Extrae el sitio web. = -
+c What is the topic? [work deadline|family dinner|sports|cooking] = work deadline
+s How stressed is the sender? [calm|a bit stressed|very stressed] = a bit stressed
+
+@en The Didi driver left my bag in his car. Can you help me contact him? His plate is ABC-123
+n The sender lost a bag. = 1
+n The sender found the bag at home. = 0
+x Extract the plate. = ABC-123
+x Extract the item. = bag
+c What is the sender asking for? [help contacting a driver|a restaurant reservation|a flight refund|a new phone] = help contacting a driver
+
+@es Güera, ¿te acuerdas dónde dejamos las llaves de la camioneta? Mi papá las busca desde ayer.
+n The sender is looking for car keys. = 1
+n The keys were found this morning. = 0
+x Extract the object. = llaves de la camioneta
+x Extrae el número de teléfono. = -
+c What is the message about? [lost keys|a job offer|a bank statement|a ticket] = lost keys
+
+@mix Hola, el banco me bloqueó la tarjeta, porque ya no me llega el código al celular, ¿me ayudan con eso?
+n The sender needs help with a locked card. = 1
+n The sender lost their phone and cannot receive codes. = 0
+x Extract the item. = tarjeta
+x Extrae el problema del celular. = ya no me llega el código
+c Which app should handle this? [banking|weather|music|recipes] = banking
+s How urgent is it? [not urgent|somewhat urgent|very urgent] = very urgent
+
+@es Me depositaron la quincena el 15 pero el recibo sale en blanco, ¿alguien sabe qué pasó?
+n The sender received a paycheck on the 15th. = 1
+n The sender has not been paid. = 0
+x Extract the day. = 15
+x Extrae el sitio web. = -
+c What is the message about? [a payroll issue|a dinner menu|a bus route|a pet adoption] = a payroll issue
+
+@en Looking for a 2 bedroom in Roma Norte, budget 18k pesos a month. Pets allowed?
+n The sender is looking for housing. = 1
+n The sender is selling a house. = 0
+x Extract the neighborhood. = Roma Norte
+x Extract the budget. = 18k pesos
+s How flexible is the budget? [strict|somewhat flexible|very flexible] = strict
+
+@es ¿Ya te llegó el aguinaldo? A mí todavía no me depositan y el patrón dijo que es hasta enero.
+n The sender has not received the bonus. = 1
+n The patron already paid the bonus. = 0
+x Extract the payment date. = enero
+x Extrae el sitio web. = -
+c What is the topic? [bonus payment|car repair|music festival|grocery list] = bonus payment
+
+@es Ahorita mismo pasa el pedido de Rappi a la casa de mis suegros en Tlalpan, ya están esperando.
+n The sender wants a delivery now. = 1
+n The sender will pick up the order at the store. = 0
+x Extract the service. = Rappi
+x Extract the location. = Tlalpan
+c Which app should handle this? [delivery|banking|calendar|music] = delivery
+
+@es Doña Chayo, ya le pagué la luz de octubre a la cobradora de la tienda, ¿me das el recibo?
+n The sender paid the electricity bill. = 1
+n The sender has not paid anything yet. = 0
+x Extract the bill. = luz de octubre
+x Extrae el número de teléfono. = -
+c What does the sender need? [a receipt|a loan|a new meter|a flight] = a receipt
